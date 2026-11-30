@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="你好呀，我是五竹。">
+<meta property="og:title" content="手把手教大家用WorkBuddy操控微信APP爬取公众号爆款选题！3天写出5篇10万+爆文的秘密都在这了！">
+<meta property="og:description" content="你好呀，我是五竹。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/shou-ba-shou-jiao-da-jia-yong-WorkBuddy-cao-kong-wei-xin-APP-pa-qu-gong-zhong-hao-bao-kuan-xuan-ti-%EF%BC%813-tian-xie-chu-5-pian-10-wan-%2B-bao-wen-de-mi-mi-du-zai-zhe-le-%EF%BC%81.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>手把手教大家用WorkBuddy操控微信APP爬取公众号爆款选题！3天写出5篇10万+爆文的秘密都在这了！</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">手把手教大家用WorkBuddy操控微信APP爬取公众号爆款选题！3天写出5篇10万+爆文的秘密都在这了！</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/854" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>你好呀，我是五竹。</p>
+<p>稍微有点实战经验的小伙伴们都知道，做内容最重要的就是选题。</p>
+<p>它决定了你的内容能否成为爆款。</p>
+<p>现在所有的自媒体平台，都是算法推荐机制，爆过的内容大概率还会再爆。</p>
+<p>这就引出一个新人做自媒体的套路：复刻爆款选题。</p>
+<p>所以选题不是想出来的，而是找出来的！</p>
+<p>怎么找呢？</p>
+<p>用WorkBuddy分分钟就能开发一套筛选爆款选题的脚本。</p>
+<p>没错！</p>
+<p>但对于公众号来说，有点不合适。</p>
+<p>为什么呢？因为公众号的数据是在微信APP里闭环的，外界拿不到数据。</p>
+<p>这样说可能有点难理解。</p>
+<p>我来举个例子。</p>
+<p>比如某红薯平台。</p>
+<p>它既有APP，也有网站。</p>
+<p>那筛选出某红薯的爆款笔记就很容易。</p>
+<p>直接用WorkBuddy操控浏览器，进入某红薯网站的主页，根据关键词搜索出最近两周或者一个月内的笔记，然后按照每篇笔记的互动数量筛选出爆款笔记，这些笔记就是要复刻的爆款选题。</p>
+<p>而公众号呢？</p>
+<p>它的爆款文章都在微信APP里「公众号」列表中的「看一看」模块里！</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/01f51834903f0588677683b87347c7645711673a03d4b8d6ce98e5668e884890/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a6963415071663937485835616b733737706775496b4d6c4164714149425447535369626a6f4f70383047515153516569617362524d6e58386543745a6d787834375955676e55756c383154684c4a444b52637769616150534d5a62696345615a69635452427348325268326e4e4c356f2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/01f51834903f0588677683b87347c7645711673a03d4b8d6ce98e5668e884890/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a6963415071663937485835616b733737706775496b4d6c4164714149425447535369626a6f4f70383047515153516569617362524d6e58386543745a6d787834375955676e55756c383154684c4a444b52637769616150534d5a62696345615a69635452427348325268326e4e4c356f2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/zicAPqf97HX5aks77pguIkMlAdqAIBTGSSibjoOp80GQQSQeiasbRMnX8eCtZmxx47YUgnUul81ThLJDKRcwiaaPSMZbicEaZicTRBsH2Rh2nNL5o/640?wx_fmt=png&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>能进入「看一看」模块里的文章，都是公众号平台实时推荐给的，基本上都是爆款或者说是命中了推荐算法的文章，都不用太多思考，直接复刻就行。</p>
+<p>但难就难在，公众号没有网页版，数据都在微信APP里，爬取不到。</p>
+<p>所以，我之前给大家的建议都是手动从「看一看」模块中整理爆款文章。</p>
+<p>我也一直强调，做公众号，唯一不能偷懒的地方就是做选题，必须要自己来！</p>
+<p>不过现在可以偷懒了！因为WorkBuddy可以操控电脑了！</p>
+<p>今天，手把手带教大家用WorkBuddy爬取微信公众号里的爆款选题！</p>
+<p>下面是具体步骤。</p>
+<p>一、开启WorkBuddy操控电脑的开关</p>
+<p>1.先把你的WorkBuddy升级到5.11.3版本，按照下面所示操作。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d6c8ceb0818fabb40334c41bd8bf3b6836383872659350708087fb09accbfc26/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a69634150716639374858356b69624277745273733174397269635344787149584b6c303134395959566f683435565463313878796e70384d67623341614e44723730356473495442596335306545443669626873576c344c515a33566f5073637253794d6e70726652713459394d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672674703d7765627026777866726f6d3d352677785f6c617a793d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/d6c8ceb0818fabb40334c41bd8bf3b6836383872659350708087fb09accbfc26/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a69634150716639374858356b69624277745273733174397269635344787149584b6c303134395959566f683435565463313878796e70384d67623341614e44723730356473495442596335306545443669626873576c344c515a33566f5073637253794d6e70726652713459394d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672674703d7765627026777866726f6d3d352677785f6c617a793d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/zicAPqf97HX5kibBwtRss1t9ricSDxqIXKl0149YYVoh45VTc18xynp8Mgb3AaNDr705dsITBYc50eED6ibhsWl4LQZ3VoPscrSyMnprfRq4Y9M/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>2.然后进入设置页面，点击「智能体」，开启「电脑应用操控」的开关</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/65dbbdbc26fa407f66fd99bf3bccacc37cdf089dc0ca9895d6c29fe7bdcdd44f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a6963415071663937485834476e487564474b696232454b3053397269626465796e356a4d33466734594a6e4e5a646e50564b344868777671544d756962774465644b766963356538746779776e62344f54636c626d736a6b5158436341656d50707055584b6e506c7059654b4851412f3634303f77785f666d743d706e672666726f6d3d6170706d73672674703d7765627026777866726f6d3d352677785f6c617a793d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/65dbbdbc26fa407f66fd99bf3bccacc37cdf089dc0ca9895d6c29fe7bdcdd44f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a6963415071663937485834476e487564474b696232454b3053397269626465796e356a4d33466734594a6e4e5a646e50564b344868777671544d756962774465644b766963356538746779776e62344f54636c626d736a6b5158436341656d50707055584b6e506c7059654b4851412f3634303f77785f666d743d706e672666726f6d3d6170706d73672674703d7765627026777866726f6d3d352677785f6c617a793d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/zicAPqf97HX4GnHudGKib2EK0S9ribdeyn5jM3Fg4YJnNZdnPVK4HhwvqTMuibwDedKvic5e8tgywnb4OTclbmsjkQXCcAemPppUXKnPlpYeKHQA/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>二、让WorkBuddy操控微信爬数据</p>
+<p>1.新建一个对话任务，输入提示词</p>
+<pre class="notranslate"><code class="notranslate">`请你操控电脑上的微信，进入公众号列表页的 看一看模块 ``整理和workbuddy，AI等有关的文章，``要求文章转发量大于50 ，``把文章链接整理到表格中。`
+</code></pre>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/efffc701aef1714c1b8999d876c7e307b91a7847a3c9404324f6fa3be59ef13f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a69634150716639374858344c32584d38624832785a7255424f474b666a38316f38355766696378396e52696378446a334c4942444f4269626d50465659634a38615855576963664250696337626961484c64427857774c376a55344d6e566245354141596a5741516443396161323242732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/efffc701aef1714c1b8999d876c7e307b91a7847a3c9404324f6fa3be59ef13f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a69634150716639374858344c32584d38624832785a7255424f474b666a38316f38355766696378396e52696378446a334c4942444f4269626d50465659634a38615855576963664250696337626961484c64427857774c376a55344d6e566245354141596a5741516443396161323242732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/zicAPqf97HX4L2XM8bH2xZrUBOGKfj81o85Wficx9nRicxDj3LIBDOBibmPFVYcJ8aXUWicfBPic7biaHLdBxWwL7jU4MnVbE5AAYjWAQdC9aa22Bs/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>2.WorkBuddy开启申请操控电脑，直接点击确认授权即可</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f8b26910bf3bb96b9d6e731566cd0dc00158167283f52ab71022d4a9fe9091bd/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a69634150716639374858374c5368565a7169636f706e487732673269615762457636327769623635796c6242544a6c36696278446655636c6636733166703274626c78624a4a3249674e46463752624e596e6a684551654d3638384e7673466961553674756e3567775764416676704d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/f8b26910bf3bb96b9d6e731566cd0dc00158167283f52ab71022d4a9fe9091bd/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a69634150716639374858374c5368565a7169636f706e487732673269615762457636327769623635796c6242544a6c36696278446655636c6636733166703274626c78624a4a3249674e46463752624e596e6a684551654d3638384e7673466961553674756e3567775764416676704d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/zicAPqf97HX7LShVZqicopnHw2g2iaWbEv62wib65ylbBTJl6ibxDfUclf6s1fp2tblxbJJ2IgNFF7RbNYnjhEQeM688NvsFiaU6tun5gwWdAfvpM/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>3.然后开始登录微信，我之前登录过，所以这次并没有弹二维码让我登录</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7bffc12a40692bfd1bedd112b42697ceb1bd3e4c5f372f79017194d5f8e3996d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a696341507166393748583531363642586f67337562564a61757775326c6164384e486e4642446e7441764c524c6a5451336b54375630327a354332665063544b50626f686f47396f716e45614d49395949654b3039536962704c7046696243377147633667784276557678586f2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35"><img src="https://camo.githubusercontent.com/7bffc12a40692bfd1bedd112b42697ceb1bd3e4c5f372f79017194d5f8e3996d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a696341507166393748583531363642586f67337562564a61757775326c6164384e486e4642446e7441764c524c6a5451336b54375630327a354332665063544b50626f686f47396f716e45614d49395949654b3039536962704c7046696243377147633667784276557678586f2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/zicAPqf97HX5166BXog3ubVJauwu2lad8NHnFBDntAvLRLjTQ3kT7V02z5C2fPcTKPbohoG9oqnEaMI9YIeK09SibpLpFibC7qGc6gxBvUvxXo/640?wx_fmt=png&amp;from=appmsg#imgIndex=5" style="max-width: 100%;"></a></p>
+<p>4.紧接着开始按照要求处理任务。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e74181ed19935e9f0e2b66b0e76aca3929ede04340c90f6ecd87c698b9f9dc51/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a696341507166393748583550563569626d476b726a4a6961496d724735505252656834354a3270346962564e6f7234715a61316f6352423341386f4a716e536845446d75507775536e45696170556e773067684a506c365469627568427a39316769634d377443546279424757313135772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36"><img src="https://camo.githubusercontent.com/e74181ed19935e9f0e2b66b0e76aca3929ede04340c90f6ecd87c698b9f9dc51/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a696341507166393748583550563569626d476b726a4a6961496d724735505252656834354a3270346962564e6f7234715a61316f6352423341386f4a716e536845446d75507775536e45696170556e773067684a506c365469627568427a39316769634d377443546279424757313135772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/zicAPqf97HX5PV5ibmGkrjJiaImrG5PRReh45J2p4ibVNor4qZa1ocRB3A8oJqnShEDmuPwuSnEiapUnw0ghJPl6TibuhBz91gicM7tCTbyBGW115w/640?wx_fmt=png&amp;from=appmsg#imgIndex=6" style="max-width: 100%;"></a></p>
+<p>WorkBuddy开始尝试找公众号列表。</p>
+<p>这次我一直在盯着WorkBuddy的执行步骤，发现它只能通过排除法一步步尝试。</p>
+<p>那结果自然容易出错，而且很慢~</p>
+<p>受不了，我决定要帮它一下。</p>
+<p>5.直接投喂了一张步骤截图</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/fe79898dc1d47e8d0fcdaa679d1bcb7ff0c172ac6cdf40b8e2afc64383ce1057/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a6963415071663937485835754e364d74573375577a7561336c3953326e656535354d74394750636c68647248654a533252305173506646553630786869625465333248613166333177696367684777305942575857626b503943466e6341793448624b39654734513762304c302f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d37"><img src="https://camo.githubusercontent.com/fe79898dc1d47e8d0fcdaa679d1bcb7ff0c172ac6cdf40b8e2afc64383ce1057/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a6963415071663937485835754e364d74573375577a7561336c3953326e656535354d74394750636c68647248654a533252305173506646553630786869625465333248613166333177696367684777305942575857626b503943466e6341793448624b39654734513762304c302f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d37" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/zicAPqf97HX5uN6MtW3uWzua3l9S2nee55Mt9GPclhdrHeJS2R0QsPfFU60xhibTe32Ha1f31wicghGw0YBWXWbkP9CFncAy4HbK9eG4Q7b0L0/640?wx_fmt=png&amp;from=appmsg#imgIndex=7" style="max-width: 100%;"></a></p>
+<p>并告知了获取文章链接的基本步骤</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/aa43bba69b6529a694df05d0b140dcc52f50a795eb4f67e29f633a350eac206b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a69634150716639374858366a6d394357794d6d734575626766465631656b524146674d5876424a5538444c416b6449466a56567369616d57433852504b7855654d713341684d4e76516d776963746b6f45755347763278344671724251457274656751715a74343744485937412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d38"><img src="https://camo.githubusercontent.com/aa43bba69b6529a694df05d0b140dcc52f50a795eb4f67e29f633a350eac206b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a69634150716639374858366a6d394357794d6d734575626766465631656b524146674d5876424a5538444c416b6449466a56567369616d57433852504b7855654d713341684d4e76516d776963746b6f45755347763278344671724251457274656751715a74343744485937412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d38" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/zicAPqf97HX6jm9CWyMmsEubgfFV1ekRAFgMXvBJU8DLAkdIFjVVsiamWC8RPKxUeMq3AhMNvQmwictkoEuSGv2x4FqrBQErtegQqZt47DHY7A/640?wx_fmt=png&amp;from=appmsg#imgIndex=8" style="max-width: 100%;"></a></p>
+<p>效果立竿见影。</p>
+<p>WorkBuddy一下就定位到了「看一看」模块。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/bb83c9bd9b4b69f7bbfec917e22aa90e4057fcfe8ff9827057708dd9bd7fdf53/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a696341507166393748583641775334414a557679356d6874677055635149764a58726c4d624a6d6f654a634d43646546696249543543486266387561395131655079727072474d313534786331536641747a4e6b726c57696232326b385071486567625a6e7138413146596e382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d39"><img src="https://camo.githubusercontent.com/bb83c9bd9b4b69f7bbfec917e22aa90e4057fcfe8ff9827057708dd9bd7fdf53/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7a696341507166393748583641775334414a557679356d6874677055635149764a58726c4d624a6d6f654a634d43646546696249543543486266387561395131655079727072474d313534786331536641747a4e6b726c57696232326b385071486567625a6e7138413146596e382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d39" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/zicAPqf97HX6AwS4AJUvy5mhtgpUcQIvJXrlMbJmoeJcMCdeFibIT5CHbf8ua9Q1ePyrprGM154xc1SfAtzNkrlWib22k8PqHegbZnq8A1FYn8/640?wx_fmt=png&amp;from=appmsg#imgIndex=9" style="max-width: 100%;"></a></p>
+<p>接下来开始爬取「看一看」的文章列表</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3a6760338d7581a6ac48bfade1b14f5eeacf9155ea283aae06b16786652529c5/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a69634150716639374858367a30666d526d556d6f31696236344d624c69627a38646a5a63545143676b4b78344f696355704c34443741684b7043757837674e4f527561746432623751555757316f476f6a34647a574d4f43316d6962766f3267776f7835355033764f6436526243632f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3130"><img src="https://camo.githubusercontent.com/3a6760338d7581a6ac48bfade1b14f5eeacf9155ea283aae06b16786652529c5/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a69634150716639374858367a30666d526d556d6f31696236344d624c69627a38646a5a63545143676b4b78344f696355704c34443741684b7043757837674e4f527561746432623751555757316f476f6a34647a574d4f43316d6962766f3267776f7835355033764f6436526243632f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3130" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/zicAPqf97HX6z0fmRmUmo1ib64MbLibz8djZcTQCgkKx4OicUpL4D7AhKpCux7gNORuatd2b7QUWW1oGoj4dzWMOC1mibvo2gwox55P3vOd6RbCc/640?wx_fmt=png&amp;from=appmsg#imgIndex=10" style="max-width: 100%;"></a></p>
+<p>然后进入文章的详情页，并获取阅读量，互动数据等信息</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f5e9135feabb3ea752ec2da099a383c89688d294462b0837aea6b36ec8ce8e52/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a696341507166393748583673594c50654342324169625053503542626c4566566f7659436d364c573431496c4154624872526c474b6b4631386963514353596537775a575a4a704f74624e7a6a69634a6d747a436b5a72354c674e75756963356d4d6c646e6d50696169634b696369635044452f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3131"><img src="https://camo.githubusercontent.com/f5e9135feabb3ea752ec2da099a383c89688d294462b0837aea6b36ec8ce8e52/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a696341507166393748583673594c50654342324169625053503542626c4566566f7659436d364c573431496c4154624872526c474b6b4631386963514353596537775a575a4a704f74624e7a6a69634a6d747a436b5a72354c674e75756963356d4d6c646e6d50696169634b696369635044452f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3131" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/zicAPqf97HX6sYLPeCB2AibPSP5BblEfVovYCm6LW41IlATbHrRlGKkF18icQCSYe7wZWZJpOtbNzjicJmtzCkZr5LgNuuic5mMldnmPiaicKicicPDE/640?wx_fmt=png&amp;from=appmsg#imgIndex=11" style="max-width: 100%;"></a></p>
+<p>其实能出现在「看一看」模块里的文章，互动数据不会差，判断转发量多少有点多次一举了</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8c7f46f06baee4c0c80dc9daf0e063ace6e1345247ee588315bb77d138bca8ef/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a69634150716639374858356a3159724963617935337536696277594250765645576c7932494f7063566a6f57726f65664a493469626378574a33316331325436786d713361776f68754f5052466564647652323439536c7758723767745342786b6d4a43544879636c6b6f58492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3132"><img src="https://camo.githubusercontent.com/8c7f46f06baee4c0c80dc9daf0e063ace6e1345247ee588315bb77d138bca8ef/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a69634150716639374858356a3159724963617935337536696277594250765645576c7932494f7063566a6f57726f65664a493469626378574a33316331325436786d713361776f68754f5052466564647652323439536c7758723767745342786b6d4a43544879636c6b6f58492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3132" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/zicAPqf97HX5j1YrIcay53u6ibwYBPvVEWly2IOpcVjoWroefJI4ibcxWJ31c12T6xmq3awohuOPRFeddvR249SlwXr7gtSBxkmJCTHyclkoXI/640?wx_fmt=png&amp;from=appmsg#imgIndex=12" style="max-width: 100%;"></a></p>
+<p>最后找到文章的链接，并录入本地表格中</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/84c5702d2eb935cb9e05a4d115071eb272935b3b528e0f84231143dfdd20081e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a69634150716639374858354b7237624e51505042466c595755727669625834666b36377635624e547157724369616f685543416b47475a3242384f7879473862375a55594472696267704e7952634b71416e4975574e564f5942465535777971686e4e4d584844376d566b726e492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3133"><img src="https://camo.githubusercontent.com/84c5702d2eb935cb9e05a4d115071eb272935b3b528e0f84231143dfdd20081e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a69634150716639374858354b7237624e51505042466c595755727669625834666b36377635624e547157724369616f685543416b47475a3242384f7879473862375a55594472696267704e7952634b71416e4975574e564f5942465535777971686e4e4d584844376d566b726e492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3133" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/zicAPqf97HX5Kr7bNQPPBFlYWUrvibX4fk67v5bNTqWrCiaohUCAkGGZ2B8OxyG8b7ZUYDribgpNyRcKqAnIuWNVOYBFU5wyqhnNMXHD7mVkrnI/640?wx_fmt=png&amp;from=appmsg#imgIndex=13" style="max-width: 100%;"></a></p>
+<p>3分钟不到就跑通了第一篇文章。</p>
+<p>剩下的就是重复以上步骤。</p>
+<p>5分钟的时间整了9篇文章，从标题，转发量、到文章链接，全部输出到表格中</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e8c56fe7d2e161b344f0b84207baebee7b9316d9272eb245c2a54e2e5dacadbe/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a6963415071663937485835456346666e796272796f704b5937366c4b41386a594b725454443475684159386637706362726b5250627a64556531464b7356556277644651474f704c5730765a4a69614f6d7a684c6b775978705654346d396e304251755771464471646c6e452f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3134"><img src="https://camo.githubusercontent.com/e8c56fe7d2e161b344f0b84207baebee7b9316d9272eb245c2a54e2e5dacadbe/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a6963415071663937485835456346666e796272796f704b5937366c4b41386a594b725454443475684159386637706362726b5250627a64556531464b7356556277644651474f704c5730765a4a69614f6d7a684c6b775978705654346d396e304251755771464471646c6e452f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3134" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/zicAPqf97HX5EcFfnybryopKY76lKA8jYKrTTD4uhAY8f7pcbrkRPbzdUe1FKsVUbwdFQGOpLW0vZJiaOmzhLkwYxpVT4m9n0BQuWqFDqdlnE/640?wx_fmt=png&amp;from=appmsg#imgIndex=14" style="max-width: 100%;"></a></p>
+<p>这9篇就是下周我文章的写作主题。</p>
+<p>是不是很简单。</p>
+<p>用WorkBuddy不难，关键是你要有这种想法。</p>
+<p>当然，WorkBuddy控制电脑的功能还有很大的提升空间</p>
+<p>比如速度问题。</p>
+<p>5分钟整理9篇章，这速度可以说是龟速了。</p>
+<p>我自己整理也比这个快。</p>
+<p>好在，WorkBuddy是在虚拟桌面里处理，不会影响电脑的正常使用。</p>
+<p>像这种没啥技术含量的工作丢在后台慢慢处理</p>
+<p>慢一点也关系。</p>
+<p>关键是能释放自己的双手。</p>
+<p>最后，给大家整理了一套WorkBuddy知识库《WorkBuddy从入门到实战指南》，它有多重要不必我多说吧，自取👇</p>
+<p>点击↑↑↑</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+
+
+</html>
