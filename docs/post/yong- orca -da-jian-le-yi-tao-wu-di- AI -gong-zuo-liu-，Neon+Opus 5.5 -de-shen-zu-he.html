@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="昨天花了一天时间，做出了第一个长达 6 分 40 多秒的短视频。">
+<meta property="og:title" content="用 orca 搭建了一套无敌 AI 工作流，Neon+Opus 5.5 的神组合">
+<meta property="og:description" content="昨天花了一天时间，做出了第一个长达 6 分 40 多秒的短视频。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/yong-%20orca%20-da-jian-le-yi-tao-wu-di-%20AI%20-gong-zuo-liu-%EF%BC%8CNeon%2BOpus%205.5%20-de-shen-zu-he.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>用 orca 搭建了一套无敌 AI 工作流，Neon+Opus 5.5 的神组合</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">用 orca 搭建了一套无敌 AI 工作流，Neon+Opus 5.5 的神组合</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/856" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>昨天花了一天时间，做出了第一个长达 6 分 40 多秒的短视频。内容是之前分享过的美股科技股长牛的思考，视频里补充了数据来源和详细分析。</p>
+<p>我自己从审校到发布看了好几遍，谈不上非常满意，可以说达到预期。我想表达的东西基本都在里面了。视频的核心是分享个人思考，不是预测未来。</p>
+<p>我比较开心地是这一期视频做下来，总算把手里的订阅计划用到极致，把 Claude Opus 和 Gemini Neon 揉在一起，打造了一条无敌工作流。</p>
+<p>众所周知 Claude Opus 不仅智慧在线，而且在不具备生图能力的前提下，能够用代码写出非常好的视频动效，适合将抽象的概念解释清楚。</p>
+<p>这是为什么我要用 Opus 来做这期视频的初衷。所有视觉设计，运镜，版式，都交给 Opus。脏活累活需要牛马，Neon 来。</p>
+<p>谷歌的 AI 计划里是包括 Opus 的，我本来想在将工作流全部用谷歌来实现，让 Opus 当导演，其他人辅助。结果上来就踩了个深坑。</p>
+<p>即使用我单独充的 AI Ultra，内置的 Opus 额度也不足以完成最轻量的工作。哪怕是修改 skill，几轮对话下来，Opus 的周额度都会消耗 20%+，太可怕了。</p>
+<p>不得已，我只能用另外一台 Mac 上的 Opus 和本地的 Neon 协同来做视频。</p>
+<p>我当然不能在中间做人肉传话代理，所有工作交接和任务指派都通过 Orca 内置的消息传递功能完成。</p>
+<p>Opus 和 Neon 在了解工作环境之后，立刻建立起一套沟通机制。消息用 orca message，数据用 rsync 同步确保两地文件夹内容一致。</p>
+<p>Neon 负责代码实现，视频渲染，初审。Opus 负责视觉设计，镜头设计，对交付结果二审。我负责前期文案定稿和各章节视频终审。</p>
+<p>6 分多钟的视频，渲染花的时间最长，我和 Claude Code 上的 Opus 沟通最频繁，Neon 出力最多。最终花费 20 刀 Claude Pro 20% 周额度以及谷歌 AI Ultra 20% Gemini 周额度完成视频。</p>
+<p>事后我检讨了一下，工作安排不够好，上下文太多，浪费了很多 token，时间消耗远超预期。好在这次验证了 Orca 在跨主机协作方面相当好用。每个 Coding Agent 在明确自己角色之后都能正确找到需要联系的 orca session id，实现协作，效率很高。</p>
+<p>内容产出的核心是人，所以我的角色应该是制片，我得和导演待在一起，确定风格，确定审美，确定视频能够正确表达我的观点。我不能也不会把所有事情都做成全自动，尽管技术上可以实现。</p>
+<p>之所以用两台独立的主机，当然是因为主力机被 Claude 封过号。为确保干净的使用环境，只能两边跨局域网协作。</p>
+<p>视频做完之后，我用 Opus 结合这次上下文和使用经验构建了一套基于 Orca 的工作流。</p>
+<p>谷歌Gemini 4 的几个新发模型都很能打。虽然用久了依然有美国大豆包的谄媚味道但总体感觉很好。</p>
+<p>工作流的核心是模型分配。</p>
+<p>我是这么分的： Carbon 语义理解和输出最强，token 最贵，用来润色文案。 自带编排的 Orchestrator 我将其设定为 Neon+Hydrogen 的组合，直接丢大任务给它。 复杂任务单独调用 Neon+High 或者 Neon+xHigh。 简单的初审，排错，Hydrogen 足矣。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e9c36b19b05758453195e9ed8fa6dae41e71f3bbd86454d9452c700fe4339de8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5a6e48696275316277316d326b7951776361737232637a346c7737466962633234324558394e503262385368764a48666c667855627730513063427a626963795230794c624e6d745443594c72364d7a4435447244377a76387134537a37773952365167637772527a576962726b492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/e9c36b19b05758453195e9ed8fa6dae41e71f3bbd86454d9452c700fe4339de8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5a6e48696275316277316d326b7951776361737232637a346c7737466962633234324558394e503262385368764a48666c667855627730513063427a626963795230794c624e6d745443594c72364d7a4435447244377a76387134537a37773952365167637772527a576962726b492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/ZnHibu1bw1m2kyQwcasr2cz4lw7Fibc242EX9NP2b8ShvJHflfxUbw0Q0cBzbicyR0yLbNmtTCYLr6MzD5DrD7zv8q4Sz7w9R6QgcwrRzWibrkI/640?wx_fmt=png&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>图里只放了视频相关的角色，实际工作流还有数据收集整理，文案写作，口播稿，润色，定稿一大堆。我一一按照本次工作的成果将它们安放在合理位置上。</p>
+<p>使用 Orca 去做 Agent 编排事半功倍。安装 Orca 之后，它会自动探测本机的 Coding Agent 然后一键安装 Orca 编排技能。</p>
+<p>Coding Agent 加载 Orca 编排技能之后即了解 Orca 如何工作以及如何构建更复杂的工作流。有点像黑客帝国里的技能加载。</p>
+<p>我现在真的非常喜欢用 Orca，实在太方便了。在 Orca 的侧边栏，我可以把每台开发机都加进去，为每个项目新建一个工作区。工作区中的各个 AI 之间不仅能够直接对话还可以向上将待办事宜提交给 Bot。</p>
+<p>而我只要看下 Bot 就知道哪个项目现在需要我。</p>
+<p>折腾 vibe coding 这几年，Orca 目前是我最满意的编排工具，效率提高不少。强烈推荐大家尝试一下。</p>
+<p>如果已经装好 Orca，创建一个类似工作流可以从这里开始：</p>
+<p>提示词：</p>
+<pre class="notranslate"><code class="notranslate">我想为这个项目建一个"多模型编排"的 skill，让一个强模型当导演，把具体工序派给其他 agent / 模型去做。请按下面的步骤来：1. 先读项目：目录结构、README、已有脚本、怎么构建/渲染/测试。2. 问我 5 个问题，问完再动笔：   - 一件作品从开始到交付有哪几道工序？   - 我手上有哪些 agent / 模型？哪个贵、哪个便宜、各自擅长什么？   - 有几台机器，各自负责什么？   - 哪些步骤必须由我拍板？   - 过去踩过哪些坑（死机、返工、质量问题）？3. 写 SKILL.md，不超过 200 行，固定这几节：   - 角色分工表：工序 | 谁来做 | 用什么模型 | 输入 → 产出   - 派工方式：一道工序开一个新 worker，任务书要自包含   - 工序与关卡：每道工序结束有一个 Gate，写清用什么数字判断通过   - 异常处理表：出现什么情况 → 怎么办（停下报告，还是重试）   - 护栏：资源互斥、不能做的事、凭据不出本机   - 常见错误：从我回答的"踩过的坑"里来4. 原则：   - 导演只做判断：锁稿、设计、关卡裁定；查资料、写代码、渲染都派出去   - 能用数字验收的就不靠肉眼   - 重要的里程碑写进仓库文档，不能只存在某个会话的上下文里5. 写完后，挑一道最便宜的工序做一次冒烟测试：派出去、收到回报，   确认整条链路通了再交给我。
+</code></pre>
+<p>任务书模板</p>
+<pre class="notranslate"><code class="notranslate">【任务】一句话说清要做什么【位置】仓库路径、分支（写绝对路径，不要假设对方知道）【步骤】1. … 2. … 3. …【边界】只允许改哪些文件；不提交 / 不推送 / 不跑计费命令【停止条件】遇到 X 就停下，原样报告，不要自己修【交付】回报哪些数字和文件，以及实际执行的命令
+</code></pre>
+<p>实操经验：</p>
+<p>1.贵的模型只做判断：导演的额度只用来锁稿、出设计卡和裁定关卡。</p>
+<p>2.一道工序一个新 worker：长会话浪费 token，还会失联。</p>
+<p>3.用数字验收：帧差、接缝、响度都由脚本算出来，导演只读结论。</p>
+<p>4.护栏写进流程：渲染一律加锁串行跑；同一支片只在一台机器上渲（两台机器渲出的文字抗锯齿不同）；凭据不出本机。</p>
+<p>5.文档兜底：会话随时可能被清理，里程碑要落进仓库，下一个 worker 读文档就能接着做。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+
+
+</html>
