@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="前几期分享过一个可以通过 Cloudflare 部署的开源发卡系统 CFFK，不少朋友对自己搭建数字商品商城比较感兴趣。">
+<meta property="og:title" content="不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！">
+<meta property="og:description" content="前几期分享过一个可以通过 Cloudflare 部署的开源发卡系统 CFFK，不少朋友对自己搭建数字商品商城比较感兴趣。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/bu-yong-mai-fu-wu-qi-%EF%BC%81Cloudflare%20-mian-fei-da-jian-%20USDT%20-shou-kuan-xi-tong-%EF%BC%8C-huan-neng-dui-jie-zi-ji-de-fa-qia-shang-cheng-%EF%BC%81.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！</title>
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/857" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>前几期分享过一个可以通过 Cloudflare 部署的开源发卡系统 CFFK，不少朋友对自己搭建数字商品商城比较感兴趣。</p>
+<p>不过，商城搭建好了，还有一个很现实的问题：</p>
+<p><strong>🧐 商品可以自己管理，订单可以自动发货，那么收款怎么办？</strong></p>
+<p>特别是想给自己的网站增加 USDT 等数字货币支付方式，很多人第一反应就是寻找第三方支付服务。要么需要注册不同平台的账号，要么需要研究各种接口，接入过程并不简单。</p>
+<p>最近又发现了一个挺有意思的 GitHub 开源项目：<strong>HashPay</strong>。</p>
+<p>它是一个运行在 Cloudflare Workers 上的加密货币收款网关，可以自己部署，支持多条区块链、交易所和第三方钱包收款，还提供 REST API 接口。</p>
+<p>更有意思的是，它可以和之前分享的 CFFK 开源发卡系统搭配使用。</p>
+<p>也就是说，之前我们搭建好了自己的发卡商城，这次再把收款通道接上，就能进一步完善整个数字商品交易流程了！🚀</p>
+<hr>
+<h2>一、HashPay 是什么？🤔</h2>
+<p>HashPay 是 TGDash 开发的开源加密货币收款网关，主要运行在 Cloudflare Workers 上。</p>
+<p>它的作用可以简单理解为：</p>
+<p><strong>💡 给网站提供一套可以自行部署的数字货币收款服务。</strong></p>
+<p>以前想给网站增加 USDT 收款功能，可能需要寻找不同的支付服务商，再研究接口、订单状态和支付回调。</p>
+<p>而 HashPay 把这些功能整合在一个项目中。</p>
+<p>它支持创建收款订单、生成收银台链接、查询订单状态，并在支付完成后向商户发送回调通知。</p>
+<p>对于想自己搭建网站、商城或者数字商品平台的人来说，这种方案值得研究。</p>
+<h2>二、支持哪些数字货币和收款网络？💰</h2>
+<p>这是 HashPay 比较值得关注的功能之一。</p>
+<p>它并不局限于某一条区块链，而是支持多个网络及不同资产。</p>
+<p>根据项目 README，目前列出的支持范围包括：</p>
+<p><strong>1️⃣ TRON / TRC20</strong></p>
+<ul>
+<li>
+<p>💵 USDT</p>
+</li>
+<li>
+<p>💵 TRX</p>
+</li>
+</ul>
+<p><strong>2️⃣ Ethereum / ERC20</strong></p>
+<ul>
+<li>
+<p>💵 USDT</p>
+</li>
+<li>
+<p>💵 USDC</p>
+</li>
+<li>
+<p>💵 ETH</p>
+</li>
+</ul>
+<p><strong>3️⃣ Base</strong></p>
+<ul>
+<li>
+<p>💵 USDT</p>
+</li>
+<li>
+<p>💵 USDC</p>
+</li>
+<li>
+<p>💵 ETH</p>
+</li>
+</ul>
+<p><strong>4️⃣ BNB Smart Chain / BEP20</strong></p>
+<ul>
+<li>
+<p>💵 USDT</p>
+</li>
+<li>
+<p>💵 USDC</p>
+</li>
+<li>
+<p>💵 BNB</p>
+</li>
+</ul>
+<p><strong>5️⃣ Polygon</strong></p>
+<ul>
+<li>
+<p>💵 USDT</p>
+</li>
+<li>
+<p>💵 USDC</p>
+</li>
+<li>
+<p>💵 MATIC</p>
+</li>
+</ul>
+<p><strong>6️⃣ X Layer</strong></p>
+<ul>
+<li>
+<p>💵 USDT</p>
+</li>
+<li>
+<p>💵 USDC</p>
+</li>
+</ul>
+<p><strong>7️⃣ TON</strong></p>
+<ul>
+<li>
+<p>💵 USDT</p>
+</li>
+<li>
+<p>💵 GRAM</p>
+</li>
+</ul>
+<p><strong>8️⃣ Aptos</strong></p>
+<ul>
+<li>
+<p>💵 USDT</p>
+</li>
+<li>
+<p>💵 USDC</p>
+</li>
+</ul>
+<p><strong>9️⃣ Solana</strong></p>
+<ul>
+<li>
+<p>💵 USDT</p>
+</li>
+<li>
+<p>💵 USDC</p>
+</li>
+</ul>
+<p>除了直接通过区块链网络收款，项目还列出了以下渠道：</p>
+<ul>
+<li>
+<p>🏦 Binance 币安</p>
+</li>
+<li>
+<p>🏦 OKX 欧易</p>
+</li>
+<li>
+<p>🏦 OKPay</p>
+</li>
+</ul>
+<p>不同网络支持的资产并不完全相同，实际使用时需要以项目当前版本和后台配置为准。</p>
+<p>对于经常接触多链资产的用户来说，不用为每一种网络单独寻找一套收款程序，确实方便不少。</p>
+<h2>三、它有哪些实用功能？🛠️</h2>
+<h3>1️⃣ 多链收款支持</h3>
+<p>支持多种区块链网络，可以根据实际业务需求选择对应的收款方式。</p>
+<p>例如 USDT，就可以根据支持情况选择 TRC20、ERC20、BEP20、Solana 等网络。</p>
+<p>不同网络的转账费用、确认速度和使用条件可能不同，付款方与收款方必须确认使用的是同一条网络，避免转错链。</p>
+<h3>2️⃣ 支持 Telegram 机器人收款 🤖</h3>
+<p>HashPay 支持通过 Telegram Inline 方式发起收款。</p>
+<p>也就是说，除了网站接入之外，还可以将收款功能用于 Telegram 机器人相关场景。</p>
+<p>项目使用 Telegram Bot API，并通过机器人 Token 完成相关配置。</p>
+<p>对于有机器人开发需求的朋友来说，这是一个比较实用的扩展方向。</p>
+<h3>3️⃣ 提供 REST API 接口 🔌</h3>
+<p>如果你已经有自己的商城、网站或者其他业务系统，可以通过 API 接入 HashPay。</p>
+<p>商户可以创建收款订单，获取对应的收银台地址，再让用户前往完成支付。</p>
+<p>支付系统也可以查询订单状态，不必把所有支付逻辑都写在自己的商城里面。</p>
+<p>对于需要二次开发的朋友来说，这一点尤其重要。</p>
+<h3>4️⃣ 支持支付完成回调 🔔</h3>
+<p>用户完成支付之后，HashPay 可以向商户配置的回调地址发送通知。</p>
+<p>商户系统接收到通知后，可以根据订单编号、金额和支付状态进行核验，再执行后续业务逻辑。</p>
+<p>例如：</p>
+<ul>
+<li>
+<p>✅ 更新订单状态</p>
+</li>
+<li>
+<p>✅ 确认支付结果</p>
+</li>
+<li>
+<p>📦 触发商品交付</p>
+</li>
+<li>
+<p>📝 记录交易信息</p>
+</li>
+</ul>
+<p>如果搭配自动发卡系统，就可以把收款和卡密交付连接起来。</p>
+<p><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> <strong>安全提醒：</strong>  商户仍然应做好回调签名、时间戳、订单金额和重复通知校验，不能仅凭浏览器跳转页面就认定付款成功。</p>
+<h3>5️⃣ 商户管理和独立密钥 🔐</h3>
+<p>HashPay 提供商户管理功能。</p>
+<p>创建商户后，系统会生成 RSA 密钥对。</p>
+<p>公钥保存在 HashPay 中，用于验证商户请求签名以及加密回调通知；商户私钥由商户自己保存，用于请求签名和回调解密。</p>
+<p>这意味着，接入 API 时可以通过签名机制验证请求来源，避免简单地依赖普通参数传递。</p>
+<p>🔒 私钥非常重要，创建或轮换时应妥善保存，不能随意公开，更不能提交到 GitHub 仓库。</p>
+<h3>6️⃣ 兼容易支付接口 🔄</h3>
+<p>这个功能也值得关注。</p>
+<p>HashPay 提供易支付兼容模式，可以创建对应的易支付兼容商户。</p>
+<p>项目文档列出了对**/submit.php、/mapi.php** 等接口的兼容支持。</p>
+<p>对于一些已经使用易支付接口的网站和商城来说，这种兼容方式可以减少重新开发支付模块的工作量。</p>
+<p>具体能否直接接入，还需要根据原有程序的接口实现和参数要求进行测试。</p>
+<h3>7️⃣ 支付通知加密与失败重试 📩</h3>
+<p>HashPay 的回调通知采用 RSA-OAEP-256 和 AES-256-GCM 加密信封。</p>
+<p>商户需要使用自己的私钥解密通知内容，再读取订单信息。</p>
+<p>如果商户回调处理失败，项目最多会进行 8 次重试，间隔逐步增加。</p>
+<p>这对于支付系统来说很重要，因为网络波动、服务器暂时不可用等情况，都可能导致通知无法一次送达。</p>
+<h2>四、为什么它可以部署在 Cloudflare？☁️</h2>
+<p>很多人看到支付网关，第一反应可能是需要购买 VPS、安装数据库、配置运行环境，还要考虑服务器维护。</p>
+<p>HashPay 的架构不太一样。</p>
+<p>它使用 Cloudflare Workers 作为运行环境，并结合 Cloudflare D1、Queues、Cron Triggers 等服务完成相关功能。</p>
+<p>项目采用的技术栈包括：</p>
+<ul>
+<li>
+<p>☁️ Cloudflare Workers：运行后端服务</p>
+</li>
+<li>
+<p>🗄️ Cloudflare D1：数据库</p>
+</li>
+<li>
+<p>📂 Cloudflare Worker Assets：静态资源</p>
+</li>
+<li>
+<p>📬 Cloudflare Queues：队列任务</p>
+</li>
+<li>
+<p>⏰ Cloudflare Cron Triggers：定时任务</p>
+</li>
+<li>
+<p>⚙️ Hono：后端 API 框架</p>
+</li>
+<li>
+<p>🎨 Vue 3：前端界面</p>
+</li>
+</ul>
+<p>这套架构不需要自己维护传统 VPS 服务器。</p>
+<p>对于个人开发者和喜欢折腾 Cloudflare 的朋友来说，可以利用现有的 Cloudflare 服务部署和管理整个项目。</p>
+<p><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> <strong>关于免费部署：</strong>  这里说的零成本部署，是指在 Cloudflare 免费计划的适用范围和资源额度内使用，并不代表无限量免费。实际使用前，需要了解 Workers、D1、Queues 等服务的配额及可能产生的费用。</p>
+<h2>五、重点来了：HashPay + CFFK 发卡系统！🔥</h2>
+<p>这也是我觉得这两个项目搭配起来比较有意思的地方。</p>
+<p>之前已经分享过 CFFK 开源发卡系统。</p>
+<p>它可以部署在 Cloudflare 上，用来搭建自己的数字商品商城，支持商品管理、卡密管理、订单管理、自动发货等功能。</p>
+<p>但是，一个完整的商城除了商品和订单，还需要支付渠道。</p>
+<p>这次的 HashPay 正好可以作为独立的加密货币收款网关。</p>
+<p>两个项目组合起来，可以形成这样的业务流程：</p>
+<p><strong>🛒 第一步：搭建 CFFK 发卡商城</strong></p>
+<p>先部署自己的商城，配置商品、分类、库存和卡密等内容。</p>
+<p><strong>☁️ 第二步：部署 HashPay 收款网关</strong></p>
+<p>利用 Cloudflare Workers 部署 HashPay，完成必要的环境变量、数据库及 Telegram Bot 等配置。</p>
+<p><strong>🔑 第三步：配置商户和支付接口</strong></p>
+<p>在 HashPay 后台创建商户，保存好对应的密钥，再按照接口要求配置支付请求和回调。</p>
+<p><strong>🔗 第四步：完成两个项目的对接</strong></p>
+<p>按照本期视频演示完成 CFFK 与 HashPay 的支付接口配置。</p>
+<p><strong>🧪 第五步：进行完整测试</strong></p>
+<p>从商城创建订单开始，测试收银台、支付状态、回调通知以及后续自动发货流程。</p>
+<h3>🚀 最终可以实现什么效果？</h3>
+<p>用户在 CFFK 商城选择商品</p>
+<p>⬇️</p>
+<p>创建订单</p>
+<p>⬇️</p>
+<p>进入 HashPay 收银台</p>
+<p>⬇️</p>
+<p>完成对应网络的支付</p>
+<p>⬇️</p>
+<p>商户核验支付结果</p>
+<p>⬇️</p>
+<p>商城处理订单及商品交付</p>
+<p>这样一来，原本独立的发卡商城和收款网关，就可以形成一套相互配合的系统。</p>
+<p>对于想研究数字商品商城、支付接口和 Cloudflare 部署的朋友来说，这个组合很值得体验。</p>
+<h2>六、哪些人适合研究这个项目？👀</h2>
+<p>我觉得下面几类用户可以重点关注：</p>
+<p><strong>👨‍💻 1. 已经搭建了自己商城的人</strong></p>
+<p>如果你的网站已经有商品和订单管理功能，可以研究如何通过 API 增加新的支付渠道。</p>
+<p><strong>🛍️ 2. 想搭建数字商品平台的人</strong></p>
+<p>例如卡密、兑换码、数字资料等虚拟商品，可以研究商城与收款网关的组合方案。</p>
+<p><strong>☁️ 3. Cloudflare 爱好者</strong></p>
+<p>如果你平时就在研究 Workers、D1、Queues 等服务，HashPay 是一个比较完整的实战项目。</p>
+<p><strong>🔌 4. 有 API 开发需求的人</strong></p>
+<p>项目提供了商户 API、签名验证、订单查询和加密回调等功能，可以作为支付接口开发的参考。</p>
+<h2>七、写在最后 ✍️</h2>
+<p>之前分享 CFFK 的时候，重点是如何利用 Cloudflare 搭建一个属于自己的发卡商城。</p>
+<p>这次的 HashPay，则把重点放在收款这一环节。</p>
+<p>一个负责商城、商品、订单和交付，另一个负责加密货币支付接口和订单通知。</p>
+<p>两个开源项目搭配起来，可以进一步完善整个数字商品交易系统。</p>
+<p>而且它们都可以利用 Cloudflare 相关服务进行部署，不必一开始就准备传统 VPS 服务器。</p>
+<p><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> <strong>最后提醒一下：</strong>  支付系统涉及真实资金和交易数据，正式使用前一定要做好安全测试、密钥管理、订单核验和异常处理；还要确认所在地区及业务场景符合适用法律法规、平台规则和支付服务要求。不同链的手续费、确认时间和交易风险也需要提前了解。</p>
+<p>🎬 这次我也专门录制了 HashPay 的详细部署，以及与之前 CFFK 发卡系统对接的实操视频。</p>
+<p>如果你之前已经跟着教程搭建过 CFFK，这次可以继续把收款功能研究起来。</p>
+<p>🚀 喜欢 Cloudflare 免费部署、GitHub 开源项目和实用网站搭建教程的朋友，可以收藏一下！</p>
+<h2><strong>代码指令：</strong></h2>
+<p>| <code class="notranslate">TGBOT_TOKEN</code> |</p>
+<p>Telegram Bot Token，在 <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Botfather/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Botfather">@Botfather</a> 中创建机器人获取，这将作为通知及创建收款单的机器人。</p>
+<p>|<br>
+| <code class="notranslate">APP_SECRET</code> |</p>
+<p>随机生成，推荐32位，用于整个系统的加密，请勿设置过于简单</p>
+<p>|</p>
+<p><strong><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Botfather/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Botfather">@Botfather</a>创建机器人开始指令</strong></p>
+<p>/newbot</p>
+<p><strong>（设置名称）_bot</strong></p>
+<h2><strong>相关截图：</strong></h2>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/061470918a715255f5a751af3ea7b86c9623e2a71a4565a4f0c871125600907f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f62784275764962486f6d45357435577574657a624f4b7572376769627866527549764249534f6961514d424d58576961615670385037676d7258436d4c3938764b4c41735933477443757269615836444343525a5145675a4b4e307541504645484c677749496f71453746714f6f6b2f3634303f77785f666d743d776562702666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/061470918a715255f5a751af3ea7b86c9623e2a71a4565a4f0c871125600907f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f62784275764962486f6d45357435577574657a624f4b7572376769627866527549764249534f6961514d424d58576961615670385037676d7258436d4c3938764b4c41735933477443757269615836444343525a5145675a4b4e307541504645484c677749496f71453746714f6f6b2f3634303f77785f666d743d776562702666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/bxBuvIbHomE5t5WutezbOKur7gibxfRuIvBISOiaQMBMXWiaaVp8P7gmrXCmL98vKLAsY3GtCuriaX6DCCRZQEgZKN0uAPFEHLgwIIoqE7FqOok/640?wx_fmt=webp&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a55925d17cfd0451424c59874894f41889607df8d3aee3a46264aefb84658df6/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f62784275764962486f6d454d337771594d6f696379715a5757725536784359444779774b31776b3169626e44445556687a794d58547a6f6a735965497142376774683432494a726f3744663969626d696173575044494943516f3948416f664f74656d376e617a6839756b786c6a382f3634303f77785f666d743d776562702666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/a55925d17cfd0451424c59874894f41889607df8d3aee3a46264aefb84658df6/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f62784275764962486f6d454d337771594d6f696379715a5757725536784359444779774b31776b3169626e44445556687a794d58547a6f6a735965497142376774683432494a726f3744663969626d696173575044494943516f3948416f664f74656d376e617a6839756b786c6a382f3634303f77785f666d743d776562702666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/bxBuvIbHomEM3wqYMoicyqZWWrU6xCYDGywK1wk1ibnDDUVhzyMXTzojsYeIqB7gth42IJro7Df9ibmiasWPDIICQo9HAofOtem7nazh9ukxlj8/640?wx_fmt=webp&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c40ca930fb4d4772104c8f887cde124aefd6c717c129724a9a9517c6721b1b6b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f62784275764962486f6d4672314f56673747564b51764441496963467469624a476a63715938786b49414f5a7749696346464c656677396f67527a456b45684762696235784d776b38305248535173535341447061424d66413374767175734a74626449324f68784e6354645530452f3634303f77785f666d743d776562702666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/c40ca930fb4d4772104c8f887cde124aefd6c717c129724a9a9517c6721b1b6b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f62784275764962486f6d4672314f56673747564b51764441496963467469624a476a63715938786b49414f5a7749696346464c656677396f67527a456b45684762696235784d776b38305248535173535341447061424d66413374767175734a74626449324f68784e6354645530452f3634303f77785f666d743d776562702666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/bxBuvIbHomFr1OVg7GVKQvDAIicFtibJGjcqY8xkIAOZwIicFFLefw9ogRzEkEhGbib5xMwk80RHSQsSSADpaBMfA3tvqusJtbdI2OhxNcTdU0E/640?wx_fmt=webp&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ad9ed7364d7118b13cbec89c4485ca1245189f1dde681757c0951c28881b20ac/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f62784275764962486f6d48764345446961354f483455523877626669616773366d664b675748357a51353254564c6271745368374177515074346963384b4f7a484b6733374535696338504439644179464848535561315a30344c7739436536583865744e71794d347661505854452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/ad9ed7364d7118b13cbec89c4485ca1245189f1dde681757c0951c28881b20ac/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f62784275764962486f6d48764345446961354f483455523877626669616773366d664b675748357a51353254564c6271745368374177515074346963384b4f7a484b6733374535696338504439644179464848535561315a30344c7739436536583865744e71794d347661505854452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/bxBuvIbHomHvCEDia5OH4UR8wbfiags6mfKgWH5zQ52TVLbqtSh7AwQPt4ic8KOzHKg37E5ic8PD9dAyFHHSUa1Z04Lw9Ce6X8etNqyM4vaPXTE/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<div class="highlight highlight-source-js"><pre class="notranslate">项目地址详细部署教程：https:<span class="pl-kos"></span></pre></div>
+<p>--完--</p>
+<p>读到这里说明本文对你有所帮助，欢迎<strong>置顶（标星）公众号Ai 星码</strong>，这样就能第一时间接收干货推送了～</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+
+
+</html>
