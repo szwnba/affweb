@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="人可以不断的进行自我复盘进行迭代，那么agent是不是也可以啊？于是尝试在它每天的定时任务后面加了一句话，结果，agent仿佛开了挂，之前一个小时的任务，现在几分钟干完。">
+<meta property="og:title" content="一句话让Agent自己复盘，1小时的活几分钟干完">
+<meta property="og:description" content="人可以不断的进行自我复盘进行迭代，那么agent是不是也可以啊？于是尝试在它每天的定时任务后面加了一句话，结果，agent仿佛开了挂，之前一个小时的任务，现在几分钟干完。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>一句话让Agent自己复盘，1小时的活几分钟干完</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">一句话让Agent自己复盘，1小时的活几分钟干完</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/861" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>人可以不断的进行自我复盘进行迭代，那么agent是不是也可以啊？于是尝试在它每天的定时任务后面加了一句话，结果，agent仿佛开了挂，之前一个小时的任务，现在几分钟干完。</p>
+<p>我有个 agent 叫 mini，跑在 OpenClaw 里。它身上挂着一条定时任务，每天 21:30 开跑，盯各家大模型厂商的动态：新模型、新论文、新开的代码仓库，抓到就整理成一份简报推给我。</p>
+<p>活干得不算差，就是两个毛病。一是慢，一趟下来一个小时左右。二是闷，中间它查了什么、查了几遍、哪一步最费时间，我不知道。我能看到的只有最后那份简报。（有点像等一份不显示骑手位置的外卖，你只知道它超时了）</p>
+<p>想优化，无从下手。流程在它手里，每一步都是它自己跑的。</p>
+<p>那阵子我在看《复盘自己》，讲人怎么靠回头看自己来改进。看着看着冒出一个念头：人能复盘，agent 是不是也能？</p>
+<p>一、51个字拆成了六项检查</p>
+<p>我没写提示词模板，也没查文档，直接在它的简报下面回了一句。原话照抄，想拿去用的把“这个任务”换成你的任务名就行：</p>
+<p><code class="notranslate">每天这个任务处理完的话，后面要再加一个对整个任务的执行以及推送过程的一个复盘，看还有哪些可以进行一下优化的</code></p>
+<p>（对，就这么口语，“一个”用了两次，我也没改）</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4857ecb714682a986241fc00afdc8356f18ee72917ca30347f45473e43d3fe93/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233363578696231696374564b6557577174666b5161506e3933674c676f534b7a5a5351676b434831725465717352526843627942717a70414f44706f585551536961566c76486558706743696272623043416b615647494b746864494b306d77524c4673772f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/4857ecb714682a986241fc00afdc8356f18ee72917ca30347f45473e43d3fe93/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233363578696231696374564b6557577174666b5161506e3933674c676f534b7a5a5351676b434831725465717352526843627942717a70414f44706f585551536961566c76486558706743696272623043416b615647494b746864494b306d77524c4673772f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib365xib1ictVKeWWqtfkQaPn93gLgoSKzZSQgkCH1rTeqsRRhCbyBqzpAODpoXUQSiaVlvHeXpgCibrb0CAkaVGIKthdIK0mwRLFsw/640?from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>它回了我一大段，意思是这样的。</p>
+<p>任务单里加了第 7 步：简报推出去以后立刻自查，复盘直接附在简报末尾。哪天没抓到新动态，复盘只写进它自己的台账，不单独发消息。</p>
+<p>复盘固定看六项。翻成人话：</p>
+<p>|</p>
+<p>它写的</p>
+<p>|</p>
+<p>意思是</p>
+<p>|<br>
+| --- | --- |<br>
+|</p>
+<p>查询次数、覆盖厂商数、漏扫的厂商</p>
+<p>|</p>
+<p>这趟干了多少活，有没有哪家压根没看</p>
+<p>|<br>
+|</p>
+<p>漏检补报</p>
+<p>|</p>
+<p>看了但没认出来的是哪类，前几班为什么没抓到，怎么补</p>
+<p>|<br>
+|</p>
+<p>误判与噪音</p>
+<p>|</p>
+<p>哪些判断错了，哪些其实不算新闻</p>
+<p>|<br>
+|</p>
+<p>可优化点 1~3 条：改什么、避免什么、风险</p>
+<p>|</p>
+<p>下次具体怎么改</p>
+<p>|<br>
+|</p>
+<p>待确认</p>
+<p>|</p>
+<p>要动台账、查询词、任务单的，先列出来等我点头</p>
+<p>|<br>
+|</p>
+<p>存档文件是否可读</p>
+<p>|</p>
+<p>存下来的东西是不是好的</p>
+<p>|</p>
+<p>解释两个词。任务单，就是这条定时任务每次开跑时拿到的那段指令。台账，是它自己记的一本流水账。</p>
+<p>然后它顺手翻了自己的台账，翻出两个现成的问题。一个是当晚的扫描记录写了两遍，台账主文件写入超过 34KB 会被截断，它之前拆过一次表，现在又快攒到上限了。另一个是当晚踩的坑只记在台账里，没进简报，我根本没看到。</p>
+<p>最后它停下来问我：第一条要不要现在处理？</p>
+<p>我写了 51 个字，它回了一大段，定了六项检查，还自曝了两条旧账。有点像你跟实习生说了句“以后注意质量”，第二天收到一份 SOP。</p>
+<p>二、第一份复盘：不是检讨书，是改动清单</p>
+<p>第二天晚上，简报末尾多了一小块，标题就两个字：复盘。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9df468b49676009961903f876bd907c7552aa32f23661be506f176ee87a93ddd/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233324b736c796e7a52316d537461346d4c646769616f777a306f436377305535584542774c6175636d716f34674467775856764d704178434e644b42716179747a6d4b306d513935714769615978674d6e3849614e64586d57454f416c784f615455452f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/9df468b49676009961903f876bd907c7552aa32f23661be506f176ee87a93ddd/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233324b736c796e7a52316d537461346d4c646769616f777a306f436377305535584542774c6175636d716f34674467775856764d704178434e644b42716179747a6d4b306d513935714769615978674d6e3849614e64586d57454f416c784f615455452f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib32KslynzR1mSta4mLdgiaowz0oCcw0U5XEBwLaucmqo4gDgwXVvMpAxCNdKBqaytzmK0mQ95qGiaYxgMn8IaNdXmWEOAlxOaTUE/640?from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>那一趟它查了 22 次，覆盖 12 家厂商。复盘里交上来 3 条漏检补报、1 条误判、3 条优化、3 条等我确认的事。</p>
+<p>漏检的 3 条里有一条，智谱的 GLM-5.4 API 白天就上线了。前一个班把发布记录页判成 404，模型页改版以后也没去核验，就这么漏了过去。这一班是顺着网站的 llms.txt（网站放在根目录、专门写给 AI 看的一份说明）找到新地址，才检出来的。</p>
+<p>误判那条更实在。它自己交代：搜索工具的时间筛选和域名筛选两个参数实际都没生效，搜出来的结果既不带日期也不限域名，查询这一层基本是坏的。</p>
+<p>3 条优化，每条后面都跟着三样东西：改什么、避免什么、有什么风险。比如 Anthropic 的网站地图现在带更新时间了，以后按更新时间倒序只看前 20 个页面，逐个核对发布日期，避免当天的新论文漏掉；风险是格式再变一次，就得退回老办法挨个比。</p>
+<p>通篇没有一句“下次一定”。</p>
+<p><strong>复盘交上来的不该是检讨，是下一版的改动清单。</strong></p>
+<p>三、我回了一个字</p>
+<p>3 条待确认的事里，有一条是它的台账已经写到 31.9KB，快到 34KB 那条截断线，问我要不要把旧的扫描记录挪到单独的文件里。动台账的事它不自己拍板，列出来等我。</p>
+<p>我回的字比上次少 50 个：</p>
+<p><code class="notranslate">优化</code></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/385e46a887523ea874fb17b0a4387d82c415f2d14abb491a23a8573874847c52/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f42416654633869623156346e6e77654848753076496d596e774d7453586762785a484567357a57344c435a706963666752696369626467483376357a4a6878504151696166615178735368764c78466b69635a7063366c33643479536857646a4c526c6733593334646456714e512f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/385e46a887523ea874fb17b0a4387d82c415f2d14abb491a23a8573874847c52/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f42416654633869623156346e6e77654848753076496d596e774d7453586762785a484567357a57344c435a706963666752696369626467483376357a4a6878504151696166615178735368764c78466b69635a7063366c33643479536857646a4c526c6733593334646456714e512f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib1V4nnweHHu0vImYnwMtSXgbxZHEg5zW4LCZpicfgRicibdgH3v5zJhxPAQiafaQxsShvLxFkicZpc6l3d4yShWdjLRlg3Y34ddVqNQ/640?from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>发出去那一下，确实有点批奏章的意思。它写奏折，我朱批一个字。</p>
+<p>它回话：三条优化都写进了任务单和台账，明晚 21:30 那一班开始生效。顺手把几个漏检的原因也补了：订阅源的回看改成 48 小时，靠已经报过的记录去重，不再靠时间窗硬截；遇到页面 404 先回去查 llms.txt；搜索工具只能当线索，不能拿它下“没有新动态”的结论。</p>
+<p>还有一条，是我之前没搞明白的。那天晚上我收到了两份简报，原因它自己查出来了：这个任务单次上限 20 分钟，连着两次超时，超时后系统自动重跑。它说一并修了。</p>
+<p>📌 教训：agent 的流程又慢又看不懂，先别急着替它改。让它自己回头查一遍，它手里的线索比你多。</p>
+<p>四、不是事事都要复盘</p>
+<p>到写这篇的时候，带复盘的班跑了没几天，mini 越跑越顺，之前一趟一个小时左右，现在几分钟。（样本还少，这是实话）</p>
+<p>效果出来以后我动过一个念头：要不要把手头所有任务都加一句复盘？想了想，暂时不加。就像人一样，不是事事都需要复盘。复盘本身也要花时间和 token，一次性的小活，复盘的成本比干活还高。我挑的是那种每天都要跑、又慢又看不清的。</p>
+<p>还有一条得说在前面：复盘是线索，不是免检标志。第一份复盘里明明写着“漏扫：无”，同一份里又补报了 3 条漏检。漏扫是整家厂商没查到，漏检是查了却没认出来，一字之差，差了 3 条动态。它自己都会看走眼，你别把它的话当圣旨。</p>
+<p>五、想照做的，记三件事</p>
+<p><strong>话直接说，不用写模板。</strong>  找到那个最让你头疼的定时任务，把我那 51 个字发过去。5 分钟的事，格式它会自己定。</p>
+<p><strong>格式定下来以后，盯住两栏。</strong>  一栏是“可优化点”，必须写清改什么、避免什么、风险；一栏是“待确认”，要动任务单、查询词、台账的，一律先列出来。上面那张六项的表，可以直接拿去用。</p>
+<p><strong>批不批，你说了算。</strong>  它列出来，你点头它才改。批复用一个字就够。</p>
+<p>至于复盘里具体看什么，不是只有我这六项。那本书里有个四格模板：内心、行动、结果、备注。你手里有什么复盘方法论，照这个思路换进去就行。四格搬给 agent 行不行，我还没试。</p>
+<p><strong>别替 agent 改流程，让它自己提改法，你只管批。</strong></p>
+<p>不加，它明天还是那个闷头跑一小时的黑盒子。加了，下一份简报后面就多一小块“下次怎么改”。</p>
+<p>你的 agent 有没有更有趣的事情发生？评论区见。</p>
+<p>#AI #Agent #OpenClaw #复盘 #定时任务 #程序员 #效率工具</p>
+<p>我是LSP，一个十八年的老猿，AI实战者，希望我的分享可以帮到你！</p>
+<p><strong>关注我的公众号"LSP做AI"</strong>，第一时间获取更多AI干货！</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
