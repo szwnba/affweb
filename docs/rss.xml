@@ -1,5 +1,60 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>Johnson的备忘录</title><link>https://126.plus</link><description>这是我的备忘录空间,收集有关AI、IT、自媒体相关领域的内容</description><copyright>Johnson的备忘录</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png</url><title>avatar</title><link>https://126.plus</link></image><lastBuildDate>Fri, 04 Dec 2026 16:57:00 +0000</lastBuildDate><managingEditor>Johnson的备忘录</managingEditor><ttl>60</ttl><webMaster>Johnson的备忘录</webMaster><item><title>一句话让Agent自己复盘，1小时的活几分钟干完</title><link>https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html</link><description>人可以不断的进行自我复盘进行迭代，那么agent是不是也可以啊？于是尝试在它每天的定时任务后面加了一句话，结果，agent仿佛开了挂，之前一个小时的任务，现在几分钟干完。</description><guid isPermaLink="true">https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html</guid><pubDate>Fri, 04 Dec 2026 16:56:34 +0000</pubDate></item><item><title>国产版 Codex，限时免费白嫖！附保姆级教程</title><link>https://126.plus/post/guo-chan-ban-%20Codex%EF%BC%8C-xian-shi-mian-fei-bai-piao-%EF%BC%81-fu-bao-mu-ji-jiao-cheng.html</link><description>大家好，我是程序员鱼皮。</description><guid isPermaLink="true">https://126.plus/post/guo-chan-ban-%20Codex%EF%BC%8C-xian-shi-mian-fei-bai-piao-%EF%BC%81-fu-bao-mu-ji-jiao-cheng.html</guid><pubDate>Thu, 03 Dec 2026 13:55:24 +0000</pubDate></item><item><title>基于开源 Web 自动化框架 tester-arymy-e2e 的 AI 实践：自然语言写用例，回放不烧 token</title><link>https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html</link><description>**摘要：** 本文记录我在开源 Web 自动化测试框架 tester-arymy-e2e 上的探索实践：搭建示例工程、写用例、接 CI、踩坑。</description><guid isPermaLink="true">https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html</guid><pubDate>Thu, 03 Dec 2026 12:20:13 +0000</pubDate></item><item><title>magpie：把 AI 订阅池化成本地网关 · 刘进浩的技术小站</title><link>https://126.plus/post/magpie%EF%BC%9A-ba-%20AI%20-ding-yue-chi-hua-cheng-ben-di-wang-guan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html</link><description>先说结论
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>Johnson的备忘录</title><link>https://126.plus</link><description>这是我的备忘录空间,收集有关AI、IT、自媒体相关领域的内容</description><copyright>Johnson的备忘录</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png</url><title>avatar</title><link>https://126.plus</link></image><lastBuildDate>Sat, 05 Dec 2026 16:20:43 +0000</lastBuildDate><managingEditor>Johnson的备忘录</managingEditor><ttl>60</ttl><webMaster>Johnson的备忘录</webMaster><item><title>我把跑了1年多的AI自动化测试平台开源了</title><link>https://126.plus/post/wo-ba-pao-le-1-nian-duo-de-AI-zi-dong-hua-ce-shi-ping-tai-kai-yuan-le.html</link><description>  
+OPEN SOURCE · AI TESTING2026.11
+
+脚本跑一次就报废？
+
+写人话，AI 跑真机
+
+成功即生成脚本
+
+Astra · 自然语言用例 · Android / iOS
+
+Astra 开源了
+
+AIAPPIUMPYTEST
+
+5 PARTS + CONCLUSION
+
+滑动查看
+
+PART 01
+
+写人话
+
+AI 执行
+
+PART 02
+
+留下脚本
+
+稳定回归
+
+PART 03
+
+完整平台
+
+管理闭环
+
+PART 04
+
+怎么用
+
+部署方式
+
+PART 05
+
+适合谁
+
+使用边界
+
+PART ///
+
+写在最后
+
+开源之后
+
+今天，我把 **Astra** 开源了。</description><guid isPermaLink="true">https://126.plus/post/wo-ba-pao-le-1-nian-duo-de-AI-zi-dong-hua-ce-shi-ping-tai-kai-yuan-le.html</guid><pubDate>Sat, 05 Dec 2026 16:20:19 +0000</pubDate></item><item><title>一句话让Agent自己复盘，1小时的活几分钟干完</title><link>https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html</link><description>人可以不断的进行自我复盘进行迭代，那么agent是不是也可以啊？于是尝试在它每天的定时任务后面加了一句话，结果，agent仿佛开了挂，之前一个小时的任务，现在几分钟干完。</description><guid isPermaLink="true">https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html</guid><pubDate>Fri, 04 Dec 2026 16:56:34 +0000</pubDate></item><item><title>国产版 Codex，限时免费白嫖！附保姆级教程</title><link>https://126.plus/post/guo-chan-ban-%20Codex%EF%BC%8C-xian-shi-mian-fei-bai-piao-%EF%BC%81-fu-bao-mu-ji-jiao-cheng.html</link><description>大家好，我是程序员鱼皮。</description><guid isPermaLink="true">https://126.plus/post/guo-chan-ban-%20Codex%EF%BC%8C-xian-shi-mian-fei-bai-piao-%EF%BC%81-fu-bao-mu-ji-jiao-cheng.html</guid><pubDate>Thu, 03 Dec 2026 13:55:24 +0000</pubDate></item><item><title>基于开源 Web 自动化框架 tester-arymy-e2e 的 AI 实践：自然语言写用例，回放不烧 token</title><link>https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html</link><description>**摘要：** 本文记录我在开源 Web 自动化测试框架 tester-arymy-e2e 上的探索实践：搭建示例工程、写用例、接 CI、踩坑。</description><guid isPermaLink="true">https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html</guid><pubDate>Thu, 03 Dec 2026 12:20:13 +0000</pubDate></item><item><title>magpie：把 AI 订阅池化成本地网关 · 刘进浩的技术小站</title><link>https://126.plus/post/magpie%EF%BC%9A-ba-%20AI%20-ding-yue-chi-hua-cheng-ben-di-wang-guan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html</link><description>先说结论
 ----
 
 [magpie](https://github.com/yetone/magpie) 是一个本地 AI 网关：把你所有付费的 AI 订阅（Claude、ChatGPT、Copilot、Gemini、Grok）和 API key（GLM、Kimi、DeepSeek 等）汇聚成一个本地池子，统一暴露给任何 agent CLI 使用，额度用完自动切换到下一个。</description><guid isPermaLink="true">https://126.plus/post/magpie%EF%BC%9A-ba-%20AI%20-ding-yue-chi-hua-cheng-ben-di-wang-guan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html</guid><pubDate>Wed, 02 Dec 2026 12:35:12 +0000</pubDate></item><item><title>不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！</title><link>https://126.plus/post/bu-yong-mai-fu-wu-qi-%EF%BC%81Cloudflare%20-mian-fei-da-jian-%20USDT%20-shou-kuan-xi-tong-%EF%BC%8C-huan-neng-dui-jie-zi-ji-de-fa-qia-shang-cheng-%EF%BC%81.html</link><description>前几期分享过一个可以通过 Cloudflare 部署的开源发卡系统 CFFK，不少朋友对自己搭建数字商品商城比较感兴趣。</description><guid isPermaLink="true">https://126.plus/post/bu-yong-mai-fu-wu-qi-%EF%BC%81Cloudflare%20-mian-fei-da-jian-%20USDT%20-shou-kuan-xi-tong-%EF%BC%8C-huan-neng-dui-jie-zi-ji-de-fa-qia-shang-cheng-%EF%BC%81.html</guid><pubDate>Wed, 02 Dec 2026 05:54:41 +0000</pubDate></item><item><title>用 orca 搭建了一套无敌 AI 工作流，Neon+Opus 5.5 的神组合</title><link>https://126.plus/post/yong-%20orca%20-da-jian-le-yi-tao-wu-di-%20AI%20-gong-zuo-liu-%EF%BC%8CNeon%2BOpus%205.5%20-de-shen-zu-he.html</link><description>昨天花了一天时间，做出了第一个长达 6 分 40 多秒的短视频。</description><guid isPermaLink="true">https://126.plus/post/yong-%20orca%20-da-jian-le-yi-tao-wu-di-%20AI%20-gong-zuo-liu-%EF%BC%8CNeon%2BOpus%205.5%20-de-shen-zu-he.html</guid><pubDate>Tue, 01 Dec 2026 06:11:48 +0000</pubDate></item><item><title>Orca 和 T3 Code 实测：你到底该用哪个</title><link>https://126.plus/post/Orca%20-he-%20T3%20Code%20-shi-ce-%EF%BC%9A-ni-dao-di-gai-yong-na-ge.html</link><description>&gt; 只跑一个编程智能体，比如 Codex、OpenCode 或者 Pi，其实很简单。</description><guid isPermaLink="true">https://126.plus/post/Orca%20-he-%20T3%20Code%20-shi-ce-%EF%BC%9A-ni-dao-di-gai-yong-na-ge.html</guid><pubDate>Tue, 01 Dec 2026 01:14:19 +0000</pubDate></item><item><title>手把手教大家用WorkBuddy操控微信APP爬取公众号爆款选题！3天写出5篇10万+爆文的秘密都在这了！</title><link>https://126.plus/post/shou-ba-shou-jiao-da-jia-yong-WorkBuddy-cao-kong-wei-xin-APP-pa-qu-gong-zhong-hao-bao-kuan-xuan-ti-%EF%BC%813-tian-xie-chu-5-pian-10-wan-%2B-bao-wen-de-mi-mi-du-zai-zhe-le-%EF%BC%81.html</link><description>你好呀，我是五竹。</description><guid isPermaLink="true">https://126.plus/post/shou-ba-shou-jiao-da-jia-yong-WorkBuddy-cao-kong-wei-xin-APP-pa-qu-gong-zhong-hao-bao-kuan-xuan-ti-%EF%BC%813-tian-xie-chu-5-pian-10-wan-%2B-bao-wen-de-mi-mi-du-zai-zhe-le-%EF%BC%81.html</guid><pubDate>Mon, 30 Nov 2026 04:02:43 +0000</pubDate></item><item><title>整理了最新Grok Bot的全网爆火用法！</title><link>https://126.plus/post/zheng-li-le-zui-xin-Grok%20Bot-de-quan-wang-bao-huo-yong-fa-%EF%BC%81.html</link><description>大多数人第一次打开 AI 助手，依然习惯把它当成一个“问一句、答一句”的聊天窗口。</description><guid isPermaLink="true">https://126.plus/post/zheng-li-le-zui-xin-Grok%20Bot-de-quan-wang-bao-huo-yong-fa-%EF%BC%81.html</guid><pubDate>Fri, 27 Nov 2026 17:41:50 +0000</pubDate></item><item><title>我终于发现了世界上最好的工作</title><link>https://126.plus/post/wo-zhong-yu-fa-xian-le-shi-jie-shang-zui-hao-de-gong-zuo.html</link><description>![](https://mmbiz.qpic.cn/mmbiz_jpg/lJiaUEjcHeVzmIYj8FnyMHOEGR6HvVIMn4Iz4mgdSAG5rAsCpsbJLODf5SMjiaDMCe48Mbssbibn0B332xH8xMFZDRYfZOw6CSf9mcoBwsTZq0/640?wx_fmt=jpeg#imgIndex=0)
