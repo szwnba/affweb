@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="大家好，我是狂师。">
+<meta property="og:title" content="卷疯了！这个AI测试开源项目让20台手机并行测App！">
+<meta property="og:description" content="大家好，我是狂师。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/juan-feng-le-%EF%BC%81-zhe-ge-AI-ce-shi-kai-yuan-xiang-mu-rang-20-tai-shou-ji-bing-xing-ce-App%EF%BC%81.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>卷疯了！这个AI测试开源项目让20台手机并行测App！</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">卷疯了！这个AI测试开源项目让20台手机并行测App！</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/867" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>大家好，我是狂师。</p>
+<p>今天给大家分享一个<strong>手机 App 测试 Agent</strong>开源项目：<code class="notranslate">mobile-agent-testers</code>，由个人开发者 <code class="notranslate">Pierre Raffalli</code> 开发的，2026 年 11 月 16 日刚开源，目前在 GitHub 上已经拿到了超3k Star，半个月时间，最新版本 v0.2.0 是 11 月 25 日发的，仓库还在高频更新。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b33191a9d66b9bad590588f5266fb7ed1eaa85f7fbf1ccb8d54a419d450d2f87/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e76534b61544861754b636a555a66597967314874684f435767544a39467a376e553770597833526a75377330634831586f476d59794a6e76596d346469626963734965396f4147435048524b4d4d79764c45344b764562763246684c4c446f426e306b772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/b33191a9d66b9bad590588f5266fb7ed1eaa85f7fbf1ccb8d54a419d450d2f87/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e76534b61544861754b636a555a66597967314874684f435767544a39467a376e553770597833526a75377330634831586f476d59794a6e76596d346469626963734965396f4147435048524b4d4d79764c45344b764562763246684c4c446f426e306b772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/UzsCVuwOnvSKaTHauKcjUZfYyg1HthOCWgTJ9Fz7nU7pYx3Rju7s0cH1XoGmYyJnvYm4dibicsIe9oAGCPHRKMMyvLE4KvEbv2FhLLDoBn0kw/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>这张图是作者拿开源 App LocalSend 实跑的一次记录，10 台 Android 模拟器加 10 台 iOS 模拟器，14 种语言同时开测，每台手机上标的数字就是这台机上的 Agent 报出来几个问题，一共 103 条，跑了 69 分钟，模型花费 4.62 美元。</p>
+<p>这个项目采用的是<strong>Claude Code Agent 加 GitHub Actions 的免费 runner</strong>，每个 Agent 分一台自己的 iOS 模拟器或 Android 模拟器，Flutter、React Native、Expo、原生 Kotlin 和 Swift 都能直接构建，用 Agent 看截图代替传统脚本，自动操作手机完成 App 的探索测试。</p>
+<p>它干的事很简单，一句话概括：<strong>你给它一个 App，它派 20 个 AI 测试员各拿一台手机，像第一次下载的新用户一样把 App 用一遍，交回来一份带编号截图的问题报告，全程不用写一行测试脚本。</strong></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/338c3cff47d322bc706717071cec1aacc773e27fb7596b3132058a9a7cdb6c98/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e7651767470724f5475426a43464b72775679707357466241753279684846696361426963506963475072387272746172337254444952553070454665564c487846626f574f6d4631416f674258796e6155624d69617278495372584854547370484741584d492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/338c3cff47d322bc706717071cec1aacc773e27fb7596b3132058a9a7cdb6c98/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e7651767470724f5475426a43464b72775679707357466241753279684846696361426963506963475072387272746172337254444952553070454665564c487846626f574f6d4631416f674258796e6155624d69617278495372584854547370484741584d492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/UzsCVuwOnvQvtprOTuBjCFKrwVypsWFbAu2yhHFicaBicPicGPr8rrtar3rTDIRU0pEFeVLHxFboWOmF1AogBXynaUbMiarxISrXHTTspHGAXMI/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>你跟它说「把注册流程从头走一遍」，20 台手机各点各的，跑完每台交回一份报告，哪一步卡住、对应第几张截图、严重程度多少，都写清楚。</p>
+<h2>传统移动端测试，麻烦在哪？</h2>
+<p>做过移动端测试的同学都深有体会，当你用 Appium 或 Maestro 写好一条下单流程，断言写了什么它就只能查到什么。</p>
+<p>它跑的是你写死的那条链路，中途弹个升级提示、通知权限申请、隐私政策更新，脚本找不到元素直接挂，挂了还得人去看是 App 的 bug 还是弹窗挡了路。而用户真会骂的那些事，登录后白屏一直转圈、弱网下点支付没任何反馈、拒了定位权限首页一片空白、深色模式下按钮和背景糊成一个颜色，脚本一条都发现不了，因为没人给这些场景写过断言。</p>
+<p>人工测也一样，一个测试同学手里一台手机，测的是他自己那台机器的那个系统版本。Android 13 新增的通知权限申请弹窗、Android 11 开始强制的分区存储、只在某个版本上冒出来的白屏和崩溃。想凑齐 Android 10 到 15 再加几款 iPad，公司能借到的测试机永远不够，云真机按分钟计费，一轮全机型回归光机器费用就够你喝一壶的。</p>
+<p><strong>mobile-agent-testers 这个项目就是把测试的人和机器都换成了 Agent。</strong></p>
+<p>20 个 Claude Code Agent，每个扮演一个具体的使用者、配一台具体版本的手机，同时在 GitHub 的机器上跑。手机从 Android 10 的小屏老机型一直铺到 Android 15，iOS 这边 iPhone SE 到 iPad Pro 九种机型，20 台同时开跑。</p>
+<p><strong>普通人能不能玩，分两种情况</strong>。</p>
+<p>想用命令行，只要 GitHub CLI 装好、登录好，四条命令就能跑起来，不用装 Android SDK，也不用 Xcode，模拟器全在 GitHub 的机器上起。不想碰命令行，Claude Code 里装它的插件，让 Agent 替你配。</p>
+<p>真正绕不开的门槛是 Claude 的订阅或 API Key。20 个 Agent 都是 Claude Code，花的是你自己的模型额度。作者公开的几次运行里，每台手机 0.15 到 0.55 美元，20 台大约 5 美元。GitHub 这边，公开仓库的 runner 免费，macOS runner 也免费，所以仓库得建成 public。没有订阅也没有 Key，装好了也跑不动。</p>
+<h2>每个测试员是怎么干活的</h2>
+<p>每个测试员由两部分组成，一个 Claude Code Agent，加一份写在 <code class="notranslate">personas.json</code> 里的人设。</p>
+<p>人设管两头，一头是手机，机型、系统版本、语言、字号、深色模式、定位；另一头是这个人和他想干的事。</p>
+<p>一共 20 个现成的人，10 个 Android 加 10 个 iOS，覆盖 14 种语言，想加自己在 <code class="notranslate">personas.json</code> 里照着写几行就行。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/df78c3999166f9c50cdac314640a699839913d59a802159f2ff9ef331bfbc29e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e76545a574756534f656961796962576a7957324a7a315769614f484b667a746e7269634e334a386662666545304e424d466873465751684e334d4c416a3757496d3169615946494f6c746771746962456f646f4c54576963636d306d50436c32696276575a66533134492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/df78c3999166f9c50cdac314640a699839913d59a802159f2ff9ef331bfbc29e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e76545a574756534f656961796962576a7957324a7a315769614f484b667a746e7269634e334a386662666545304e424d466873465751684e334d4c416a3757496d3169615946494f6c746771746962456f646f4c54576963636d306d50436c32696276575a66533134492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/UzsCVuwOnvTZWGVSOeiayibWjyW2Jz1WiaOHKfztnricN3J8fbfeE0NBMFhsFWQhN3MLAj7WIm1iaYFIOltgqtibEodoLTWiccm0mPCl2ibvWZfS14I/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>每个 Agent 手里只有三样工具，看屏幕、做手势、打字。看屏幕是截一张图，再附一份元素列表，带每个元素中心的像素坐标。规则写得很死，每做一个动作截一张图，编上号，看清楚了再决定下一步。预算大约 30 个动作，用完就写报告。</p>
+<p>每一屏还会自动跑一次无障碍检查，没有名字的控件、点按区域小于 48dp（Android）或 44pt（iOS）的控件，列出来让 Agent 对照截图确认。</p>
+<p>最后写出来的报告分三块。开头五行摘要，带设备信息。中间是问题清单，按严重程度排，每条带截图编号、复现步骤、实际结果和期望结果。</p>
+<h2>快速上手</h2>
+<p><strong>先说环境。</strong>  电脑上只要 GitHub CLI 登录好，不用 Mac，不用装 Android SDK，也不用 Xcode。模型这边要一个 Claude Pro 或 Max 订阅，或者一个 Anthropic API Key。</p>
+<p><strong>第一步，用模板建一个公开仓库。</strong></p>
+<p><code class="notranslate">gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone   cd my-testers &amp;&amp; ./setup.sh</code></p>
+<p><code class="notranslate">setup.sh</code> 做三件事，生成一对密钥用来加密报告，把口令存成仓库 secret，问你要 Claude 的 token 或 API key 并存进 secret。Windows 用 <code class="notranslate">.\setup.ps1</code>。</p>
+<p><strong>第二步，跑官方 demo。</strong></p>
+<p><code class="notranslate">gh workflow run agent-testers.yml   gh run watch   bash scripts/collect.sh &lt;run id&gt;</code></p>
+<p>demo App 里故意埋了 11 个 bug，默认起 2 台 Android 加 2 台 iOS，大约 20 分钟。最后一步把报告下载下来解密，在本地生成一份 <code class="notranslate">SUMMARY.md</code>。官方那次运行，4 个 Agent 找出了 11 个里的 9 个，模型花费 0.87 美元。</p>
+<p><strong>第三步，换成自己的 App。</strong></p>
+<p><code class="notranslate">gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \     -f android_personas=anna,malik -f ios_personas=clara,jonas</code></p>
+<p><code class="notranslate">source_repo</code> 是 App 所在的仓库，<code class="notranslate">app_id</code> 是 Android 包名或 iOS bundle id，<code class="notranslate">android_personas</code> 和 <code class="notranslate">ios_personas</code> 从 <code class="notranslate">personas.json</code> 里挑人，一个 id 对应一台手机，写 <code class="notranslate">all</code> 就是这一侧 10 台全开。Flutter、React Native、Expo、原生 Kotlin 和 Swift、Kotlin Multiplatform、Capacitor 都能自动识别并构建，.NET MAUI 和 NativeScript 是 beta。已经有现成的 APK 或 .app，用 <code class="notranslate">android_build</code> 和 <code class="notranslate">apk_path</code> 指过去。</p>
+<p>不想碰命令行，Claude Code 里装它的插件，让 Agent 替你配。</p>
+<p><code class="notranslate">/plugin marketplace add pierridotite/mobile-agent-testers   /plugin install mobile-agent-testers@mobile-agent-testers</code></p>
+<p>几个容易翻车的地方：</p>
+<ol>
+<li>
+<p>1. <strong>仓库手滑建成了 private</strong>。私有仓库能用，但 GitHub 的 runner 不免费了，macOS 的分钟数还按 10 倍计。<code class="notranslate">setup.sh</code> 会提醒一句，看到就回去改成公开</p>
+</li>
+<li>
+<p>2. <strong><code class="notranslate">setup.sh</code> 要 token，本机没装 Claude Code</strong>。走订阅路线得先 <code class="notranslate">npm install -g @anthropic-ai/claude-code</code>，再 <code class="notranslate">claude setup-token</code> 拿 token 粘进去。走 API Key 路线没这一步</p>
+</li>
+<li>
+<p>3. <strong>20 个 Agent 一起跑，额度 15 分钟见底</strong>。有 5 小时用量上限的订阅扛不住，官方建议一波跑 6 到 10 个</p>
+</li>
+<li>
+<p>4. <strong>App 里登了真实账号</strong>。公开仓库的日志是公开的，报告虽然加了密，Agent 的任务书里也写了只用测试邮箱，保险起见给它的 App 里别放真实账号</p>
+</li>
+<li>
+<p>5. <strong>想省钱直接换模型</strong>。<code class="notranslate">model=haiku</code> 同一套配置，花费小一截；接别家走 <code class="notranslate">-f llm_base_url=... -f model=...</code>，key 存成 <code class="notranslate">LLM_API_KEY</code> secret。OpenRouter、DeepSeek、Kimi、GLM、MiniMax、Qwen 都行，但读图差的模型发现质量会明显掉，先用一个 persona 试</p>
+</li>
+<li>
+<p>6. <strong>构建参数里要带密钥</strong>。<code class="notranslate">build_args</code> 在公开仓库里是公开的，API key 这类走 <code class="notranslate">BUILD_ARGS</code> secret，而且只用短期的或测试环境的 key，别用长期的</p>
+</li>
+</ol>
+<h2>测出来的东西靠不靠谱</h2>
+<p><strong>先看作者公开的几次实跑，数据都在仓库里。</strong></p>
+<p>LocalSend 是一个 10 万 Star 的 Flutter 开源 App。20 台手机、14 种语言同时跑，报了 103 条，人工归类后是 46 个不同的 bug，69 分钟跑完，模型花费 4.62 美元。有人会问，20 个 Agent 会不会找到同一个 bug 20 遍。不会，46 个里有 29 个只有一台手机看到，唯一的那个 blocker 也只有一台手机报了。从右到左的 bug 只出自两个阿拉伯语 persona，平板布局 bug 只出自四个平板 persona。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9314093106589f4acc82527a9180b27ad642fea4f818adf486743e77b5716dc0/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e7652455376653348583259395732777869637149474e796e58466249616a69624331665757786b33674c336c4e6f4271764e4f6d4d70377269614a696134433356593769624e597a4638346c4774754d654b73665655333835696345666830326961726a52766662772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/9314093106589f4acc82527a9180b27ad642fea4f818adf486743e77b5716dc0/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e7652455376653348583259395732777869637149474e796e58466249616a69624331665757786b33674c336c4e6f4271764e4f6d4d70377269614a696134433356593769624e597a4638346c4774754d654b73665655333835696345666830326961726a52766662772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/UzsCVuwOnvRESve3HX2Y9W2wxicqIGNynXFbIajibC1fWWxk3gL3lNoBqvNOmMp7riaJia4C3VY7ibNYzF84lGtuMeKsfVU385icEfh02iarjRvfbw/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>那个 blocker 是这样的。iPhone SE，瑞典语，系统最大无障碍字号，发文字消息的对话框溢出了 149 像素，输入框和确认按钮整个跑到屏幕外面，这台机上根本发不了文字消息。换任何一份固定的测试机清单，都很难把它列进去。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ffe300fc242c76bbe4989c94ecb3646f33193d3c620143adfdd9ac3a66c46170/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e7652344e786d52334e6e7969634a7a413639554369635a6d394768734630417736753163434f5255464d616b796b75677a506e6963726634344b736962446a56776b737638787153724e784c69636359786d35366864564c30696376706e6d47773456657869634f552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/ffe300fc242c76bbe4989c94ecb3646f33193d3c620143adfdd9ac3a66c46170/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e7652344e786d52334e6e7969634a7a413639554369635a6d394768734630417736753163434f5255464d616b796b75677a506e6963726634344b736962446a56776b737638787153724e784c69636359786d35366864564c30696376706e6d47773456657869634f552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/UzsCVuwOnvR4NxmR3NnyicJzA69UCicZm9GhsF0Aw6u1cCORUFMakykugzPnicrf44KsibDjVwksv8xqSrNxLiccYxm56hdVL0icvpnmGw4VexicOU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>大字号的截图最抓眼球，但 LocalSend 的 46 个 bug 里，34 个跟字号和无障碍没关系。流程跑不通、静默失败这类占大头。附近设备列表一直在加载，永远不提示「没找到设备」，20 台里有 12 台撞上。手动发送失败只弹一个「Error」，什么原因都不说。翻译问题也有一批，阿拉伯语里文件大小写成「B 14」，日期用 ISO 格式而不是手机本地的格式。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/93360d9f854703257c19e418923fa90a0b0c6a5e8491b75e9be35ac6a7f95647/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e765479726e32337158367943314439505452335537756641703659644353617845316c66394b4a4c635678794e43456b6a627a6b58796742323776566e3477476e4451534f72717651516f6f516c30445a4e556d5953746669626f5763476e544678492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35"><img src="https://camo.githubusercontent.com/93360d9f854703257c19e418923fa90a0b0c6a5e8491b75e9be35ac6a7f95647/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e765479726e32337158367943314439505452335537756641703659644353617845316c66394b4a4c635678794e43456b6a627a6b58796742323776566e3477476e4451534f72717651516f6f516c30445a4e556d5953746669626f5763476e544678492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/UzsCVuwOnvTyrn23qX6yC1D9PTR3U7ufAp6YdCSaxE1lf9KJLcVxyNCEkjbzkXygB27vVn4wGnDQSOrqvQQooQl0DZNUmYStfiboWcGnTFxI/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=5" style="max-width: 100%;"></a></p>
+<p>上面这张是另一个开源 App AnkiDroid 的结果，10 台 Android 模拟器，直接拿 GitHub Release 里的 APK 装，不用构建，10 分钟不到跑完。左边是 Pixel 7 开 200% 字体，答题按钮被切成两半。右边两张是葡语和日语手机，欢迎页其他文字都翻译了，就「Get started」这个按钮漏了。这种问题传统的爬虫型工具看不出来，它只认崩溃，屏幕上的字对一个日语用户来说对不对，它不管。</p>
+<p>对了，Flutter 官方示例 App 那次只有两台机，一台 Pixel 7 一台法语 iPhone SE，两个 Agent 各自报了同一个拼写错误，标题里的 Streamling your courses。</p>
+<p>跑完除了报告还有一张地图。<code class="notranslate">python3 scripts/dashboard.py runs/&lt;id&gt;</code> 在本地起一个页面，App 的每一屏是一张卡片，每个测试员走过的路一条颜色线，点在哪里、哪里点得多都有记录。作者拿 LocalSend 做了一个在线 demo，浏览器直接就能点开看。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/366a96cb42715ec8cf9a3edbbe46781543d5aca1ff2d865c6dc2e2b0f33d043c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e7654613865674d6741427358726962326f61486449786961633668323772616c336d44654f73626c424b5372766c35496f466a456962454c64624c3476765856345430446163644f763458626d494a397534393839316332574b5143614258736961627274412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36"><img src="https://camo.githubusercontent.com/366a96cb42715ec8cf9a3edbbe46781543d5aca1ff2d865c6dc2e2b0f33d043c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e7654613865674d6741427358726962326f61486449786961633668323772616c336d44654f73626c424b5372766c35496f466a456962454c64624c3476765856345430446163644f763458626d494a397534393839316332574b5143614258736961627274412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/UzsCVuwOnvTa8egMgABsXrib2oaHdIxiac6h27ral3mDeOsblBKSrvl5IoFjEibELdbL4vvXV4T0DacdOv4XbmIJ9u49891c2WKQCaBXsiabrtA/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=6" style="max-width: 100%;"></a></p>
+<h2>发版前能不能真用</h2>
+<p><strong>分场景说，发版前让它跑一轮探索，完成度是够的</strong>。每条发现带编号截图，报告按严重程度排好，换个 brief 还能出一份改进建议，哪个人在哪里犹豫了、期待什么、先改什么。</p>
+<p>大规模天天跑，有三个坎要先想清楚。</p>
+<p><strong>第一个坎是结果不稳定</strong>。每个 Agent 每次都在探索，两次运行走的路不一样，预期是同一类 bug，不要预期同一份清单。所以回归测试还是得留给 Maestro、Appium 这类脚本化的工具，它的位置是发版前跑一遍。</p>
+<p><strong>第二个坎是会看错屏幕</strong>。LocalSend 那次有 3 个 Agent 把 iOS 模拟器自带的英文键盘当成了 App 的一部分。每个 Agent 只跑几分钟，大约 30 个动作，主路径和设置页能覆盖到，大 App 的边角覆盖不到。每条发现都带截图，提 bug 之前先看图。</p>
+<p><strong>第三个坎是公开仓库</strong>。免费 runner 只给公开仓库，闭源 App 想用，要么在自己的私有仓库里跑、吃 macOS 分钟数，要么在自己的 Mac 上跑。GitHub 的托管 runner 本来也是给仓库自己的项目用的。</p>
+<h2>同类项目怎么选</h2>
+<p>手机 App 的 AI 测试这个方向最近出了不少工具，挑几个有代表项目对比一下。</p>
+<p>|</p>
+<p>项目</p>
+<p>|</p>
+<p>Star</p>
+<p>|</p>
+<p>思路</p>
+<p>|</p>
+<p>适合谁</p>
+<p>|<br>
+| --- | --- | --- | --- |<br>
+| <code class="notranslate">Appium</code> |</p>
+<p>2.2万</p>
+<p>|</p>
+<p>老牌跨平台框架，写测试代码</p>
+<p>|</p>
+<p>已有成熟脚本体系的团队</p>
+<p>|<br>
+| <code class="notranslate">Maestro</code> |</p>
+<p>1.7万</p>
+<p>|</p>
+<p>YAML 写流程，本机免费跑</p>
+<p>|</p>
+<p>想要轻量回归脚本的团队</p>
+<p>|<br>
+| <code class="notranslate">mobile-mcp</code> |</p>
+<p>1.1万</p>
+<p>|</p>
+<p>MCP server，把模拟器挂给任意 Agent</p>
+<p>|</p>
+<p>已经在用 Claude Code 的开发者</p>
+<p>|<br>
+| <code class="notranslate">agent-device</code> |</p>
+<p>5.6K</p>
+<p>|</p>
+<p>一个 Agent 一台模拟器的设备层 CLI</p>
+<p>|</p>
+<p>开发时实时调 App 的场景</p>
+<p>|<br>
+| <code class="notranslate">mobile-agent-testers</code> |</p>
+<p>约 3000</p>
+<p>|</p>
+<p>20 个 Agent 在 CI 上并行跑一整轮探索</p>
+<p>|</p>
+<p>发版前查多机型、多语言</p>
+<p>|</p>
+<p>选型建议，分几类场景来讲：</p>
+<ul>
+<li>
+<p>• 你在开发一个功能，想让 Agent 实时点几下 App 看效果，选 <code class="notranslate">agent-device</code> 或 <code class="notranslate">mobile-mcp</code>，Agent 在你的会话里操作一台模拟器，随手就能用。</p>
+</li>
+<li>
+<p>• 回归测试，每次构建都要跑、结果要一致，还是 <code class="notranslate">Maestro</code>、<code class="notranslate">Appium</code>，脚本写好跑一百遍都一样。</p>
+</li>
+<li>
+<p>• App 要发版了，想知道它在一堆你没测过的机型、语言、字号下长什么样，又不想为此买机器、写脚本，选 <code class="notranslate">mobile-agent-testers</code>。</p>
+</li>
+</ul>
+<p>手里已经有跑得好好的脚本，没必要动。Agent 找到的 bug，回头写成一条 Maestro 流程，这个 bug 就进了回归。</p>
+<h2>写在最后</h2>
+<p>mobile-agent-testers 适用场景，一句话概括：<strong>App 要发版了，你想知道它在一堆你没测过的机型、语言和字号下长什么样，又不想为此买机器、写脚本</strong>。</p>
+<p>值不值得装，取决于你的 App 是不是面向公众发布。</p>
+<p>但不管用不用，这个项目我觉得有两个思路可以借鉴。</p>
+<ul>
+<li>
+<p>• 一是<strong>拿一组极端用户画像当测试矩阵</strong>，机型、语言、字号、色盲、弱网，不装工具也可以按这个矩阵把手头的测试机重排一遍。</p>
+</li>
+<li>
+<p>• 二是<strong>探索归 Agent，回归归脚本</strong>，Agent 只负责找你没想到要测的，找到的 bug 回头写成一条脚本，就进了回归。</p>
+</li>
+</ul>
+<p>GitHub项目地址：</p>
+<p><code class="notranslate">https://github.com/pierridotite/mobile-agent-testers</code></p>
+<p>我是狂师，公众号长期分享 AI 提效实战与测试开发技术干货。</p>
+<p>最近，我创建了一个「<strong>AI测开进化圈</strong>」知识星球，聚焦 AI 测试方向，交付的是能直接用的AI提效工具包、Skill自研技能包、AI 面试刷题、路线带学和全年答疑，AI测试全套Skill。(全都是自研)</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b4f9d5855a382d3d4b152e8405fa639761914cfddd0dc6e464f6c64394e4940f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f557a73435675774f6e7652706169633253696277585235356d77564f456c7547425756545876426f74575535667737544448516e6d49385770696261456542426737557173416f56775774327961454b50724475304b7230714c69625a715735596e3778726e6d506961744849426a632f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130"><img src="https://camo.githubusercontent.com/b4f9d5855a382d3d4b152e8405fa639761914cfddd0dc6e464f6c64394e4940f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f557a73435675774f6e7652706169633253696277585235356d77564f456c7547425756545876426f74575535667737544448516e6d49385770696261456542426737557173416f56775774327961454b50724475304b7230714c69625a715735596e3778726e6d506961744849426a632f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/UzsCVuwOnvRpaic2SibwXR55mwVOEluGBWVTXvBotWU5fw7TDHQnmI8WpibaEeBBg7UqsAoVwWt2yaEKPrDu0Kr0qLibZqW5Yn7xrnmPiatHIBjc/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=10" style="max-width: 100%;"></a></p>
+<p>想踏实学 AI 测试、不靠东拼西凑浪费时间的话，相信我，直接冲。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
