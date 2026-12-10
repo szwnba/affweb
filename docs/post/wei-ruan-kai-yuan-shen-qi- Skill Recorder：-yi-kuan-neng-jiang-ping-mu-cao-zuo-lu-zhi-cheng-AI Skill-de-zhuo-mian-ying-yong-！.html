@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="大家好，我是狂师。">
+<meta property="og:title" content="微软开源神器 Skill Recorder：一款能将屏幕操作录制成AI Skill的桌面应用！">
+<meta property="og:description" content="大家好，我是狂师。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/wei-ruan-kai-yuan-shen-qi-%20Skill%20Recorder%EF%BC%9A-yi-kuan-neng-jiang-ping-mu-cao-zuo-lu-zhi-cheng-AI%20Skill-de-zhuo-mian-ying-yong-%EF%BC%81.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>微软开源神器 Skill Recorder：一款能将屏幕操作录制成AI Skill的桌面应用！</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">微软开源神器 Skill Recorder：一款能将屏幕操作录制成AI Skill的桌面应用！</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/870" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>大家好，我是狂师。</p>
+<p>2026 年走到现在，Agent Skill 已经成了 AI 圈的标配，Claude Code、Codex 这些编程 Agent 都认 SKILL.md 这一套，各家仓库里挂的 Skill 一个比一个多。</p>
+<p>最近在社区上看到有篇文章问了一个很扎心的问题。</p>
+<p><strong>「想给 Agent 攒几个自己的 Skill，坐下来才发现，最难的居然是把自己每天那套操作完整回忆出来。」</strong></p>
+<p>这个问题我是真的感同身受。我自己沉淀 Skill 也是这样，对于一些帮你自动干活执行类的Skill，格式模板好办，费劲的是开头那一步，哪一步先点哪个按钮、参数填什么、碰到报错怎么绕，全靠自己脑子回忆，漏一步，AI 照着跑就得卡在那。</p>
+<p>其实这事有条更简单的路子。你本来每天就在做这些操作，你做一遍的过程，其实就是完整的答案。</p>
+<p>而今天给大家分享一个微软官方开源的项目：<code class="notranslate">skill-recorder</code>，它干的就是这件事，让你不用写 Skill，录一遍就行。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/22d1e70c69e50bffbc69def7f41a15b8281a935e625791b619b80786360a9a8e/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e7653414532434c48346d4b576961726d503848364f6a42577548447245656d324f4b4d52356334496f5a3148706f6961466c7a61696166506f36546575536a56704b4c765a43327769624a4a316342684e71457154646746685441476963356b4f4f766e596d592f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/22d1e70c69e50bffbc69def7f41a15b8281a935e625791b619b80786360a9a8e/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e7653414532434c48346d4b576961726d503848364f6a42577548447245656d324f4b4d52356334496f5a3148706f6961466c7a61696166506f36546575536a56704b4c765a43327769624a4a316342684e71457154646746685441476963356b4f4f766e596d592f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvSAE2CLH4mKWiarmP8H6OjBWuHDrEem2OKMR5c4IoZ1HpoiaFlzaiafPo6TeuSjVpKLvZC2wibJJ1cBhNqEqTdgFhTAGic5kOOvnYmY/640?wx_fmt=other&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>这个项目，如果你第一次听说，就暂且先记住几个关键信息吧：</p>
+<ul>
+<li>
+<p>• 项目名：<code class="notranslate">skill-recorder</code>，微软出品，今年 7 月底建仓，9 月中旬放出第一个公开版本，目前在 GitHub 上已经有快 6K star，TypeScript 写的，MIT 协议，最新版本 v0.9.4 是 11 月 23 日发的，光 11 月就发了 6 个版本，更新很勤</p>
+</li>
+<li>
+<p>• 干活方式很简单，就是直接录下你屏幕上亲手做任务的全过程，全程本地存，再交给 GitHub Copilot 这类AI 把这次操作还原成一句意图加一串有序步骤，你确认后一键生成 <code class="notranslate">SKILL.md</code></p>
+</li>
+<li>
+<p>• 产物两种形态，要复用的做成 Skill，要定期跑的挂成 Automation，主要给微软自家的那批 Copilot Autopilot 用，Scout、Cowork、Copilot Studio 都认。</p>
+</li>
+</ul>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b0aeb7e63221b89c45563b6181330107cec0aab2c41034056992e5bffc35a550/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e76547869633767444d4a4d77676d724d696258463869616252497a584d7963324c646962356963706e6f4d486f3869634479454c49433564516241725669634a6a314534314b50386e764656696370754753564b74453278726a5952653234326b46517963754a5437302f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/b0aeb7e63221b89c45563b6181330107cec0aab2c41034056992e5bffc35a550/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e76547869633767444d4a4d77676d724d696258463869616252497a584d7963324c646962356963706e6f4d486f3869634479454c49433564516241725669634a6a314534314b50386e764656696370754753564b74453278726a5952653234326b46517963754a5437302f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/UzsCVuwOnvTxic7gDMJMwgmrMibXF8iabRIzXMyc2Ldib5icpnoMHo8icDyELIC5dQbArVicJj1E41KP8nvFVicpuGSVKtE2xrjYRe242kFQycuJT70/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>比如，你按下录制，在管理后台亲手处理完一张工单，从打开后台到点提交，中间还顺手查了两个页面。点一下 Analyze，它把这段录屏还原成「处理一张工单」的意图，下面跟着六七步有序明细，每一步干了什么、在哪干的，写得清清楚楚。上面这张图就是它分析完的样子，左栏是会话列表，右栏是还原出来的意图和步骤。你核对一遍，哪步不对点开就改，然后一键生成 Skill。</p>
+<p>下次再遇到同类工单，Agent 拿着这份 Skill 自己就能走完全程。</p>
+<h2>快速上手</h2>
+<p><strong>1、先安装。</strong></p>
+<p>它没有安装包，需要通过源码来构建。</p>
+<p>打开仓库的 latest release 页，找到 Commit-pinned installation，把对应系统的那条命令整段复制，粘进终端回车。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d2c636d067dd7cfddc64bf21aa43956032b0d013e75809c91ce29ff82cb673f8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f557a73435675774f6e7651413046326f7544614b736d64445933585570584a4d596d61326e324c6b4f4473466e6963654d6171724d666f4a66485446784e556176444c6b3134454e666e4c734256593343385146596a53626a4f514d55756c69623069616961396b696231656962616e342f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/d2c636d067dd7cfddc64bf21aa43956032b0d013e75809c91ce29ff82cb673f8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f557a73435675774f6e7651413046326f7544614b736d64445933585570584a4d596d61326e324c6b4f4473466e6963654d6171724d666f4a66485446784e556176444c6b3134454e666e4c734256593343385146596a53626a4f514d55756c69623069616961396b696231656962616e342f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/UzsCVuwOnvQA0F2ouDaKsmdDY3XUpXJMYma2n2LkODsFniceMaqrMfoJfHTFxNUavDLk14ENfnLsBVY3C8QFYjSbjOQMUulib0iaia9kib1eiban4/640?wx_fmt=other&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>我实测下来，第一次差不多用了3～4 分钟左右才装完，终端日志里能看到它下载指定版本的 Node 运行时、在本地把源码构建成应用，最后落到 ~/Applications 的 Skill Recorder (Source)，桌面和启动台都有入口。</p>
+<p><code class="notranslate">commit="f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8"; curl -fsSL "https://raw.githubusercontent.com/microsoft/skill-recorder/$commit/install.sh" | SKILL_RECORDER_COMMIT="$commit" bash</code></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/83442c6c59f44cfa9a29d463b447cb24dab38f605988b230bd49835df7437a86/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e76537971727a696245505250375170446a6b41393345727a69624f7477414235506c584d4543567345774262486d66757a795846437463526f48704537474a4a7953496963624d4d483131427162654662596c455564784269616a36634143696156706334344d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/83442c6c59f44cfa9a29d463b447cb24dab38f605988b230bd49835df7437a86/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e76537971727a696245505250375170446a6b41393345727a69624f7477414235506c584d4543567345774262486d66757a795846437463526f48704537474a4a7953496963624d4d483131427162654662596c455564784269616a36634143696156706334344d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/UzsCVuwOnvSyqrzibEPRP7QpDjkA93ErzibOtwAB5PlXMECVsEwBbHmfuzyXFCtcRoHpE7GJJySIicbMMH11BqbeFbYlEUdxBiaj6cACiaVpc44M/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p><strong>2、启动 App。</strong></p>
+<p>第一屏就是录制窗口，大红按钮加计时器，红按钮旁边那个文件夹图标是用来导入现成录屏的。底下两项就绪检查我截给大家看，Copilot runtime 一项它自动认出了我登录过的 GitHub 账号，advanced protection 显示 on-device，密钥和隐私信息的本地扫描默认就是开的。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f48a04c4ed91a70f59a6d48f114fad36a164d26a44e2b24842d180b31593249f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e765330674d68354c46677258365948696265756830484d6e467a4d4e66654a397a55685656465735545a78324f334157527a3357364d64754c7a7061636c65684b3359526d53426a7057474241696267715032563230423232357966796962586a356556772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/f48a04c4ed91a70f59a6d48f114fad36a164d26a44e2b24842d180b31593249f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f557a73435675774f6e765330674d68354c46677258365948696265756830484d6e467a4d4e66654a397a55685656465735545a78324f334157527a3357364d64754c7a7061636c65684b3359526d53426a7057474241696267715032563230423232357966796962586a356556772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/UzsCVuwOnvS0gMh5LFgrX6YHibeuh0HMnFzMNfeJ9zUhVVFW5TZx2O3AWRz3W6MduLzpaclehK3YRmSBjpWGBAibgqP2V20B225yfyibXj5eVw/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>macOS 第一次录之前，去系统设置里给屏幕录制权限勾一次。</p>
+<p><strong>3、开始录制。</strong></p>
+<p>按 <code class="notranslate">⌘⇧R</code> 随时开录，然后该干嘛干嘛。它在后台记的东西不少，应用和窗口的切换、浏览器里打开的地址（这条 macOS 专属）、复制过的文本预览、屏幕画面、你嘴里说的旁白，还有你在它自带的终端里敲的每条命令和输出。旁白转写用的 Whisper 模型直接在你电脑上跑，屏幕视频是屏幕有变化才存帧，不占多大地方。</p>
+<p><strong>4、分析和构造。</strong></p>
+<p>干完活点 Analyze，GitHub Copilot 把整段时间线重建成一句话意图加一串有序步骤，你核对，改措辞、调顺序、增删步骤都行，改到读起来对为止。点 Create 拿到 Skill，顺手还能挂成定时或事件触发的 Automation。</p>
+<p>几个容易翻车的地方：</p>
+<ol>
+<li>
+<p>1. <strong>命令要从 release 页整段复制。</strong>  文档里的模板带着占位符，照抄会报错，release 页里那条是现成的，Assets 里的源码 zip 也不是安装器</p>
+</li>
+<li>
+<p>2. <strong>首次 Analyze 前要配 AI 连接。</strong>  登录过 Copilot 的会被自动识别，用 API Key 的去 Sessions 里的 AI connection 配，OpenAI、Anthropic、Azure 都行，模型要支持图像输入和工具调用</p>
+</li>
+<li>
+<p>3. <strong>敏感信息别进录制。</strong>  密码、token、API Key 这些，录的时候别打别念，点 Analyze 录制内容会送给你选的 AI 提供商</p>
+</li>
+</ol>
+<h2>和传统 RPA 的差别在哪</h2>
+<p>老 RPA 的路数大家都熟，把人的操作录下来，回放的时候按坐标原样再点一遍。界面不动，它能跑，按钮挪个位置、中途弹个窗，流程当场就断。</p>
+<p>Skill Recorder 生成的 Skill 走的是另一条路。按它的设计，宁可走 Agent 自己的原生工具，官方举的例子是 <code class="notranslate">gh</code> 这类命令行和 <code class="notranslate">web_fetch</code>，也不把你那几次点击原样重放。比如你录的是一次压缩视频的操作，它还原出来的步骤里没有「点了哪个菜单」这种描述，是让 Agent 直接调 FFmpeg 这样的命令行工具去压，路径和参数按当下情况自己拼。</p>
+<p>README 里有句话写得很直白，你录的是提交一张表单，它要教会 Agent 的，是提交这类表单。</p>
+<p>挑几个维度对比一下：</p>
+<p>|</p>
+<p>维度</p>
+<p>|</p>
+<p>传统 RPA</p>
+<p>|</p>
+<p>Skill Recorder</p>
+<p>|<br>
+| --- | --- | --- |<br>
+|</p>
+<p>记的是什么</p>
+<p>|</p>
+<p>操作步骤和坐标</p>
+<p>|</p>
+<p>一句意图加有序步骤</p>
+<p>|<br>
+|</p>
+<p>怎么执行</p>
+<p>|</p>
+<p>回放点击</p>
+<p>|</p>
+<p>Agent 用原生工具，命令行、API 优先</p>
+<p>|<br>
+|</p>
+<p>界面变了会怎样</p>
+<p>|</p>
+<p>流程当场断</p>
+<p>|</p>
+<p>步骤还在，Agent 自己找路</p>
+<p>|<br>
+|</p>
+<p>产物</p>
+<p>|</p>
+<p>流程包</p>
+<p>| <code class="notranslate">SKILL.md</code></p>
+<p>，各家 Agent 都认</p>
+<p>|</p>
+<p>一句话，RPA 照搬的是你做过的那一次，它记下的是你想干成的那件事。</p>
+<h2>两个上手小案例</h2>
+<p><strong>案例一，网页后台的重复操作。</strong></p>
+<p>提单、导报表、发文章，这类固定流程最适合录。⌘⇧R 开录，浏览器里把流程走一遍，停止，Analyze，把走岔的那几步从清单里删掉，Create。下次直接对 Agent 说「把周报导一遍」，它照着这份 Skill 自己走。</p>
+<p><strong>案例二，把终端里的活挂成定时任务。</strong></p>
+<p>录制期间从悬浮条打开它自带的终端，比如把批量压缩视频的 ffmpeg 命令跑一遍，Analyze 重建出来的就是命令行步骤而不是点击，Create 时选 Automation，每周定时压一轮，不用再翻 history 找上次的命令。</p>
+<h2>几点注意事项</h2>
+<p><strong>思路是真的好，但有几个坎得先想清楚。</strong></p>
+<p><strong>第一个坎是隐私边界。</strong>  录制全程在本地没问题，但 Analyze 那一下，事件时间线、屏幕截帧、旁白文本会一并发给 AI 提供商。</p>
+<p><strong>第二个坎是泛化靠推断。</strong>  从一次示范里判断哪个值是固定的、哪个值每次都变，本质是 AI 在猜。猜对了叫泛化，猜错了就是把这次的特例学成了通用规则，所以生成后的核对这步不能省，官方也是这么要求的。</p>
+<p><strong>第三个坎是成熟度。</strong>  版本还在 0.9.x，没到 1.0，Windows 和 Ubuntu 侧的验证时间还短。拿来试水、跑轻量任务没问题，想当团队级的自动化平台，再等等。</p>
+<h2>测试同学能拿它干什么</h2>
+<ul>
+<li>
+<p>• 环境准备、造测试数据这类每天重复的操作，录一遍固化成 Skill，下次让 Agent 照着干，你腾出手干别的</p>
+</li>
+<li>
+<p>• 提测、回归巡检、发版前检查这类固定流程，挂成 Automation 定时跑</p>
+</li>
+<li>
+<p>• 团队里的操作 SOP，老员工录一遍加一段口述，新人的 Agent 直接就会，比翻文档快</p>
+</li>
+</ul>
+<h2>最后BB一下</h2>
+<p>这款工具值不值得装，还是取决于你平时这些活有多少固定套路。如果你手上有一类重复的电脑操作，套路清晰、愿意录一遍教给 Agent，套路越清楚，录出来的 Skill 越值钱，纯靠临场判断的活，录了它也学不好。</p>
+<p>但不管用不用，这个项目也有两个思路可以借鉴。</p>
+<ul>
+<li>
+<p>• 一是<strong>示范一次就是完整的知识输入</strong>，操作经验最难传的就是那些说不出口的隐性步骤，录屏加 AI 重建，比人回忆着写文档靠谱得多</p>
+</li>
+<li>
+<p>• 二是<strong>自动化别绑死界面</strong>，能走命令行、走 API 就别回放点击，放到我们自己的自动化测试上一样成立，UI 自动化最脆的地方就是绑死在了界面上</p>
+</li>
+</ul>
+<p>GitHub项目地址：</p>
+<p><code class="notranslate">https://github.com/microsoft/skill-recorder</code></p>
+<p>我是狂师，公众号长期分享 AI 提效实战与测试开发技术干货。</p>
+<p>最近，我创建了一个「<strong>AI测开进化圈</strong>」知识星球，聚焦 AI 测试方向，交付的是能直接用的AI提效工具包、Skill自研技能包、AI 面试刷题、路线带学和全年答疑，AI测试全套Skill。(全都是自研)</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ca6213932c743d337e2cc74ff94a9f601484c72c94285f8ef819a6f8ec27911f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e76535746356962457678666a764c67516961444b7a4f69623653414b374a753469616963796b756c3969617837365372756963617763726c3468733579324559704a354f523944496a5254583674484b3263656834574a307a7669616a44764f4f794342364d474161732f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130"><img src="https://camo.githubusercontent.com/ca6213932c743d337e2cc74ff94a9f601484c72c94285f8ef819a6f8ec27911f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e76535746356962457678666a764c67516961444b7a4f69623653414b374a753469616963796b756c3969617837365372756963617763726c3468733579324559704a354f523944496a5254583674484b3263656834574a307a7669616a44764f4f794342364d474161732f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvSWF5ibEvxfjvLgQiaDKzOib6SAK7Ju4iaicykul9iax76Sruicawcrl4hs5y2EYpJ5OR9DIjRTX6tHK2ceh4WJ0zviajDvOOyCB6MGAas/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=10" style="max-width: 100%;"></a></p>
+<p>想踏实学 AI 测试、不靠东拼西凑浪费时间的话，相信我，直接冲。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
