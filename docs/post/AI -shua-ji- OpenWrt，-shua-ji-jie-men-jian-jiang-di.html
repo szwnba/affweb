@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="不知道关注我的伙伴里面，有没有喜欢折腾路由器的。">
+<meta property="og:title" content="AI 刷机 OpenWrt，刷机界门槛降低">
+<meta property="og:description" content="不知道关注我的伙伴里面，有没有喜欢折腾路由器的。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/AI%20-shua-ji-%20OpenWrt%EF%BC%8C-shua-ji-jie-men-jian-jiang-di.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>AI 刷机 OpenWrt，刷机界门槛降低</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">AI 刷机 OpenWrt，刷机界门槛降低</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/872" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>不知道关注我的伙伴里面，有没有喜欢折腾路由器的。</p>
+<p>以前刷机还是有一定门槛的，哪怕网上有大佬分享了非常详细的教程，自己操作起来也经常出问题。</p>
+<p>同样的命令，人家执行就没问题，到你这里就报错了。有时候连自己在哪一步出的问题都不知道，硬着头皮继续往下操作，搞不好路由器就变砖了。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/63fd4c587462142404c7b86c7b5a9f0131f3f23c9276ed5ec23c4fe844e1c836/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6c3979306b674a61385a487178474c363869614456316962713445674b6555596f59636e30584d45455659647935346a444178616f4f6a3134494c634d495a6962754a527a344c6e756d585a6776475a674a68483332476e6133707668314b305169617078706d72564277787948382f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/63fd4c587462142404c7b86c7b5a9f0131f3f23c9276ed5ec23c4fe844e1c836/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6c3979306b674a61385a487178474c363869614456316962713445674b6555596f59636e30584d45455659647935346a444178616f4f6a3134494c634d495a6962754a527a344c6e756d585a6776475a674a68483332476e6133707668314b305169617078706d72564277787948382f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/l9y0kgJa8ZHqxGL68iaDV1ibq4EgKeUYoYcn0XMEEVYdy54jDAxaoOj14ILcMIZibuJRz4LnumXZgvGZgJhH32Gna3pvh1K0QiapxpmrVBwxyH8/640?wx_fmt=jpeg&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>那么现在有了 AI，我们能不能直接把大佬的刷机教程扔给 AI，让它帮我们完成刷机呢？</p>
+<p>最近刚好有这方面的需求，我就从某鱼上淘了一台 Redmi AX6 路由器，打算拿它试试。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/52109a095723e903ce02f4ceb42d931ca31b5b70e36738db46101094cf2b9251/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6c3979306b674a61385a45676d536b3376554a756274633169636235716e566c5865727a424d4c5257674530356e6f4b45435735734954765147616c4d55534b3059316e42345779716e67327a7756787969634169634b444b384f69624a45654b316963484d4b59644b53564a586961382f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/52109a095723e903ce02f4ceb42d931ca31b5b70e36738db46101094cf2b9251/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6c3979306b674a61385a45676d536b3376554a756274633169636235716e566c5865727a424d4c5257674530356e6f4b45435735734954765147616c4d55534b3059316e42345779716e67327a7756787969634169634b444b384f69624a45654b316963484d4b59644b53564a586961382f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/l9y0kgJa8ZEgmSk3vUJubtc1icb5qnVlXerzBMLRWgE05noKECW5sITvQGalMUSK0Y1nB4Wyqng2zwVxyicAicKDK8OibJEeK1icHMKYdKSVJXia8/640?wx_fmt=jpeg&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>这次的需求是将小米原厂系统刷成 OpenWrt 系统，同时让一台路由器发出多个独立的 WiFi 信号。</p>
+<h2>准备工作</h2>
+<p>这次使用的 AI 工具是腾讯的 WorkBuddy。</p>
+<p>之所以使用 WorkBuddy，主要是它可以读取本地文件、调用终端执行命令，不需要我在 AI 和终端之间来回复制。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3b55b1e9c236ad4a9bb8b4c7396e211eef3d81ab7c9398e28568e7f0fa06714a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a473742696139385032584b6c587467644b5266483133376961446a34546d53786c724c49324941466f45736f6f6d53565677636a7135774247375571324b676963346a34417479524e566744545254627641414f585a31454d3277454b6133493366484d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/3b55b1e9c236ad4a9bb8b4c7396e211eef3d81ab7c9398e28568e7f0fa06714a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a473742696139385032584b6c587467644b5266483133376961446a34546d53786c724c49324941466f45736f6f6d53565677636a7135774247375571324b676963346a34417479524e566744545254627641414f585a31454d3277454b6133493366484d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZG7Bia98P2XKlXtgdKRfH137iaDj4TmSxlrLI2IAFoEsoomSVVwcjq5wBG7Uq2Kgic4j4AtyRNVgDTRTbvAAOXZ1EM2wEKa3I3fHM/640?wx_fmt=png&amp;from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
+<h2>▲图/ 刷机工具和固件，已放置文末</h2>
+<p>准备好以下东西：</p>
+<ul>
+<li>
+<p>Redmi AX6 路由器；</p>
+</li>
+<li>
+<p>一根网线；</p>
+</li>
+<li>
+<p>刷机工具及固件；</p>
+</li>
+<li>
+<p>路由器后台管理账号和密码（放置文末，需要可领）；</p>
+</li>
+<li>
+<p>WorkBuddy。</p>
+</li>
+</ul>
+<p>【此处插入路由器实物及刷机文件截图】</p>
+<p>接下来，将参考教程、本地文件路径、路由器的相关信息提供给 WorkBuddy，并告诉它我的需求。</p>
+<p>提示词也不用写得多复杂，我大概是这么描述的：</p>
+<blockquote>
+<p>我需要将 Redmi AX6 路由器从小米原厂系统刷成 ImmortalWrt，请参考我提供的教程及本地固件，协助我完成刷机。你负责执行命令和检查结果，涉及分区修改和固件写入时先让我确认。如果需要断电、重启或者其他硬件操作，告诉我具体怎么做。</p>
+</blockquote>
+<p>然后告诉 AI 刷机工具固件路径，路由器的管理账号和密码给 AI。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/bcc1b49302ccfb0a1fe63b104b9f24106d5f2dfb12cd4661d628d06395bc542b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a474a68684136366d4835696164696259396754594f394b4451666d52776f4a53445a5a4c765069616457554655714770556e4d7a546a39644f4d55386b76716962546c51724a5561507944526c3277626f6a654936334364455662394261664d6961344b6961342f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/bcc1b49302ccfb0a1fe63b104b9f24106d5f2dfb12cd4661d628d06395bc542b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a474a68684136366d4835696164696259396754594f394b4451666d52776f4a53445a5a4c765069616457554655714770556e4d7a546a39644f4d55386b76716962546c51724a5561507944526c3277626f6a654936334364455662394261664d6961344b6961342f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZGJhhA66mH5iadibY9gTYO9KDQfmRwoJSDZZLvPiadWUFUqGpUnMzTj9dOMU8kvqibTlQrJUaPyDRl2wbojeI63CdEVb9BafMia4Kia4/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<h2>开始刷机</h2>
+<p>按照教程，整个刷机过程大概分为以下几个步骤：</p>
+<ol>
+<li>
+<p>使用 XMiR-Patcher 开启路由器 SSH。</p>
+</li>
+<li>
+<p>修改启动参数，刷入中间固件。</p>
+</li>
+<li>
+<p>刷写 U-Boot 及相关分区。</p>
+</li>
+<li>
+<p>进入 U-Boot 界面，刷入 ImmortalWrt 固件。</p>
+</li>
+<li>
+<p>进入管理后台，安装插件及配置网络。</p>
+</li>
+</ol>
+<p>这些步骤里面涉及不少 Linux 命令，还有路由器分区、网卡 IP 地址修改等操作。</p>
+<p>如果是以前，我估计得一边看教程，一边查这些命令到底是干什么的，生怕自己执行错了。</p>
+<p>这次基本都交给了 AI。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/95d4449c9ebcdd0a6d2854c9e62406561ac1acef54024f54ced5cf008687887b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a47566962324b73596264485a78426739566f4d62366a6f554e4b4244577054303556356a4e663572634a47314a65776439376963534b51796b67523059355451584c3946696269616d6e6d74776f43515979686f4f48646569635269617677793866644b79736b2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/95d4449c9ebcdd0a6d2854c9e62406561ac1acef54024f54ced5cf008687887b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a47566962324b73596264485a78426739566f4d62366a6f554e4b4244577054303556356a4e663572634a47314a65776439376963534b51796b67523059355451584c3946696269616d6e6d74776f43515979686f4f48646569635269617677793866644b79736b2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZGVib2KsYbdHZxBg9VoMb6joUNKBDWpT05V5jNf5rcJG1Jewd97icSKQykgR0Y5TQXL9FibiamnmtwoCQYyhoOHdeicRiavwy8fdKysk/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>比较方便的是，AI 可以根据命令执行后的结果判断接下来应该做什么，而不是单纯照着教程往下执行。</p>
+<p>比如路由器重启之后，管理地址从 192.168.31.1 变成了 192.168.1.1，后续的连接和操作也需要跟着调整。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7be8055b9075f7f6ae64b3e7bfe8b8f83d708fb60592e0d4def7a45f8fd8f52f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a4879366f556e33653067616a68504b5256324a577242486b4438786b504d4c30376e4f6d436963714f664b304b416f76594a426a5157324c6a6e7338567553624d6e48557776595a5767537066334a32756e69627951475a545849714755776963376e492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35"><img src="https://camo.githubusercontent.com/7be8055b9075f7f6ae64b3e7bfe8b8f83d708fb60592e0d4def7a45f8fd8f52f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a4879366f556e33653067616a68504b5256324a577242486b4438786b504d4c30376e4f6d436963714f664b304b416f76594a426a5157324c6a6e7338567553624d6e48557776595a5767537066334a32756e69627951475a545849714755776963376e492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZHy6oUn3e0gajhPKRV2JWrBHkD8xkPML07nOmCicqOfK0KAovYJBjQW2Ljns8VuSbMnHUwvYZWgSpf3J2unibyQGZTXIqGUwic7nI/640?wx_fmt=png&amp;from=appmsg#imgIndex=5" style="max-width: 100%;"></a></p>
+<p>至于我需要干什么呢？</p>
+<p>插网线、拔电源、按 Reset 键，剩下的大部分时间就是看着 AI 干活。</p>
+<p>这个门槛应该够低了吧？</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d8db6197f72f2ce1d03cc34cc7478c9d53608ffd245fe5f6d9fb5ec7a728564f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a456439674f30476e327130536b6d49527879553677347969614a6963704248424b626a7161594c573774554c4b74755a69626a7869614870714e696233334e6f477a6b315955675631465948687668707770696139794d514c58475951746f7369627a7254754c382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36"><img src="https://camo.githubusercontent.com/d8db6197f72f2ce1d03cc34cc7478c9d53608ffd245fe5f6d9fb5ec7a728564f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a456439674f30476e327130536b6d49527879553677347969614a6963704248424b626a7161594c573774554c4b74755a69626a7869614870714e696233334e6f477a6b315955675631465948687668707770696139794d514c58475951746f7369627a7254754c382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZEd9gO0Gn2q0SkmIRxyU6w4yiaJicpBHBKbjqaYLW7tULKtuZibjxiaHpqNib33NoGzk1YUgV1FYHhvhpwpia9yMQLXGYQtosibzrTuL8/640?wx_fmt=png&amp;from=appmsg#imgIndex=6" style="max-width: 100%;"></a></p>
+<p>当然，刷写固件和修改分区的时候，我还是建议自己确认一下。毕竟 AI 搞错了，大不了跟你说一句抱歉，路由器可是自己的。</p>
+<h2>配置多个WiFi</h2>
+<h2>刷完系统之后，接下来就是配置无线网络了。</h2>
+<h2>OpenWrt 比较好玩的一点，就是一台路由器可以创建多个 WiFi，并且可以给不同的 WiFi 配置独立的网段、DHCP 和防火墙规则。</h2>
+<p>这部分同样可以交给 AI。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d6b1daefeaf1cb6dce2b35882fc7ab3699189ad1b87c1ae09373260deaec24bd/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a455752713449566c6f484a454b506e4e7530744f6c78635646475447786f74684a326e434858686d6b4c417730696245376276696244617474387a4f54696137704254764563596b46373230334751586567685453337631735a645861635859596844412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d37"><img src="https://camo.githubusercontent.com/d6b1daefeaf1cb6dce2b35882fc7ab3699189ad1b87c1ae09373260deaec24bd/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a455752713449566c6f484a454b506e4e7530744f6c78635646475447786f74684a326e434858686d6b4c417730696245376276696244617474387a4f54696137704254764563596b46373230334751586567685453337631735a645861635859596844412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d37" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZEWRq4IVloHJEKPnNu0tOlxcVFGTGxothJ2nCHXhmkLAw0ibE7bvibDatt8zOTia7pBTvEcYkF7203GQXeghTS3v1sZdXacXYYhDA/640?wx_fmt=png&amp;from=appmsg#imgIndex=7" style="max-width: 100%;"></a></p>
+<p>配置完之后，拿手机分别连接几个 WiFi，测试一下能不能正常获取 IP 和上网。</p>
+<p>至于其他插件的安装和网络配置，有什么需求继续跟 AI 说就行了。</p>
+<h2>我有话说</h2>
+<p>其实这次刷机，我比较感兴趣的不是 OpenWrt，而是 AI 的这种使用方式，在某些软硬件上的配合，真的可以降低很多门槛。</p>
+<p>现在有了这种能够操作电脑的 AI 工具，倒是可以把以前那些嫌麻烦、没时间研究的东西重新捡起来折腾一下。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/26d9027c0160a08fb4b78678bc4ddd73fafa7a5121ede1bb56572d271b8c63a6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a4764326f36674459657876386f427463743472626f57674771556e5873676d67614a6a4e59643964374830347a6a38514d556175484c4f39596b4252344f4d6d653269624c4578686c7538346478586535316c6e496b6f7241644c49345a647879382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d38"><img src="https://camo.githubusercontent.com/26d9027c0160a08fb4b78678bc4ddd73fafa7a5121ede1bb56572d271b8c63a6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a4764326f36674459657876386f427463743472626f57674771556e5873676d67614a6a4e59643964374830347a6a38514d556175484c4f39596b4252344f4d6d653269624c4578686c7538346478586535316c6e496b6f7241644c49345a647879382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d38" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZGd2o6gDYexv8oBtct4rboWgGqUnXsgmgaJjNYd9d7H04zj8QMUauHLO9YkBR4OMme2ibLExhlu84dxXe51lnIkorAdLI4Zdxy8/640?wx_fmt=png&amp;from=appmsg#imgIndex=8" style="max-width: 100%;"></a></p>
+<p>当然，也不是说以后刷机就完全不需要懂技术了。该备份的东西还是得备份，固件和路由器型号也得确认，别 AI 说什么就信什么。</p>
+<p>不过还是真郑重说明，国内的 AI，我们使用它，就应该要符合国内的网络环境，也要遵循咱的网络环境和规则，不可滥用。</p>
+<p>当然，AI 也会保持边界，阻止你干一些不合理的事情。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f05160e3c9b30add77e8ac1da8d4fc4415f3be270b85af12855a6911a21be040/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a4861546b714b76497a53795546307468746752517158613443756e6265425a4d39434a6f516b7169626569614b7a6477544142386644334834705a3935476961657163707847784d4979504173527547584d515732346d4f636c566962656169616a783534382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d39"><img src="https://camo.githubusercontent.com/f05160e3c9b30add77e8ac1da8d4fc4415f3be270b85af12855a6911a21be040/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a4861546b714b76497a53795546307468746752517158613443756e6265425a4d39434a6f516b7169626569614b7a6477544142386644334834705a3935476961657163707847784d4979504173527547584d515732346d4f636c566962656169616a783534382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d39" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZHaTkqKvIzSyUF0thtgRQqXa4CunbeBZM9CJoQkqibeiaKzdwTAB8fD3H4pZ95GiaeqcpxGxMIyPAsRuGXMQW24mOclVibeaiajx548/640?wx_fmt=png&amp;from=appmsg#imgIndex=9" style="max-width: 100%;"></a></p>
+<p>如果需要刷 OpenWrt，需要将刷机工具及固件告诉 AI，如有需要工具，则后台回复【OpenWrt】即可获取。</p>
+<p><strong>👏</strong>更多精选内容，请多关注！👏****</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
