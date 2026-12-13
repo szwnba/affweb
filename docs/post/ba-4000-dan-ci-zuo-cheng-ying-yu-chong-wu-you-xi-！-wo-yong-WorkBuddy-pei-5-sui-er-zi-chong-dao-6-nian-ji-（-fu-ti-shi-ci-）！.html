@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="我是李跑跑
+
+一个4年来猛搓AI的宝爸
+
+人生就像瑞士卷
+
+有人分到了瑞士 我分到了卷
+
+前两天刷到一个用AI做的算术骑士闯关视频，手痒得不行。">
+<meta property="og:title" content="把4000单词做成英语宠物游戏！我用WorkBuddy陪5岁儿子冲到6年级（附提示词）！">
+<meta property="og:description" content="我是李跑跑
+
+一个4年来猛搓AI的宝爸
+
+人生就像瑞士卷
+
+有人分到了瑞士 我分到了卷
+
+前两天刷到一个用AI做的算术骑士闯关视频，手痒得不行。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/ba-4000-dan-ci-zuo-cheng-ying-yu-chong-wu-you-xi-%EF%BC%81-wo-yong-WorkBuddy-pei-5-sui-er-zi-chong-dao-6-nian-ji-%EF%BC%88-fu-ti-shi-ci-%EF%BC%89%EF%BC%81.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>把4000单词做成英语宠物游戏！我用WorkBuddy陪5岁儿子冲到6年级（附提示词）！</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">把4000单词做成英语宠物游戏！我用WorkBuddy陪5岁儿子冲到6年级（附提示词）！</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/874" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>我是李跑跑</p>
+<p>一个4年来猛搓AI的宝爸</p>
+<p>人生就像瑞士卷</p>
+<p>有人分到了瑞士 我分到了卷</p>
+<p>前两天刷到一个用AI做的算术骑士闯关视频，手痒得不行。</p>
+<p>我差点直接照抄换个英语词库就直接搓，结果刚起步就BUG。</p>
+<p>数学是讲天赋的，英语靠时间来沉淀。</p>
+<p>真正能留住孩子的不是酷炫特效，是一个让他能够反复使用的场景，</p>
+<p>儿子很喜欢玩游戏，不如做点有意义的事情，</p>
+<p>索性就搓个英语游戏，目标小学阶段掌握4000个单词。</p>
+<p>照着女儿背单词卡壳的场景推倒重构，</p>
+<p>用WorkBuddy折腾出这款《词灵物语》离线闯关游戏。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c2b998dcedc4add22dcafe08bd402ecbc38d793cb035e2b0835d4934d287d4c5/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6769662f636268333777345a76674b7344396c56314368753054524d65386c6e4432554c4464675354785a54726a4a71573577364365716e4431674a47705a4a5767665367396b386131313654637972757a763770666e7368696251535a58427233766b6369614b66357777427834446b2f3634303f77785f666d743d6769662666726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/c2b998dcedc4add22dcafe08bd402ecbc38d793cb035e2b0835d4934d287d4c5/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6769662f636268333777345a76674b7344396c56314368753054524d65386c6e4432554c4464675354785a54726a4a71573577364365716e4431674a47705a4a5767665367396b386131313654637972757a763770666e7368696251535a58427233766b6369614b66357777427834446b2f3634303f77785f666d743d6769662666726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_gif/cbh37w4ZvgKsD9lV1Chu0TRMe8lnD2ULDdgSTxZTrjJqW5w6CeqnD1gJGpZJWgfSg9k8a116Tcyruzv7pfnshibQSZXBr3vkciaKf5wwBx4Dk/640?wx_fmt=gif&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
+<h2><strong>照抄别人肯定翻车，提前设计才能走得更远</strong></h2>
+<p>原版参考视频就是小骑士打史莱姆、四选一无限平砍，</p>
+<p>换到背单词上可玩性就不高。</p>
+<p>我要的效果，得让幼儿园的儿子打开就抢着拼单词。</p>
+<p>开局直接设置三个比较可爱的角色：</p>
+<p>火系炽焰狐、水系浪花獭、草系智多鸦。</p>
+<p>答错的词不光扣血，还会变成调皮乱码怪逃进图鉴，</p>
+<p>专等娃开双倍星币大扫除抓回来。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4b9ef7cba373e3d9dcd6e58a472c3b943baf9e7364a7b21dbef861c027c92493/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f636268333777345a76674c69636d44356331596a76683855764c544b34364b6d56676a4456474b5841426c544b69637a4e594e436641504d617445614f37444f6f56506a747648594f77395875703269623330386352534c6b444335754a3045703042586c356f62497a776962346b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/4b9ef7cba373e3d9dcd6e58a472c3b943baf9e7364a7b21dbef861c027c92493/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f636268333777345a76674c69636d44356331596a76683855764c544b34364b6d56676a4456474b5841426c544b69637a4e594e436641504d617445614f37444f6f56506a747648594f77395875703269623330386352534c6b444335754a3045703042586c356f62497a776962346b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cbh37w4ZvgLicmD5c1Yjvh8UvLTK46KmVgjDVGKXABlTKiczNYNCfAPMatEaO7DOoVPjtvHYOw9Xup2ib308cRSLkDC5uJ0Ep0BXl5obIzwib4k/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>光做四选一太容易靠蒙，所以我给答题加了点节奏：</p>
+<p>平时每3题轮着考，看中文选单词、看单词选意思，</p>
+<p>还有带慢速按钮的听音辨词。</p>
+<p>每答对一题攒1格能量，攒满3格就能放金色大招：</p>
+<p>必须补全缺的字母，或者开口跟读，</p>
+<p>答对直接打出3倍暴击，娃为了放大招会抢着拼单词。</p>
+<p>防沉迷我也没做成“时间一到弹窗赶人”那种死板限制，</p>
+<p>而是改成了20点的“双倍星币活力槽”：</p>
+<p>有活力时答题奖励翻倍，用光了照样能免费接着玩，</p>
+<p>只是变回普通收益。</p>
+<p>这样既能让孩子想着明天再来领双倍奖励，</p>
+<p>又不会在他正学得起劲时泼冷水。</p>
+<p><strong>为什么必须拆成4步喂给WorkBuddy？</strong></p>
+<p>AI发展到今天都没有改掉偷懒的毛病，</p>
+<p>说实话，很多时候我也想偷懒，直接一次把提示词全丢进去！</p>
+<p>偷懒这个事情AI很可能是跟人学回来的。</p>
+<p>你把所有功能一股脑塞进去，要么模块之间互相打架，</p>
+<p>要么代码写太长直接写乱、漏细节，后面改Bug能改到怀疑人生。</p>
+<p>所以最后我老老实实拆成4步来做，</p>
+<p>每做完一步就在浏览器打开亲自点一遍，</p>
+<p>确认没报错再推进下一步：</p>
+<p><strong>第一步先搭核心玩法：</strong></p>
+<p><strong>建好森林、烘焙、校园、奇幻4座主题岛，</strong></p>
+<p><strong>放进80个高频词和20道短句填空，</strong></p>
+<p><strong>把宠物领养和“攒满3格放大招”的流程先跑顺，</strong></p>
+<p><strong>保证40秒就能爽快打完一局。</strong></p>
+<p><strong>第二步加上声音和音效：</strong></p>
+<p>接上浏览器自带的英音/美音朗读，</p>
+<p>再用代码直接合成火球、水泡这些攻击音效，</p>
+<p>不靠外部音频文件，省得丢资源。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/84cfba1d4bf60c4c62941a8d9fab72d4700908ec9cb253c3e511657667087228/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f636268333777345a76674b58384152774169614f623436766a50564d6c306962696230643254716c5072316e56717064324136346963683063415059383737525046787a696339734a366468704574336c4f35434f6c69616677634169626774537567616d6734516d516c774766684362552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/84cfba1d4bf60c4c62941a8d9fab72d4700908ec9cb253c3e511657667087228/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f636268333777345a76674b58384152774169614f623436766a50564d6c306962696230643254716c5072316e56717064324136346963683063415059383737525046787a696339734a366468704574336c4f35434f6c69616677634169626774537567616d6734516d516c774766684362552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/cbh37w4ZvgKX8ARwAiaOb46vjPVMl0ibib0d2TqlPr1nVqpd2A64ich0cAPY877RPFxzic9sJ6dhpEt3lO5COliafwcAibgtSugamg4QmQlwGfhCbU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><strong>第三步补齐让人上瘾的养成系统：</strong></p>
+<p>加上5抽保底的徽章扭蛋机，放进9枚能改变玩法的功能徽章，</p>
+<p>比如听音题加伤害的“回声贝壳”、开局提示首字母的“放大镜”。</p>
+<p><strong>第四步预留自定义词库：</strong></p>
+<p>本来做了个让家长手动粘贴单词生成关卡的词库工坊，</p>
+<p>但实际用下来觉得太费爸妈了，</p>
+<p>不如直接把整份词表文件丢给WorkBuddy，</p>
+<p>让它写脚本一键导进去更省事。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1aed89ba6f8ea8fba7ef48c556ff9a9681695f88a1943a5c46932b24c77806ce/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f636268333777345a766749364c59727363743067527a49624a48723337317966344b37594b495a4a4b6e766961746a39696343497665424a754f46474d346676564f7272617a5669637534704b7578495a344a4252437974724876754e54346844574e6d46314e4f4a30423345592f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/1aed89ba6f8ea8fba7ef48c556ff9a9681695f88a1943a5c46932b24c77806ce/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f636268333777345a766749364c59727363743067527a49624a48723337317966344b37594b495a4a4b6e766961746a39696343497665424a754f46474d346676564f7272617a5669637534704b7578495a344a4252437974724876754e54346844574e6d46314e4f4a30423345592f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cbh37w4ZvgI6LYrsct0gRzIbJHr371yf4K7YKIZJKnviatj9icCIveBJuOFGM4fvVOrrazVicu4pKuxIZ4JBRCytrHvuNT4hDWNmF1NOJ0B3EY/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>等前面三轮全跑稳了，才让AI精修童话绘本美术，</p>
+<p>顺便把每日词灵签、语音跟读暴击和同屏180度倒转的亲子双人抢答PK加进去。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b95eabee95e4226ab70c2b4ae19bc02972048c11c3d86556be2b4e577aa5ef6e/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f636268333777345a76674c4c726f486b7475737a5669615878676639796a4f366849685a4b68696164346e74756a6e645834696357393845473170614f37434d3766573644644f594e49424e6c5859417037336961755a6d3969626478526b776e7964386c774b45454c6d43714577552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/b95eabee95e4226ab70c2b4ae19bc02972048c11c3d86556be2b4e577aa5ef6e/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f636268333777345a76674c4c726f486b7475737a5669615878676639796a4f366849685a4b68696164346e74756a6e645834696357393845473170614f37434d3766573644644f594e49424e6c5859417037336961755a6d3969626478526b776e7964386c774b45454c6d43714577552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cbh37w4ZvgLLroHktuszViaXxgf9yjO6hIhZKhiad4ntujndX4icW98EG1paO7CM7fW6DdOYNIBNlXYAp73iauZm9ibdxRkwnyd8lwKEELmCqEwU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+<p><strong>实操建议，附全部提示词</strong></p>
+<p>DeepSeekV4Flash：</p>
+<p>逻辑严密，推荐用来跑 第1、2、3步（状态机、必杀出题引擎、扭蛋保底与徽章效果）。</p>
+<p>HY4Flash：</p>
+<p>中文交互文案和卡通审美表现很好，适合全程跑，</p>
+<p>或专门用来跑 第4步（SVG进化形态美化、扭蛋摇晃动画、属性必杀特效打磨）。</p>
+<p>实操前一定准备英语词库，角色、背景可以自行定制，</p>
+<p>自行到喜欢的或者免费生图AI上生成，HY4就挺好的。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e0acc2fc51d27fbd6070a7e624556f215f51db56b5ca166d9fd479ce7143a446/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f636268333777345a76674b49556e52315233717a69626275457061505176744b6432356c71364377514d50437343346846494e6e423736447234446f43685954445661555771474a35373474766d303337307334514b784a554269616237654d6c6b337034354267446a6769616f2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35"><img src="https://camo.githubusercontent.com/e0acc2fc51d27fbd6070a7e624556f215f51db56b5ca166d9fd479ce7143a446/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f636268333777345a76674b49556e52315233717a69626275457061505176744b6432356c71364377514d50437343346846494e6e423736447234446f43685954445661555771474a35373474766d303337307334514b784a554269616237654d6c6b337034354267446a6769616f2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cbh37w4ZvgKIUnR1R3qzibbuEpaPQvtKd25lq6CwQMPCsC4hFINnB76Dr4DoChYTDVaUWqGJ574tvm0370s4QKxJUBiab7eMlk3p45BgDjgiao/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=5" style="max-width: 100%;"></a></p>
+<p><strong>全套提示词自取</strong></p>
+<p>每次复制一段发给WorkBuddy，</p>
+<p>跑完后自己点预览确认没报错，再发下一段！</p>
+<p>第1步：</p>
+<p>项目搭架 + 三个角色+ 核心战斗与「3格必杀大招」MVP</p>
+<p>PYTHON</p>
+<h1></h1>
+<p>请你帮我从零创建一个原创卡通英语学习养成游戏《词灵物语 LexiPets》。</p>
+<p>技术栈严格使用：Vite + React（纯 JavaScript .jsx，不要 TypeScript）+ Tailwind CSS。不要引入外部图片或 mp3，美术用精致分层卡通 SVG，音效后续用 Web Audio 实现。</p>
+<p>【本步骤目标：搭建项目结构、御三家领养界面、核心词库，以及「平A蓄能 + 3格必杀拼词大招 + 宠物主动技能」完整战斗闭环】</p>
+<p>请创建目录 `lexipets-english-rpg` 并完成以下文件：</p>
+<p>1. `src/data/words.js`：</p>
+<p>   - 4 个主题岛共 80 个小学高频单词（每岛 20 词）：</p>
+<p>     - `forest`（萌宠森林岛：动物与自然）</p>
+<p>     - `bakery`（甜蜜烘焙岛：水果与食物）</p>
+<p>     - `campus`（奇妙校园岛：颜色数字文具）</p>
+<p>     - `wonder`（活力奇幻岛：高频动词与情绪）</p>
+<p>   - 每条单词结构：{ id, word, phonetic, zh, emoji, island }。</p>
+<p>   - 另外导出 `BOSS_SENTENCES`（20 条简单日常短句填空，每条含 `{ id, island, sentence: "Good ______, mom!", answer: "morning", options: ["morning", "apple", "blue", "run"], zh: "早上好，妈妈！" }`）。</p>
+<p>2. `src/data/petsAndBadges.js` &amp; `src/data/islands.js`：</p>
+<p>   - 定义御三家宠物（每只含 3 个进化阶段的名称、所需糖果等级、主题色和专属主动技能）：</p>
+<p>     - `sparky`（炽焰狐·火系）：主动技「灵感火花」——下一题伤害 ×2。</p>
+<p>     - `bubbly`（浪花獭·水系）：主动技「泡泡护盾」——抵挡下一次答错扣血并回 15 HP。</p>
+<p>     - `leafy`（智多鸮·草系）：主动技「慧眼排除」——立即划掉当前题目的 2 个错误选项。</p>
+<p>   - 定义 4 座岛 × 5 关（共 20 关），每岛第 5 关为岛主 Boss，敌人为可爱的「乱码捣蛋怪」（乱码乌鸦、吞字章鱼、迷糊闹钟怪、静音黑云王等）。</p>
+<p>3. `src/components/PetArt.jsx`：</p>
+<p>   - 用可爱圆润的卡通分层 SVG（带高光渐变、大眼睛、腮红）绘制御三家（且根据 `stage: 1 | 2 | 3` 呈现不同进化饰品，如 2 阶加围巾/火焰尾、3 阶加皇冠/翅膀光环）以及 4 种乱码捣蛋怪。</p>
+<p>4. `src/components/StarterSelect.jsx`：</p>
+<p>   - 首次进入游戏时显示「选择你的第一位词灵伙伴」精美卡片页，展示御三家 SVG、属性与主动技能，点击领养后进入主战斗界面。</p>
+<p>5. `src/components/BattleView.jsx` &amp; `src/App.jsx`：</p>
+<p>   - 竖屏居中卡片布局（最大宽度 460px，手机电脑自适应）。</p>
+<p>   - 顶部 HUD：当前岛屿与关卡、星币 ⭐、进化糖果 🍬、双倍活力槽 ⚡（20/20）、宠物 HP 条。</p>
+<p>   - 对决舞台：左侧我的词灵伙伴 vs 右侧乱码捣蛋怪（带怪物净化进度/血条），下方有「⚡ 必杀能量条（0/3 格）」和 1 个发光的「宠物主动技能」按钮（每关可用 1 次）。</p>
+<p>   - 核心战斗流（必须加 `isLocked` 防连点锁）：</p>
+<p>     - 普通回合：4 选 1 答题（中选英 / 英选中），答对宠物发动进攻、怪物受击抖动飘伤害数字、必杀能量 +1；答错怪物捣蛋反击（若开启泡泡护盾则免疫）。</p>
+<p>     - 满 3 格能量时，下一题自动进入「⚡ 语灵必杀技」金色边框特殊题：普通关考当前岛单词的缺字母拼写（如 `a _ p l e` 选正确字母），Boss 关考 `BOSS_SENTENCES` 短句补全！答对打出 3 倍金色暴击伤害并清空能量槽；答错能量归零。</p>
+<p>     - 怪物血量归 0 时弹出「净化成功！」结算提示并可进入下一关。</p>
+<p>完成后安装依赖并启动 dev server，验证选宠物、答题蓄能、释放主动技、满 3 格触发拼词必杀技均顺畅无报错。</p>
+<p>我在项目的 `raw-vocab/` 文件夹里放了一份 4600+ 词的本地词库文件。</p>
+<p>请你写一个 Node/Python 解析脚本 `scripts/build-vocab.mjs`：</p>
+<p>1. 自动扫描 `raw-vocab/` 里的文件（兼容 .xlsx / .csv / .txt / .json），先打印前 5 行确认列格式。</p>
+<p>2. 清洗去重并转换为统一格式 `{ id, word, phonetic, zh, unit, island, example }`，按每 20 词 = 1 关切分，输出到 `public/data/vocab.json`（终端打印最终总词数验证）。</p>
+<p>3. 同步改造游戏通过 `fetch('/data/vocab.json')` 异步加载，启用动态关卡生成（每 5 关一个 Boss）、图鉴分页搜索（每页 30 词防止渲染 4600 条卡顿）以及地图分章跳转。</p>
+<p>完成后运行脚本和 `npm run build` 验证。</p>
+<p>第2步：</p>
+<p>英语听觉灵魂升级（自动发音 + 智能出题引擎 + 错词「乱码大扫除」+ 合成音效）</p>
+<p>PYTHON</p>
+<h1></h1>
+<p>第 1 步核心战斗已跑通，现在请升级英语学习引擎和听觉反馈，只新增/修改对应模块，保持现有界面结构稳定：</p>
+<p>1. 新增 `src/utils/speech.js`：</p>
+<p>   - 封装浏览器原生 Web Speech API：`speak(text, { accent = 'en-US', slow = false })`。</p>
+<p>   - 每次调用先 `window.speechSynthesis.cancel()` 防止连点排队延迟；不支持语音的环境静默降级不报错。</p>
+<p>2. 新增 `src/utils/sound.js`：</p>
+<p>   - 使用 Web Audio API 实时合成可爱游戏音效（零外部音频文件）：</p>
+<p>     - `playFireAttack()` / `playWaterAttack()` / `playLeafAttack()`（按宠物属性区分音效）</p>
+<p>     - `playUltimate()`（必杀技炫酷和弦）、`playError()`（温和提示音）、`playPurify()`（净化过关叮咚）、`playSkill()`（发动技能）、`playGacha()`（扭蛋音效）。</p>
+<p>   - 支持全局静音开关。</p>
+<p>3. 新增 `src/utils/questionEngine.js`（重构出题逻辑）：</p>
+<p>   - 常规回合按比例生成 3 种题型：</p>
+<p>     - `zh-to-en`（看中文+Emoji 选英文）</p>
+<p>     - `en-to-zh`（看英文+音标+自动朗读 选中文）</p>
+<p>     - `listen`（听音辨词：隐藏单词文字，自动朗读发音，卡片中央显示动态音波大喇叭 + 乌龟慢速按钮，4 选 1 中文或英文，答对额外 +20% 伤害）</p>
+<p>   - 智能干扰项：3 个干扰项必须优先从同一岛屿（island）抽取且严格去重。</p>
+<p>   - 必杀技出题器：根据普通关/Boss 关分别生成缺字母拼词题（保证 4 个字母选项不重复且兼容 3 字母短词）或短句补全题。</p>
+<p>   - 「乱码逃跑词（错词本）」机制：</p>
+<p>     - 只要答错某个词，将其加入 `glitchWords`（记录还需连续答对 2 次才能净化）。</p>
+<p>     - 在正常闯关中有 30% 概率穿插出现乱码错词，并在题目左上角显示「👾 逃跑乱码词」徽章。</p>
+<p>     - 答对或答错后，都自动用 `speech.js` 清晰朗读一遍正确英文单词（答错时同时用绿框高亮正确答案，强化纠错记忆）。</p>
+<p>4. 更新 `BattleView.jsx`：</p>
+<p>   - 题干区加入「🔊 重听」和「🐢 慢速」按钮。</p>
+<p>   - 支持「乱码大扫除模式」：当从图鉴进入错词专项模式时，连续净化逃跑错词并获得双倍星币奖励。</p>
+<p>请测试 3 种常规题型 + 听音自动播放 + 必杀拼词/补句 + 智多鸮「慧眼排除」在各题型下都不会隐藏掉正确答案。</p>
+<p>第3步：</p>
+<p>补齐养成与上瘾闭环（宠物3阶进化 + 功能徽章 + 星币扭蛋机 + 双倍活力槽 + 存档）</p>
+<p>PYTHON</p>
+<h1></h1>
+<p>现在请补齐《词灵物语》的完整养成系统和 4 大底部抽屉，让「学英语 -&gt; 赚星币/糖果 -&gt; 宠物进化 &amp; 抽功能徽章 -&gt; 变强闯新岛」形成完整闭环：</p>
+<p>1. 在 `src/data/petsAndBadges.js` 中补全 9 枚「功能型魔法徽章」（普通/稀有/史诗 3 档，每枚有真实游戏效果而不只是加数值）：</p>
+<p>   - 例如：放大镜徽章（每局第 1 题提示单词首字母）、回声贝壳（听音题伤害 +40%）、幸运四叶草（过关星币 +30%）、能量水晶（每答对 2 题额外 +1 必杀能量）、暖心围巾（每连对 3 题自动回 12 HP）、火焰吊坠（攻击 +6）、坚盾胸针（减伤 40%）、学霸皇冠（必杀暴击再 +50%）、糖果磁铁（掉糖果 +1）。</p>
+<p>2. 重构全局状态到 `src/hooks/useLexiGame.js`：</p>
+<p>   - 完整持久化到 `localStorage`（key: `lexipets_save_v1`），刷新页面不丢任何数据。</p>
+<p>   - **双倍星币活力槽（非阻断式）**：</p>
+<p>     - 上限 20 点，每 30 秒自动恢复 1 点（关闭页面重新打开按离线时间自动补算），HUD 显示实时倒计时。</p>
+<p>     - 有活力时过关消耗 1 点并获得 **2 倍星币 + 进化糖果**；**活力为 0 时依然可以正常闯关学英语**（显示「普通收益模式」小标签，不弹窗阻断学习）。</p>
+<p>   - **宠物进化逻辑**：</p>
+<p>     - 喂食进化糖果增加宠物经验，达到 5 级进化为 2 阶形态、达到 12 级进化为 3 阶觉醒形态，升级和进化均提升基础攻击与血量上限，并弹出全屏「✨ 词灵进化啦！」庆祝弹窗展示前后形态变化。</p>
+<p>3. 新增 `src/components/RewardModal.jsx` &amp; `src/components/DrawerPanels.jsx`（底部固定 4 个圆润童趣导航按钮）：</p>
+<p>   - `🐾 伙伴屋`：展示当前出战宠物大 SVG、当前进化阶段、喂糖果升级按钮、切换/星币解锁另外两只御三家、装备/卸下最多 3 枚功能徽章（带效果说明）。</p>
+<p>   - `🎰 扭蛋屋`：</p>
+<p>     - 「单抽徽章扭蛋（30 星币）」与「活力果汁 / 进化糖果直购」。</p>
+<p>     - 内置 5 抽保底稀有/史诗机制；点击扭蛋后播放扭蛋机摇晃动画再揭晓结果，抽到重复徽章自动折算为星币+糖果返还。</p>
+<p>   - `📖 乱码图鉴`：</p>
+<p>     - Tab1「逃跑乱码词」：展示答错过的词、点击发音、一键进入「🧹 乱码大扫除（双倍星币复习）」。</p>
+<p>     - Tab2「词库工坊」：美音/英音切换、默认慢速开关、音效开关、自定义词表导入框（家长可粘贴多行 `单词,中文` 或 `单词,音标,中文`，校验至少 4 个词后一键生效为「自定义特训岛」）、以及带二次确认的重置存档按钮。</p>
+<p>   - `🗺️ 语灵岛`：可视化展示 4 座主题岛（及自定义特训岛）的 20 个关卡星级进度，支持点击已解锁关卡重玩或跳关挑战。</p>
+<p>请检查：装备不同功能徽章后，战斗中的真实特效（如星币加成、听音加伤、连对回血）全部生效；扭蛋、进化、切换宠物后刷新页面数据完整保留。</p>
+<p>第4步：</p>
+<p>童话绘本美术精修 + 炫酷属性特效 + 全面边界自检，这步建议使用HY4Flash。</p>
+<p>PYTHON</p>
+<p># </p>
+<p>全部玩法已就绪，现在请做最后一轮「视觉美术精修 + 动效打磨 + 边界 Bug 排查」，打造高颜值儿童绘本风成品：</p>
+<p>1. 视觉与动效全面升级（`src/index.css` &amp; 组件样式）：</p>
+<p>   - 4 座岛屿专属绘本风动态背景：萌宠森林（柔绿阳光与飘动白云）、甜蜜烘焙（奶油粉黄糖果天空）、奇妙校园（蔚蓝星光渐变）、活力奇幻（梦幻紫霞极光），底层配轻量 SVG 远山/小岛轮廓。</p>
+<p>   - 按钮与反馈质感：答题按钮做成果冻 3D 按压按钮（带底部立体阴影与按下回弹），必杀技阶段主卡片泛起金色流光边框。</p>
+<p>   - 战斗视觉打击感：</p>
+<p>     - 宠物与怪物常态柔和上下呼吸浮动（idle float）。</p>
+<p>     - 攻击时宠物向前扑击，并根据当前宠物属性飞出对应的纯 CSS/SVG 飞行弹道特效（火球 / 水泡群 / 旋风绿叶）击中怪物。</p>
+<p>     - 怪物受击闪白 + 左右抖动 + 伤害数字弹出放大淡出；必杀技打出超大金色 `SUPER CRIT!` 震屏特效。</p>
+<p>     - 净化过关与宠物进化时触发轻量五彩星星礼花动效。</p>
+<p>2. 全面排查并修复以下边界情况：</p>
+<p>   - 疯狂连点选项或技能按钮时，绝不会重复触发扣血、重复领奖或跳关。</p>
+<p>   - 智多鸮「慧眼排除」在常规 4 选 1 和拼词必杀题下，只会灰掉 2 个错误选项，绝不误删正确答案。</p>
+<p>   - 首次进入点击领养宠物时同步解锁浏览器 Web Audio 上下文，避免后续音效无声。</p>
+<p>   - 自定义导入词表时自动去除空行与多余空格，少于 4 词给出清晰中文提示。</p>
+<p>   - 375px 手机竖屏和桌面浏览器下均无横向溢出，所有弹窗底部按钮清晰可点不被导航栏遮挡。</p>
+<p>完成后请运行 `npm run build` 验证零构建错误，并总结已实现的核心功能与启动方式。</p>
+<p>增加词库的提示词，按需增加。</p>
+<p>确认词库位置后，可以直接发给AI干活，不容易翻车。</p>
+<p>PYTHON</p>
+<p># </p>
+<p>我在项目根目录新建了一个 `raw-vocab` 文件夹，里面放了一份 4600 多个单词的词库文件（可能是表格、TXT 或 JSON）。</p>
+<p>请你帮我把这份词库完整接入现在的游戏里，要求如下：</p>
+<p>1. 先写个小脚本自动读取 `raw-vocab` 里的词库文件，把里面的单词、音标、中文释义、例句都自动整理干净、去掉重复词和空行，转成游戏能用的词库数据文件（千万别自己手动抄单词，直接用脚本全量转换）。转换完后，在终端告诉我一共成功导入了多少个单词。</p>
+<p>2. 按每 20 个单词为一关自动分好关卡，每 5 关自动安排一个 Boss 关，让这 4600 多个词都能一关关打下去。</p>
+<p>3. 因为词量很大，别让页面打开卡死：词库启动时异步加载，词本/图鉴页面做成带「搜索框」和「翻页（每页只显示 30 个词）」的样式，地图页面加上「按章节快速跳关」的功能，方便随时选想背的那一章。</p>
+<p>4. 全部改完后，请你自己运行转换脚本并重新打包检查一遍，确认没有报错、游戏能正常打开玩起来再告诉我。</p>
+<h2><strong>工具只是放大器，好创意才是关键</strong></h2>
+<p>跑完《词灵物语》整个流程，我越发觉得：</p>
+<p>普通人做AI小工具，</p>
+<p>门槛从来不在代码，而在“拆解问题”。</p>
+<p>寄希望于一段万能提示词一步到位，</p>
+<p>大概率只能得到一个不能落地的演示页。</p>
+<p>反过来，哪怕零代码基础，</p>
+<p>只要目标具体、把需求拆成可验证的几小步，</p>
+<p>每一步都自己上手测一遍、把坑填平，</p>
+<p>手头的想法就能真正跑起来，用进生活里。</p>
+<p>不会写代码真没事，普通人一样能把脑子里的点子，</p>
+<p>做成真正能帮到自己的趁手工具。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
