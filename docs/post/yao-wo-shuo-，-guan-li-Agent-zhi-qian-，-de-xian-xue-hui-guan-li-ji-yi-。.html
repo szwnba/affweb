@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="![](https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owEQnIz47wOCta5XveSQ53EfNMK1wdxj4lh0iaooMLyRs1ibQwkOSKok82zZA0Q3t7FSdPBickg2Vntowo6Ilejl2jNzxntE4sxohI/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=0)
+
+也许，
+
+**AI时代，每个人都可能是这个世界上最薄情的老板。">
+<meta property="og:title" content="要我说，管理Agent之前，得先学会管理记忆。">
+<meta property="og:description" content="![](https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owEQnIz47wOCta5XveSQ53EfNMK1wdxj4lh0iaooMLyRs1ibQwkOSKok82zZA0Q3t7FSdPBickg2Vntowo6Ilejl2jNzxntE4sxohI/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=0)
+
+也许，
+
+**AI时代，每个人都可能是这个世界上最薄情的老板。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/yao-wo-shuo-%EF%BC%8C-guan-li-Agent-zhi-qian-%EF%BC%8C-de-xian-xue-hui-guan-li-ji-yi-%E3%80%82.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>要我说，管理Agent之前，得先学会管理记忆。</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">要我说，管理Agent之前，得先学会管理记忆。</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/875" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/14741080ff3293caed3a76e308c2264ad46a65d41c8721454dfe333f57385f99/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f7745516e497a3437774f437461355876655351353345664e4d4b317764786a346c683069616f6f4d4c79527331696251776b4f534b6f6b38327a5a413051337437465364504269636b6732566e746f776f36496c656a6c326a4e7a786e74453473786f68492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/14741080ff3293caed3a76e308c2264ad46a65d41c8721454dfe333f57385f99/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f7745516e497a3437774f437461355876655351353345664e4d4b317764786a346c683069616f6f4d4c79527331696251776b4f534b6f6b38327a5a413051337437465364504269636b6732566e746f776f36496c656a6c326a4e7a786e74453473786f68492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owEQnIz47wOCta5XveSQ53EfNMK1wdxj4lh0iaooMLyRs1ibQwkOSKok82zZA0Q3t7FSdPBickg2Vntowo6Ilejl2jNzxntE4sxohI/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>也许，</p>
+<p><strong>AI时代，每个人都可能是这个世界上最薄情的老板。</strong></p>
+<p>今天Claude 牛逼了，那我们就用Claude；过两礼拜GPT大杀四方的时候，那就开始用Codex；再后面Gemini雄起了，那对不起，我从没黑过反重力。</p>
+<p>没错，这说的正是在下。</p>
+<p>甚至有的时候，我经常还会显得乐此不疲。</p>
+<p>为了能够让我丝滑切换不同的Agent使用，我甚至给自己做了一个Agent 工作台，叫Aegis，不知道啥意思，是GPT5.2取的。</p>
+<p>当然现在有个流行的说法叫ADE，也就是Agent开发环境，anyway，</p>
+<p>我仍然喜欢称之为工作台，听上去更明白一点。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6b62f4506eaf86f1fd60f24ae3cfc8a6a2817620ee310cb6f4247751afe20319/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f774537636830634c4a636f5a436e6d505a6869614a6338634d486370524965624a79487567626d6f727269623767416d533448374f4e7941536865314b78734748793044663637763241356f69634e49384a64426d306c6961584f766f696243396747666a776b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/6b62f4506eaf86f1fd60f24ae3cfc8a6a2817620ee310cb6f4247751afe20319/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f774537636830634c4a636f5a436e6d505a6869614a6338634d486370524965624a79487567626d6f727269623767416d533448374f4e7941536865314b78734748793044663637763241356f69634e49384a64426d306c6961584f766f696243396747666a776b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owE7ch0cLJcoZCnmPZhiaJc8cMHcpRIebJyHugbmorrib7gAmS4H7ONyAShe1KxsGHy0Df67v2A5oicNI8JdBm0liaXOvoibC9gGfjwk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>但我用着用着也渐渐发现一个问题，</p>
+<p>我这是把不同的Agent放在一个地儿了，但是也仅仅只是在一个地方，</p>
+<p>它们的上下文、对我的了解，对项目的了解，都不相通。</p>
+<hr>
+<p>最近我试了一个叫Memmy的跨Agent记忆的个人桌面端AI Agent。</p>
+<p>它本身既是Agent，又是一个记忆中枢。</p>
+<p>它能把分散在不同 AI Agent里的对话内容整理提炼成有用的记忆，让所有的 Agent 都能复用，不耽误任务。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6bacaed71d264b4ec8b0565e990d203d9cfc189b2d39b37a982248490bf2af30/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f774864683241415a6961324f4e48344e3174564f6275566e584d6f496c4e5a534e576e397a5247474e4f5869624e31586961506e38654b38314664566e566f69637a3352564b45364d65307252306b364a624f6e4472797a326337657669636a52507348417a6f2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/6bacaed71d264b4ec8b0565e990d203d9cfc189b2d39b37a982248490bf2af30/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f774864683241415a6961324f4e48344e3174564f6275566e584d6f496c4e5a534e576e397a5247474e4f5869624e31586961506e38654b38314664566e566f69637a3352564b45364d65307252306b364a624f6e4472797a326337657669636a52507348417a6f2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owHdh2AAZia2ONH4N1tVObuVnXMoIlNZSNWn9zRGGNOXibN1XiaPn8eK81FdVnVoicz3RVKE6Me0rR0k6JbOnDryz2c7evicjRPsHAzo/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>正好Aegis 上有个挺烦人的问题，我就用它试试。</p>
+<p>这个问题是，在我的工作台里，Codex 有时候干着干着，会停下来让我选个方案。</p>
+<p>可有时候它明明在等我选，底下那个发送按钮状态还没显示停。 我想回它，连个能点的选项都没有。</p>
+<p>于是我跑去问Codex，我是不是压根儿就没把Agent向我提问的卡片接进去啊？</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/991159254847814b28f2359017542921a3c3da814936a8e07362bdb7f906aad9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f7745327a4848614d74394f56387664304a4166575a6171696243355876626e4d6e7569616d4d7a65654169616261767869635554777a63445379596b514e4344473449524d6e6a5059744d3069633351464d356a71376e6e494e696361726c676963704237426534512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/991159254847814b28f2359017542921a3c3da814936a8e07362bdb7f906aad9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f7745327a4848614d74394f56387664304a4166575a6171696243355876626e4d6e7569616d4d7a65654169616261767869635554777a63445379596b514e4344473449524d6e6a5059744d3069633351464d356a71376e6e494e696361726c676963704237426534512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/lcHaf4h5owE2zHHaMt9OV8vd0JAfWZaqibC5XvbnMnuiamMzeeAiabavxicUTwzcDSyYkQNCDG4IRMnjPYtM0ic3QFM5jq7nnINicarlgicpB7Be4Q/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>查完发现，接了，但是漏了一种情况，原来Codex 可以一边干活一边等我答复。这种时候，Aegis 把选项给弄丢了，只留下了一句问话。</p>
+<p>然后我切到 Claude Code，新开了个对话，问：</p>
+<p><strong>“我刚刚在这项目里说啥了？”</strong></p>
+<p>美妙的事情发生了，</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/27dbc2de520eb23a99c7a7db31775eca41f1d5ba2e87e559297d1bdea3c994a2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f77467a6a316e7269616f5544685945654b317a6d556d78324e7679374d39336f7948795043306550646548676d5a443947505551656a486b706a336f4b4e4d336c70717765385352564a656a4b596371313176666d534331495966613962306d4d56592f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/27dbc2de520eb23a99c7a7db31775eca41f1d5ba2e87e559297d1bdea3c994a2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f77467a6a316e7269616f5544685945654b317a6d556d78324e7679374d39336f7948795043306550646548676d5a443947505551656a486b706a336f4b4e4d336c70717765385352564a656a4b596371313176666d534331495966613962306d4d56592f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/lcHaf4h5owFzj1nriaoUDhYEeK1zmUmx2Nvy7M93oyHyPC0ePdeHgmZD9GPUQejHkpj3oKNM3lpqwe8SRVJejKYcq11vfmSC1IYfa9b0mMVY/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>它直接丝滑通过Memmy帮我续接上了上下文。</p>
+<p>可以看到我即使没交代任何的背景，哪怕是换了不同的Agent，但是上下文也是连着的，它完全知道我刚刚问了什么内容。</p>
+<p>等 Claude Code 帮我把这个bug修复但是还没跑测试，又正好会遇到没额度的情况，我就可以跑去 WorkBuddy，调用了 Memmy 的 <code class="notranslate">memmy-resume</code>，跟它说：</p>
+<p>“继续把刚刚的任务跑一下测试，然后截图给我”</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e351af293320f8f102522bbbb7463cad30ee81afef2f41af8daf4400edeede34/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f7746307567657358784332384f7074755639343356756539616962574d436b6641444c7469634641755144626538634f3549656f7348706c4c377838707035476852766961696178324d7364713079686a5478783135306475786e3554587745696244764c45492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35"><img src="https://camo.githubusercontent.com/e351af293320f8f102522bbbb7463cad30ee81afef2f41af8daf4400edeede34/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f7746307567657358784332384f7074755639343356756539616962574d436b6641444c7469634641755144626538634f3549656f7348706c4c377838707035476852766961696178324d7364713079686a5478783135306475786e3554587745696244764c45492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/lcHaf4h5owF0ugesXxC28OptuV943Vue9aibWMCkfADLticFAuQDbe8cO5IeosHplL7x8pp5GhRviaiax2Msdq0yhjTxx150duxn5TXwEibDvLEI/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=5" style="max-width: 100%;"></a></p>
+<p>它会帮我把刚刚说过的任务都列出来，然后问我要继续进行哪一个。在我选择之后，继续帮我跑完整个流程。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/029a460e01ffcb5051904cd91e3f91ce74b6fe53ef57ee0e464b2d1b2acfb9cf/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f77476441394c535063475964386d787a376e7a69626961584e594a6d7757306336503755506c59784e5a7438794d5a745964335776524d30474c5830424233583948393847636533456357596a30465252343354724238706b61414364714c707a644d412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36"><img src="https://camo.githubusercontent.com/029a460e01ffcb5051904cd91e3f91ce74b6fe53ef57ee0e464b2d1b2acfb9cf/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f77476441394c535063475964386d787a376e7a69626961584e594a6d7757306336503755506c59784e5a7438794d5a745964335776524d30474c5830424233583948393847636533456357596a30465252343354724238706b61414364714c707a644d412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owGdA9LSPcGYd8mxz7nzibiaXNYJmwW0c6P7UPlYxNZt8yMZtYd3WvRM0GLX0BB3X9H98Gce3EcWYj0FRR43TrB8pkaACdqLpzdMA/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=6" style="max-width: 100%;"></a></p>
+<p>整个过程中，我也没有向WorkBuddy 说明刚刚那个任务到底是个啥任务，但是整个对话就这么靠着Memmy的神技，顺畅的延续下去，做完了。。</p>
+<p>也就是说，有了Memmy，可以随意换不同agent完成任务，也不用担心要费劲巴拉的给每个agent都交代一遍细节。</p>
+<hr>
+<p>顺便，在Memmy客户端上，可以看到自己这台电脑上到底装了多少Agent。</p>
+<p>我在设置里，选择跨Agent接入，同步了以前的，</p>
+<p>点击同步消息之后Memmy就会开始采集你在各个Agent里的消息记录，形成对你的记忆。</p>
+<p>采集完成之后我们可以直接点击到概览里，就可以看到Memmy根据提取的对话消息，形成的记忆有这样一个分布。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/154d6238f41cd337dad87d1537e4de8df9c157afa28dba2a64fb3ebc39d01481/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f774548344c6e6f7665755a465042346963767556395569614f434c597a6142724431746e6139427a7862734b46376f4d4d627255654e7338584751547a396775365a736273665a4b664d6d6847375835447272775a4c4770565857794d434f797a53576f2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d37"><img src="https://camo.githubusercontent.com/154d6238f41cd337dad87d1537e4de8df9c157afa28dba2a64fb3ebc39d01481/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f774548344c6e6f7665755a465042346963767556395569614f434c597a6142724431746e6139427a7862734b46376f4d4d627255654e7338584751547a396775365a736273665a4b664d6d6847375835447272775a4c4770565857794d434f797a53576f2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d37" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/lcHaf4h5owEH4LnoveuZFPB4icvuV9UiaOCLYzaBrD1tna9BzxbsKF7oMMbrUeNs8XGQTz9gu6ZsbsfZKfMmhG7X5DrrwZLGpVXWyMCOyzSWo/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=7" style="max-width: 100%;"></a></p>
+<p>光 Codex 就有 1391 条，Claude Code 493 条，反重力 251 条。</p>
+<p>然后整个记忆分为三个分层。</p>
+<p><strong>第一层L1，是记忆数量。</strong></p>
+<p>这是最简单的，被认定为L1层的内容，就是最原始的记录对话内容。</p>
+<p><strong>L2 层则是经验。</strong></p>
+<p>这是Agent 在反复任务里总结出的经验，比如CI测试失败时应该如何诊断与修复。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/06f09e975eda52371869f4153ec81bb8ab520949e5685fad64534b9aae8f7dde/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f77464a65344b33427773705738765a7565593557783466745346564a7a4469625248526b306e4a69634e4b4255674a76634f58656b314857715a394d46313149734e726633696146534b4e41515347737a436732615739373578446664445a46784d696372302f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d38"><img src="https://camo.githubusercontent.com/06f09e975eda52371869f4153ec81bb8ab520949e5685fad64534b9aae8f7dde/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f77464a65344b33427773705738765a7565593557783466745346564a7a4469625248526b306e4a69634e4b4255674a76634f58656b314857715a394d46313149734e726633696146534b4e41515347737a436732615739373578446664445a46784d696372302f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d38" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owFJe4K3BwspW8vZueY5Wx4ftSFVJzDibRHRk0nJicNKBUgJvcOXek1HWqZ9MF11IsNrf3iaFSKNAQSGszCg2aW975xDfdDZFxMicr0/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=8" style="max-width: 100%;"></a></p>
+<p><strong>再往下一层，L3，则是场域认知和数量。</strong></p>
+<p>这是Agent对工作环境的整体认知，有常用工具、文件布局，反复出现的约束等等。</p>
+<p>举个例子，比如我这段时间让Agent帮我开发我的bb-video Skill，</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3844fa14fba2d6718e8b3259c03664ffd6041dab105b89f12cb06bb710edc2fd/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f774630345933423270384b6b68676e594f6e73394953586f514731627979425736706961566344744153614b5630766a57567459723368676133724a424f556f47386e423764646a667774466f7336336b6264375167625a344c7a77323155744c6e342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d39"><img src="https://camo.githubusercontent.com/3844fa14fba2d6718e8b3259c03664ffd6041dab105b89f12cb06bb710edc2fd/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f774630345933423270384b6b68676e594f6e73394953586f514731627979425736706961566344744153614b5630766a57567459723368676133724a424f556f47386e423764646a667774466f7336336b6264375167625a344c7a77323155744c6e342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d39" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owF04Y3B2p8KkhgnYOns9ISXoQG1byyBW6piaVcDtASaKV0vjWVtYr3hga3rJBOUoG8nB7ddjfwtFos63kbd7QgbZ4Lzw21UtLn4/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=9" style="max-width: 100%;"></a></p>
+<p>Memmy就会建立一个对这个项目的环境画像。</p>
+<p>那除了这三层记忆之外，还有两个非常重要的是，</p>
+<p><strong>技能和用户记忆</strong>。</p>
+<p>技能数量是指在你和Agent工作的过程中，Memmy发现的可以重复调用的沉淀的能力。</p>
+<p>比如开发应用的话，经常会让Agent帮我完成一系列发版要做的操作，比如核对版本范围，等待CI通过、失败了要重跑、推送新版本等等</p>
+<p>那Memmy就会自动给我沉淀出这方面的Skill。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/15fd85f0cb912ae3513b5b3ee7e6bfbccb838c8d0603e5dd4209d138e8fb07c1/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f7746415a794170315135696266526b7a36546963375633364e35594e4364666168796962486a63735555514f446f75366c306b75757568756d5535316769636e4c6e4e6961443643696352636469626d69636644444d7a5933576a3956473463425879336b6b31366d452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3130"><img src="https://camo.githubusercontent.com/15fd85f0cb912ae3513b5b3ee7e6bfbccb838c8d0603e5dd4209d138e8fb07c1/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f7746415a794170315135696266526b7a36546963375633364e35594e4364666168796962486a63735555514f446f75366c306b75757568756d5535316769636e4c6e4e6961443643696352636469626d69636644444d7a5933576a3956473463425879336b6b31366d452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3130" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owFAZyAp1Q5ibfRkz6Tic7V36N5YNCdfahyibHjcsUUQODou6l0kuuuhumU51gicnLnNiaD6CicRcdibmicfDDMzY3Wj9VG4cBXy3kk16mE/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=10" style="max-width: 100%;"></a></p>
+<p>用户记忆就更好理解了，就是用户在跟Agent对话中表现出的事实、偏好和喜好。</p>
+<p>其实这倒很像我原来想在Aegis里做的一个事情。</p>
+<p>就是每干完一件事儿的时候，能不能有谁在后面，顺手把这次踩过的坑给沉淀下来，下次再遇到的时候，就不会踩进同一个坑里。</p>
+<p>我自己的一个想法是，</p>
+<p><strong>一个 Agent 今天能帮我做多少事，取决于它有多聪明。而明天它能从什么点开始工作，很大程度上取决于它还记得多少。</strong></p>
+<hr>
+<p>当然，Memmy上还有一个很有意思的玩法，天然的解决了不同机器，不同Agent编排的问题。</p>
+<p>我让我自己这台笔记本上的Memmy，称之为Bubble ，写了个贪吃蛇，想让 Mac mini 上的 Codex 帮忙看看。</p>
+<p>只需要在创建项目的时候开启项目协作，然后发送邀请链接让对方加入即可。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/604fb17ba68769ef03d4d1e396a7472338bd696b9689bd1d5ea0b9bc529757e5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f77477759564b4548736768783274533561344f6d314265314c5a747633536963534970527244766f4975666171637865795344675a516f46506a75435664666c4a4956617a6768734d6166314f324d653653724e7961756e6153383972325869613643452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3131"><img src="https://camo.githubusercontent.com/604fb17ba68769ef03d4d1e396a7472338bd696b9689bd1d5ea0b9bc529757e5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f77477759564b4548736768783274533561344f6d314265314c5a747633536963534970527244766f4975666171637865795344675a516f46506a75435664666c4a4956617a6768734d6166314f324d653653724e7961756e6153383972325869613643452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3131" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/lcHaf4h5owGwYVKEHsghx2tS5a4Om1Be1LZtv3SicSIpRrDvoIufaqcxeySDgZQoFPjuCVdflJIVazghsMaf1O2Me6SrNyaunaS89r2Xia6CE/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=11" style="max-width: 100%;"></a></p>
+<p>等到加入之后，就可以看到这个项目空间里已经有两个成员了。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/cf8acfbedae21c6ef7775dc8d36f2f95ec881446a264901e074af340fbe8aa85/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f774836686a3532314b515567455537304575586150727a4f3669613678734e7a5a31734e356839557551446f75746476306b4b5174347a556c68524559506962727477426962344f6231383266374c64536b58696339504172665773475354317a596d696354382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3132"><img src="https://camo.githubusercontent.com/cf8acfbedae21c6ef7775dc8d36f2f95ec881446a264901e074af340fbe8aa85/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f774836686a3532314b515567455537304575586150727a4f3669613678734e7a5a31734e356839557551446f75746476306b4b5174347a556c68524559506962727477426962344f6231383266374c64536b58696339504172665773475354317a596d696354382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3132" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/lcHaf4h5owH6hj521KQUgEU70EuXaPrzO6ia6xsNzZ1sN5h9UuQDoutdv0kKQt4zUlhREYPibrtwBib4Ob182f7LdSkXic9PArfWsGST1zYmicT8/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=12" style="max-width: 100%;"></a></p>
+<p>我可以在我自己这台笔记本电脑上请求Macmini上的BB来协作，让它帮我优化这个游戏，</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/edd766a74d6252a3399c1bed47cbe5c0ef7f9745259ca99e1ae41c18e50cf562/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f77476b42497655377a38313330734866584c554a6d6b324247376b5955547836546d68325266535a3769615069615737696235433769634e6432463569614858464d4248566e57554a4970555154506c494447466a773634686e33495555646f7672624573796b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3133"><img src="https://camo.githubusercontent.com/edd766a74d6252a3399c1bed47cbe5c0ef7f9745259ca99e1ae41c18e50cf562/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f77476b42497655377a38313330734866584c554a6d6b324247376b5955547836546d68325266535a3769615069615737696235433769634e6432463569614858464d4248566e57554a4970555154506c494447466a773634686e33495555646f7672624573796b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3133" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/lcHaf4h5owGkBIvU7z8130sHfXLUJmk2BG7kYUTx6Tmh2RfSZ7iaPiaW7ib5C7icNd2F5iaHXFMBHVnWUJIpUQTPlIDGFjw64hn3IUUdovrbEsyk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=13" style="max-width: 100%;"></a></p>
+<p>然后Memmy会有专门的技能，帮我从向Macmini 上的Memy 发起请求。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ff0a9fe2f69e9149e96c7174b91c675027722c6c1b06b53e7af2918af9cce0bb/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f774567386961466963644d5a3955484953654f6272634430486c434d73515450433561443478514e6254716d6d6e3676767a784665326d5268646b43684b633149454d5033397143764d58507830494f5871414663454a30314c6141774b306962626359552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3134"><img src="https://camo.githubusercontent.com/ff0a9fe2f69e9149e96c7174b91c675027722c6c1b06b53e7af2918af9cce0bb/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f774567386961466963644d5a3955484953654f6272634430486c434d73515450433561443478514e6254716d6d6e3676767a784665326d5268646b43684b633149454d5033397143764d58507830494f5871414663454a30314c6141774b306962626359552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3134" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owEg8iaFicdMZ9UHISeObrcD0HlCMsQTPC5aD4xQNbTqmmn6vvzxFe2mRhdkChKc1IEMP39qCvMXPx0IOXqAFcEJ01LaAwK0ibbcYU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=14" style="max-width: 100%;"></a></p>
+<p>而Macmini上不仅可以选择用Memmy内置的Agent帮你处理，也可以用自己环境所有的其他Agent 帮你处理。</p>
+<p>自动读取到了Codex，就可以选择它来执行。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/08aeca959e0bb2d49f67c1f1ed59566d7c9bd8b893a1566461f92271d790d37a/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f77454d4f51334f643455324b63773168514f6e7634696130726c36576f7a796c34666457656868666b4c596a58734c52764f344b73696276756b474e61786a66625066457439323551463644426f466242383637594c63456c374a36545641367a304a732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3135"><img src="https://camo.githubusercontent.com/08aeca959e0bb2d49f67c1f1ed59566d7c9bd8b893a1566461f92271d790d37a/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f77454d4f51334f643455324b63773168514f6e7634696130726c36576f7a796c34666457656868666b4c596a58734c52764f344b73696276756b474e61786a66625066457439323551463644426f466242383637594c63456c374a36545641367a304a732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3135" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owEMOQ3Od4U2Kcw1hQOnv4ia0rl6Wozyl4fdWehhfkLYjXsLRvO4KsibvukGNaxjfbPfEt925QF6DBoFbB867YLcEl7J6TVA6z0Js/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=15" style="max-width: 100%;"></a></p>
+<p>选择好授权时间之后，就可以在协助的Macmini侧看到这样一个卡片。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/218d90cb4d5e36ae1c42f5417398d6678a9ec386aca5852ce763c04ee43c9786/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f7747616643793946594a4c7575715a6963614367716961414c6b58696331307652477955556b595337765159426c6d7a774e59346f46775431513062734969614372345154317430667262775a54554d756a4250524270714a717a426e6b6961786e536b4a4b772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3136"><img src="https://camo.githubusercontent.com/218d90cb4d5e36ae1c42f5417398d6678a9ec386aca5852ce763c04ee43c9786/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f7747616643793946594a4c7575715a6963614367716961414c6b58696331307652477955556b595337765159426c6d7a774e59346f46775431513062734969614372345154317430667262775a54554d756a4250524270714a717a426e6b6961786e536b4a4b772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3136" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owGafCy9FYJLuuqZicaCgqiaALkXic10vRGyUUkYS7vQYBlmzwNY4oFwT1Q0bsIiaCr4QT1t0frbwZTUMujBPRBpqJqzBnkiaxnSkJKw/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=16" style="max-width: 100%;"></a></p>
+<p>然后我们要做的事，就是耐心等待Macmini上的codex 完成它的任务就行了。</p>
+<p>等他完成之后，它会把任务再递交回我自己这台笔记本上的Memmy Agent。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6951e01ad72997b075d6559ac950dafa7f8cd47b9e94a505cf47652031224120/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f77455a707479495a75756c544e524267617745625a6963776e6c516c3330646a6c4869625774584c414a534f785157575369614f32724a677a314e59466963526254705a32324a66795449746c76424a433958543269624e54434a3761584d59765332666a59412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3137"><img src="https://camo.githubusercontent.com/6951e01ad72997b075d6559ac950dafa7f8cd47b9e94a505cf47652031224120/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c634861663468356f77455a707479495a75756c544e524267617745625a6963776e6c516c3330646a6c4869625774584c414a534f785157575369614f32724a677a314e59466963526254705a32324a66795449746c76424a433958543269624e54434a3761584d59765332666a59412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3137" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/lcHaf4h5owEZptyIZuulTNRBgawEbZicwnlQl30djlHibWtXLAJSOxQWWSiaO2rJgz1NYFicRbTpZ22JfyTItlvBJC9XT2ibNTCJ7aXMYvS2fjYA/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=17" style="max-width: 100%;"></a></p>
+<p>它会明确指出协作者BB在他的电脑上查出了哪些内容，然后就会按照这些建议进行修改。</p>
+<p>其实从这个角度来看，Memmy 也不仅仅只是一个记忆中枢的作用了，更像一个Agent 工作台，它能把各个机器上的Agent都能串在一块儿安排协作。</p>
+<hr>
+<p>那既然都是Agent 工作台了，</p>
+<p>Computer Use 这种必备的一大利器肯定就不用多说什么了。</p>
+<p>在设置里，选择电脑操控。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9a7722d52e1f3cc35d9d77716fb1a80d5cf9a4a2cd4304a24543915b524e4a31/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f774858626f496f48416b4a68735747696376636961436f6c6530614a767846773156647635325043776474456175415a5a4a45696366566241484f584645524f443872516e6c3051676175516f7673344e4337616e6c4635396432425041485450555574452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3138"><img src="https://camo.githubusercontent.com/9a7722d52e1f3cc35d9d77716fb1a80d5cf9a4a2cd4304a24543915b524e4a31/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f774858626f496f48416b4a68735747696376636961436f6c6530614a767846773156647635325043776474456175415a5a4a45696366566241484f584645524f443872516e6c3051676175516f7673344e4337616e6c4635396432425041485450555574452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3138" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owHXboIoHAkJhsWGicvciaCole0aJvxFw1Vdv52PCwdtEauAZZJEicfVbAHOXFEROD8rQnl0QgauQovs4NC7anlF59d2BPAHTPUUtE/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=18" style="max-width: 100%;"></a></p>
+<p>然后按照要求把该勾选的都钩选上，需要的插件都安装上，就可以愉快的使用电脑操控功能了。</p>
+<p>还有一个电脑历史记录功能，也非常有用，之前在codex 上体验过几次。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/00f9681a480bb9f422c88299631cb01c8165457ddfbd315033af8faf62d98f76/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f7748626a374b666861784959496377795a354b53534630564874374f4a6f586669636d74376236576372564e456c796e4f7047784658325976396855705561324a58544d50727354745268647147696274686c314f5835585633356961336a3270523643492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3139"><img src="https://camo.githubusercontent.com/00f9681a480bb9f422c88299631cb01c8165457ddfbd315033af8faf62d98f76/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c634861663468356f7748626a374b666861784959496377795a354b53534630564874374f4a6f586669636d74376236576372564e456c796e4f7047784658325976396855705561324a58544d50727354745268647147696274686c314f5835585633356961336a3270523643492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d3139" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/lcHaf4h5owHbj7KfhaxIYIcwyZ5KSSF0VHt7OJoXficmt7b6WcrVNElynOpGxFX2Yv9hUpUa2JXTMPrsTtRhdqGibthl1OX5XV35ia3j2pR6CI/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=19" style="max-width: 100%;"></a></p>
+<p>开启授权之后，Memmy 就会把刚才查过什么、改过什么内容、事情做到哪一步都可以从记录里找回来，做完的流程也可以整理成下次可复用。</p>
+<hr>
+<p>最后再写点什么吧，</p>
+<p>随着模型的能力越来越强，我发现我跟Agent的沟通交流的方式也在越变越简陋。</p>
+<p>很多时候，我自己稀里糊涂地描述了一大堆连我自己都没太想明白的需求之后，还会在最后非常理直气壮地补上一句，</p>
+<p><strong>”你懂我意思吧？“</strong></p>
+<p>但有时候想想，</p>
+<p>它凭什么懂我意思呢？</p>
+<p>一个共事了三五年的同事，可能是只需要听你把话说到一半，就知道你接下来想说什么。</p>
+<p>我们通常管这个东西叫默契。</p>
+<p>而默契这个东西，说到底，是需要两个人一起浪费掉相当长的一段时间，才能慢慢培养出来的。</p>
+<p>就拿我自己作为一个创作者来说，</p>
+<p>一个作品，最终呈现在大家面前的时候，通常只有一个版本。</p>
+<p>但在这个版本之前，还有几十个甚至几百个被我否掉的版本，以及我为什么要否掉它们的理由。</p>
+<p>这些东西，可能才是下一个接手这个项目的Agent最应该知道的。</p>
+<p>这也是为什么我会对Memmy感兴趣的原因。</p>
+<p>就像我前面说的，</p>
+<p><strong>Agent 今天能帮我做多少事，取决于它有多聪明，而从今往后的每一天，我和他们从什么地方开始工作，很大程度上取决于它还记得多少。</strong></p>
+<p>某种程度上，Memmy做的，就是为明天的工作而做准备。</p>
+<p>以上，</p>
+<p><strong>若觉得内容有帮助，欢迎点赞、推荐、关注。别错过更新，给公众号加个星标⭐️吧！祝您在2026年里天天开心，快乐，身体健康，万事如意！期待与您的下次相遇～</strong></p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
