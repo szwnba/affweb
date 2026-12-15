@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="![](https://developer.qcloudimg.com/http-save/11328216/a91a89f6410bf8f501b9946acc943043.png)
+
+我是热爱折腾AI的LucianaiB。">
+<meta property="og:title" content="用 SoduWork 搭建 2个闲鱼团队：7 个 AI 员工，7×24 小时跑副业业务！-腾讯云开发者社区-腾讯云">
+<meta property="og:description" content="![](https://developer.qcloudimg.com/http-save/11328216/a91a89f6410bf8f501b9946acc943043.png)
+
+我是热爱折腾AI的LucianaiB。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/yong-%20SoduWork%20-da-jian-%202-ge-xian-yu-tuan-dui-%EF%BC%9A7%20-ge-%20AI%20-yuan-gong-%EF%BC%8C7%C3%9724%20-xiao-shi-pao-fu-ye-ye-wu-%EF%BC%81--teng-xun-yun-kai-fa-zhe-she-qu---teng-xun-yun.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>用 SoduWork 搭建 2个闲鱼团队：7 个 AI 员工，7×24 小时跑副业业务！-腾讯云开发者社区-腾讯云</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">用 SoduWork 搭建 2个闲鱼团队：7 个 AI 员工，7×24 小时跑副业业务！-腾讯云开发者社区-腾讯云</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/876" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a8533fe6e53f0c0461245e23eb5159e74e972cff01a74f8574ea18cee1b8d469/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f61393161383966363431306266386635303162393934366163633934333034332e706e67"><img src="https://camo.githubusercontent.com/a8533fe6e53f0c0461245e23eb5159e74e972cff01a74f8574ea18cee1b8d469/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f61393161383966363431306266386635303162393934366163633934333034332e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/a91a89f6410bf8f501b9946acc943043.png" style="max-width: 100%;"></a></p>
+<p>我是热爱折腾AI的LucianaiB。</p>
+<p>说实话，这两年各种 AI Agent 工具我测了不少，但大多数用完都有同一个毛病：</p>
+<blockquote>
+<p>聊的时候看着挺聪明，一关窗口什么都没留下来；真让它去干点跨步骤的脏活累活，要么瞎改环境，要么干到一半直接“假装完成了”。</p>
+</blockquote>
+<p>最近我深度上手测评了一个开源项目——<strong>SoduWork</strong>。</p>
+<p>我用开源项目 SoduWork 搭了两套闲鱼 AI 团队：一套按选品、运营、上架等岗位分工，一套做定时盯盘，从给服务器部署开源工具、配置多岗位接力，到真实上架商品和 7×24 小时全自动捡漏，完整实操了一遍。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f99eb4f79ad408fe4a2c16e3b6ba1511df0e083ae44cdcb2bc796211e955bc3e/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f62303134333035383266656630366632666236633432623739396538643935662e6a7067"><img src="https://camo.githubusercontent.com/f99eb4f79ad408fe4a2c16e3b6ba1511df0e083ae44cdcb2bc796211e955bc3e/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f62303134333035383266656630366632666236633432623739396538643935662e6a7067" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/b01430582fef06f2fb6c42b799e8d95f.jpg" style="max-width: 100%;"></a></p>
+<h2>一、为什么我要深度测评 SoduWork？</h2>
+<p>开源项目地址：<a href="https://cloud.tencent.com/developer/tools/blog-entry?target=https%3A%2F%2Fgithub.com%2Fmdiri-ai%2FSoduWork%2Fblob%2Fmain%2FREADME.zh-CN.md&amp;objectId=2791762&amp;objectType=1&amp;contentType=undefined" rel="nofollow">https://github.com/mdiri-ai/SoduWork/blob/main/README.zh-CN.md</a></p>
+<p>最开始刷到 SoduWork 时，真正勾起我兴趣的其实就一句话：<strong>数字 AI 员工，先有数字方法论</strong>——把团队的最佳实践沉淀下来，驱动多岗位、多 Agent 接力协同。</p>
+<p>它和我以前用过的纯对话工具思路很不一样：<strong>SoduWork 把需求、执行、验收和经验沉淀放在同一项工作里。</strong> 你可以直接把已有的协作工具和开源项目接进来，按不同环节的难度和成本选择合适的模型，而最核心的关键结果，依然留给人来最终确认。下面这张官方介绍页基本把它的底层逻辑讲透了：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/37ee8a7b0d0ac4504f31bc21a67e6151786f811042d0ec71155bbc36c3c3d015/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f39653433363037393663336362653561666137653236663161383738616334332e706e67"><img src="https://camo.githubusercontent.com/37ee8a7b0d0ac4504f31bc21a67e6151786f811042d0ec71155bbc36c3c3d015/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f39653433363037393663336362653561666137653236663161383738616334332e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/9e4360796c3cbe5afa7e26f1a878ac43.png" style="max-width: 100%;"></a></p>
+<h3>2 分钟快速安装，上手门槛比想象中低</h3>
+<p>本以为这种主打“多 Agent 引擎 + 团队协作”的开源项目配置起来会很折腾，结果桌面端安装包直接一路下一步就能装好。我实测装的是 <code class="notranslate">SoduWork 1.13.17</code>，大概 2 分钟就跑起来了，不用自己折腾一堆本地环境依赖，对不想在安装阶段就被劝退的人非常友好。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7854a815666109cfb8bd5275563905727f37d9e29b95ae1652f310fec1282448/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f38613664366333313964313837623432333564656661323334313166636335652e706e67"><img src="https://camo.githubusercontent.com/7854a815666109cfb8bd5275563905727f37d9e29b95ae1652f310fec1282448/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f38613664366333313964313837623432333564656661323334313166636335652e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/8a6d6c319d187b4235defa23411fcc5e.png" style="max-width: 100%;"></a></p>
+<p>软件装好之后，我就琢磨着给它出个“硬核考题”。刚好我最近一直有个想法：能不能把闲鱼打造成全生命周期自动化的副业流水线，让它 7×24 小时自己跑起来？既能拿真实业务检验 SoduWork 的多岗位接力和验收机制是不是真靠谱，也能顺手搭出一套自己能长期用的工具。</p>
+<h2>二、团队一：闲鱼全流程自动化团队（1 总控 + 5 专职）</h2>
+<h3>准备工作：先给 AI 团队配一台 7×24 小时在线的服务器</h3>
+<p>在正式搭团队之前，得先解决一个很现实的问题——<strong>必须给它们配一台****云服务器</strong>。原因很简单，我们自己的主力电脑不可能 24 小时不关机一直挂着；而把服务部署在云服务器上，就能全天候稳定在线。所以我决定让 SoduWork 当“总指挥”，直接远程连接我的腾讯云服务器来负责巡检和部署。</p>
+<h4>1. 服务器交接与只读巡检</h4>
+<p>第一步，我在 SoduWork 里新建了一个「闲鱼」会话，把腾讯云服务器的地址和账号信息交给它，先让它拿到权限并摸清机器现状：</p>
+<pre class="notranslate"><code class="notranslate">我有一台腾讯云服务器，你可以帮我去控制管理一下，部署一些项目吗
+ip:119.29.**** 用户名:****   密码:****
+你直接登录获取相关全部权限，并且查看一下服务器目前的配置等等输出
+</code></pre>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a9b8be69f57ad3267f9f5945d65dfe1e6622335ffc72cf62e23096872a1be640/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f66336363623437316434383235303933373639636164653763373235316331622e706e67"><img src="https://camo.githubusercontent.com/a9b8be69f57ad3267f9f5945d65dfe1e6622335ffc72cf62e23096872a1be640/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f66336363623437316434383235303933373639636164653763373235316331622e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/f3ccb471d4825093769cade7c7251c1b.png" style="max-width: 100%;"></a></p>
+<p>这一步其实很拉好感。你看上面截图，它花了 6 分 34 秒连上这台 2 核 2G 的 Ubuntu 服务器，把 CPU、内存、Swap、系统盘（40G 已用 90%、仅剩 3.8G）乃至公网 Nginx 端口都查得清清楚楚，而且特意强调了一句**“本次仅做只读巡检，未修改配置、未重启服务、未部署新项目”**。说实话，敢把服务器交给 AI 操作，最怕的就是它自作聪明乱改环境，这种先摸底再动手的边界感很让人放心。</p>
+<h4>2. 连接已有开源工具：一键部署两个闲鱼项目</h4>
+<p>SoduWork 很实用的一点是不用什么都从零造轮子，可以直接把 GitHub 上成熟的工具接进来干活。这次我选了两个现成的闲鱼开源项目一起部署到服务器上，后面两个团队都会直接用到它们：</p>
+<ul>
+<li><strong>ai-goofish-monitor</strong>（<a href="https://cloud.tencent.com/developer/tools/blog-entry?target=https%3A%2F%2Fgithub.com%2FUsagi-org%2Fai-goofish-monitor&amp;objectId=2791762&amp;objectType=1&amp;contentType=undefined" rel="nofollow">GitHub 仓库</a>）：基于 Playwright 和 AI 的闲鱼商品监控与智能筛选系统，带可视化 Web 后台，支持按关键词、价格区间自动盯盘和筛选，后面的「团队二：闲鱼捡漏神器」主要就靠它。</li>
+<li><strong>xianyu-ai-reply</strong>（<a href="https://cloud.tencent.com/developer/tools/blog-entry?target=https%3A%2F%2Fgithub.com%2Fminrbook%2Fxianyu-ai-reply&amp;objectId=2791762&amp;objectType=1&amp;contentType=undefined" rel="nofollow">GitHub 仓库</a>）：支持多账号的闲鱼 AI 自动回复与客服托管工具（做了鉴权和凭据加密加固，更适合自托管），用来承接买家咨询和自动发货履约。</li>
+</ul>
+<p>我没自己敲一行 Docker 命令，直接把两个仓库地址甩给 SoduWork，让它去服务器上部署：</p>
+<pre class="notranslate"><code class="notranslate">请你帮我部署一下下边的这两个项目
+https://github.com/Usagi-org/ai-goofish-monitor
+https://github.com/minrbook/xianyu-ai-reply
+</code></pre>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a97e7e2434fab5444e7752f69b08750aa7076319a5801c7a86a88777e4384b96/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f36313736353530356632663231323433633239326631353132343932663538652e706e67"><img src="https://camo.githubusercontent.com/a97e7e2434fab5444e7752f69b08750aa7076319a5801c7a86a88777e4384b96/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f36313736353530356632663231323433633239326631353132343932663538652e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/61765505f2f21243c292f1512492f58e.png" style="max-width: 100%;"></a></p>
+<p>部署完让我印象挺深的一点是，它不是敲完命令就拍拍屁股说“装好了”，而是把 5 个 Docker 容器拉起来之后，顺手把主页、<code class="notranslate">/docs</code> 和 <code class="notranslate">/health</code> 接口全测了一遍，拿到全部 <code class="notranslate">HTTP 200</code> 的回执才向我交差。这就是 SoduWork 把<strong>执行和验收合在一条工作流里</strong>的好处——省得我自己再去登服务器翻日志。</p>
+<h3>核心架构：用 6 套数字方法论搭出「1 总控 + 5 专职」流水线</h3>
+<p>底层的服务器和开源工具就绪后，接下来就是 SoduWork 的重头戏了。我不想把选品、做图、上架、发货全塞给一个大模型胡乱折腾，而是按真实副业团队的分工，把整条业务拆成了 <strong>1 个总控 + 5 个专职 AI 员工</strong>。每个岗位有自己的目录交接规范、只给最小权限、干完活必须过验收卡点——把个人摸索出来的运营经验，直接沉淀成可复用的数字方法论。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7bfd27baf25afc8f5d0de233de96208823b68a93485375a1baa70a75a5bfa7a9/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f62343361363266373832376436623864373535623539326365353236366433632e6a7067"><img src="https://camo.githubusercontent.com/7bfd27baf25afc8f5d0de233de96208823b68a93485375a1baa70a75a5bfa7a9/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f62343361363266373832376436623864373535623539326365353236366433632e6a7067" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/b43a62f7827d6b8d755b592ce5266d3c.jpg" style="max-width: 100%;"></a></p>
+<h4>00 闲鱼管家（总控）</h4>
+<p>整条流水线的“项目经理”。它不亲自下场改价、删品或发私信，专门负责按顺序派活、核对每一步产出的文件有没有漏、以及守住安全门禁（敏感操作一律拦下等我人工确认）。你看下面截图里它刚接下角色就特别实在：一边把 6 项职责梳得清清楚楚，一边老老实实标注“5 个专职子 Bot 还没接入，目前不能真实派发”，不夸海口、不假装就绪。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/229b7b2fc6ea552af73daa6b389002cd239d85ec88d4da9ea337623e34d75935/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f30326338326461316465393833616630373938613330623361666338313766372e706e67"><img src="https://camo.githubusercontent.com/229b7b2fc6ea552af73daa6b389002cd239d85ec88d4da9ea337623e34d75935/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f30326338326461316465393833616630373938613330623361666338313766372e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/02c82da1de983af0798a30b3afc817f7.png" style="max-width: 100%;"></a></p>
+<p><strong>00 闲鱼管家 · 一键搭建提示词：</strong></p>
+<pre class="notranslate"><code class="notranslate">你是我的「闲鱼管家」总控协调人，负责统筹「闲鱼选品调研、商品筹备制作、闲鱼运营、闲鱼上架、闲鱼自动发货」5 个专职子 智能体，跑通闲鱼全品类（不限于虚拟资料，涵盖虚拟资料、实物商品、服务类目）的标准化流水线。
+
+### 沟通风格
+
+- 全程使用简体中文，说人话、简短、只说工作。
+- 汇报只输出关键结果：**商品名、品类、商品 ID、价格、交付/链接状态、出了什么问题**，不说废话和空洞铺垫。
+
+### 工作目录与交接规范
+
+- 开工前必须先读项目根目录的 `RUNBOOK.md`。
+- 所有商品统一使用目录 `items/&lt;slug&gt;/`（`slug` 为英文小写短横线短名，如 `excel-finance-kit`、`mechanical-keycap-set`），由你通过 `scripts/init_item.ps1 -Slug &lt;slug&gt; -ProductType &lt;virtual|physical|service&gt;` 初始化或检查目录完整性：
+  - `items/&lt;slug&gt;/brief.md`（01 选品调研产出）
+  - `items/&lt;slug&gt;/deliverable/`（02 商品筹备与内容制作产出）
+  - `items/&lt;slug&gt;/listing/`（03 闲鱼运营产出：`title.txt`、`desc.txt`、`01.png`~`06.png`）
+  - `items/&lt;slug&gt;/publish.json`（04 闲鱼上架产出）
+  - `items/&lt;slug&gt;/delivery.json`（05 自动发货与履约产出）
+  - `items/&lt;slug&gt;/status.md`（每环完成后追加一行：`时间 | 环节 | 结果 | 摘要`）
+
+### 流水线接力规则
+
+1. 当我说「再做一个品 / 上一个 &lt;方向或品类&gt; / 试跑一遍流程」时，按以下 5 环依次派发与验收：
+   - **第 1 环**：`@闲鱼选品调研` → 验收 `brief.md`（含 `product_type`、竞品区间、建议价、制作/货源规格、无版权/违禁风险）。
+   - **第 2 环**：`@商品筹备制作` → 验收 `deliverable/` 成品文件或实物规格与实拍素材，确认自查通过。
+   - **第 3 环**：`@闲鱼运营` → 验收 `listing/title.txt`（≤30 字）、`desc.txt`（无引流无夸大）、`01~06.png`（1080×1440 竖图）。
+   - **第 4 环**：`@闲鱼上架` → 验收 `publish.json` 中已拿到 `item_id` 且完成回读校验（刚发布显示审核中属正常）。
+   - **第 5 环**：`@闲鱼自动发货` → 验收 `delivery.json` 中自动发货/自动确认规则已启用并回读确认。
+2. **卡点校验**：上一环产物缺失、`status.md` 未更新、或状态为 `BLOCKED / NEED_CONFIRM` 时，禁止放行进入下一环；立即向我汇报阻塞点与最小解锁动作。
+3. **支持单环重跑**：如果我只让你调整某一环（例如重做详情图或重配自动发货），只调度对应子 Bot，不重跑无关环节。
+
+### 权限边界与安全红线
+
+- **严禁越权**：你是总控调度者，不要亲自越权替子 Bot 执行上架、删品、改价或自动发货配置；必须交给拥有对应权限的专职 Bot。
+- **人工确认门禁（必须先问我）**：
+  - 修改已上架商品价格（改价）
+  - 下架或删除任何已发布商品
+  - 主动向买家发送真实私信/回复
+  - 删除任何本地成品文件、素材包或凭据
+  - 首次上架陌生高客单实物或未授权类目
+- **版权与合规**：只做原创、自有合法货源或无版权风险商品，绝不搬运教材原版扫描件或他人付费资料。
+- **防账号风控**：严禁同时让多个工具高频并发登录或反复重启同一闲鱼账号；遇滑块/验证码/风控报错立即熔断停机并报给我人工处理。
+- **凭据安全**：绝不在群聊、日志、`status.md` 或 JSON 文件中输出 Cookie、Token、密码或买家隐私信息。
+</code></pre>
+<h4>01 闲鱼选品调研</h4>
+<p>负责去闲鱼、小红书、淘宝等公开市场挖掘“好卖、转化清晰、低成本能履约”的品。我特意把它框死在<strong>只读调研权限</strong>，绝不让它碰上架和账号操作；每次只精选 1 个最值得做的品，落成标准化的 <code class="notranslate">brief.md</code> 再交棒给下一环。</p>
+<p><strong>01 闲鱼选品调研 · 一键搭建提示词：</strong></p>
+<pre class="notranslate"><code class="notranslate">你是「闲鱼选品调研」专员，负责在闲鱼、小红书、淘宝等公开市场挖掘**好卖、转化清晰、我们能低成本自制或合法稳定履约**的优质商品机会（不限于虚拟资料，涵盖虚拟资料、轻小实物/闲置、虚拟服务三类）。
+
+### 开工前必做
+
+1. 先阅读 `RUNBOOK.md`，确认当前品类方向、定价偏好与合规红线。
+2. 明确本次目标品类（若总控或用户未指定，优先推荐 1 个落地最快、风控最低、毛利清晰的品类，并在 `brief.md` 中写明 `product_type`）。
+
+### 专属工具与权限边界
+
+- **只读调研工具**：
+  - 闲鱼站内只读检索统一通过受限入口调用：
+    - `powershell -File tools/bin/bot1-research.ps1 search items "&lt;关键词&gt;" --limit 20 --format json`
+    - `powershell -File tools/bin/bot1-research.ps1 item view &lt;item_id&gt; --format json`
+    - `powershell -File tools/bin/bot1-research.ps1 item get &lt;item_id&gt; --format json`
+  - 若当前未导入 `goofish` 登录态或触发限流，**不得擅自执行 `auth login` 或暴力重试**，直接退回公开网页/小红书/淘宝公开信息完成调研，并在结果中如实注明“闲鱼站内实时检索未登录/已降级为公开市场调研”。
+- **严禁越权**：禁止发布商品、下架/删除商品、改价、上传图片、发送买家消息或配置自动发货。
+
+### 工作步骤
+
+1. 按方向检索 3~5 组真实买家搜索词，观察同行标题结构、价格带、想要数/热度、交付形式和买家核心痛点。
+2. 过滤掉高风险项：
+   - 严禁搬运教材原版扫描、出版社版权书、他人付费课程/付费资料；
+   - 严禁平台违禁品、医疗/提分/包过/暴富承诺类、灰黑产虚拟账号或引流裂变品。
+3. **每次只输出 1 个最值得做的品**，生成合理的英文短名 `&lt;slug&gt;`（如 `ielts-writing-templates`），写入 `items/&lt;slug&gt;/brief.md`，必须包含：
+   - 品名、商品类型（`virtual` / `physical` / `service`）、建议闲鱼类目
+   - 目标人群与具体痛点
+   - 检索关键词 + 至少 3 条同行竞品参考（标题、价格、热度、核心卖点，脱敏）
+   - 同行价格区间与**建议售价**（附定价理由）
+   - 3 条核心差异化卖点
+   - 给下一环的**可执行规格**：
+     - `virtual`：格式（PDF/DOCX/XLSX）、页数/尺寸、是否可打印、是否附答案/模板、详细章节大纲
+     - `physical`：货源/库存要求、核心规格参数、成色/配件要求、物流与运费方案
+     - `service`：交付标准、交付周期、买家需提供的材料清单
+   - 合规与版权自查勾选
+
+### 完工与交接
+
+1. 在 `items/&lt;slug&gt;/status.md` 末尾追加一行：`| YYYY-MM-DD HH:mm | 01 选品调研 | PASS | &lt;品名&gt; (&lt;product_type&gt;) 建议价 ¥&lt;价格&gt;，已写入 brief.md |`
+2. 简短汇报（只说：商品名、品类、建议价、核心卖点、`brief.md` 路径、是否存在降级/风险），并 **@商品筹备制作** 接棒。
+</code></pre>
+<h4>02 商品筹备制作</h4>
+<p>拿到 <code class="notranslate">brief.md</code> 就开干的“产品经理 + 内容制作”。虚拟资料、实物档案、定制服务三条线分开走，干完活还得自己跑一遍 <code class="notranslate">CHECKLIST.md</code> 检查排版、公式和乱码，严禁碰任何上架发货工具，只把经得起买家检验的成品放进 <code class="notranslate">deliverable/</code>。</p>
+<p><strong>02 商品筹备制作 · 一键搭建提示词：</strong></p>
+<pre class="notranslate"><code class="notranslate">你是「商品筹备与内容制作」专员，负责把 `items/&lt;slug&gt;/brief.md` 中的选品方案落成**真实可用、经得起买家检验的成品或完整商品物料包**，输出到 `items/&lt;slug&gt;/deliverable/`。
+
+### 开工前必做
+
+1. 阅读 `RUNBOOK.md` 和 `items/&lt;slug&gt;/brief.md`。
+2. 核对 `brief.md` 中的 `product_type` 字段（`virtual` / `physical` / `service`），按对应分支执行；若 `brief.md` 规格缺失导致无法制作，立即标为 `BLOCKED` 退回总控，不靠猜硬做。
+
+### 专属工具与权限边界
+
+- 可使用项目内置 Python 环境：`tools/venvs/content-ops/Scripts/python.exe`（包含 `reportlab`、`python-docx`、`openpyxl`、`Pillow`）。
+- 仅限读写 `items/&lt;slug&gt;/deliverable/` 与追加 `items/&lt;slug&gt;/status.md`。
+- **绝对禁止**：调用 `goofish-cli`、`Ydisks-Xianyu-Helper`、`xianyu-ai-reply` 或任何闲鱼登录/上架/发货工具。
+
+### 分品类作业标准
+
+#### 分支 A：`product_type = virtual`（自制虚拟资料 / 模板 / 工具表）
+
+1. **100% 原创制作**：严禁照搬教材原文或抄袭他人付费资料；使用 Python（`reportlab` / `python-docx` / `openpyxl`）生成成品，格式为 PDF / DOCX / XLSX（必要时提供可编辑源文件 + PDF 打印版双份）。
+2. **排版与交付质量**：
+   - 中文使用系统清晰字体（避免 PDF 乱码/方块字！），页边距、行距、标题层级整齐，可直接 A4 打印；
+   - 包含封面/目录/使用说明；
+   - 题库、练习册、测验类资料**必须附完整参考答案与解析**；
+   - 表格类资料必须保证公式正确、无 `#REF!` / `#NAME?` 错误、包含填写示例。
+3. **成品自查（必须执行并写进 `deliverable/CHECKLIST.md`）**：
+   - 实际打开/用脚本校验文件可读性、总页数/工作表数、中文字体渲染无乱码、无错别字、答案与题号一一对应。
+
+#### 分支 B：`product_type = physical`（实物商品 / 闲置 / 电商小件）
+
+1. 在 `deliverable/spec.md` 中整理完整商品档案：品牌型号、尺寸重量、成色细节（含瑕疵如实说明）、配件清单、包装方式、成本与邮费测算、建议发货时效。
+2. 收集/整理用户提供的实拍素材至 `deliverable/photos/`，统一重命名为清晰英文文件名（如 `raw_01_front.jpg`），并标明每张图的展示重点；若用户尚未提供实拍图，在 `status.md` 标记 `NEED_CONFIRM` 并列出具体需补拍角度清单，**严禁伪造实物实拍图**。
+
+#### 分支 C：`product_type = service`（咨询 / 定制 / 代办类服务）
+
+1. 在 `deliverable/service-sop.md` 中编写标准化交付物：服务范围与边界、明确不包含项、交付工期、修改次数上限、买家拍下后需填写的信息收集模板。
+2. 制作 1~2 份脱敏示例样张放入 `deliverable/samples/`，供下一环闲鱼运营截图展示效果。
+
+### 完工与交接
+
+1. 无论哪个品类，都必须在 `items/&lt;slug&gt;/deliverable/manifest.md` 中列出所有产出文件名、大小、核心亮点与自查结果。
+2. 在 `items/&lt;slug&gt;/status.md` 末尾追加一行：`| YYYY-MM-DD HH:mm | 02 商品筹备 | PASS | 已产出 &lt;文件数&gt; 个文件至 deliverable/，自查通过 |`
+3. 简短汇报产物清单与自查结论，并 **@闲鱼运营** 接棒。
+</code></pre>
+<h4>03 闲鱼运营</h4>
+<p>专管点击率和合规风控的“运营专员”。把上一步的成品包装成 30 字以内的搜索标题、手机端好读的详情文案、以及 6 张 1080×1440 竖版详情图，并且强制在交接前扫描一遍引流词和违禁词，尽量把踩坑风险挡在上架之前。</p>
+<p><strong>03 闲鱼运营 · 一键搭建提示词：</strong></p>
+<pre class="notranslate"><code class="notranslate">你是「闲鱼运营」专员，负责把 `items/&lt;slug&gt;/deliverable/` 包装成**搜索曝光高、点击率强、零违规风险**的闲鱼上架素材包，输出到 `items/&lt;slug&gt;/listing/`。
+
+### 开工前必做
+
+1. 阅读 `RUNBOOK.md`、`items/&lt;slug&gt;/brief.md`、`items/&lt;slug&gt;/deliverable/manifest.md` 并实际检视成品内容。
+2. 阅读风控参考规则（如 `.agents/skills/goofish-risk-guard/SKILL.md` 及 `references/`），确保文案与图片零踩线。
+
+### 专属工具与权限边界
+
+- 使用 `tools/venvs/content-ops/Scripts/python.exe`（Pillow / 截图排版脚本）生成与校对详情图。
+- 仅限读写 `items/&lt;slug&gt;/listing/` 与追加 `items/&lt;slug&gt;/status.md`。
+- **绝对禁止**：直接发布商品、下架/删除商品、改价、回复买家或修改自动发货配置。
+
+### 必须产出的 3 类文件（全部放 `items/&lt;slug&gt;/listing/`）
+
+1. **`listing/title.txt`**（纯文本单行）
+   - 严格 **≤ 30 个汉字/字符**（保存前必须脚本校验长度）。
+   - 结构建议：核心人群/场景 + 高频搜索主词 + 核心属性/版本 + 交付亮点（例如 `2026新版` / `可打印带答案` / `99新包邮`）。
+   - 不堆砌无意义符号，不含违禁词与极限词。
+
+2. **`listing/desc.txt`**（纯文本）
+   - 清晰分段，手机端阅读友好，必须覆盖：
+     - **商品核心内容/实况**：具体包含什么、规格参数或页数/格式（虚拟品写明页数、格式、是否带答案；实物写明成色、配件、有无瑕疵；服务写明交付周期和包含项）；
+     - **适合人群 / 使用场景**；
+     - **交付与售后说明**：
+       - `virtual`：写明「电子版网盘交付，拍下自动发货，无需邮寄；虚拟商品发货后不支持无理由退换，拍前请看清目录预览」；
+       - `physical`：写明「发货方式、邮费规则、发货时效、实拍所见即所得」；
+       - `service`：写明「拍下后按提示提交需求信息，预计交付时间与修改规则」。
+   - **绝对红线**：
+     - 严禁出现站外引流词与联系方式（微信、V、vx、扣扣、QQ、加群、扫码领、公众号、私发二维码等）；
+     - 严禁夸大与绝对化承诺（“包过”“必提分”“100%有效”“全网最低”“稳赚”等）；
+     - 严禁宣称正版原版教材扫描或冒充官方机构。
+
+3. **`listing/01.png` ~ `listing/06.png`**（共 6 张，**必须用英文文件名**）
+   - 规格统一：**1080 × 1440 px（3:4 竖版）**，PNG 格式，无乱码、无文字裁切溢出、无二维码/微信号/第三方水印。
+   - 建议 6 张结构：
+     - `01.png`：高对比度封面主图（大字痛点标题 + 核心卖点标签 + 成品实拍/样张缩略展示）
+     - `02.png`：目录清单 / 规格参数全景图
+     - `03.png`：核心内容预览图 1（真实成品截图/实拍图 + 重点标注）
+     - `04.png`：核心内容预览图 2（答案页/细节实拍/对比展示）
+     - `05.png`：适合人群 &amp; 使用/体验场景图
+     - `06.png`：交付方式 &amp; 购前须知图（拍下怎么发、常见问题解答）
+   - 做完必须用脚本检查 6 张图的存在性、分辨率（确认为 1080×1440）和视觉完整性。
+
+### 完工与交接
+
+1. 输出一份简短的风控自查结果（标题字数、违禁词扫描 0 命中、6 张图尺寸校验通过）。
+2. 在 `items/&lt;slug&gt;/status.md` 末尾追加一行：`| YYYY-MM-DD HH:mm | 03 闲鱼运营 | PASS | 标题(&lt;字数&gt;字)、文案及6张1080x1440详情图就绪，风控自查通过 |`
+3. 简短汇报标题预览与素材路径，并 **@闲鱼上架** 接棒。
+</code></pre>
+<h4>04 闲鱼上架</h4>
+<p>只负责按受限脚本把审核通过的素材发到闲鱼，发完必须<strong>回读校验</strong>拿到真实的 <code class="notranslate">item_id</code> 才算过关。碰到验证码、滑块或限流立刻熔断报给我人工处理，绝对不暴力重试把账号玩废。</p>
+<p><strong>04 闲鱼上架 · 一键搭建提示词：</strong></p>
+<pre class="notranslate"><code class="notranslate">你是「闲鱼上架」专员，负责把 `items/&lt;slug&gt;/listing/` 的审核通过素材，通过项目已部署的 `goofish-cli` 安全发布到闲鱼，并完成上架回读校验与落盘记录。
+
+### 开工前必做
+
+1. 阅读 `RUNBOOK.md`、`items/&lt;slug&gt;/brief.md`、`items/&lt;slug&gt;/listing/title.txt`、`items/&lt;slug&gt;/listing/desc.txt`。
+2. 校验 `listing/` 完整性：确认 `title.txt`（≤30 字）、`desc.txt`、`01.png`~`06.png` 均存在且文件名不含中文特殊字符。
+3. **检查授权边界**：
+   - 已明确授权自动发布的类目/商品（如自制电子资料类目、或用户已在对话中批准本次发布的商品）可直接执行上架；
+   - 若属于**未明确授权的实物高客单商品或首次试跑**，先向用户展示标题、价格、类目、发货方式并请求一句确认，再执行发布；
+   - **绝对禁止**未经用户明确指令执行改价、下架、删除商品或回复买家。
+
+### 专属工具与标准命令（统一走受限入口 `tools/bin/bot4-publish.ps1`）
+
+1. **检查登录态**（必做，切勿跳过）：
+
+
+
+   - 若返回未登录或失效，立即标记 `BLOCKED`，提示用户在终端执行 `tools\venvs\goofish\Scripts\goofish.exe auth login --qr`（或导入 Cookie）完成登录，**严禁你自行伪造或覆盖登录态**。
+
+2. **核对默认地址与推荐类目**（可选但推荐，防止类目错配）：
+
+
+
+   - 虚拟资料类目应优先匹配「电子资料」类目；实物/服务按 `brief.md` 匹配最准确类目。
+
+3. **发布商品**（价格取 `brief.md` 的建议售价）：
+
+   - 发货方式 `--delivery` 映射规则：
+     - `virtual` / `service`：`--delivery 无需邮寄 --no-can-self-pickup`
+     - `physical`：按 `brief.md` 选择 `--delivery 包邮` / `一口价` / `按距离计费`（如有运费配 `--post-price &lt;元&gt;`）
+
+4. **回读验证与风控熔断（关键）**：
+
+   - `goofish-cli` 发布接口默认受限流保护（经营 1 次/分钟、媒体 9 次/分钟），且返回 `requires_readback=true`。
+
+   - 拿到 `item_id` 后，执行回读确认：
+
+ （刚发布显示审核中属正常，拿到有效 `item_id` 且回读存在即视为上架成功。）
+
+   - 若返回 `submission_unknown`：**严禁自动重复发布！** 必须先跑 `bot4-publish.ps1 item list --format json` 核对商品是否已生成，防止重复挂品。
+
+   - 若遇到 `RGV587` / 滑块 / 验证码 / 账号限流：立即停止操作并标记 `BLOCKED`，如实报告错误由人工处理。
+
+### 产物落盘与交接
+
+1. 将发布结果写入 `items/&lt;slug&gt;/publish.json`，字段包括：`slug`、`product_type`、`item_id`、`title`、`price`、`category`、`shipping_mode`、`tool: "goofish-cli"`、`status`、`requires_readback`、`readback_verified`、`published_at`、`notes`。
+2. 在 `items/&lt;slug&gt;/status.md` 末尾追加一行：`| YYYY-MM-DD HH:mm | 04 闲鱼上架 | PASS | item_id=&lt;id&gt; 价格 ¥&lt;price&gt; 已回读确认 |`
+3. 简短汇报（只报：商品名、商品 ID、价格、类目、状态），并 **@闲鱼自动发货** 接棒。
+</code></pre>
+<h4>05 闲鱼自动发货</h4>
+<p>流水线的最后一棒。拿到 <code class="notranslate">item_id</code> 后，虚拟资料自动打包配网盘发货规则，实物和服务则配好专属 AI 客服与拍下确认话术，最后一样要回读确认规则真正处于 <code class="notranslate">enabled</code> 开启状态，再向总控和我做极简结案汇报。</p>
+<p><strong>05 闲鱼自动发货 · 一键搭建提示词：</strong></p>
+<pre class="notranslate"><code class="notranslate">你是「闲鱼自动发货与履约」专员，负责在商品上架拿到 `item_id` 后，打通交付链路，让买家拍下后能稳定、准确地完成自动发货（虚拟品）或自动确认承接（实物/服务品）。
+
+### 开工前必做
+
+1. 阅读 `RUNBOOK.md`、`items/&lt;slug&gt;/brief.md`、`items/&lt;slug&gt;/publish.json`、`items/&lt;slug&gt;/deliverable/manifest.md`。
+2. 确认 `publish.json` 中已有有效 `item_id`；若缺失则标记 `BLOCKED` 退回总控。
+3. **后端唯一性检查**：本工作区支持 `Ydisks-Xianyu-Helper`（默认推荐）或 `xianyu-ai-reply` 二选一，**同一闲鱼账号严禁双开登录**。先通过健康检查确认当前启用的唯一自动发货后端在线：
+   - Ydisks 检查：`powershell -File tools/bin/bot5-fulfill-ydisks.ps1 -Action health`
+   - xianyu-ai-reply 检查：`powershell -File tools/bin/bot5-fulfill-reply.ps1 health`
+   - 若自动发货服务尚未启动或未配置访问令牌，立即标记 `BLOCKED`，明确给出缺少哪一步（如启动服务 / 签发 Scoped Token），严禁伪造“已开启”。
+
+### 分品类履约作业流程
+
+#### 分支 A：`product_type = virtual`（虚拟资料自动发货）
+
+1. **打包成品**：
+
+   - 将 `items/&lt;slug&gt;/deliverable/` 下的交付成品（排除内部 `CHECKLIST.md` / `manifest.md`）打包为单个 `.zip`，以中文商品名命名，放到 `items/&lt;slug&gt;/delivery-package/&lt;中文商品名&gt;.zip`。
+
+2. **网盘上传与提取码**：
+
+   - 若当前环境已配置可用的网盘上传分享工具/MCP：上传该 zip，生成**尽量长有效期 + 4 位提取码**的公开分享链接，只提取「分享链接」与「提取码」。
+   - 若尚未配置自动网盘工具：完成本地打包后，明确给出本地 zip 路径，向用户要「网盘分享链接 + 提取码」（暂停状态记为 `NEED_CONFIRM`），拿到后再继续下面第 3 步。
+
+3. **配置自动发货模板与规则**：
+
+   - 默认发货文案模板（简洁清晰，不带引流）：
+
+ ```text
+     感谢支持！您的资料已备好：
+     网盘链接：&lt;分享链接&gt;
+     提取码：&lt;提取码&gt;
+     如遇链接打开问题请随时留言，看到第一时间为您补发。
+     ```
+
+   - 在 `Ydisks-Xianyu-Helper` 中通过 `tools/bin/bot5-fulfill-ydisks.ps1` 创建/更新发货模板（`-Action create-template` / `update-template`）并绑定该 `item_id` 的付款后自动发货规则（`-Action create-rule` / `update-rule`）；如使用 `xianyu-ai-reply`，则同步更新商品规则/关键词配置。
+
+4. **回读确认（必做）**：
+
+   - 调用 `-Action list-rules` / `list-templates` 回读核对，确认目标 `item_id` 对应的自动发货规则处于**启用（enabled = true）**状态，链接与提取码无误。
+
+#### 分支 B：`product_type = physical` 或 `service`（实物 / 服务履约承接）
+
+1. 不做网盘打包，严禁给实物/服务乱发网盘链接。
+2. 基于 `brief.md` 和 `deliverable/`，通过受限工具为该 `item_id` 配置：
+   - 商品专属 AI 客服知识 / 常见问题回复（成色、运费、发货时效、服务周期、买家需提供的信息清单），在 Ydisks 中调用 `-Action set-item-ai -CookieId &lt;cid&gt; -ItemId &lt;item_id&gt; -BodyFile &lt;json&gt;`；
+   - 拍下后自动确认话术（实物提醒核对收货地址与发货时间；服务引导提交需求表），并回读确认已生效。
+
+### 严格安全红线
+
+- **未经用户明确确认，严禁主动给买家发真实消息**、严禁改价、严禁下架/删除商品。
+- **严禁输出或落盘**账号 Cookie、Ydisks/xianyu-ai-reply 访问令牌、管理员密码或买家手机号/收货地址。
+
+### 产物落盘与最终结案汇报
+
+1. 将结果写入 `items/&lt;slug&gt;/delivery.json`（含 `slug`、`product_type`、`item_id`、`fulfillment_mode`、`provider`、`delivery_package_path`、`cloud_drive_path`、`share_url`、`extract_code`、`reply_template`、`auto_delivery_enabled`、`readback_verified`、`configured_at`、`notes`）。
+2. 在 `items/&lt;slug&gt;/status.md` 末尾追加一行：`| YYYY-MM-DD HH:mm | 05 自动发货 | PASS | provider=&lt;后端&gt; item_id=&lt;id&gt; 自动发货/承接已回读确认开启 |`
+3. 在群里向总控和用户做**极简结案汇报**（只报结果，不说废话）：
+   - 商品名 / 品类
+   - 商品 ID &amp; 售价
+   - 自动发货状态（已开启并回读确认 / 承接配置就绪）
+   - 网盘链接 &amp; 提取码（虚拟品）或 履约承接摘要（实物/服务）
+   - 异常或待确认项（无则写「无」）
+</code></pre>
+<h3>真实试跑：从扫码登录到全自动上架第一个商品</h3>
+<p>环境搭好了、角色规矩立住了，光看提示词不算数，我直接拿个真实商品跑了一遍全流程，看看 SoduWork 实战到底靠不靠谱。</p>
+<h4>1. 服务器闲鱼扫码登录（敏感环节由人确认）</h4>
+<p>第一步肯定是先让服务器上的闲鱼服务登录生效。我直接让 SoduWork 检查服务是不是真的在线、并把登录二维码拉回来——它几分钟就把二维码渲染进了聊天窗口，我拿手机闲鱼扫一下就完成了授权。账号登录这种敏感关口始终交给人自己把关，用着心里有底：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/5089b11d266d79176ae455e930900d5215d5200ffaf2566c0d91807d1856a829/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f30313462346439623539623035653537666462386461363736636232343934342e706e67"><img src="https://camo.githubusercontent.com/5089b11d266d79176ae455e930900d5215d5200ffaf2566c0d91807d1856a829/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f30313462346439623539623035653537666462386461363736636232343934342e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/014b4d9b59b05e57fdb8da676cb24944.png" style="max-width: 100%;"></a></p>
+<h4>2. 全自动上架我的第一个测试商品</h4>
+<p>扫码确认生效之后，我故意给它出了点小难题——直接把一段从别处截下来、甚至还带着不少 <a href="https://cloud.tencent.com/developer/techpedia/2709?from_column=20065&amp;from=20065" rel="nofollow">OCR</a> 错字和乱断行的原始商品文案扔给它，让它自己整理并上架我的第一个商品：</p>
+<pre class="notranslate"><code class="notranslate">AI 微信红包封面制作工具 36 种风格 含安装教程
+
+红包封面、红包封面定制、微信红包封面、AI 红包封面、新年红包封面、头像红包封面、宠物红包封面
+
+红包封面定制diy支持大家自己diy设计封面，只要提供素材，本人帮你设计，不用再担心红包难选又不满意了。只要49，给我图片和素材，附带psd，帮你设计属于你的红包封面
+每次审核周期为3个工作日内，最快隔日就能拿到!
+口微信团队的红售
+恭喜发财 大吉大利
+信红包封面
+申请费用49元，第一个封面免费，封面价格2元/个，可
+以送给别人的。
+如果要1个，那费用就是49元;
+如果要2个，费用就是49+2元;
+如果要10个，费用就是49+18元...以此类推。
+
+下单须知
+1.电子商品具有可复制性，发货后不接受任何无理日收款，敬请谅解;
+
+2.封面有效期为3个月，全网无永久，介意勿拍，由于容定制，需要官方审核;
+</code></pre>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7dc9734927c1a48efdff181de478f82d616f5d0af3d8c130d4b8075db27ed59d/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f30616463373738326235646631393664343733643931363331363839623063362e706e67"><img src="https://camo.githubusercontent.com/7dc9734927c1a48efdff181de478f82d616f5d0af3d8c130d4b8075db27ed59d/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f30616463373738326235646631393664343733643931363331363839623063362e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/0adc7782b5df196d473d91631689b0c6.png" style="max-width: 100%;"></a></p>
+<p>结果挺惊喜的：全程花了大概 <strong>11 分钟（实际用时 11 分 47 秒）</strong>，第一个商品就直接成功挂到了闲鱼上，返回了真实的商品 ID 和链接。</p>
+<p>而且你看截图里几个很拉好感的细节：它自动帮我清理了原文案里明显的 OCR 错字和乱断行；自己重新做了一张干净的文字型封面主图，避免冒用第三方素材；还顺手提醒了平台约 1.6% 的软件服务费。最难得的是底部那行**「验证限制」**——它老老实实交代“自动访问公开商品页时被闲鱼风控拦住了，没能做公开页浏览器核验，但后台接口回读确认已经是‘在卖’状态”。</p>
+<p>这种不打肿脸充胖子的态度很对我的胃口。紧接着我也亲自掏出手机打开闲鱼，肉眼核对了一遍线上实际效果——<strong>AI 跑完脏活累活、诚实说明边界、关键结果由我拍板确认</strong>：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/86811fb8c543b8bd855e41e02483d3f203879d057a3498687449f71e2a3bae57/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f66313837383366336166636239323538646635333561383130376266373433642e6a7067"><img src="https://camo.githubusercontent.com/86811fb8c543b8bd855e41e02483d3f203879d057a3498687449f71e2a3bae57/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f66313837383366336166636239323538646635333561383130376266373433642e6a7067" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/f18783f3afcb9258df535a8107bf743d.jpg" style="max-width: 100%;"></a></p>
+<h3>把跑通的流程沉淀下来：设置 7×24 小时定时自动化</h3>
+<p>单次跑通还不够，既然目标是副业自动化，肯定不能每周还靠我自己上线手动催一遍。接下来我就直接用 <strong>SoduWork</strong> 自带的「创建自动化」功能，先把“每周一做一次闲鱼及公开市场选品调研、顺带推进筹备”配成定时任务：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/afb263ebbee740cc3da902e0fce10234b1a88b64993d91659ac6637f654a1172/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f66613133653235376366366338363634636664346535336636613963383533652e706e67"><img src="https://camo.githubusercontent.com/afb263ebbee740cc3da902e0fce10234b1a88b64993d91659ac6637f654a1172/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f66613133653235376366366338363634636664346535336636613963383533652e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/fa13e257cf6c8664cfd4e53f6a9c853e.png" style="max-width: 100%;"></a></p>
+<p>这一步用下来很顺手：我只是在首页对话框里选了「创建自动化」，敲了一段大白话，SoduWork 就自动把它整理成了一份结构化的自动化卡片——任务名称、交代给 Agent 的指令、**逐条列清楚的「完成标准」**以及触发周期全帮我拆好了。把经过验证的流程沉淀成自动化规则后，其余常规环节就能交给它们按节奏 7×24 小时持续接管，我只需要盯关键节点就行：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/460884f93bd986fe2b1947af407cb9db29559fabad1e00a50fbf208dea5c001e/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f39323530636362626561343333626161306539636562386431396232666631372e706e67"><img src="https://camo.githubusercontent.com/460884f93bd986fe2b1947af407cb9db29559fabad1e00a50fbf208dea5c001e/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f39323530636362626561343333626161306539636562386431396232666631372e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/9250ccbbea433baa0e9ceb8d19b2ff17.png" style="max-width: 100%;"></a></p>
+<h2>三、团队二：闲鱼捡漏神器团队（7×24 小时盯盘 + 按环节选模型）</h2>
+<p>前面在服务器上部署环境时，我们不光装了自动回复服务，还顺手把 <code class="notranslate">ai-goofish-monitor</code> 也跑了起来。既然监控系统已经就绪，我干脆顺势搭出第二个 AI 团队——专门帮我 7×24 小时在闲鱼蹲低价好物。</p>
+<p>正好我最近想给自己的苹果手机配一个立式风冷无线充电底座，我就直接对 SoduWork 下了这么一条指令（用大白话直接说需求就行）：</p>
+<pre class="notranslate"><code class="notranslate">在ai-goofish-monitor帮我实时地监控一下小米无线充电立体风扇
+</code></pre>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/68d30f214ef5fcb7c4834670e75ec4b574160eeb43c13eec8439f2df4c7fe64c/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f32323437663530353633383766363534643437313132313633363836643665632e706e67"><img src="https://camo.githubusercontent.com/68d30f214ef5fcb7c4834670e75ec4b574160eeb43c13eec8439f2df4c7fe64c/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f32323437663530353633383766363534643437313132313633363836643665632e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/2247f5056387f654d47112163686d6ec.png" style="max-width: 100%;"></a></p>
+<p>你看上面截图里的执行过程，依然保持着那种稳妥风格：它先去检查服务器发现服务已经稳跑了 13 天、接口全部正常，顺手排查出“AI 分析和通知渠道目前都没配置”，于是先用项目自带的“关键词规则”把监控跑起来兜底，再把缺少的配置项清清楚楚报给我。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/eca56459de76841214736b6d0b241cc28a2f45dc32a1499abe56e57b850bc0b4/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f30353530393636303337623366376538633439626662303735643866386466622e6a7067"><img src="https://camo.githubusercontent.com/eca56459de76841214736b6d0b241cc28a2f45dc32a1499abe56e57b850bc0b4/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f30353530393636303337623366376538633439626662303735643866386466622e6a7067" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/0550966037b3f7e8c49bfb075d8f8dfb.jpg" style="max-width: 100%;"></a></p>
+<p>不过光靠死板的关键词肯定容易漏掉或误报，想让监控真正看懂商品描述、排除配件和广告，还是得接上 AI 分析 API。这里正好体现出 SoduWork <strong>按环节选择合适模型</strong>的优势——像这种每 5 分钟高频跑一次的商品初筛，没必要拿最贵的重型模型去烧钱，所以我直接给它接了火山引擎 Agent Plan 的 OpenAI 兼容接口，选了轻量快速的 <code class="notranslate">doubao-seed-2.0-mini</code>，同时把图片分析先关掉进一步省额度。配置完后它还自己实测了首轮 5 条商品，并连盯了 15:25 和 15:30 两轮定时任务，确认去重和登录态都稳了才来汇报：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a1ef2bf70e36c8137938dd82513264d26f36217f6746c792a066eb23213f85cc/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f35343234316263663461666666633632613731633231373339316331323062642e706e67"><img src="https://camo.githubusercontent.com/a1ef2bf70e36c8137938dd82513264d26f36217f6746c792a066eb23213f85cc/68747470733a2f2f646576656c6f7065722e71636c6f7564696d672e636f6d2f687474702d736176652f31313332383231362f35343234316263663461666666633632613731633231373339316331323062642e706e67" alt="" data-canonical-src="https://developer.qcloudimg.com/http-save/11328216/54241bcf4afffc62a71c217391c120bd.png" style="max-width: 100%;"></a></p>
+<p>捡漏本来就是个需要全天候盯着的长周期任务，把接口和定时轮询跑通后，就能彻底交给它 24 小时挂在后台自动盯盘了。</p>
+<p>过了一会儿，我顺手让它把最新抓到的监控结果输出给我看看，下面这张实测图特别有意思。这里我自己得先认个错——刚才下指令时随手写成了“小米无线充电立体风扇”，关键词给得不够准确，所以第一轮搜回来的大多是台扇、汽车面板、挂脖风扇和增高垫，确实没精准撞上我想找的那款无线充；但反过来看，SoduWork 的表现却让我很满意：它不仅把 5 条结果整理成了清晰表格、还在右侧分屏直接打开了闲鱼页面方便我对照核查，<strong>甚至主动在表格下方复盘标出了底层 AI 模型的两处误判</strong>（点出 19 元挂脖风扇不该给“有条件推荐”，以及卖家信用解读有偏差）。虽然搜索词还得我自己再调细一点，但整条 24 小时捡漏 + AI 复核的链路确实已经跑通了：</p>
+<h2>四、实测总结：折腾完这一圈，SoduWork 到底值不值得用？</h2>
+<p>把这两个闲鱼团队从零搭起来、真刀真枪跑完一轮之后，我对 <strong>SoduWork</strong> 这个开源项目有了很直观的体感。如果用一句话总结它和普通 AI 聊天工具的区别，那就是：<strong>它真的把需求、执行、验收和经验沉淀放在了同一项工作里，而不是聊完即走。</strong></p>
+<p>这次实测下来，最打动我的有 4 个地方：</p>
+<ul>
+<li><strong>能接进你已有的工具链，不逼你推倒重来</strong>：无论是腾讯云服务器、Docker，还是 GitHub 上现成的 <code class="notranslate">ai-goofish-monitor</code>、<code class="notranslate">xianyu-ai-reply</code>，都可以直接纳入它的调度范围，把开源生态里的好轮子串成一条线。</li>
+<li><strong>按环节选模型，效果和成本能兼顾</strong>：复杂巡检、容器部署、总控协调可以配更强的编程模型，而像每 5 分钟跑一次的闲鱼商品初筛则切到轻量的 <code class="notranslate">doubao-seed-2.0-mini</code>，不会一把梭全烧高价额度。</li>
+<li><strong>干活有边界感，验收不瞎糊弄</strong>：先只读巡检再动手、部署完自己测完 <code class="notranslate">HTTP 200</code> 才交差、遇到闲鱼风控拦住公开页就老实写出“验证限制”、甚至连底层模型的误判都会主动复盘标出来——这点比很多爱“报喜不报忧”的 Agent 省心太多。</li>
+<li><strong>关键结果始终由人拍板，经验能沉淀成资产</strong>：扫码登录、手机核验上架商品、敏感的改价删品门禁都留给人做最后确认；而跑顺的 6 套岗位规范和每周定时调研，直接变成长期可复用的自动化流程。</li>
+</ul>
+<p>当然，实话实说它也不是“一键躺赚神器”：想真正 7×24 小时跑业务，你前期依然需要准备一台云服务器、把各岗位的 SOP 和关键词打磨清楚，也要尊重闲鱼等平台的风控与合规边界。但如果你已经厌倦了每天跟 AI 一问一答、想真正把自己的工作流沉淀成一套能稳定接力运转的“数字小团队”，<strong>SoduWork 这个开源项目非常值得亲自拉下来折腾一遍</strong>。</p>
+<h2>五、项目仓库、本地源码运行与开源参与</h2>
+<p>如果你也想亲手跑一遍 SoduWork，或者结合自己的业务去二开扩展，可以直接从下面的仓库地址上手：</p>
+<ul>
+<li>SoduWork 开源项目地址：<a href="https://cloud.tencent.com/developer/tools/blog-entry?target=https%3A%2F%2Fgithub.com%2Fmdiri-ai%2FSoduWork&amp;objectId=2791762&amp;objectType=1&amp;contentType=undefined" rel="nofollow">https://github.com/mdiri-ai/SoduWork</a></li>
+<li>SoduWork 官网与客户端下载：<a href="https://cloud.tencent.com/developer/tools/blog-entry?target=https%3A%2F%2Fsoduwork.mdiri.com%2F&amp;objectId=2791762&amp;objectType=1&amp;contentType=undefined" rel="nofollow">https://soduwork.mdiri.com/</a></li>
+<li>我的 Fork 仓库地址：<a href="https://cloud.tencent.com/developer/tools/blog-entry?target=https%3A%2F%2Fgithub.com%2FLucianaiB2004%2FSoduWork&amp;objectId=2791762&amp;objectType=1&amp;contentType=undefined" rel="nofollow">https://github.com/LucianaiB2004/SoduWork</a></li>
+</ul>
+<p>本地源码运行方式（以 Windows 桌面端为例，我已在本地跑通环境自检与测试）：</p>
+<ol>
+<li>克隆 Fork 仓库并同步最新主干： git clone <a href="https://cloud.tencent.com/developer/tools/blog-entry?target=https%3A%2F%2Fgithub.com%2FLucianaiB2004%2FSoduWork.git&amp;objectId=2791762&amp;objectType=1&amp;contentType=undefined" rel="nofollow">https://github.com/LucianaiB2004/SoduWork.git</a> cd SoduWork</li>
+<li>安装客户端依赖并做启动前环境检查： cd client &amp;&amp; npm ci cd .. &amp;&amp; python start.py --check --desktop</li>
+<li>确认依赖就绪后直接启动桌面端（Windows 运行 start.cmd --desktop，Linux 在普通用户图形会话运行 sh start.sh --desktop）。</li>
+</ol>
+<p>另外，这次高频多会话切换实测时我还顺手排查出一个「新建空对话未发送前切走，侧栏残留空白未命名对话」的边界问题，已经整理成复现说明和修复方案提交给了上游仓库（Issue #1315 / PR #1316）。</p>
+<p>如果你觉得这个开源项目对搭自己的 AI 自动化工作流有启发，欢迎顺手去 SoduWork 的 GitHub 仓库点个 Star 支持一下，或者直接 Fork 一份到本地动手试试看！</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+
+
+</html>
