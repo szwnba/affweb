@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="![](https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSDKPYqZhNGcs1H2zW88rTicnINvo86ticDgQ7AGuINHNeo0nR9xdtF3U55KZbMKNFEYeHpco1qkKvSDUouT9bhU4c8iaLqPM2mMrw/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=0)
+
+大家好，我是欢乐马。">
+<meta property="og:title" content="WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）">
+<meta property="og:description" content="![](https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSDKPYqZhNGcs1H2zW88rTicnINvo86ticDgQ7AGuINHNeo0nR9xdtF3U55KZbMKNFEYeHpco1qkKvSDUouT9bhU4c8iaLqPM2mMrw/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=0)
+
+大家好，我是欢乐马。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/WorkBuddy%20%2B%20Playwright%EF%BC%9A-rang-%20AI%20-du-qu-%20Trace%E3%80%81-jie-tu-he-ri-zhi-%EF%BC%8C-zi-dong-sheng-cheng-ce-shi-zhen-duan-bao-gao-%EF%BC%88-fu-yuan-ma-%EF%BC%89.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/877" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a1206ff43132f9623ef27e23bb48596a469e1ec4ba9d3caafb7c126b1ca07614/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753444b5059715a684e4763733148327a573838725469636e494e766f383674696344675137414775494e484e656f306e523978647446335535354b5a624d4b4e464559654870636f31716b4b765344556f75543962685534633869614c71504d326d4d72772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/a1206ff43132f9623ef27e23bb48596a469e1ec4ba9d3caafb7c126b1ca07614/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753444b5059715a684e4763733148327a573838725469636e494e766f383674696344675137414775494e484e656f306e523978647446335535354b5a624d4b4e464559654870636f31716b4b765344556f75543962685534633869614c71504d326d4d72772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSDKPYqZhNGcs1H2zW88rTicnINvo86ticDgQ7AGuINHNeo0nR9xdtF3U55KZbMKNFEYeHpco1qkKvSDUouT9bhU4c8iaLqPM2mMrw/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>大家好，我是欢乐马。</p>
+<p>本篇聊聊用WorkBuddy诊断测试失败实操，具体说就是：</p>
+<p>让 WorkBuddy 读取 Playwright 留下的测试证据，辅助生成一份结构化诊断报告。</p>
+<p>注意，不是让 AI 自动改代码，而是先让它把问题分析清楚。</p>
+<p>本次继续使用之前的 <a href="https://mp.weixin.qq.com/s?__biz=MzU5NDgxOTk1MQ==&amp;mid=2247487144&amp;idx=1&amp;sn=48ec8c10b89efde3487ec1b6249c9f2c&amp;scene=21#wechat_redirect" rel="nofollow">Python + pytest + Playwright</a> 项目，在原有基础上迭代，不重新造一套框架。</p>
+<h2>一、整体流程</h2>
+<p><code class="notranslate">执行 Playwright 测试           ↓   用例失败           ↓   收集 Trace / 截图 / 日志           ↓   整理失败上下文           ↓   WorkBuddy 分析证据           ↓   生成诊断报告           ↓   人工确认原因           ↓   修改脚本或测试数据           ↓   重新执行验证</code></p>
+<p>这里有两个边界：</p>
+<ol>
+<li>
+<p>Playwright 负责执行测试和采集证据。</p>
+</li>
+<li>
+<p>WorkBuddy 负责分析证据、提出原因和修复建议。 AI 不直接决定 Bug，也不自动把失败用例改成通过。</p>
+</li>
+</ol>
+<h2>二、项目目录</h2>
+<p>本次源码在之前项目基础上增加诊断模块：</p>
+<p><code class="notranslate">workbuddy-playwright-ai-diagnosis/   ├── README.md   ├── requirements.txt   ├── pytest.ini   ├── config/   │   └── settings.py   ├── pages/   │   └── login_page.py   ├── tests/   │   ├── test_login.py   │   └── test_cart.py   ├── diagnosis/   │   ├── collect_evidence.py   │   ├── build_context.py   │   └── report_schema.json   ├── prompts/   │   └── diagnose_failure.md   ├── artifacts/   │   ├── screenshots/   │   ├── traces/   │   └── logs/   └── reports/       └── diagnosis_report.md</code></p>
+<p>核心新增三个能力：</p>
+<ul>
+<li>
+<p>失败证据收集；</p>
+</li>
+<li>
+<p>诊断上下文整理；</p>
+</li>
+<li>
+<p>AI 诊断报告生成。</p>
+</li>
+</ul>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/53abec0beb228af203fc2d52895883421881f9a40cf4b50202fda09b3ee5a494/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753443736737435617369633942386b696355484d5366387264415a416a523042736a4e4734636f4c506961346476546d6238327156704c6b3959686b6254664a71375536706963584b41614c3767563169627839686844435954656f61434b61464a74717732732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/53abec0beb228af203fc2d52895883421881f9a40cf4b50202fda09b3ee5a494/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753443736737435617369633942386b696355484d5366387264415a416a523042736a4e4734636f4c506961346476546d6238327156704c6b3959686b6254664a71375536706963584b41614c3767563169627839686844435954656f61434b61464a74717732732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSD76st5asic9B8kicUHMSf8rdAZAjR0BsjNG4coLPia4dvTmb82qVpLk9YhkbTfJq7U6picXKAaL7gV1ibx9hhDCYTeoaCKaFJtqw2s/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>图为解压后 <code class="notranslate">diagnosis/</code> 目录的真实文件清单：4 个文件，本期新增的诊断模块都在这里。</p>
+<h2>三、第一步：执行失败用例并保留证据</h2>
+<p>安装依赖：</p>
+<p><code class="notranslate">python3 -m venv .venv   source .venv/bin/activate   pip install -r requirements.txt   playwright install chromium</code></p>
+<p>执行：</p>
+<p><code class="notranslate">python3 -m pytest -m "not bug_demo" -q</code></p>
+<p> .venv/bin/python -m pytest -m "not bug_demo" -q</p>
+<p>输出参考：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/15ebfe0788a699200cb20d8e6db99b47240a1e8433c917236b56907825ca92b6/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5758334959423159675344327154344e7347334c6376745875756776486c4864686f37514d394b4f6c6c676f344e536742647a585139696258724b666962357142576c69634144755369625566766f6d696336497a33546e7065497536534b4c324b41664f4963567767766475696159412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/15ebfe0788a699200cb20d8e6db99b47240a1e8433c917236b56907825ca92b6/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5758334959423159675344327154344e7347334c6376745875756776486c4864686f37514d394b4f6c6c676f344e536742647a585139696258724b666962357142576c69634144755369625566766f6d696336497a33546e7065497536534b4c324b41664f4963567767766475696159412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSD2qT4NsG3LcvtXuugvHlHdho7QM9KOllgo4NSgBdzXQ9ibXrKfib5qBWlicADuSibUfvomic6Iz3TnpeIu6SKL2KAfOIcVwgvduiaYA/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>项目需要配置失败时保留 Trace、截图和日志，例如：</p>
+<p><code class="notranslate"># pytest.ini   [pytest]   addopts = --tracing retain-on-failure --screenshot only-on-failure</code></p>
+<p>运行完成后，检查 test-results/ 中是否生成对应文件。</p>
+<p>不要只检查目录存在。还要确认 Trace 能打开，截图确实对应失败用例。</p>
+<h2>四、第二步：整理诊断上下文</h2>
+<p>不要把整个项目所有文件一股脑交给 AI。</p>
+<p>应该围绕一个失败用例，提供必要上下文：</p>
+<p><code class="notranslate">{   "test_name": "test_add_to_cart",   "status": "failed",   "error_type": "TimeoutError",   "error_message": "等待目标元素超时",   "trace_path": "artifacts/traces/test_add_to_cart.zip",   "screenshot_path": "artifacts/screenshots/test_add_to_cart.png",   "log_path": "artifacts/logs/test_add_to_cart.log",   "expected_result": "购物车数量变为 1",   "actual_result": "未观察到购物车数量变化"   }</code></p>
+<p>以上是报告结构示例。实际运行时，状态、错误信息和文件路径必须从真实测试结果采集，不能写死。</p>
+<p>尤其要注意：Trace、截图和日志里可能包含账号、测试数据和页面隐私信息。提交给 AI 前先做脱敏。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/01b3d4ffc1f1cba612c3a447002a17abffec4ab09dead703a439a901b1edc34a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f575833495942315967534272526a5356696166707165485967587831546d59356467626f70385773336c6250686e69624e435568455359315232303452753769636658594b33494d6961745173617734445953376961483339557a4a743133764e5a5969627732654f464f376d576575552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/01b3d4ffc1f1cba612c3a447002a17abffec4ab09dead703a439a901b1edc34a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f575833495942315967534272526a5356696166707165485967587831546d59356467626f70385773336c6250686e69624e435568455359315232303452753769636658594b33494d6961745173617734445953376961483339557a4a743133764e5a5969627732654f464f376d576575552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/WX3IYB1YgSBrRjSViafpqeHYgXx1TmY5dgbop8Ws3lbPhnibNCUhESY1R204Ru7icfXYK3IMiatQsaw4DYS7iaH39UzJt13vNZYibw2eOFO7mWeuU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>真实失败截图：problem_user 下 3 件商品点完加购仍显示 Add to cart，另外 3 件已变成 Remove。</p>
+<h2>五、第三步：让 WorkBuddy 分析失败</h2>
+<p>在 prompts/diagnose_failure.md 中定义分析要求。</p>
+<p>可以从这份提示词开始：</p>
+<p>`你是一名资深 Playwright 自动化测试工程师。</p>
+<p>请基于我提供的测试失败信息、截图、Trace 和日志进行诊断。</p>
+<p>请严格遵守：</p>
+<ol>
+<li>不要仅凭 Timeout 就判断为定位器问题。</li>
+<li>区分脚本问题、业务问题、环境问题和测试数据问题。</li>
+<li>每个判断必须引用具体证据。</li>
+<li>证据不足时，明确标记“无法确定”，并列出需要补充的信息。</li>
+<li>不要直接修改项目代码。</li>
+<li>不要把测试失败自动判定为产品 Bug。</li>
+</ol>
+<p>输出格式：</p>
+<p>一、失败摘要<br>
+二、关键证据<br>
+三、可能原因（按可能性排序）<br>
+四、建议排查步骤<br>
+五、建议修复方案<br>
+六、需要人工确认的问题<br>
+七、重新验证的测试步骤`</p>
+<p>将诊断上下文和必要的证据交给 WorkBuddy。</p>
+<p>注意：Trace 是压缩文件，不能假设模型只拿到一个文件路径就能理解其中内容。实际工作流必须通过 Trace Viewer 截图、DOM 快照、日志提取或其他可读取的证据形式，把有效信息提供给 AI。</p>
+<h2>六、第四步：生成诊断报告</h2>
+<p>诊断结果建议固定为 Markdown：</p>
+<p>`# 自动化测试失败诊断报告</p>
+<h2>1. 基本信息</h2>
+<ul>
+<li>用例名称：</li>
+<li>执行时间：</li>
+<li>测试状态：</li>
+</ul>
+<h2>2. 失败现象</h2>
+<ul>
+<li>预期结果：</li>
+<li>实际结果：</li>
+<li>错误信息：</li>
+</ul>
+<h2>3. 关键证据</h2>
+<ul>
+<li>Trace：</li>
+<li>Screenshot：</li>
+<li>Log：</li>
+</ul>
+<h2>4. 原因分析</h2>
+<ul>
+<li>可能原因：</li>
+<li>证据：</li>
+<li>置信程度：</li>
+</ul>
+<h2>5. 建议处理</h2>
+<ul>
+<li>排查步骤：</li>
+<li>修复建议：</li>
+</ul>
+<h2>6. 人工确认</h2>
+<ul>
+<li>是否确认真实缺陷：</li>
+<li>是否需要修改脚本：</li>
+<li>是否需要重新执行：`</li>
+</ul>
+<p>这份报告的价值不在于 AI 写得多漂亮，而在于每个结论都能回到原始证据。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e21278069a89b9f2bc22dcd8d8d67adf6a7ed39a125f892cadc9efd8c90f3bc8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f575833495942315967534234784f54524c4973366a617067486a625a45515975473557466f384b494f4c4979597952636534424a5a726136456a335244563955547143555a576348786442423048394c49624337306e3457566678676a554c5779323751676961446c4449732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/e21278069a89b9f2bc22dcd8d8d67adf6a7ed39a125f892cadc9efd8c90f3bc8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f575833495942315967534234784f54524c4973366a617067486a625a45515975473557466f384b494f4c4979597952636534424a5a726136456a335244563955547143555a576348786442423048394c49624337306e3457566678676a554c5779323751676961446c4449732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSB4xOTRLIs6japgHjbZEQYuG5WFo8KIOLIyYyRce4BJZra6Ej3RDV9UTqCUZWcHxdBB0H9LIbC70n4WVfxgjULWy27QgiaDlDIs/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>图为包内 <code class="notranslate">reports/diagnosis_report.md</code> 的真实渲染节选（第 1–3 节）：用例、状态和证据路径都来自 2026-12-14 18:44 那次执行结果。</p>
+<h2>七、最后：人工确认，再次执行</h2>
+<p>AI 给出建议后，测试工程师需要做三件事：</p>
+<ol>
+<li>
+<p>检查 AI 引用的证据是否真实存在。</p>
+</li>
+<li>
+<p>判断原因是否符合业务和测试预期。</p>
+</li>
+<li>
+<p>修改后重新执行，确认问题是否真正解决。 如果只是一次重跑通过，还不能证明问题已修复。</p>
+</li>
+</ol>
+<p>建议至少执行多次，观察是否仍有偶发失败；对于环境波动问题，还要检查对应服务和测试数据。</p>
+<h2>完整源码包</h2>
+<p>这次不是单独给一份 Prompt，而是在之前 WorkBuddy + Playwright 项目上增加失败诊断能力。</p>
+<p>完整源码包括：</p>
+<ul>
+<li>
+<p>Python + pytest + Playwright 项目；</p>
+</li>
+<li>
+<p>失败截图、Trace、日志采集；</p>
+</li>
+<li>
+<p>诊断上下文整理；</p>
+</li>
+<li>
+<p>WorkBuddy 诊断 Prompt；</p>
+</li>
+<li>
+<p>结构化 Markdown 报告模板；</p>
+</li>
+<li>
+<p>SauceDemo 实际运行案例；</p>
+</li>
+<li>
+<p>README、环境配置和排错说明</p>
+<p>公众号后台回复</p>
+<p><strong>「星球」</strong></p>
+<p> ，获取源码包和运行说明。</p>
+</li>
+</ul>
+<hr>
+<p><em>一文一码，免费学，付费练。</em></p>
+<p> 一文一码，免费学，付费练。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
