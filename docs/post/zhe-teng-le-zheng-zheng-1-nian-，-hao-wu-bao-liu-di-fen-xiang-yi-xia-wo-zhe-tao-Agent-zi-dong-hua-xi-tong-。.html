@@ -149,13 +149,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <span class="pl-ent"> </span>   <span class="pl-s">"types"</span><span class="pl-kos">:</span> [<span class="pl-s">"feedback.new"</span><span class="pl-kos">,</span><span class="pl-ent"> </span><span class="pl-s">"feedback.followup"</span><span class="pl-kos">,</span><span class="pl-ent"> </span><span class="pl-s">"feedback.decided"</span>]
   <span class="pl-kos">}</span><span class="pl-ent"></span><span class="pl-c1"></span><span class="pl-kos">,</span>
 <span class="pl-ent"> </span> <span class="pl-s">"to"</span><span class="pl-kos">:</span> <span class="pl-s">"m5-claude"</span><span class="pl-kos">,</span>
-<span class="pl-ent">  </span>"cwd<span class="pl-s">": "</span><span class="pl-c1">~</span><span class="pl-c1">/</span>code<span class="pl-c1">/</span>w<span class="pl-c1">or</span>k<span class="pl-c1">/</span>virxact<span class="pl-c1">-</span>hub<span class="pl-s">",</span>
-<span class="pl-s">  "</span>skill<span class="pl-s">": "</span>hub-feedback<span class="pl-s">",</span>
-<span class="pl-s">  "</span>ask<span class="pl-s">": "</span>按其中“被 Agent 自动化中台叫起来的”一节处理。<span class="pl-s">",</span>
-<span class="pl-s">  "</span>group<span class="pl-s">": "</span>hub-feedback<span class="pl-s">",</span>
-<span class="pl-s">  "</span>parallel<span class="pl-s">": 3,</span>
-<span class="pl-s">  "</span>tell<span class="pl-s">": "</span>needed"
-}</pre></div>
+<span class="pl-ent">  </span><span class="pl-s">"cwd"</span><span class="pl-kos">:</span> <span class="pl-s">"~/code/work/virxact-hub"</span><span class="pl-kos">,</span>
+<span class="pl-ent">  </span><span class="pl-s">"skill"</span><span class="pl-kos">:</span> <span class="pl-s">"hub-feedback"</span><span class="pl-kos">,</span>
+<span class="pl-ent">  </span><span class="pl-s">"ask"</span><span class="pl-kos">:</span> <span class="pl-s">"按其中“被 Agent 自动化中台叫起来的”一节处理。"</span><span class="pl-kos">,</span>
+<span class="pl-ent">  </span><span class="pl-s">"group"</span><span class="pl-kos">:</span> <span class="pl-s">"hub-feedback"</span><span class="pl-kos">,</span>
+<span class="pl-ent">  </span><span class="pl-s">"parallel"</span><span class="pl-kos">:</span> 3<span class="pl-kos">,</span>
+<span class="pl-ent">  </span><span class="pl-s">"tell"</span><span class="pl-kos">:</span> <span class="pl-s">"needed"</span>
+<span class="pl-kos">}</span></pre></div>
 <p>翻译成人话就是，对产品新意见、同事的补充、还有我拍过板的决定，都交给M5上的Claude Code，在虚实中台的代码目录里，用hub-feedback这个skill去处理，给Agent的指令就一句，按skill里对应的那一节办，每条意见单独开一轮，同一条意见同时只跑一轮，最多三条一起跑，做完了，只在需要我决策的时候才告诉我，否则就不需要推到我这边。</p>
 <p>然后是叫醒Agent，这里有个技术上的小问题，Webhook能把消息推到中台，但中台推不到我的Mac上，我的Claude和Codex都是部在本地的，因为我的两台Mac都在家里和办公室的内网里，外面根本连不进来。</p>
 <p>所以我们反过来做，每台Mac上都跑着一个接单程序，一直挂在中台上等活，一次最长等50秒，有活立刻接走，没活就再挂上去接着等，这样Mac不用暴露到公网上，速度也跟实时推送也差不多。</p>
