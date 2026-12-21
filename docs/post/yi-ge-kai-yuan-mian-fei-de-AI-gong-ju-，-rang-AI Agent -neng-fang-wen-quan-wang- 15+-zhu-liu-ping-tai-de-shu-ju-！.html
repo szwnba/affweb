@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="大家好，我是狂师。">
+<meta property="og:title" content="一个开源免费的AI工具，让AI Agent 能访问全网 15+主流平台的数据！">
+<meta property="og:description" content="大家好，我是狂师。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/yi-ge-kai-yuan-mian-fei-de-AI-gong-ju-%EF%BC%8C-rang-AI%20Agent%20-neng-fang-wen-quan-wang-%2015%2B-zhu-liu-ping-tai-de-shu-ju-%EF%BC%81.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>一个开源免费的AI工具，让AI Agent 能访问全网 15+主流平台的数据！</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">一个开源免费的AI工具，让AI Agent 能访问全网 15+主流平台的数据！</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/879" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>大家好，我是狂师。</p>
+<p>作为天天使唤 AI Agent 干活的人，下面这几件事你多半碰过。让它帮你调研个选题，小红书上的笔记它一篇都搜不到。让它总结一个 B站视频，它拿不到字幕，只能靠标题和简介猜。让它去看看 X 上大家怎么评价一个新项目，登录墙直接把它挡在外面。V2EX、雪球这些中文社区的内容，它自带的搜索基本覆盖不到。</p>
+<p>然而，今天给大家分享的这个开源项目：<code class="notranslate">Agent-Reach</code>，就专门解决上面这一堆问题。</p>
+<p><strong>Agent-Reach</strong> 这个项目 它干的事很简单，一句话概括：<strong>就是把 B站、小红书、X、Reddit、YouTube、GitHub 这些平台装进你的 AI Agent 里，Agent 一条命令直接搜、直接读，不收 API 费用。</strong></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b5ca9409530264e15cc08d3b90557c2e43079da6a15d23da2d7461e1327ebb32/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e7652706c466172473479546962666a534d4c524b796c4a504a586e645537764f68563948494a677a42456f617842507a5769616c5a394d536c6e496248556a66595653316b347530547172574b3649556a50744e5a4e4742306b6b43534c3577746b62592f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/b5ca9409530264e15cc08d3b90557c2e43079da6a15d23da2d7461e1327ebb32/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e7652706c466172473479546962666a534d4c524b796c4a504a586e645537764f68563948494a677a42456f617842507a5769616c5a394d536c6e496248556a66595653316b347530547172574b3649556a50744e5a4e4742306b6b43534c3577746b62592f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvRplFarG4yTibfjSMLRKylJPJXndU7vOhV9HIJgzBEoaxBPzWialZ9MSlnIbHUjfYVS1k4u0TqrWK6IUjPtNZNGB0kkCSL5wtkbY/640?wx_fmt=other&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>比如，你跟它说『帮我看看 V2EX 上大家是怎么评价这个框架的』，它会自己挑 V2EX 渠道，把帖子和回复抓回来，整理成一份能直接读的材料。你让它『总结一下这个 B站视频讲了什么』，它直接把字幕抽出来。你让它『看看雪球上这只股票最近有什么热帖』，也拿得回来。</p>
+<p>这个项目，如果你第一次听说，就暂且先记住几个关键信息吧。</p>
+<ul>
+<li>
+<p>• 项目：<code class="notranslate">Agent-Reach</code>，作者 <code class="notranslate">Panniantong</code>，2026 年 2 月 24 号开源，目前 GitHub 上已经拿到 11.7万 Star，Python 写的，MIT 协议，目前最新版是 v1.6.1。</p>
+</li>
+<li>
+<p>• Claude Code、Codex、OpenClaw 这类 CLI Agent 都能用，官方口径是『一切 Agent 都能用』</p>
+</li>
+<li>
+<p>• 开源免费。各渠道的工具、登录、配置全放在本机 <code class="notranslate">~/.agent-reach/</code> 一个文件夹里，卸载也是一句话的事</p>
+</li>
+</ul>
+<h2>先看成绩单</h2>
+<p>11.7万 Star 是什么概念，看一眼增长曲线就知道。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c538e435fc1a4a9dff17be9c97710e50edcfa1df24472976646b19eb7330f55b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e765330744477556d6d7134456c58504f524b4e395157634c4d796f74524434725571764a784a4e68685850365a4969614f385664596d6962777a58784265747a31647859524b4742594631576c796b56567562375a68414b4b78685752304f6962314e54302f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/c538e435fc1a4a9dff17be9c97710e50edcfa1df24472976646b19eb7330f55b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e765330744477556d6d7134456c58504f524b4e395157634c4d796f74524434725571764a784a4e68685850365a4969614f385664596d6962777a58784265747a31647859524b4742594631576c796b56567562375a68414b4b78685752304f6962314e54302f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/UzsCVuwOnvS0tDwUmmq4ElXPORKN9QWcLMyotRD4rUqvJxJNhhXP6ZIiaO8VdYmibwzXxBetz1dxYRKGBYF1WlykVVub7ZhAKKxhWR0Oib1NT0/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>2 月底建仓，9 个半月冲到 11.7万。6 月到 7 月那一个月最猛，从 2万出头直接拉到 5万往上，之后一路走高，10 月之后还在涨。项目挂过 Trendshift 的 GitHub Trending 日榜第一，对一个面向个人开发者的工具来说，这个增速今年没几个能赶上。</p>
+<p>作者在 README 里写了一句『这个项目我自己每天在用，所以我会一直维护它』。从提交记录看，最近一次推送是 12 月 4 号，更新确实很勤。</p>
+<h2>Agent 自己上网，缺的是什么</h2>
+<p><strong>Claude Code、Codex 这类 Agent 不是不能上网，是能上的那一小块太窄了。</strong></p>
+<p>它们自带搜索和网页读取，公开网页大部分能读。但你要真拿它干调研，会发现有四类东西它够不着。</p>
+<p>要登录的平台。小红书搜笔记、X 查账号动态、BOSS直聘看职位详情，这一类全要登录，公开抓取进不去。</p>
+<p>藏在视频和播客里的内容。B站和 YouTube 的字幕，小宇宙播客的语音转文字，这些信息量比标题简介大得多，但通用工具拿不到。</p>
+<p>中文平台。B站、小红书、V2EX、雪球，通用搜索引擎对它们的覆盖一直很差，Agent 自带搜索搜出来的东西零零散散。</p>
+<p>干净的结构化数据。雪球行情、V2EX 的帖子和回复、GitHub 的仓库和 issue，Agent Reach 返回的是整理好的内容，不用再自己清洗。</p>
+<p>Agent Reach 补的就是这几块。</p>
+<h2>14 个渠道，分三档</h2>
+<p>|</p>
+<p>渠道</p>
+<p>|</p>
+<p>等级</p>
+<p>|</p>
+<p>能做什么</p>
+<p>|</p>
+<p>需要什么</p>
+<p>|<br>
+| --- | --- | --- | --- |<br>
+|</p>
+<p>B站</p>
+<p>|</p>
+<p>默认</p>
+<p>|</p>
+<p>搜索、视频信息、热门、字幕</p>
+<p>|</p>
+<p>字幕要扫码登录</p>
+<p>|<br>
+|</p>
+<p>V2EX</p>
+<p>|</p>
+<p>默认</p>
+<p>|</p>
+<p>热门、节点、帖子和回复、用户</p>
+<p>|</p>
+<p>无</p>
+<p>|<br>
+|</p>
+<p>GitHub</p>
+<p>|</p>
+<p>默认</p>
+<p>|</p>
+<p>搜仓库、读仓库和 README、读 issue 和 PR</p>
+<p>|</p>
+<p>无</p>
+<p>|<br>
+|</p>
+<p>YouTube</p>
+<p>|</p>
+<p>默认</p>
+<p>|</p>
+<p>搜索、视频信息、字幕、语音转文字</p>
+<p>|</p>
+<p>转文字要 Groq 或 OpenAI Key</p>
+<p>|<br>
+|</p>
+<p>网页</p>
+<p>|</p>
+<p>默认</p>
+<p>|</p>
+<p>全网搜索、网页阅读（兜底）</p>
+<p>|</p>
+<p>无</p>
+<p>|<br>
+|</p>
+<p>小红书</p>
+<p>|</p>
+<p>可选</p>
+<p>|</p>
+<p>搜笔记、读正文、看评论</p>
+<p>|</p>
+<p>登录</p>
+<p>|<br>
+|</p>
+<p>雪球</p>
+<p>|</p>
+<p>可选</p>
+<p>|</p>
+<p>实时行情、搜股票、热帖、热股</p>
+<p>|</p>
+<p>行情不用登录，热帖热股要登录</p>
+<p>|<br>
+|</p>
+<p>BOSS直聘</p>
+<p>|</p>
+<p>可选</p>
+<p>|</p>
+<p>搜职位和 JD</p>
+<p>|</p>
+<p>登录</p>
+<p>|<br>
+|</p>
+<p>小宇宙</p>
+<p>|</p>
+<p>可选</p>
+<p>|</p>
+<p>播客转文字</p>
+<p>|</p>
+<p>Groq Key</p>
+<p>|<br>
+|</p>
+<p>LinkedIn</p>
+<p>|</p>
+<p>可选</p>
+<p>|</p>
+<p>搜职位、读职位详情</p>
+<p>|</p>
+<p>公开职位不用登录</p>
+<p>|<br>
+|</p>
+<p>Reddit</p>
+<p>|</p>
+<p>可选</p>
+<p>|</p>
+<p>搜帖子、读正文、看评论</p>
+<p>|</p>
+<p>登录</p>
+<p>|<br>
+|</p>
+<p>X</p>
+<p>|</p>
+<p>实验</p>
+<p>|</p>
+<p>搜推文、用户资料、读推文串</p>
+<p>|</p>
+<p>登录</p>
+<p>|<br>
+|</p>
+<p>Facebook</p>
+<p>|</p>
+<p>实验</p>
+<p>|</p>
+<p>搜索、主页资料</p>
+<p>|</p>
+<p>登录</p>
+<p>|<br>
+|</p>
+<p>Instagram</p>
+<p>|</p>
+<p>实验</p>
+<p>|</p>
+<p>搜用户、主页资料、用户帖子</p>
+<p>|</p>
+<p>登录</p>
+<p>|</p>
+<p>默认 5 个装好就能用。可选 6 个，跟 Agent 说一句『帮我加上小红书』就开，要装的软件它自己装好，不需要管理员密码。实验 3 个能用，但平台反爬严，官方明说可能随时失效。</p>
+<h2>它凭什么一直能用？</h2>
+<p>接外部平台的项目都躲不开一个问题。平台明天改个接口、加个反爬，你依赖的工具今天还好好的，明天就废了。</p>
+<p>Agent Reach 的做法，是把每个平台的每个动作，做成一个按顺序尝试的工具列表。</p>
+<p>比如读 B站视频，先用 <code class="notranslate">bili-cli</code>，失败了自动换 B站公开接口。读网页，先走 <code class="notranslate">Jina Reader</code>，再换 <code class="notranslate">Exa</code>。</p>
+<p>agent-reach 渠道 动作</p>
+<p>首选</p>
+<p>失败时备选</p>
+<p>Agent</p>
+<p>Agent Reach</p>
+<p>按顺序尝试</p>
+<p>上游工具 1</p>
+<p>上游工具 2</p>
+<p>结果</p>
+<p>列表里某一项失效了，就调整这一项，Agent 那头用法一点不变，还是 <code class="notranslate">agent-reach 渠道 动作</code> 一条命令。这是它敢把 14 个平台接进来的底气。</p>
+<h2>要登录的平台，它怎么处理你的账号</h2>
+<p>这一段直接决定你敢不敢装，官方在 README 里写得很实。</p>
+<p>原则只有一条，只读。只搜索和读取，不发帖、不评论、不点赞、不私信。</p>
+<p>要登录的平台走它自己的专用浏览器，在后台运行，不弹窗，不占用你正在用的 Chrome。多个 AI 还能同时查，同一平台最多 2 条、合计 4 条并行。第一次用某个网站时，它把你 Chrome 里这个网站的登录复制一份过去，只复制这一个网站，不读你的密码库，原浏览器不动。</p>
+<p>它从不替你登录，也不要你的密码。真要重新登录时，开一个专用窗口，由你本人扫码。</p>
+<p>有一点官方提醒得很直白。复制过来的通常是你主账号，而平台可能限制自动访问的账号，建议换成小号，跟 Agent 说一声就行。</p>
+<h2>快速上手</h2>
+<p>如果你是第一次安装，直接把下面这句话直接发给你的 Agent。</p>
+<p><code class="notranslate">帮我安装 Agent Reach：https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md</code></p>
+<p>装的过程中 Agent 可能会问你两件事。一是允许它执行命令，去它的设置里打开就行。二是装 uv，一个装命令行程序的小工具，不要管理员密码，电脑上没有它会先帮你装，会跟你说一声。</p>
+<p>装完默认渠道就能用了，Agent 会给你列一张清单，哪些能用、还能加哪些，你挑着加。</p>
+<p><strong>手动路线，两条命令。</strong></p>
+<p><code class="notranslate">uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip   agent-reach setup</code></p>
+<p>第一条装程序，第二条开启默认渠道，并给你的 Agent 放一份使用说明。macOS、Linux、Windows 都支持。</p>
+<p>用起来就三条命令的样子。</p>
+<p><code class="notranslate">agent-reach channels                          # 有哪些渠道、每个渠道能做什么   agent-reach bilibili search "大模型"           # agent-reach &lt;渠道&gt; &lt;动作&gt; [参数]   agent-reach read https://www.v2ex.com/t/123   # 按链接自动选渠道</code></p>
+<p>日常你其实不用记命令，跟 Agent 说话就行。『看看 Agent Reach 状态』，它告诉你每个渠道现在能不能用。『加上小红书』『去掉小红书』，开关渠道。『小红书登录过期了』，它开登录窗口让你本人扫码。『升级 Agent Reach』『卸载 Agent Reach』，也都是一句话。</p>
+<p>几个容易翻车的地方：</p>
+<ol>
+<li>
+<p>1. <strong>PyPI 上有个同名的 <code class="notranslate">agent-reach</code> 包，是假的，别装。</strong>  官方在 README 里专门拉了警告，只认 install.md 里那个 GitHub 地址。</p>
+</li>
+<li>
+<p>2. <strong>B站字幕、小红书这些要登录的渠道，第一次用要多一步扫码或复制登录。</strong>  不想动主账号就先换小号。</p>
+</li>
+<li>
+<p>3. <strong>YouTube 和小宇宙的语音转文字要自己填 Key。</strong>  在终端跑 <code class="notranslate">agent-reach configure groq-key</code>，Key 别发在聊天里。</p>
+</li>
+<li>
+<p>4. <strong>专用浏览器默认占 9222 端口，被别的软件占了会起不来。</strong> <code class="notranslate">agent-reach configure browser-port &lt;端口&gt;</code> 换一个就行。</p>
+</li>
+<li>
+<p>5. <strong>国内访问 GitHub 慢的话，官方在 AtomGit 放了同步镜像，克隆走镜像。</strong>  安装命令里的地址不用改，改了反而对不上官方版。</p>
+</li>
+</ol>
+<h2>几个注意事项</h2>
+<p><strong>工具是真好用，但有三个坎你得先知道。</strong></p>
+<p><strong>第一个坎是平台反爬，能力随时可能缩水。</strong>  X、Facebook、Instagram 三个渠道官方标的就是实验级，可能随时失效。更大的一层是，1.6.0 发布时官方在更新日志里写了，40 个动作发布前真实测通 28 个，剩下的是经维护者批准随版发布的。文档里还有一句大实话，说这张表是『声明能力，不代表所有网络、账号和内容都已实测』。11.7万 Star 的项目敢把这句话写进文档，算它诚实，但你也别把每个渠道都当成百分百稳。</p>
+<p><strong>第二个坎是账号。</strong>  登录渠道复用的是你本机的登录，自动访问的行为有可能触发平台风控。官方给的建议是小号，这个建议照做就好。</p>
+<p><strong>第三个坎是结果完整度。</strong>  官方文档明说不保证完整评论树，也不声称理解图片和视频内容。拿它做调研，关键结论自己再核一遍原始来源，别让 Agent 的转述直接进你的报告。</p>
+<h2>这个项目对打工人有什么用</h2>
+<p>翻译成行话，能落地的玩法有三类。</p>
+<ul>
+<li>
+<p>• 一是<strong>调研提效</strong>。写方案、选技术时，让 Agent 把 V2EX 的真实讨论、GitHub 的 issue、Reddit 上的评价一次拉全，比你自己开十几个标签页翻省事得多，踩坑记录基本都藏在这些地方</p>
+</li>
+<li>
+<p>• 二是<strong>素材直接变文字稿</strong>。B站、YouTube 的字幕，小宇宙播客的转写，Agent 拿到的就是文字，做竞品分析、整理课程内容、写周报要引用都顺手</p>
+</li>
+<li>
+<p>• 三是<strong>行业情报</strong>。雪球的热帖热股、X 上的讨论，让 Agent 定时查一圈，汇总成一份摘要，晨会周会有话可讲</p>
+</li>
+</ul>
+<h2>最后BB一下</h2>
+<p>值不值得装，取决于你让 Agent 干的活里有没有『查资料』这一环。有，它基本就是眼下最省事的解法。没有，装了也吃灰。</p>
+<p><strong>如果你天天用 Claude Code、Codex 这类 Agent 干活，又嫌它进不了登录墙、查不好中文平台，它值得装一个。</strong></p>
+<p><strong>但不管用不用，这个项目我觉得有两个思路可以借鉴。</strong></p>
+<ul>
+<li>
+<p>• 一是<strong>给每个外部依赖备一条退路</strong>。首选加备选的有序列表，坏一项换一项，上层用法不动。你的自动化脚本、测试平台里接的第三方接口，都可以套这个结构</p>
+</li>
+<li>
+<p>• 二是<strong>把声明的能力和实测过的能力分开写</strong>。40 个动作标清楚哪 28 个实测过，11.7万 Star 照样把大实话写进文档。这种诚实本身就是工程质量</p>
+</li>
+</ul>
+<p>GitHub项目地址：</p>
+<p><code class="notranslate">https://github.com/Panniantong/Agent-Reach</code></p>
+<p>我是狂师，公众号长期分享 AI 提效实战与测试开发技术干货。</p>
+<p>最近，我创建了一个「<strong>AI测开进化圈</strong>」知识星球，聚焦 AI 测试方向，交付的是能直接用的AI提效工具包、Skill自研技能包、AI 面试刷题、路线带学和全年答疑，AI测试全套Skill。(全都是自研)</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/aad25fc118e74a69c0a514319de5e915cffe02024429f9255ed9ac09d2790d46/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e7651716c6261787074505762477a696235494a616a453653534366524d34414d77314a35524431307a70744c5257356963614c69636d51516148386c7a78386f6962684c677a4e55457461314e746269616b574963497232504f6c4e31306e7069616d374f59624d2f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130"><img src="https://camo.githubusercontent.com/aad25fc118e74a69c0a514319de5e915cffe02024429f9255ed9ac09d2790d46/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e7651716c6261787074505762477a696235494a616a453653534366524d34414d77314a35524431307a70744c5257356963614c69636d51516148386c7a78386f6962684c677a4e55457461314e746269616b574963497232504f6c4e31306e7069616d374f59624d2f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQqlbaxptPWbGzib5IJajE6SSCfRM4AMw1J5RD10zptLRW5icaLicmQQaH8lzx8oibhLgzNUEta1NtbiakWIcIr2POlN10npiam7OYbM/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=10" style="max-width: 100%;"></a></p>
+<p>想踏实学 AI 测试、不靠东拼西凑浪费时间的话，相信我，直接冲。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
