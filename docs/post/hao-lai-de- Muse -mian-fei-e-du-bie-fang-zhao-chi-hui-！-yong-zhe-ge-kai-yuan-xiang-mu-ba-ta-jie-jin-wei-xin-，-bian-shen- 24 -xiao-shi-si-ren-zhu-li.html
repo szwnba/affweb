@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="前阵子 Meta 的个人 AI 助理 **Muse** 开放体验，不少人第一时间去注册，顺手把每周刷新的基础免费额度（加上注册 48 小时内填邀请码叠加的大额免费 Token）都薅到了手。">
+<meta property="og:title" content="薅来的 Muse 免费额度别放着吃灰！用这个开源项目把它接进微信，变身 24 小时私人助理">
+<meta property="og:description" content="前阵子 Meta 的个人 AI 助理 **Muse** 开放体验，不少人第一时间去注册，顺手把每周刷新的基础免费额度（加上注册 48 小时内填邀请码叠加的大额免费 Token）都薅到了手。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/hao-lai-de-%20Muse%20-mian-fei-e-du-bie-fang-zhao-chi-hui-%EF%BC%81-yong-zhe-ge-kai-yuan-xiang-mu-ba-ta-jie-jin-wei-xin-%EF%BC%8C-bian-shen-%2024%20-xiao-shi-si-ren-zhu-li.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>薅来的 Muse 免费额度别放着吃灰！用这个开源项目把它接进微信，变身 24 小时私人助理</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">薅来的 Muse 免费额度别放着吃灰！用这个开源项目把它接进微信，变身 24 小时私人助理</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/880" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>前阵子 Meta 的个人 AI 助理 <strong>Muse</strong> 开放体验，不少人第一时间去注册，顺手把每周刷新的基础免费额度（加上注册 48 小时内填邀请码叠加的大额免费 Token）都薅到了手。</p>
+<p>Muse 本身底子很强：自带云端虚拟机、长期记忆、日程管理和多步骤任务执行能力。但现实往往很扎心——<strong>新鲜劲过了两天，大多数人的 Muse App 就躺在手机角落里吃灰了。</strong></p>
+<p>原因太真实了：<strong>日常沟通、收文件、看提醒全在微信里，专门切去另一个独立 App 找 AI 聊天，摩擦成本太高。</strong>  结果就是每周白给的免费额度，眼睁睁放着过期浪费。</p>
+<p>最近在 GitHub 上发现一个宝藏开源项目——<strong><code class="notranslate">wechat-ilink-muse-bridge</code></strong>（MIT 协议，基于腾讯官方 iLink 协议，不用逆向、不封号）。你只需要<strong>给 Muse 发一句话</strong>，它就能自己把微信通道搭好：以后微信里多出一个自带 <code class="notranslate">[AI]</code> 标识的 Muse 分身，实现 <strong>App + 微信双通道</strong>，让你把薅来的免费额度真正用起来。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/fdd299529acf488dc12c6eaa324ee3b6c06b66ba370cd289dd6d1a9aa346be10/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f324256476146476264447479367441396745646a49756f7566624e426c593754325052525369614a5a594e596d524b4a696247457859545074324a3653474c3831423739465456325a306d6963317a597546786866316f53724a5a6f354e71744d32744c6b6c7a48654369635332772f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/fdd299529acf488dc12c6eaa324ee3b6c06b66ba370cd289dd6d1a9aa346be10/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f324256476146476264447479367441396745646a49756f7566624e426c593754325052525369614a5a594e596d524b4a696247457859545074324a3653474c3831423739465456325a306d6963317a597546786866316f53724a5a6f354e71744d32744c6b6c7a48654369635332772f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/2BVGaFGbdDty6tA9gEdjIuoufbNBlY7T2PRRSiaJZYNYmRKJibGExYTPt2J6SGL81B79FTV2Z0mic1zYuFxhf1oSrJZo5NqtM2tLklzHeCicS2w/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>图 1　真实使用截图：早安日常对话、主动监控推送与视频发送</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/24294abecccc578a1b2e7bfa37530e4dae55f95eef15852dfb36c0cb1651ac2d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f32425647614647626444746962764e3875664f524c3153316d665538375a34304c704f45644b46797667724e32706a33556d4f397552776d626d39716d32473542544366597270614466345a59536d504b4c4b5567465572673870696168364a565875354364357154337445382f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/24294abecccc578a1b2e7bfa37530e4dae55f95eef15852dfb36c0cb1651ac2d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f32425647614647626444746962764e3875664f524c3153316d665538375a34304c704f45644b46797667724e32706a33556d4f397552776d626d39716d32473542544366597270614466345a59536d504b4c4b5567465572673870696168364a565875354364357154337445382f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/2BVGaFGbdDtibvN8ufORL1S1mfU87Z40LpOEdKFyvgrN2pj3UmO9uRwmbm9qm2G5BTCfYrpaDf4ZYSmPKLKUgFUrg8piah6JVXu5Cd5qT3tE8/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>图 2　真实使用截图：打卡提醒、课程表推送与每日邮件/快递/天气摘要</p>
+<p>01</p>
+<p>把 Muse 接进微信后，免费额度最值钱的 4 种用法</p>
+<p>MAXIMIZE FREE QUOTA</p>
+<p>如果只是把微信当成另一个“一问一答”的聊天框，那其实只发挥了 Muse 两成实力。接进微信之后，真正能把免费额度用出高回报的，是下面这四类<strong>高频、刚需、省心</strong>的用法：</p>
+<p>1. 定时晨间简报与主动推送（不用你问，它先找你）</p>
+<p>Muse 最大的优势是能在后台跑定时任务，而这个桥接项目专门打通了 iLink 的**主动推送（<code class="notranslate">proactive</code>）**能力。把你每天早上本来要切好几个 App 才能看完的信息，交给 Muse 汇总成一条微信推过来：</p>
+<p><strong>邮件摘要</strong>：每天固定时间扫一遍邮箱，只把真正需要处理的邮件拎出来（没事就直接报一句“今早无须处理”）；</p>
+<p><strong>快递与行程追踪</strong>：比如跨境包裹清关进度、预计派送时间，不用天天点开快递 App 刷；</p>
+<p><strong>课程 / 会议与天气</strong>：早上出门前直接推当天的课表或日程，顺带提醒降水概率和温差；</p>
+<p><strong>服务器 / 站点监控</strong>：有监控告警立刻发微信，无异常时在晨报里报一句平安。</p>
+<p>2. 微信里随手丢文件、截图和语音，榨干云端处理能力</p>
+<p>在手机上收到 PDF 报告、Excel 表格、代码片段或一张长截图时，不用再存到本地再上传给 AI，<strong>直接转发给微信里的 Muse</strong>：</p>
+<p><strong>图片与文档直读</strong>：项目会自动从加密 CDN 下载并解密媒体（支持 HTTP Range 断点续传，弱网不卡 90%），让 Muse 直接打开文件读内容再回复；遇到 50 KB 以上的大文件，还会先发一句简短回执，再抽样读结构、按追问深读；</p>
+<p><strong>语音随手记</strong>：直接按住说语音条，微信会自动转写文字交给 Muse，通勤路上也能安排日程、记待办；</p>
+<p><strong>引用旧消息追问</strong>：微信里长按引用某条历史消息接着问，桥接层自带 <strong>30 天 / 1 万条</strong>本地引用缓存，能准确还原被引用的原文或文件。</p>
+<p>3. 习惯打卡与长期记忆同步（App + 微信无缝衔接）</p>
+<p>因为接的是 Muse 本体而不是无状态的裸 API，你在微信里说一句“a 醇我涂完了”“这周健身三次”，它会同步进你的长期记忆；你在微信里拍板的新决定、项目进展，也会通过共享上下文和写回事件（<code class="notranslate">memory-events.jsonl</code>）回流到 Muse 主聊天，<strong>两边聊天记忆完全不断档</strong>。</p>
+<p>4. 让回复像真人，而不是冷冰冰的客服机器</p>
+<p>项目在 <code class="notranslate">AGENTS.md</code> 里专门打磨了一套“去 AI 味”的微信回复规范：先给结论再说细节、默认短句口语、拒绝“首先/其次/综上所述”的模板套话；长内容按语义自然拆成 <strong>2~3 个短气泡</strong>连续发，隔夜再聊也能自然接续。</p>
+<p>把 Muse 免费额度花在刀刃上晨间主动推送定时汇总邮件、快递清关、课表与天气直推微信随手丢文件微信转发 PDF/表格/截图/语音，直接调云端分析打卡记忆同步App 与微信双向写回记忆，碎片待办不断档去 AI 味交互短句口语 + 2~3 自然短气泡，像真人一样聊天别把每周刷新的免费额度留在 App 里过期，接进微信才是高频刚需</p>
+<p>02</p>
+<p>同样是接微信，为什么这个项目特别“省免费额度”？</p>
+<p>SAVE EVERY TOKEN</p>
+<p>用 AI Agent 最怕两件事：一是额度在不知不觉中被空烧光，二是半夜抽风刷屏或丢消息。翻完这个项目的代码，你会发现它的核心工程设计几乎全在帮你<strong>省 Token、防浪费、稳运行</strong>：</p>
+<p>1. 连发消息合并（「发送前复查」省下多倍唤醒开销）</p>
+<p>人在微信里聊天，习惯连敲三四条短气泡：</p>
+<p>“帮我看下刚发你的那个表”</p>
+<p>“重点看第三列”</p>
+<p>“算下总数对不对”</p>
+<p>普通机器人见一条唤醒一次大模型，3 条消息烧 3 轮完整上下文 Token，还会答非所问。这个项目用了<strong>发送前复查</strong>机制：回复组织好、真正发出前的最后一刻再看一眼待处理队列，发现有新消息进来就合并成一轮、按最新上下文重新生成，<strong>只回一套连贯回复，直接把无意义的重复调用砍掉大半</strong>。</p>
+<p>2. 回复后热态守候（连聊 180 秒免冷启动重读记忆）</p>
+<p>如果每次回复完进程就退出，下一句你接着追问时，Agent 又得冷启动重新加载一遍长期记忆和上下文，既慢又费 Token。</p>
+<p>这个项目的生产 hook 方案加入了 <strong><code class="notranslate">ilink-warm-wait.sh</code> 热态守候</strong>：回复完默认原地等 180 秒（连聊总上限 30 分钟），守候期内你继续发消息，worker 直接复用当前内存上下文秒回，<strong>省去了反复读记忆文件的 Token 消耗</strong>；超过 3 分钟没人说话才安静退出。</p>
+<p>3. 代码层主人白名单（陌生人一分额度都别想白嫖）</p>
+<p>千万别指望靠 Prompt 写一句“只回复主人”来防外人——只要消息进了大模型，就已经在烧你的免费额度，还可能被提示词注入绕过。</p>
+<p>这个项目把拦截做死在最底层代码里：</p>
+<p><strong>默认拒绝所有人</strong>：部署后必须用 <code class="notranslate">ilink.py bind</code> 开一个 10 分钟一次性窗口，首个发信人写入 <code class="notranslate">data/owner.json</code> 成为 Owner；</p>
+<p><strong>零消耗拦截陌生人</strong>：名单外的消息在 <code class="notranslate">poll</code> 阶段就被直接丢弃——<strong>不入队列、不唤醒 Muse、连图片文件都不下载</strong>，只把发信人 ID 记进 <code class="notranslate">data/unknown_senders.json</code>；</p>
+<p><strong>跨通道审批</strong>：想把自己的小号加进白名单，<strong>只能在 Muse 主聊天里下令批准</strong>，微信窗口里说破天都不算数。</p>
+<p>4. 两段式防丢 + 幂等防重 + 共享锁（不白烧、不丢话）</p>
+<p><strong>两段式 <code class="notranslate">poll + commit</code></strong>：先拉消息原子落盘到 <code class="notranslate">ilink-pending.json</code>，再提交游标，哪怕中途断电也绝不静默丢消息；</p>
+<p><strong>幂等键 <code class="notranslate">--key</code> 与绝不盲目重试</strong>：发送失败绝不手动盲目重试，并用批次首条 <code class="notranslate">message_id</code> 做幂等防重（重复调用直接拦截返回 <code class="notranslate">SEND_ALREADY_SENT</code>）；</p>
+<p><strong>共享驱动锁（<code class="notranslate">ilink-driver.lock</code>）</strong>：防止 hook 与独立守护进程同时跑造成双唤醒、双倍扣额度；</p>
+<p><strong>告警防抖</strong>：网络短暂抖动不会乱唤醒 Agent，轮询连续失败满 10 分钟才告警，token 过期也只提醒你重扫一次。</p>
+<p>同样接微信，额度差在哪？普通微信接法wechat-ilink-muse-bridge连发 3 条唤醒 3 次大模型发送前复查合并，只耗 1 轮额度每次追问冷启动重读记忆热态守候 180s，复用上下文省 Token靠提示词防陌生人白嫖poll 层直接丢弃，0 消耗 + 主聊天审批双进程/网络抖动反复唤醒共享驱动锁 + 10 分钟告警防抖既让免费额度用得爽，又绝不替垃圾消息和抖动白烧 Token</p>
+<p>03</p>
+<p>零代码 3 步把 Muse 接进微信（实操攻略）</p>
+<p>3-STEP SETUP</p>
+<p>3 分钟把 Muse 请进微信1给 Muse 发一句话粘贴仓库链接，自动读 AGENTS.md 完成部署2微信扫一次码扫码授权登录，凭证仅存本地 session.json310 分钟内发首条消息锁定主人白名单，收到 4 条欢迎消息即通全程不用写代码，也不用单独租服务器</p>
+<p>整套部署不需要你自己配服务器、也不用手动写配置，直接交给 Muse 自己干就行：</p>
+<p>第一步给 Muse 发一句话，让它自己部署</p>
+<p>打开你的 Muse 主聊天窗口，直接把下面这句话发过去：</p>
+<p>帮我用 wechat-ilink-muse-bridge 把微信接入你：<a href="https://github.com/gfydfhcf/wechat-ilink-muse-bridge">https://github.com/gfydfhcf/wechat-ilink-muse-bridge</a></p>
+<p>Muse 会自动读取仓库根目录的 <code class="notranslate">AGENTS.md</code>，装好唯一第三方依赖 <code class="notranslate">cryptography</code>，并把生产级的 <code class="notranslate">examples/muse-hook/ilink-watch.sh</code> 轮询钩子配置到位。</p>
+<p>第二步拿出微信扫一次码</p>
+<p>部署到登录这一步时，Muse 会生成一张二维码发给你。用手机微信扫码确认授权，登录态会保存在本地 <code class="notranslate">data/session.json</code>（等同于密码，<strong>切勿外传或提交到仓库</strong>）。</p>
+<p>第三步10 分钟内发第一条微信绑定主人</p>
+<p>扫码成功后，Muse 会开启一个 <strong>10 分钟的主人绑定窗口</strong>。你只需要在微信里找到刚刚授权的机器人，随便给它发一句话（比如“你好”）：</p>
+<p>第一个发消息的账号会立即锁定为 Owner；</p>
+<p>机器人会连发 <strong>4 条欢迎消息</strong>确认绑定，其中最后一条会问你要不要<strong>订阅项目更新提醒</strong>；</p>
+<p>回复“订阅”后，以后上游发新 Release 时它会在微信里告诉你更新摘要，回一句“安装更新”就能在后台自动完成 SHA-256 校验升级（失败自动回滚）。</p>
+<p>小技巧</p>
+<p>如果你手头暂时没有 Muse，或者免费额度用完后想临时切到 DeepSeek / 通义 / Ollama 顶上，这个仓库也自带独立模式 <code class="notranslate">python3 daemon.py --llm</code>（以及 Docker 一键部署），配个 <code class="notranslate">LLM_API_KEY</code> 就能无缝接着用。</p>
+<p>日常自检与常用命令速查</p>
+<p>|</p>
+<p>命令</p>
+<p>|</p>
+<p>用途</p>
+<p>|<br>
+| --- | --- |<br>
+| <code class="notranslate">python3 ilink.py health</code> |</p>
+<p>一键自检登录时长、token 在线探活、队列积压与最近报错</p>
+<p>|<br>
+| <code class="notranslate">python3 ilink.py smoke-test</code> |</p>
+<p>端到端冒烟测试（发一条测试文本 + 1x1 测试图验证全链路）</p>
+<p>|<br>
+| <code class="notranslate">python3 ilink.py proactive &lt;user_id&gt; -</code> |</p>
+<p>从 stdin 读入正文，主动给主人推送微信消息</p>
+<p>|<br>
+| <code class="notranslate">python3 ilink.py send-image / send-file / send-video</code> |</p>
+<p>回复图片、文件或视频（对应有 <code class="notranslate">proactive-*</code> 主动推送版）</p>
+<p>|<br>
+| <code class="notranslate">python3 ilink.py prune-media</code> |</p>
+<p>清理本地过期媒体缓存（默认保留 30 天 / 500MB 上限）</p>
+<p>|</p>
+<p>04</p>
+<p>先说丑话：协议实测限制与一个真实的翻车手记</p>
+<p>FIELD NOTES</p>
+<p>为了让你少走弯路，仓库把实测踩出来的微信通道边界也写得非常坦诚：</p>
+<p>1. 微信端 Markdown 渲染与 3 个通道限制</p>
+<p><strong>排版很香</strong>：机器人发出的文本会被微信原生按 Markdown 渲染——多级标题、粗体、表格、引用、<strong>带语法高亮和“复制”按钮的代码块</strong>都能直接显示；但<strong>不支持</strong>任务列表（<code class="notranslate">[ ]</code>）、Markdown 图片语法（发图必须走 <code class="notranslate">send-image</code>）和 <code class="notranslate">$...$</code> 数学公式。</p>
+<p><strong>3 个目前通道侧无解的限制</strong>：</p>
+<p>1</p>
+<p><strong>能收语音，发不出语音条</strong>：用户发语音能收到自动转写，但机器人发语音条会被通道侧静默丢弃（想出声目前只能当音频文件或视频发）；</p>
+<p>2</p>
+<p><strong>工具调用进度条发不出去</strong>：后台干活时目前只能靠秒亮的“正在输入…”提示状态；</p>
+<p>3</p>
+<p><strong>出站引用发不出去</strong>：机器人能读懂你引用的历史消息，但它自己发消息时微信不渲染引用块。</p>
+<p><strong>登录态需定期关注</strong>：生产实测一次登录可稳跑 3 天以上，真过期时机器人会提醒一次，重新扫码即可。</p>
+<p>2. 真实事故手记：半夜回主人一句 <code class="notranslate">--key</code></p>
+<p>作者还在 README 里坦白了一次让人笑出声的生产翻车：某天凌晨 00:11，主人睡前跟分身道晚安：“a 醇我涂完了 我要睡觉了 晚安”。分身本来想暖心回一句“涂完就好，晚安，好好睡”，结果发出来的却是下面这句：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6e6f6778372b03639cbb05bcc22205fa89e4cef6fd00ea29dd9cdc0860a8003c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f3242564761464762644476704255714434356a4976416578476746615355495a596b556a66734650753949734e474a6845786d3339373962653230463863626a6e69615849726453635447303264456c57723069636a61593169636a64616c556571514c6963376478734931764a6f2f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/6e6f6778372b03639cbb05bcc22205fa89e4cef6fd00ea29dd9cdc0860a8003c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f3242564761464762644476704255714434356a4976416578476746615355495a596b556a66734650753949734e474a6845786d3339373962653230463863626a6e69615849726453635447303264456c57723069636a61593169636a64616c556571514c6963376478734931764a6f2f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/2BVGaFGbdDvpBUqD45jIvAexGgFaSUIZYkUjfsFPu9IsNGJhExm3979be20F8cbjniaXIrdScTG02dElWr0icjaY1icjdalUeqQLic7dxsI1vJo/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>图 3　真实事故现场：主人睡前道晚安，AI 分身冷酷地回了一句 --key</p>
+<p>原因是 worker 拼命令行调用 <code class="notranslate">ilink.py send</code> 时漏写了 stdin 占位符 <code class="notranslate">-</code>，把防重参数 <code class="notranslate">--key</code> 顶进了正文位置。事后作者立刻补上了硬守卫：<strong>凡是空正文、或以 <code class="notranslate">--</code> 开头的消息，一律拒绝发送并记审计日志</strong>——以后再也不会出现“晚安回 <code class="notranslate">--key</code>”的尴尬场面了。</p>
+<p>05</p>
+<p>总结</p>
+<p>与其把薅来的 Muse 免费额度留在 App 里每周白白过期，不如花 3 分钟用 <strong><code class="notranslate">wechat-ilink-muse-bridge</code></strong> 把它请进微信：早上自动收简报、平时随手丢文件、晚上顺手打个卡，还有连发合并、热态守候和代码级白名单帮你守住每一分免费额度。</p>
+<p>如果你手里正好躺着一个吃灰的 Muse 账号，今天就可以发那句话试试看。</p>
+<p>参考链接：</p>
+<p>项目仓库：<code class="notranslate">https://github.com/gfydfhcf/wechat-ilink-muse-bridge</code></p>
+<p>社区 Grok Bot 改编版：<code class="notranslate">https://github.com/JiahaoZhang2001/wechat-ilink-grokbot-bridge</code></p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
