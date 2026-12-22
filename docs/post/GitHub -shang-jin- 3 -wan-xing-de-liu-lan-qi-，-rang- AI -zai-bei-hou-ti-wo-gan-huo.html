@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="Egolite
+
+Hi，我是 Peter。">
+<meta property="og:title" content="GitHub 上近 3 万星的浏览器，让 AI 在背后替我干活">
+<meta property="og:description" content="Egolite
+
+Hi，我是 Peter。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/GitHub%20-shang-jin-%203%20-wan-xing-de-liu-lan-qi-%EF%BC%8C-rang-%20AI%20-zai-bei-hou-ti-wo-gan-huo.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>GitHub 上近 3 万星的浏览器，让 AI 在背后替我干活</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">GitHub 上近 3 万星的浏览器，让 AI 在背后替我干活</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/881" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>Egolite</p>
+<p>Hi，我是 Peter。</p>
+<p>最近在玩一个专门给 AI 用的浏览器，叫 ego lite，有点意思。</p>
+<p>简单说，它是给 Claude Code、Codex 这些 Agent 单独准备的一个浏览器。AI 在里面开网页干活，你的 Chrome 该怎么用还怎么用。</p>
+<p>我拿它跑了几个自动化任务，非常利索，下面简单聊聊。</p>
+<p>01</p>
+<p>什么是 ego lite</p>
+<p>Citro Labs 5 月底发布，GitHub 上已经近 3 万星。10 月 20 日出了 Windows 版，目前免费。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a4e8e0efc8d53dd2d9f3a7cc3996754047122f8cfae76105437b2f41d1a60b16/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6e416579325044543058544d54586356483152475a6a68793969616f62427965613151776e5872483547754e6f33436e4f3076336b6157785844546d487835636963426c327a6e37704f38675179474475334154425867786f383258345444574a4138475659746a33755730552f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/a4e8e0efc8d53dd2d9f3a7cc3996754047122f8cfae76105437b2f41d1a60b16/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6e416579325044543058544d54586356483152475a6a68793969616f62427965613151776e5872483547754e6f33436e4f3076336b6157785844546d487835636963426c327a6e37704f38675179474475334154425867786f383258345444574a4138475659746a33755730552f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/nAey2PDT0XTMTXcVH1RGZjhy9iaobByea1QwnXrH5GuNo3CnO0v3kaWxXDTmHx5cicBl2zn7pO8gQyGDu3ATBXgxo82X4TDWJA8GVYtj3uW0U/640?from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>ego lite 官网</p>
+<p>看懂这三件事。</p>
+<p>01 自己就是浏览器</p>
+<p>Chromium 内核，本身不带 AI。Claude Code、Codex、Agy 装一个 skill，就能进来用。</p>
+<p>02 各用各的</p>
+<p>一个任务一个 Space。AI 在自己的 Space 里开标签页，不会碰你的标签页。</p>
+<p>03 登录带过来</p>
+<p>第一次启动，把 Chrome 的数据搬过来。登录、扩展、书签不用重新登。</p>
+<p>02</p>
+<p>跟别的浏览器差在哪</p>
+<p>让 AI 上网干活，办法不少，我前后也用过几种。用下来都要做个取舍：</p>
+<p>|</p>
+<p>让 AI 用哪个</p>
+<p>|</p>
+<p>我的登录</p>
+<p>|</p>
+<p>我的 Chrome</p>
+<p>|<br>
+|</p>
+<p>Chrome 插件</p>
+<p>|</p>
+<p>有</p>
+<p>|</p>
+<p>被它占着</p>
+<p>|<br>
+|</p>
+<p>AI 自带的浏览器</p>
+<p>|</p>
+<p>要重新登</p>
+<p>|</p>
+<p>不影响</p>
+<p>|<br>
+|</p>
+<p>云端浏览器</p>
+<p>|</p>
+<p>要重新登</p>
+<p>|</p>
+<p>不影响</p>
+<p>|<br>
+|</p>
+<p>ego lite</p>
+<p>|</p>
+<p>有</p>
+<p>|</p>
+<p>不影响</p>
+<p>|</p>
+<p>对做投放的来说，这两样缺一个都难受。</p>
+<p>没有登录，网盟后台、广告后台都进不去，AI 只能看看公开网页。占着 Chrome，它干活的时候我就得停下来等。</p>
+<p>ego lite 两样都给了：登录是我的，浏览器是它自己的。</p>
+<p>还有一个差别是干活的方式。</p>
+<p>很多工具让 AI 看一眼、点一下，再看一眼、再点一下，一页要来回好几趟。ego 是让 AI 把一串动作先写好，打开、往下翻、抄数据，一次跑完。</p>
+<p>页面多了，自动化程度就能体现出来。</p>
+<p>03</p>
+<p>放到我们的业务里</p>
+<p>同行在投什么。</p>
+<p>你可以让 Agent 去 Meta 广告资料库，用同一个关键词看 5 个国家，一直往下翻，把每条广告的广告主、开始投放的日期都记下来。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/041241eca446aee6383cd60917d13d74490d8ef4dcb5b952b6b2fb7130f2c38c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6e416579325044543058546836766c4d696272666d427a5a56546e7450564376546f573268356b50416a6b4c646d31537631314a4f586f316369616d58704c3255613874416758524654505736676672345342524e7135544c7a33756237336e375a3433363179344f4f6e35592f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/041241eca446aee6383cd60917d13d74490d8ef4dcb5b952b6b2fb7130f2c38c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6e416579325044543058546836766c4d696272666d427a5a56546e7450564376546f573268356b50416a6b4c646d31537631314a4f586f316369616d58704c3255613874416758524654505736676672345342524e7135544c7a33756237336e375a3433363179344f4f6e35592f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/nAey2PDT0XTh6vlMibrfmBzZVTntPVCvToW2h5kPAjkLdm1Sv11JOXo1ciamXpL2Ua8tAgXRFTPW6gfr4SBRNq5TLz3ub73n7Z4361y4OOn5Y/640?from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>AI 在广告资料库里翻素材</p>
+<p>四周那圈蓝光，是 ego 在提示这个 Space 现在归 AI 管。想接手点 Take over，想停点 Stop。</p>
+<p>我跑的这一趟，结果是这样的：</p>
+<p>|</p>
+<p>指标</p>
+<p>|</p>
+<p>这一趟</p>
+<p>|<br>
+|</p>
+<p>用时</p>
+<p>|</p>
+<p>3 分半</p>
+<p>|<br>
+|</p>
+<p>翻了多少条</p>
+<p>|</p>
+<p>466 条</p>
+<p>|<br>
+|</p>
+<p>去掉重复</p>
+<p>|</p>
+<p>312 条</p>
+<p>|<br>
+|</p>
+<p>投了 90 天以上</p>
+<p>|</p>
+<p>160 条</p>
+<p>|<br>
+|</p>
+<p>同时投 2 个以上国家的广告主</p>
+<p>|</p>
+<p>48 个</p>
+<p>|</p>
+<p>能连着投 90 天的，同时放到好几个国家的，值得先拆。466 条里该先看谁，一趟下来就有数了。</p>
+<p>换成自己来，光是一条条抄日期，就够坐半天的。</p>
+<p>再说一个在背后跑的：追踪器。</p>
+<p>你能把追踪器直接给它，说清楚要看什么就行。它在自己的 Space 里打开报表、换日期、按国家和 Zone 拆开看，最后把该处理的列出来。</p>
+<p>我们继续做别的事，它在背后操作这个追踪，两边互不耽误。</p>
+<p>很多自动化都是这样：活在背后跑，你只看结果。</p>
+<p>04</p>
+<p>它还能做什么</p>
+<p>翻广告、看报表只是一部分，再说几样对投放有用的。</p>
+<p><strong>几件活同时跑。</strong></p>
+<p>你能分块：一个 Space 负责广告投放，一个负责内容制作，一个负责情报监控，同时干活互不打扰。</p>
+<p>我开了三个试：翻同行广告、测落地页、看三家官方博客最近发了什么。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7b2a416fa6914d5232215608faefc696af0e22765b99829d0f18c4907ad7c125/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6e416579325044543058514a5664544b44664d6d5459466962525242574f416661444f553863774b4e384e4f5273706e6d394a79396738656e523552796369624157414d526d5a625a566363674d4871683431587866364a4e6c3359356e4a395a4e333465433464436b7553512f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/7b2a416fa6914d5232215608faefc696af0e22765b99829d0f18c4907ad7c125/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6e416579325044543058514a5664544b44664d6d5459466962525242574f416661444f553863774b4e384e4f5273706e6d394a79396738656e523552796369624157414d526d5a625a566363674d4871683431587866364a4e6c3359356e4a395a4e333465433464436b7553512f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/nAey2PDT0XQJVdTKDfMmTYFibRRBWOAfaDOU8cwKN8NORspnm9Jy9g8enR5RycibAWAMRmZbZVccgMHqh41Xxf6JNl3Y5nJ9ZN34eC4dCkuSQ/640?from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>三件活同时在跑</p>
+<p>55 秒，三件都跑完了。要是一件件排队，得两分钟左右。</p>
+<p><strong>换成手机和 3G，看自己的落地页。</strong></p>
+<p>投非洲、东南亚，不少流量是 3G。你在电脑上打开很快，用户那边不一定。</p>
+<p>它能模拟手机尺寸和网速。同一个落地页，我这边一两秒就出来，换成 3G，主图要 5.5 秒才出来。</p>
+<p>广告费花出去了，人可能还没等到页面打开就走了。</p>
+<p>另外还有三样，顺手的事。</p>
+<p>01 文件它自己拿</p>
+<p>报表能下载，素材能上传。网盟导出的表让它下下来直接算，不用你先存到桌面再给 AI去找。</p>
+<p>02 登录能分几套</p>
+<p>一个浏览器里建几个个人资料，工作一套，自己一套。派活的时候说清楚用哪套就行。</p>
+<p>03 配上定时，每天自己跑</p>
+<p>Claude Code、Codex 都能设定时任务。电脑开着，早上起来直接看结果。</p>
+<p>05</p>
+<p>我的思考</p>
+<p>玩了几天，两点思考。</p>
+<p>1. 没有接口，也能自动化。</p>
+<p>以前想把一个后台自动化，得先有接口，没有就卡住了。现在我能点进去的页面，大多也能交给 AI 去看。感觉以后工具不是给人看的，是给 AI 用的。</p>
+<p>2. 给它的是你的真实登录。</p>
+<p>看数、读页面、截图都可以。花钱、发消息、改设置，你得设定好规则。</p>
+<p>槽点也有：几个 Space 一起跑，内存占得不少。同一个网站我一次开了 5 个，有的页面没打开，改成一个个排队反而全跑完了。不同的活再分开跑，更稳。</p>
+<p>总的说，给 AI 一个自己的浏览器，是能提效的。对于喜欢折腾的圈友来说，又是一个不错的 AI 工具。希望这篇文章对你有帮助！</p>
+<p>更多 Affiliate Marketing 干货，请前往星球/飞书获取 👇</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
