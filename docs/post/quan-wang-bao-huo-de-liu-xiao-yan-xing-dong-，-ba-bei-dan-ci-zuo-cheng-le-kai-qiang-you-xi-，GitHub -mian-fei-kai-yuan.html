@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="GitHub上一个的开源项目，这两周在国内火了。">
+<meta property="og:title" content="全网爆火的刘晓艳行动，把背单词做成了开枪游戏，GitHub 免费开源">
+<meta property="og:description" content="GitHub上一个的开源项目，这两周在国内火了。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/quan-wang-bao-huo-de-liu-xiao-yan-xing-dong-%EF%BC%8C-ba-bei-dan-ci-zuo-cheng-le-kai-qiang-you-xi-%EF%BC%8CGitHub%20-mian-fei-kai-yuan.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>全网爆火的刘晓艳行动，把背单词做成了开枪游戏，GitHub 免费开源</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">全网爆火的刘晓艳行动，把背单词做成了开枪游戏，GitHub 免费开源</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/884" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>GitHub上一个的开源项目，这两周在国内火了。几个粉丝把考研英语老师刘晓艳做进了射击游戏，答对一个单词开一枪，答错掉血，没记住的词下一轮接着出现。网页版不用注册，打开网址就能玩。</p>
+<p>01/</p>
+<p>这是个什么游戏</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f394284e25055cf9e6c648f9bf639b4b22d92a659e4f90cedc0b4201fd0aec5e/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6d484a3967746132363376786b69626f6b4e6b48384a5042734835506675316c77414458677a4d4358574c37623034696354386336353343454547714a56726d354f6e39586c35346962725059344134596d4d53316c4854465332446c616f38497130346c4f676c56526b4759342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/f394284e25055cf9e6c648f9bf639b4b22d92a659e4f90cedc0b4201fd0aec5e/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6d484a3967746132363376786b69626f6b4e6b48384a5042734835506675316c77414458677a4d4358574c37623034696354386336353343454547714a56726d354f6e39586c35346962725059344134596d4d53316c4854465332446c616f38497130346c4f676c56526b4759342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/mHJ9gta263vxkibokNkH8JPBsH5Pfu1lwADXgzMCXWL7b04icT8c653CEEGqJVrm5On9Xl54ibrPY4A4YmMS1lHTFS2Dlao8Iq04lOglVRkGY4/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>背单词版的射击闯关。</p>
+<p>进去先选词书，中考、高考、四级、六级、考研五本，再定每天背几个、每轮打几个词。手机上横屏玩，看词选意思；桌面版多一种拼写题，给你中文，让你把单词敲出来。</p>
+<p>答对推进，答错掉血，血掉光这轮就结束。结算页把这一轮打过的词全列出来，错过一次的标成橙色，后面答对了标记也留着。</p>
+<p>02/</p>
+<p>在哪打开</p>
+<p>网页有两个入口，都是官方的。</p>
+<p>免安装网页版<a href="https://gityuanbao.github.io/liuxiaoyan-action/" rel="nofollow">https://gityuanbao.github.io/liuxiaoyan-action/</a></p>
+<p>B站Toy入口<a href="https://www.bilibili.com/toy/liuxiaoyan-action/index.html" rel="nofollow">https://www.bilibili.com/toy/liuxiaoyan-action/index.html</a></p>
+<p>网页版第一次打开要等十几秒加载。国内访问时快时慢，卡住就换B站那个。</p>
+<p>想装到本地也有，GitHub仓库：<a href="https://github.com/gityuanbao/liuxiaoyan-action%EF%BC%8C%E5%AE%89%E8%A3%85%E5%8C%85%E9%83%BD%E5%9C%A8%E4%BB%93%E5%BA%93%E5%8F%B3%E4%BE%A7%E7%9A%84Releases%E9%87%8C%E3%80%82%E6%88%96%E8%80%85%E4%B9%9F%E5%8F%AF%E4%BB%A5%E7%9B%B4%E6%8E%A5%E5%A4%8D%E5%88%B6%E4%BB%93%E5%BA%93%E5%9C%B0%E5%9D%80%E5%8F%91%E7%BB%99Agent%EF%BC%8C%E8%AE%A9%E5%AE%83%E5%B8%AE%E4%BD%A0%E4%B8%8B%E8%BD%BD%E3%80%82">https://github.com/gityuanbao/liuxiaoyan-action，安装包都在仓库右侧的Releases里。或者也可以直接复制仓库地址发给Agent，让它帮你下载。</a></p>
+<p>03/</p>
+<p>三种玩法</p>
+<p>行动基地里摆着四个入口，词汇行动、远征战地、英语总监、记忆训练。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e9b7c3cb05925eef5f122c4da33f071040372c5a975300ee4aa6ba3f4d6a66f1/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6d484a39677461323633746a526c655656774537696361354c44546d483766347a48544d527a654142304c7035625947336d6c575075587332314f384f43794d37486c396a724c68566d50524c59734d59744769614b6f4b4d675366544f79376d736149414f6d3673656133342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/e9b7c3cb05925eef5f122c4da33f071040372c5a975300ee4aa6ba3f4d6a66f1/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6d484a39677461323633746a526c655656774537696361354c44546d483766347a48544d527a654142304c7035625947336d6c575075587332314f384f43794d37486c396a724c68566d50524c59734d59744769614b6f4b4d675366544f79376d736149414f6d3673656133342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/mHJ9gta263tjRleVVwE7ica5LDTmH7f4zHTMRzeAB0Lp5bYG3mlWPuXs21O8OCyM7Hl9jrLhVmPRLYsMYtGiaKoKMgSfTOy7msaIAOm6sea34/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d5448353f8fc52fae737202f93c422bd8e9166de42fa4fdd56257cb3a8dc6abc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6d484a3967746132363374456f5a4959337361785633645463745867543343486e47513366374d654a6961635741377157733955537041393433744c6d663668593436627a6f69634c63626d6768704c627a4a725453596e4b627a5244624b696367555a6e5956517263574568632f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/d5448353f8fc52fae737202f93c422bd8e9166de42fa4fdd56257cb3a8dc6abc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6d484a3967746132363374456f5a4959337361785633645463745867543343486e47513366374d654a6961635741377157733955537041393433744c6d663668593436627a6f69634c63626d6768704c627a4a725453596e4b627a5244624b696367555a6e5956517263574568632f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/mHJ9gta263tEoZIY3saxV3dTctXgT3CHnGQ3f7MeJiacWA7qWs9USpA943tLmf6hY46bzoicLcbmghpLbzJrTSYnKbzRDbKicgUZnYVQrcWEhc/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>主玩法是闯关打怪。</p>
+<p>词汇行动按关卡走，答对的词变成子弹打出去，错了就挨一下，血条在左上角。关卡往后走，词会变难，也会混进前面错过的词；远征战地分四个区域、十二关，节奏更紧。想只练某几个词，点收藏攒成自己的小词单。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f88700d90ab002d449a8d99baa4bacf44077e4b87a7e9031ebb19b5e39ce1110/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6d484a396774613236337365714a35773138696269634a497357494d647777504a4c58777579446c314d426145727541344f6e4e776f427469624267343374797657354777786f7a4d69624441584c773136677378766963794c624f7a4a334f4158466c4757545035556837776866512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/f88700d90ab002d449a8d99baa4bacf44077e4b87a7e9031ebb19b5e39ce1110/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6d484a396774613236337365714a35773138696269634a497357494d647777504a4c58777579446c314d426145727541344f6e4e776f427469624267343374797657354777786f7a4d69624441584c773136677378766963794c624f7a4a334f4158466c4757545035556837776866512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/mHJ9gta263seqJ5w18ibicJIsWIMdwwPJLXwuyDl1MBaEruA4OnNwoBtibBg43tyvW5GwxozMibDAXLw16gsxvicyLbOzJ3OAXFlGWTP5Uh7whfQ/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>第二种是抽干员、爬排行榜。</p>
+<p>答题给学习XP和哈弗币，抽一次干员花30个哈弗币，返3、6或9个，有5%的机会一次返300个，40抽保底给一个还没拿到的干员。B站Toy里还有排行榜，按累计XP排，每天能膜拜榜上一个人，领10个哈弗币。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/10445afe79d9d4f5e3cee990f8b8bd33dc32325830e6f3ced9bfc229c882a11f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6d484a3967746132363375386c76396e46764774326e564f4c3948524e686c6a745356524e51634d4d6962527837784f7a617544726e597a367952536449724b5770796676747633585a526c6b5077433268377339775344756a4748496e6633795a465565513266424a79772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/10445afe79d9d4f5e3cee990f8b8bd33dc32325830e6f3ced9bfc229c882a11f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6d484a3967746132363375386c76396e46764774326e564f4c3948524e686c6a745356524e51634d4d6962527837784f7a617544726e597a367952536449724b5770796676747633585a526c6b5077433268377339775344756a4748496e6633795a465565513266424a79772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/mHJ9gta263u8lv9nFvGt2nVOL9HRNhljtSVRNQcMMibRx7xOzauDrnYz6yRSdIrKWpyfvtv3XZRlkPwC2h7s9wSDujGHInf3yZFUeQ2fBJyw/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>第三种是把自己的词表塞进去，要考专业课的用得上。</p>
+<p>词书设置里打开自定义词书，粘贴词条或者导入文件。支持UTF-8的TXT、CSV、TSV和JSON，单个文件最大2 MB，一本最多12,000条。CSV这样写就行。</p>
+<p>CSV</p>
+<p>word,meaningapple,苹果learn,"学习，得知"account for,解释</p>
+<p>短语和单词能混在一本里。纯英文词表，游戏会试着用内置词库补释义，补不上的提示你自己填。<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2f95eebf67ca2ed1555ad4530813c09d3b9c3a302e9aa54878a1983a59f9c1d4/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6d484a3967746132363373505150314b687266476d4c7257593669627669617855584f6a69627147457332335a59724378466f4631764968447169615844595370356b656f3257553863344e7168353241337354534f6f58486c43696369634667494b367a7546716e6476766961464f77452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35"><img src="https://camo.githubusercontent.com/2f95eebf67ca2ed1555ad4530813c09d3b9c3a302e9aa54878a1983a59f9c1d4/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6d484a3967746132363373505150314b687266476d4c7257593669627669617855584f6a69627147457332335a59724378466f4631764968447169615844595370356b656f3257553863344e7168353241337354534f6f58486c43696369634667494b367a7546716e6476766961464f77452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/mHJ9gta263sPQP1KhrfGmLrWY6ibviaxUXOjibqGEs23ZYrCxFoF1vIhDqiaXDYSp5keo2WU8c4Nqh52A3sTSOoXHlCicicFgIK6zuFqndvviaFOwE/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=5" style="max-width: 100%;"></a></p>
+<p>不关注Git源宝的账号也能玩。五本词书、词汇行动、远征战地、抽干员，这些都在游戏里，网页版连注册都没有。要账号的只有B站Toy里标准、精英、极限那三档挑战，关注并通过验证才解锁，不打也不影响主线。</p>
+<p>04/</p>
+<p>仓库能自己改</p>
+<p>Godot工程、词库、界面脚本都在仓库里。词库放在 godot/data/books，四级是 cet4.json，考研是 ky.json，一个词条带word、meaning、phonetic、example几项。</p>
+<p>想让游戏贴着自己的需求改，把仓库地址丢给Claude Code、Codex、Deepseek Harness这类能读代码的AI，说清楚要改哪里。比如把 cet4.json 换成专业课的词表，把每轮5个词改成3个，把界面上的「大学英语四级」改成你自己的课名，它自己会找文件，改完把动了哪几行列给你看。</p>
+<p>改完要出成品，得装一个Godot，打开 godot/project.godot 重新导出网页版，双击就能看效果。想省事就只换词库，别的都不碰。</p>
+<p>团队新增的代码和内容归Git源宝团队，第三方素材保留各自许可。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9f0869324a1c369e305654b8c30d33c3be71df19d2ea0003083c3dc21b292f93/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6d484a3967746132363374395a6c786e6962566c654a546b4b676c68756c6b4775546962505477755343537a55484a6551437478656735564656717569636458656d3669634e5a3550734f5465564752307358375a46364d3976455a71355363675a5231443570474158365431546b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36"><img src="https://camo.githubusercontent.com/9f0869324a1c369e305654b8c30d33c3be71df19d2ea0003083c3dc21b292f93/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6d484a3967746132363374395a6c786e6962566c654a546b4b676c68756c6b4775546962505477755343537a55484a6551437478656735564656717569636458656d3669634e5a3550734f5465564752307358375a46364d3976455a71355363675a5231443570474158365431546b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/mHJ9gta263t9ZlxnibVleJTkKglhulkGuTibPTwuSCSzUHJeQCtxeg5VFVquicdXem6icNZ5PsOTeVGR0sX7ZF6M9vEZq5ScgZR1D5pGAX6T1Tk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=6" style="max-width: 100%;"></a></p>
+<p>05/</p>
+<p>先玩哪个</p>
+<p>先开网页版，选四级或考研，每轮5个词，打两轮看看结算页对不对胃口。这一步不用装东西，也就几分钟。</p>
+<p>打得进去，再装Windows版，离线也能打。手机上装安卓版之前，先把允许安装未知来源应用的开关找出来，装完再关掉。</p>
+<p>如果你身边有正在准备四六级、考研，手机里躺着三四个背单词软件的人，把这篇转给他。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
