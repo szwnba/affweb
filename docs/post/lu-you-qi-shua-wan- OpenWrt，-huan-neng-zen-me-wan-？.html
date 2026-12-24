@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。">
+<meta property="og:title" content="路由器刷完 OpenWrt，还能怎么玩？">
+<meta property="og:description" content="不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/lu-you-qi-shua-wan-%20OpenWrt%EF%BC%8C-huan-neng-zen-me-wan-%EF%BC%9F.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>路由器刷完 OpenWrt，还能怎么玩？</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">路由器刷完 OpenWrt，还能怎么玩？</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/885" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。</p>
+<p>买回来一台路由器，原厂系统用着明明没什么问题，但总有人不满足，非要想办法刷个第三方固件。</p>
+<p>找固件、查教程、研究 SSH、敲命令，有时候为了一个插件，能在论坛里翻几十页帖子。</p>
+<p>刷机这事还伴随着风险。操作不对，轻则系统启动不了，重则直接变砖。好不容易找到一个能用的固件，刷完之后发现 WiFi 没了，或者网口不能用了，又得想办法救砖。</p>
+<p><a href="https://mp.weixin.qq.com/s?__biz=Mzg5MzA3MjE0MA==&amp;mid=2247492956&amp;idx=1&amp;sn=969989129058ea6516947e58addb38c3&amp;scene=21#wechat_redirect" rel="nofollow"><img src="https://camo.githubusercontent.com/be112160a499cfdf37037841b1edba406184867d7be554ecbc4cc1864d75238b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a473255696373705a7958524e4f764a76654442536d486e3977475674325a577546374f696256666d6e4d55505773554a636a423069617976587a4436477457616d426a49764e507950415852397a6d5856514856456f546d4e4d4d377651347161504c492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZG2UicspZyXRNOvJveDBSmHn9wGVt2ZWuF7OibVfmnMUPWsUJcjB0iayvXzD6GtWamBjIvNPyPAXR9zmXVQHVEoTmNMM7vQ4qaPLI/640?wx_fmt=png&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"><br>
+</a></p>
+<p>但即便这样，还是有不少人乐此不疲。</p>
+<p>为什么？</p>
+<p>因为刷完之后，原本一台功能普通的路由器，可能就能解锁很多原厂系统没有的功能。那种自己研究、自己配置，最后成功跑起来的感觉，确实挺有成就感。</p>
+<p>后来 OpenWrt 慢慢被更多人认识，路由器能折腾的东西也越来越多。</p>
+<p>现在还有一个变化：AI 可以帮忙查资料、分析报错、梳理配置步骤。以前需要自己翻半天论坛的问题，现在可以先让 AI 帮忙分析，再由自己动手操作。</p>
+<p>当然，AI 不能替你承担刷机风险，固件和命令还是要核对清楚。</p>
+<p>那么，路由器刷完 OpenWrt，到底还能怎么玩？</p>
+<h2>一、为什么有人要把原厂路由器刷成 OpenWrt？</h2>
+<p>其实原厂路由器并不是不能用。</p>
+<p>对于普通家庭来说，插上网线，设置一下 WiFi 密码，基本就能满足日常需求。</p>
+<p>但原厂系统通常比较封闭，能调整的功能有限。</p>
+<p>比如，你可能想让不同设备走不同网络，想给家里的设备设置单独的 WiFi，或者想让路由器统一管理代理节点。这些需求，原厂系统不一定支持。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7b51b2569083334182cfeae6097264dfee8374750e7fd3f05432887791a1d8ba/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a476179696330354942734358543939574c3370334177774432696233625867786f6d50475451703276776548527a336c6d6e4a413553447634776e6857594c356c354d6a637a69637471324c73304d4334464d4c724235716962795946336866415a4957382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/7b51b2569083334182cfeae6097264dfee8374750e7fd3f05432887791a1d8ba/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a476179696330354942734358543939574c3370334177774432696233625867786f6d50475451703276776548527a336c6d6e4a413553447634776e6857594c356c354d6a637a69637471324c73304d4334464d4c724235716962795946336866415a4957382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZGayic05IBsCXT99WL3p3AwwD2ib3bXgxomPGTQp2vweHRz3lmnJA5SDv4wnhWYL5l5Mjczictq2Ls0MC4FMLrB5qibyYF3hfAZIW8/640?wx_fmt=png&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>OpenWrt 就不一样了。</p>
+<p>它是一个开源路由器操作系统，支持大量不同型号的路由器，可以根据设备硬件和实际需求安装软件包、配置网络功能。</p>
+<p>简单来说：</p>
+<p>原厂路由器更像一个设置好的家电，而 OpenWrt 更像一个可以自己安装功能、调整配置的小型网络系统。</p>
+<h2>二、刷完以后，路由器不只是发 WiFi</h2>
+<p>刷完 OpenWrt，进入后台，你会发现它能调整的东西多了不少。</p>
+<p>除了基本的无线网络设置，还可以安装代理、广告过滤、网络监控等插件。</p>
+<p>有些功能是为了方便，有些是为了改善网络体验，还有一些纯粹是给喜欢折腾的人准备的。</p>
+<p>下面挑几个比较有代表性的功能聊聊。</p>
+<h2>三、VLESS 节点：让路由器接入代理网络</h2>
+<p>这是很多人关注 OpenWrt 的一个原因。</p>
+<p>VLESS 是一种代理协议。通过支持 VLESS 的 OpenWrt 插件，例如 PassWall、HomeProxy 等，可以在路由器上配置相应的节点。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/916b9ce9beb62aa5a277a251c7266e05e0ba0ec1f461f7377728044a544a5b6d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a4548786869616d4e50496c79787466757a756f4a306b32764a65766a3337797a3233703949586246745659486d31427174776b42574d70447730355848393566764c696249323464495572545473775633314d6a6c6c705748336c5454307466746a552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/916b9ce9beb62aa5a277a251c7266e05e0ba0ec1f461f7377728044a544a5b6d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a4548786869616d4e50496c79787466757a756f4a306b32764a65766a3337797a3233703949586246745659486d31427174776b42574d70447730355848393566764c696249323464495572545473775633314d6a6c6c705748336c5454307466746a552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZEHxhiamNPIlyxtfuzuoJ0k2vJevj37yz23p9IXbFtVYHm1BqtwkBWMpDw05XH95fvLibI24dIUrTTswV31MjllpWH3lTT0tftjU/640?wx_fmt=png&amp;from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>配置好之后，符合代理规则的网络流量就可以通过指定节点转发。</p>
+<p>它和以前在电脑、手机上单独配置代理客户端有点不一样。</p>
+<p>以前可能是电脑装一个客户端，手机再装一个客户端，每台设备都要单独设置。</p>
+<p>现在可以把相关配置放到路由器上，由路由器统一处理符合规则的流量。</p>
+<p>这样做的好处是：</p>
+<ul>
+<li>
+<p>手机、电脑等设备不需要逐台配置代理客户端。</p>
+</li>
+<li>
+<p>可以根据规则决定哪些流量走代理。</p>
+</li>
+<li>
+<p>可以统一管理节点。</p>
+</li>
+<li>
+<p>家庭网络中的多台设备可以共享路由器提供的代理服务。</p>
+</li>
+</ul>
+<p>这里可能有点抽象，给点提示就是：如图中，把你的订阅 Link 丢给 GPT 让他给你配，这样你会得到一条通往各地大门的蜘蛛网。</p>
+<p>这样不仅省了购买 IP ，如果你在后台回复【LinkNet】会获得惊喜。</p>
+<h2>四、内外分流：不同流量走不同线路</h2>
+<p>我觉得这个功能比单纯切换节点更实用。这是小榆最喜欢的一个功能。</p>
+<p>假设你配置了一个外部节点，如果让家里所有网络流量都经过它，反而可能带来一些问题。</p>
+<p>比如国内网站访问绕路，延迟变高，甚至影响部分本地服务。</p>
+<p>所以更合理的方式是分流。</p>
+<p>简单理解就是：</p>
+<ul>
+<li>
+<p>国内常用网站：直接连接。</p>
+</li>
+<li>
+<p>指定其他区域网站：通过代理节点。</p>
+</li>
+<li>
+<p>指定设备：根据需求选择是否走代理。</p>
+</li>
+<li>
+<p>NAS 和局域网设备：尽量保持本地访问。</p>
+</li>
+</ul>
+<p>这样就不用每次使用不同网站，都手动打开或关闭代理。</p>
+<p>路由器可以根据预先配置的规则，决定流量应该走哪条线路。</p>
+<p>当然，分流规则也不是装好插件就一定准确，有些网站的域名、IP 和 CDN 比较复杂，可能还需要自己调整。</p>
+<h2>五、多 WiFi、广告过滤、设备限速</h2>
+<p>除了代理相关的功能，OpenWrt 还有不少适合家庭使用的玩法。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3ab966070f251f970680bf23d5fa6054b0d505954c2a1054a6cdc00b76b04a69/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a45457a48706a3844326f584a4a52323845494d5233725175484b617a3257316962767a3136357853667130326e62554e555759304f4b504a45796e4e7743707a5745534d31747850724675624d70336b4b64514854696148656f4932784469635a436962412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/3ab966070f251f970680bf23d5fa6054b0d505954c2a1054a6cdc00b76b04a69/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a45457a48706a3844326f584a4a52323845494d5233725175484b617a3257316962767a3136357853667130326e62554e555759304f4b504a45796e4e7743707a5745534d31747850724675624d70336b4b64514854696148656f4932784469635a436962412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZEEzHpj8D2oXJJR28EIMR3rQuHKaz2W1ibvz165xSfq02nbUNUWY0OKPJEynNwCpzWESM1txPrFubMp3kKdQHTiaHeoI2xDicZCibA/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>1. 一个路由器，设置多个 WiFi</p>
+<p>例如：</p>
+<ul>
+<li>
+<p>主 WiFi：手机、电脑等个人设备。</p>
+</li>
+<li>
+<p>访客 WiFi：给朋友和客人使用。</p>
+</li>
+<li>
+<p>智能家居 WiFi：连接摄像头、智能插座等设备。</p>
+</li>
+</ul>
+<p>配合网络隔离规则，可以限制不同网络之间的访问。</p>
+<p>2. 广告过滤</p>
+<p>通过 AdGuard Home 等 DNS 过滤服务，可以拦截部分广告和跟踪域名。</p>
+<p>配置好之后，家庭设备使用相应 DNS 服务时，就能统一应用过滤规则。</p>
+<p>不过它并不能过滤所有广告，尤其是和正常内容共用域名的广告。</p>
+<p>3. 设备限速</p>
+<p>家里设备多了，有时候会遇到这样的情况：</p>
+<p>一个人在下载大文件，另一个人在看视频，网络体验就开始变差。</p>
+<p>OpenWrt 可以结合相关流量控制功能，对设备或网络流量进行管理。</p>
+<p>如果想缓解网络拥堵导致的延迟，还可以了解一下 SQM。</p>
+<h2>六、WireGuard：人在外面，也能访问家里的 NAS</h2>
+<p>这个功能可以和我之前折腾的 NAS 联系起来。</p>
+<p>家里有一台 NAS，平时存放照片、视频和文件。在家时，通过局域网就能访问。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a02f493361da2afdfe4f7b30910d24fd2336cac3c9fbbbe0e6b37826018e7732/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a47376d546f736846724c796f54734639433173333278724e556f5174656875384273506d4a317575564174644d4957744751624a66696239325451754a4e526b7961614f4a6254586b377378506a434432584c616c7469625839537278684838516e4d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/a02f493361da2afdfe4f7b30910d24fd2336cac3c9fbbbe0e6b37826018e7732/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a47376d546f736846724c796f54734639433173333278724e556f5174656875384273506d4a317575564174644d4957744751624a66696239325451754a4e526b7961614f4a6254586b377378506a434432584c616c7469625839537278684838516e4d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZG7mToshFrLyoTsF9C1s32xrNUoQtehu8BsPmJ1uuVAtdMIWtGQbJfib92TQuJNRkyaaOJbTXk7sxPjCD2XLaltibX9SrxhH8QnM/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>但人在外面怎么办？</p>
+<p>通过 WireGuard，可以在手机或笔记本与家庭网络之间建立加密连接。人在外面，也能像在家一样访问 NAS、电脑和其他局域网服务。</p>
+<p>当然，远程访问还需要考虑公网 IP、IPv6、端口转发或中继等网络条件，并不是安装后就一定能直接连通。</p>
+<h2>七、总结：一台路由器能折腾出多少东西？</h2>
+<p>以前觉得路由器就是一个负责发 WiFi 的设备。</p>
+<p>接触 OpenWrt 之后才发现，它其实还能承担不少家庭网络管理工作。</p>
+<p>当然，不是所有路由器都适合折腾。CPU、内存、闪存和网口规格都会影响实际体验，刷机前也一定要确认硬件型号和固件版本。</p>
+<p>以前需要翻论坛、查教程、自己研究半天的问题，现在可以让 AI 帮忙分析。但真正动手之前，固件和命令还是要核对清楚。</p>
+<p>折腾路由器的乐趣，其实一直没变：把一台普通设备，变成自己想要的样子。</p>
+<p>这大概就是为什么，直到今天，还有人喜欢刷路由器。</p>
+<p>如果需要订阅，可后台回复【LinkNet】会有惊喜(随机选择回复，不一定每人都有)。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
