@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="先说好，这篇文章不是广告，不是广告，不是广告（之前的文章总是有人说广告，谁来给我结下广告费![](https://res.wx.qq.com/t/wx_fed/we-emoji/res/assets/newemoji/Yellowdog.png#imgIndex=0)
+）
+
+最近好用的个人 AI Agent 确实越来越多，像我之前用过的 Muse、ChatGPT Dots 这类云端托管助理，最大的优点就是开箱即用。">
+<meta property="og:title" content="Muse和Dots很好用，但我还是在闲置小主机上装了OpenBot">
+<meta property="og:description" content="先说好，这篇文章不是广告，不是广告，不是广告（之前的文章总是有人说广告，谁来给我结下广告费![](https://res.wx.qq.com/t/wx_fed/we-emoji/res/assets/newemoji/Yellowdog.png#imgIndex=0)
+）
+
+最近好用的个人 AI Agent 确实越来越多，像我之前用过的 Muse、ChatGPT Dots 这类云端托管助理，最大的优点就是开箱即用。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/Muse-he-Dots-hen-hao-yong-%EF%BC%8C-dan-wo-huan-shi-zai-xian-zhi-xiao-zhu-ji-shang-zhuang-le-OpenBot.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>Muse和Dots很好用，但我还是在闲置小主机上装了OpenBot</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">Muse和Dots很好用，但我还是在闲置小主机上装了OpenBot</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/891" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>先说好，这篇文章不是广告，不是广告，不是广告（之前的文章总是有人说广告，谁来给我结下广告费<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4fcc82a97f063b316d2311d813e0befaa856a1ba6f8032c60c817df8b668aadf/68747470733a2f2f7265732e77782e71712e636f6d2f742f77785f6665642f77652d656d6f6a692f7265732f6173736574732f6e6577656d6f6a692f59656c6c6f77646f672e706e6723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/4fcc82a97f063b316d2311d813e0befaa856a1ba6f8032c60c817df8b668aadf/68747470733a2f2f7265732e77782e71712e636f6d2f742f77785f6665642f77652d656d6f6a692f7265732f6173736574732f6e6577656d6f6a692f59656c6c6f77646f672e706e6723696d67496e6465783d30" alt="" data-canonical-src="https://res.wx.qq.com/t/wx_fed/we-emoji/res/assets/newemoji/Yellowdog.png#imgIndex=0" style="max-width: 100%;"></a><br>
+）</p>
+<p>最近好用的个人 AI Agent 确实越来越多，像我之前用过的 Muse、ChatGPT Dots 这类云端托管助理，最大的优点就是开箱即用。点几下鼠标，厂商就给你配好一台云端电脑，关掉笔记本照样在后台干活。</p>
+<p>说实话，Muse 和 Dots 确实好用。但我还是在自己的本地机器上，另外养了一套常驻的 AI 团队。原因很实在，无非三点：</p>
+<ul>
+<li>
+<p>第一，<strong>资料留在本地</strong>。日常文档、个人账单、工作草稿都存在自己的硬盘里，不用把家底全托付给大厂的云端主机。</p>
+</li>
+<li>
+<p>第二，<strong>模型自由切换</strong>。不绑定某一家订阅，今天哪家模型顺手、哪家性价比高，随时可以换着搭，不会被单一厂商锁死。</p>
+</li>
+<li>
+<p>第三，<strong>闲置旧机能继续发挥余热</strong>。与其让退休的旧电脑在角落吃灰，不如把它变成 AI 团队的 24 小时大本营。</p>
+</li>
+</ul>
+<p>说到本地自建 Agent，大家最近听得最多的可能是小龙虾 OpenClaw，或者主打“自进化”的 Hermes Agent，包括我之前自己折腾的DSH（<a href="https://mp.weixin.qq.com/s?__biz=Mzg4MDQzOTAxOQ==&amp;mid=2247492039&amp;idx=1&amp;sn=39df9673b5fc2d68e91a9a468ce30154&amp;scene=21#wechat_redirect" rel="nofollow">豆包小豆没拿到码，我用 DSH + 飞书搓了个平替的私人Agent</a>），它们都很强，但如果你想要的是那种像 Muse、Dots 一样直观的桌面多 Bot 协作界面，又不怎么想太过于折腾，今天我想推荐另一款免费本地工具——<strong>OpenBot</strong>。</p>
+<p>这篇文章，基于我用了一周的OpenBot使用体验，给大家摊开我这台闲置小主机上的真实配置：小主机怎么跑、模型怎么混搭、16 个 Bot 和 30 多个连接器怎么分工，以及普通人上手最省心的玩法。</p>
+<p>本文看点</p>
+<p>01</p>
+<p>小主机如何 24 小时挂机</p>
+<p>02</p>
+<p>16 个专职 Bot 与 30+ 本土连接器实配</p>
+<p>03</p>
+<p>新手从 0 养成本地 AI 团队的 4 条建议</p>
+<p>01</p>
+<p>HARDWARE</p>
+<h3>先看底座：一台吃灰的小主机就够了</h3>
+<p>很多人一听“本地跑 AI”，第一反应是得买张万元显卡。其实这是个误区。</p>
+<p>OpenBot 本身是本地调度框架，真正耗算力的推理交给云端模型接口，本地主机只负责常驻运行、读写文件、调用工具和跑定时巡检。所以它根本不挑显卡，省电、安静、能 7×24 小时挂机才是硬指标。</p>
+<p>我用来跑 OpenBot 的，就是一台很普通的二手 1L 迷你主机——<strong>NEC8</strong>。i5-8500T、24G 内存 + 256G 固态、纯核显，装了个UU远程方便远程连接，装的是 Windows 11 的专业版系统。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7daacc96922ec521102e4c5cad57e9db40db10e22300668e65ff92e5d67b5a3f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f5475626b727532633252384b5261517a56314b476461544d364d71733379434c3256656862396a516266686f6f7a467767656a323279596631344931745374333371523772767a665036354959514e4f356f3566537337546f666963614d73386f74664a58505470346f78552f3634303f66726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/7daacc96922ec521102e4c5cad57e9db40db10e22300668e65ff92e5d67b5a3f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f5475626b727532633252384b5261517a56314b476461544d364d71733379434c3256656862396a516266686f6f7a467767656a323279596631344931745374333371523772767a665036354959514e4f356f3566537337546f666963614d73386f74664a58505470346f78552f3634303f66726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Tubkru2c2R8KRaQzV1KGdaTM6Mqs3yCL2Vehb9jQbfhoozFwgej22yYf14I1tSt33qR7rvzfP65IYQNO5o5fSs7ToficaMs8otfJXPTp4oxU/640?from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>— 本地挂机三大核心优势</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f3a3d02d9b57f10ae0a302a19cbbaea5ff29f22b8f611be67c88d1b4d46ba17d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f5475626b7275326332526962506b58444e314449386169633632435769635849434964555a6836496456446869616a6a496d375a30476f39716962654f556962496f3744647167764b4c70665a75696144516b516a39566e507072487553696336496a6961644e5473386a4c71736168654236302f3634303f77785f666d743d6a70656723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/f3a3d02d9b57f10ae0a302a19cbbaea5ff29f22b8f611be67c88d1b4d46ba17d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f5475626b7275326332526962506b58444e314449386169633632435769635849434964555a6836496456446869616a6a496d375a30476f39716962654f556962496f3744647167764b4c70665a75696144516b516a39566e507072487553696336496a6961644e5473386a4c71736168654236302f3634303f77785f666d743d6a70656723696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Tubkru2c2RibPkXDN1DI8aic62CWicXICIdUZh6IdVDhiajjIm7Z0Go9qibeOUibIo7DdqgvKLpfZuiaDQkQj9VnPprHuSic6IjiadNTs8jLqsaheB60/640?wx_fmt=jpeg#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>— 迷你小主机放在角落的样子</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/031a462f481796044e223d86c7521cc1eabf01132194394c0a288de73d3ca999/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f5475626b72753263325239394e69635159696348484b7a6532597166624d43777979636962624567623747773538643578315664636f684b6449553177696373686779795753564a4943344a586e7139306d4b793169634d6a6c466b696343486c4170624e30766e65764a687873556961512f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/031a462f481796044e223d86c7521cc1eabf01132194394c0a288de73d3ca999/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f5475626b72753263325239394e69635159696348484b7a6532597166624d43777979636962624567623747773538643578315664636f684b6449553177696373686779795753564a4943344a586e7139306d4b793169634d6a6c466b696343486c4170624e30766e65764a687873556961512f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/Tubkru2c2R99NicQYicHHKze2YqfbMCwyycibbEgb7Gw58d5x1VdcohKdIU1wicshgyyWSVJIC4JXnq90mKy1icMjlFkicCHlApbN0vnevJhxsUiaQ/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>— 主机配置,请忽略我加装的万兆网卡和无线网卡，正常用不到。</p>
+<p>这套配置放在今天连轻度游戏都跑不动，但拿来养一套 AI 团队绰绰有余。平时塞在桌角几乎不占地方，也不用接物理显示器，功耗低、噪音小；偶尔担心小机身闷热，我还顺手让里面的定时管家每 15 分钟巡检一次主机的温度。</p>
+<p>02</p>
+<p>WHY OPENBOT</p>
+<h3>为什么是 OpenBot：把“多 Bot 团队”搬回本地</h3>
+<p>OpenBot 是由波兰团队开发的本地优先 AI 代理桌面应用。如果你用过 Muse、Dots 这类工具，上手 OpenBot 会觉得非常顺眼——它同样把 AI 拆成一个个有头像、有岗位职责的专属助手，而不是让你在一个聊天框里反复切换提示词。</p>
+<p>但它有几个本地化设计，用起来特别顺手：</p>
+<p>身份与模型解耦</p>
+<p>每个 Bot 都有自己独立的本地工作目录、历史记忆和岗位说明。你可以随时给它换底层模型，上下文和手头的文件完全不丢。</p>
+<p>自带本地“手脚”</p>
+<p>内置持久化的私有浏览器（可安全托管登录态）、本地文件与命令行权限、桌面 GUI 操控（Computer Use），还有结构化共享数据表和定时任务（Routines）。</p>
+<p>多 Bot 协作频道</p>
+<p>可以把几个专职 Bot 拉进同一个频道，指定一位负责人接单，复杂活自动拆给队友干，干完统一汇总。</p>
+<p>「它不是一个更聪明的聊天框，更像是一间搬进你电脑里的微型工作室。」</p>
+<p>03</p>
+<p>MY SETUP</p>
+<h3>我的真实配置：模型混搭、16 个 Bot 与 30+ 连接器</h3>
+<p>为了不让这套系统变成“看起来很酷、实际用不起来”的玩具，我在搭配时定了一个核心原则：专人专岗、按需配模、工具不乱塞。</p>
+<p>模型搭配：按活儿分级，不搞一刀切</p>
+<p>我在 OpenBot 里同时接了四路模型引擎：Codex、Antigravity（Gemini 系列）、OpenCode 免费轻量通道，以及自定义 API 通道（接入 DeepSeek、GLM、MiniMax 和图像生成模型）。不是所有活都需要顶级大脑，我的分配逻辑很明确：</p>
+<p>1</p>
+<p><strong>硬核开发与系统排障</strong>：交给强推理主力。比如「开发负责人」用 Codex 系列主力模型，「维护助手」也配高稳定性编码模型，并挂好备用模型链路，主模型限额时能无缝顶上。</p>
+<p>2</p>
+<p><strong>办公、写作、法务与资料核查</strong>：用综合能力和工具调用都很均衡的主力模型（如 Gemini 系列），处理长文档、联网核查和排版又稳又快。</p>
+<p>3</p>
+<p><strong>高频巡检与琐碎待办</strong>：交给便宜、响应快的轻量模型（如 DeepSeek 轻量档）。每 15 分钟看一次主板温度、白天每 4 小时扫一遍待办，跑一整天几乎不花什么钱。</p>
+<p>团队架构：16 个专职 Bot，4 个协作频道</p>
+<p>以前我试过把所有能力写进一个“全能管家”的提示词里，结果上下文越滚越重，工具越多越容易选错。换成 OpenBot 之后，我按场景拆成了 4 个大组、共 16 位成员：</p>
+<p>|</p>
+<p>业务分组</p>
+<p>|</p>
+<p>成员配置</p>
+<p>|</p>
+<p>日常负责的事</p>
+<p>|<br>
+| --- | --- | --- |<br>
+|</p>
+<p>工作与学习（5 位）</p>
+<p>|</p>
+<p>公众号运营助理、办公助手、写作伙伴、资料研究员、法律顾问</p>
+<p>|</p>
+<p>选题撰稿排版、WPS 批处理、多源查证、合同风险审阅</p>
+<p>|<br>
+|</p>
+<p>软件开发（4 位）</p>
+<p>|</p>
+<p>开发负责人、界面开发、应用开发、测试验收</p>
+<p>|</p>
+<p>拆需求、写前后端代码、Windows 打包与独立复测</p>
+<p>|<br>
+|</p>
+<p>日常生活（3 位）</p>
+<p>|</p>
+<p>购物参谋、出行向导、账单管家</p>
+<p>|</p>
+<p>全网比价算券、12306 与高德行程规划、账单去重分析</p>
+<p>|<br>
+|</p>
+<p>系统与接入（4 位）</p>
+<p>|</p>
+<p>外部消息总控、个人事务管家、维护助手、定时任务管家</p>
+<p>|</p>
+<p>外部消息分派、待办整理、系统排障、24 小时定时巡检</p>
+<p>|</p>
+<p>光有单兵还不够，我还建了 4 个主题频道：软件研发中心、综合办公中心、生活服务中心、系统运维中心。</p>
+<p>每个频道都有一位“组长”。比如我在「综合办公中心」丢进去一份材料，默认由办公助手接单；需要查资料就转给资料研究员，需要看条款就叫法律顾问，最后统一汇总给我，不会出现几个机器人抢话刷屏的情况。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/bc131cdd39ddf545dbe2cb713dad9881fba2b77f764dcbfb0edeede31772b28b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f5475626b72753263325269636369635a3450615a6157444d53596b497352743745546651595844596a47466b386a714d346d416d4e7174505148333737394933364737496a787956337649765365684a75553255386f53485a66564779465a724c4f4d575679306b7668636b382f3634303f66726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/bc131cdd39ddf545dbe2cb713dad9881fba2b77f764dcbfb0edeede31772b28b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f5475626b72753263325269636369635a3450615a6157444d53596b497352743745546651595844596a47466b386a714d346d416d4e7174505148333737394933364737496a787956337649765365684a75553255386f53485a66564779465a724c4f4d575679306b7668636b382f3634303f66726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/Tubkru2c2RiccicZ4PaZaWDMSYkIsRt7ETfQYXDYjGFk8jqM4mAmNqtPQH3779I36G7IjxyV3vIvSehJuU2U8oSHZfVGyFZrLOMWVy0kvhck8/640?from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2f5b9952de65724f783d003609598d9f7f60a0c956eed2415e5e4525abbbd0ae/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5475626b72753263325269626d614a66426d5379786f6d6961677374446d736b7439683562705233746f6852397a34483757696165387342585650416853656f3369614e335639675469636963516b5434375a456b59437832374953727669634e416748784f474b497279746e504a394c412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35"><img src="https://camo.githubusercontent.com/2f5b9952de65724f783d003609598d9f7f60a0c956eed2415e5e4525abbbd0ae/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5475626b72753263325269626d614a66426d5379786f6d6961677374446d736b7439683562705233746f6852397a34483757696165387342585650416853656f3369614e335639675469636963516b5434375a456b59437832374953727669634e416748784f474b497279746e504a394c412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/Tubkru2c2RibmaJfBmSyxomiagstDmskt9h5bpR3tohR9z4H7Wiae8sBXVPAhSeo3iaN3V9gTicicQkT47ZEkYCx27ISrvicNAgHxOGKIrytnPJ9LA/640?wx_fmt=png&amp;from=appmsg#imgIndex=5" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/22aa98a11acb7e263577436f604239871cc3e8cc8d73c0ef9f585d0f869bb4af/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5475626b7275326332526962527854627769637667396a6a304f3757764656786f414962433656597074576c46746869635169626839473731714979456b446662796f39755a4a4b675a67415155626a49676b457761777a49737445626433696231376e70793845307a5137766d47492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36"><img src="https://camo.githubusercontent.com/22aa98a11acb7e263577436f604239871cc3e8cc8d73c0ef9f585d0f869bb4af/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5475626b7275326332526962527854627769637667396a6a304f3757764656786f414962433656597074576c46746869635169626839473731714979456b446662796f39755a4a4b675a67415155626a49676b457761777a49737445626433696231376e70793845307a5137766d47492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/Tubkru2c2RibRxTbwicvg9jj0O7WvFVxoAIbC6VYptWlFthicQibh9G71qIyEkDfbyo9uZJKgZgAQUbjIgkEwawzIstEbd3ib17npy8E0zQ7vmGI/640?wx_fmt=png&amp;from=appmsg#imgIndex=6" style="max-width: 100%;"></a></p>
+<p>— OpenBot 本地 AI 团队（16 位成员、4 大分组与 30+ 本土 MCP 工具）</p>
+<p>连接器与远程入口：30 多个本土工具按需挂载</p>
+<p>很多海外 Agent 在国内水土不服，核心卡在工具生态。我在本机通过 MCP 协议接了 30 多个本土化连接器，但绝不给所有 Bot 全量开放，而是谁干什么活就给什么工具：</p>
+<p>办公助手</p>
+<p>挂载 WPS 原生操控、Word、Excel、PPT 和文档解析工具，直接改本机文件。</p>
+<p>出行向导</p>
+<p>挂载高德地图、百度地图、铁路 12306、飞猪、美团旅行、和风天气、机酒门票比价和农历日历。</p>
+<p>购物参谋</p>
+<p>挂载京东与天猫比价、优惠券核算、凑单计算和全网热榜。</p>
+<p>法律顾问与资料研究员</p>
+<p>挂载中文法律检索库、豆包搜索、AnySearch 和财经数据工具。</p>
+<p>至于出门在外怎么使唤家里这台小主机？直接用 <strong>OpenBot 官方 App</strong> 就行。手机上打开就能直接连回家里挂机的 NEC8，像聊天一样给对应的 Bot 或频道派活，查文档、比价格、改稿子全在家里小主机上跑，干完在手机上直接看结果，体验非常连贯。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/20f1f543b7ab5a04199b34fb240774fd9d1595f1c683fcf3d8badba75a414536/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f5475626b727532633252386547754c4a444837714555696242437039376e33353254594d4d5477323550334f7571327a44485278556b6171526f4b716d4c36334567744179426571563169634b7a6236316f58486d7a654374755042696338353479634c6963655971734b3979416f2f3634303f66726f6d3d6170706d736723696d67496e6465783d37"><img src="https://camo.githubusercontent.com/20f1f543b7ab5a04199b34fb240774fd9d1595f1c683fcf3d8badba75a414536/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f5475626b727532633252386547754c4a444837714555696242437039376e33353254594d4d5477323550334f7571327a44485278556b6171526f4b716d4c36334567744179426571563169634b7a6236316f58486d7a654374755042696338353479634c6963655971734b3979416f2f3634303f66726f6d3d6170706d736723696d67496e6465783d37" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Tubkru2c2R8eGuLJDH7qEUibBCp97n352TYMMTw25P3Ouq2zDHRxUkaqRoKqmL63EgtAyBeqV1icKzb61oXHmzeCtuPBic854ycLiceYqsK9yAo/640?from=appmsg#imgIndex=7" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/803341a8f05c37615c4b7a91172bc4bb4d950c1ab1687f80b358a986bb443a85/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f5475626b727532633252696267527a5869626d784b4569626e65577951424d4a43466b4b554f7768544c5061755569614c336c4b46767176364d373068724644326732477747736d376f497a7344524f6f313377685430724257696369635857696369626b596d7057484c45737755724467382f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d38"><img src="https://camo.githubusercontent.com/803341a8f05c37615c4b7a91172bc4bb4d950c1ab1687f80b358a986bb443a85/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f5475626b727532633252696267527a5869626d784b4569626e65577951424d4a43466b4b554f7768544c5061755569614c336c4b46767176364d373068724644326732477747736d376f497a7344524f6f313377685430724257696369635857696369626b596d7057484c45737755724467382f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d38" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Tubkru2c2RibgRzXibmxKEibneWyQBMJCFkKUOwhTLPauUiaL3lKFvqv6M70hrFD2g2GwGsm7oIzsDROo13whT0rBWicicXWicibkYmpWHLEswUrDg8/640?wx_fmt=jpeg&amp;from=appmsg#imgIndex=8" style="max-width: 100%;"></a></p>
+<p>— 手机端 OpenBot 官方 App 远程派活与本地执行流程</p>
+<p>04</p>
+<p>BEST PRACTICES</p>
+<h3>给新手的 4 条实操建议</h3>
+<p>如果你看完也想把手头的旧笔记本、Mac mini 或迷你主机利用起来，下面这 4 条经验能帮你少踩很多坑：</p>
+<p>STEP 01先养 2 到 3 个刚需 Bot，别一上来建满公司</p>
+<p>最容易坚持下来的起点，往往是一个“个人事务管家”加一个“资料研究员”，再配一个你每天真正在干的垂直岗位（比如写稿、写代码或处理表格）。跑顺了再慢慢招人。</p>
+<p>STEP 02工具宁少勿多，上下文越轻越聪明</p>
+<p>给一个写作助手挂上 12306 和股票接口没有任何意义，只会稀释它的注意力。按岗位精准挂载 3 到 5 个高频工具，准确率会高出一大截。</p>
+<p>STEP 03把重复巡检交给定时任务，但开启“无事静默”</p>
+<p>无论是盯硬件温度、查待办还是追行业动态，一定让它在规则里写明“无异常不通知”。否则每天被几十条“一切正常”轰炸，不出三天你就会把它关掉。</p>
+<p>STEP 04守住安全底线：AI 干活，人来拍板</p>
+<p>本地 Agent 能读硬盘、跑命令、控浏览器，权限比普通聊天软件大得多。我的铁律是：查询、起草、整理、存草稿可以放手让它做；但凡涉及对外发消息、公开发布、下单付款、删除数据、改系统设置，必须停下来等我确认。</p>
+<p>记住一条原则：越是能替你动手干活的本地工具，越要先把“只查不改、先审后发”的规矩立在最前面。</p>
+<p>∞</p>
+<p>THE END</p>
+<h3>写在最后：谁适合折腾，谁该直接买省心</h3>
+<p>聊了这么多优点，也得说点实在的局限。</p>
+<p>把 OpenBot 装在自家小主机上，前期确实有配置门槛。你要自己选模型渠道、写清楚每个 Bot 的岗位边界、挑合适的 MCP 工具，还得顺手管着这台小主机的供电、网络和远程访问。如果某天家里断网或者系统重启，服务也会跟着停摆。</p>
+<p>所以到底怎么选，其实很清楚：如果你预算充足，追求开箱即用、不想折腾任何本地环境，Muse、ChatGPT Dots 这类云端托管产品依然是目前最省心的选择。</p>
+<p>但如果你桌角正好躺着一台闲置的小主机或旧电脑，又在意个人资料留在本地、喜欢自由混搭各家大模型，那花一个周末装上 OpenBot，亲手搭一支只听命于你的本地 AI 小团队，绝对是一件很有成就感的事。</p>
+<p>END</p>
+<p>我是阿朱，专注分享 AI 工具实测与前沿科技玩法。</p>
+<p>如果你觉得今天这篇有收获，欢迎<strong>点赞、在看、转发</strong>三连，我们下篇见。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
