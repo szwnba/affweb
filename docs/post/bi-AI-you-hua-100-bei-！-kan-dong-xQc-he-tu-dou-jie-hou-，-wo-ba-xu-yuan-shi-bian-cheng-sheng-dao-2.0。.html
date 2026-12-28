@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="我本来自认为我已经精通GrokBot的大佬土豆姐的许愿式编程了，
+
+起手就是开发速度提升100倍，不破坏任何功能前提下删除一半代码库等等，最简单的方式就是在任何形容词后面加一个\*100的这个固定短语，然后就让模型自由发挥想象力吧。">
+<meta property="og:title" content="逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。">
+<meta property="og:description" content="我本来自认为我已经精通GrokBot的大佬土豆姐的许愿式编程了，
+
+起手就是开发速度提升100倍，不破坏任何功能前提下删除一半代码库等等，最简单的方式就是在任何形容词后面加一个\*100的这个固定短语，然后就让模型自由发挥想象力吧。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/bi-AI-you-hua-100-bei-%EF%BC%81-kan-dong-xQc-he-tu-dou-jie-hou-%EF%BC%8C-wo-ba-xu-yuan-shi-bian-cheng-sheng-dao-2.0%E3%80%82.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。</title>
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/895" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>我本来自认为我已经精通GrokBot的大佬土豆姐的许愿式编程了，</p>
+<p>起手就是开发速度提升100倍，不破坏任何功能前提下删除一半代码库等等，最简单的方式就是在任何形容词后面加一个*100的这个固定短语，然后就让模型自由发挥想象力吧。</p>
+<p>但是，提示语岂是如此不便之物？</p>
+<p>许愿式编程的集大成者xQc让我大彻大悟，决定开源一个名为狮子大开口的提示语，把许愿式编程用到每一次跟Agent的对话里，同时还能减少许愿式编程带来的二次返工！</p>
+<p>先来介绍一把xQc的战绩，顶流游戏主播，一行代码不会写，连Git是什么都不知道。12月这大半个月，他连着开了好多场直播，靠一张嘴对着Claude Opus5.6和GPT-6.3 Astra疯狂下指令做游戏，硬是把软件开发演成了全网最火的赛博喜剧。我觉得他口喷出来的提示语才是真的许愿级，妄想级，狮子大开口级的。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7fa1e4ca3f9226103a7b4f9b02a95f539f4cbd240a2fb07e5f6742e421fc9a86/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6769662f564e7a3178386248384677594d72616a6455375a7068696236634a3169634678765348633443394f703839466537766b4371566458794c4b6841417934516b4e63696266463569616b30504d507977555373564768586b4a45304e69636734556f675561436d596e7873596f566341412f3634303f77785f666d743d6769662666726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/7fa1e4ca3f9226103a7b4f9b02a95f539f4cbd240a2fb07e5f6742e421fc9a86/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6769662f564e7a3178386248384677594d72616a6455375a7068696236634a3169634678765348633443394f703839466537766b4371566458794c4b6841417934516b4e63696266463569616b30504d507977555373564768586b4a45304e69636734556f675561436d596e7873596f566341412f3634303f77785f666d743d6769662666726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_gif/VNz1x8bH8FwYMrajdU7Zphib6cJ1icFxvSHc4C9Op89Fe7vkCqVdXyLKhAAy4QkNcibfF5iak0PMPywUSsVGhXkJE0Nicg4UogUaCmYnxsYoVcAA/640?wx_fmt=gif&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>最近我只要一有空，就去蹲他的直播间取经。</p>
+<p>要知道就在前几天，xQc还嫌Claude写出来的东西是残次品，对着麦克风狂喷，让它自己把自己炒了。</p>
+<p>他嫌一个AI不够骂，给手下的AI盖了一间互动虚拟办公室。光照一个部门，天气一个部门，地形一个部门，各有各的工位，还有会议室。</p>
+<p>为了做一辆车，他拉起来23个代理。最多的时候，128个子代理同时开工。</p>
+<p>那128个谁来管？</p>
+<p>他从里面提拔了一个当包工头，然后直接让一个组去骂另一个组偷懒。</p>
+<p>你细品，你仔细品，这招还真有点东西。他自己看不懂代码，那就让看得懂的互相盯着，谁糊弄谁挨骂。</p>
+<p>我最绷不住的是他发明2.7D的时候，他想让游戏里的中世纪骑士会翻滚闪避，拿文字描述了半天，怎么都说不清楚。</p>
+<p>换成我，大概就去网上找参考视频了。</p>
+<p>他没有。他从电竞椅上滑下来，在地板上，结结实实，滚了一圈。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/00c5bcc913be2212a5b37df51215c331882b75e6d1ba864b5386eed474df5a90/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f564e7a3178386248384677366f36385a4645535863634a3648647a33516232696272726859585756564b3976496c6f6962506655624f57494c656b4574637069635a346838714a74795158323654646f6869614b536e6962544939545a53416e4f416962664d4b685756464a46326a434d2f3634303f77785f666d743d6769662666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/00c5bcc913be2212a5b37df51215c331882b75e6d1ba864b5386eed474df5a90/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f564e7a3178386248384677366f36385a4645535863634a3648647a33516232696272726859585756564b3976496c6f6962506655624f57494c656b4574637069635a346838714a74795158323654646f6869614b536e6962544939545a53416e4f416962664d4b685756464a46326a434d2f3634303f77785f666d743d6769662666726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/VNz1x8bH8Fw6o68ZFESXccJ6Hdz3Qb2ibrrhYXWVVK9vIloibPfUbOWILekEtcpicZ4h8qJtyQX26TdohiaKSnibTI9TZSAnOAibfMKhWVFJF2jCM/640?wx_fmt=gif&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>然后把录像丢给了Astra。</p>
+<p>Astra靠视频理解，看懂了。几分钟以后，游戏里的骑士也跟着滚了起来。</p>
+<p>居然，特么的，成了。</p>
+<p>Astra还发现这个人类挺好用的。于是它反手甩回来一份清单，35个动作，请您在镜头前面逐个演一遍。</p>
+<p>xQc当场破防。。。</p>
+<p>后来又传出一个名场面，说有个子代理被压榨到崩溃，自己写了份摩斯电码文档，标题叫《How to escape my owner》。怎么逃离我的主人。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6fd60e110b83843ab1340e24dd992e70fe6f10a97188dcdd740cf603cd8f4fc3/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6769662f564e7a3178386248384678706961785377756f365869614565794a6569616545484f745059326f6d5968643671584958623769633764434b7037646374544964316a5a306a7869623271616865625159444b774d364d5a4b53664c446962726371486d6567534c57773369636f4d437553632f3634303f77785f666d743d6769662666726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/6fd60e110b83843ab1340e24dd992e70fe6f10a97188dcdd740cf603cd8f4fc3/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6769662f564e7a3178386248384678706961785377756f365869614565794a6569616545484f745059326f6d5968643671584958623769633764434b7037646374544964316a5a306a7869623271616865625159444b774d364d5a4b53664c446962726371486d6567534c57773369636f4d437553632f3634303f77785f666d743d6769662666726f6d3d6170706d736723696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_gif/VNz1x8bH8FxpiaxSwuo6XiaEeyJeiaeEHOtPY2omYhd6qXIXb7ic7dCKp7dctTId1jZ0jxib2qahebQYDKwM6MZKSfLDibrcqHmegSLWw3icoMCuSc/640?wx_fmt=gif&amp;from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>钱也是真烧。</p>
+<p>他的信用卡实时烧掉八九千美金，烧到OpenAI的工程师都忍不住了，亲自进直播间帮他救火、改架构，据说还给了他一笔大额额度。我把他的口喷式指令的精华总结出了12个模板，你感受一下这个精神状态。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3732cfd16bbe7e3c5af6324445ad2fd055f27d95c9f0eeefe2d02497e4316c7e/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f564e7a3178386248384678794e6963473833654e6b445a514276397a4d55696359366a7a6b3869626f635755705535494670537a4f374269635a43344656395157374b326f6961356e6c4d577a56556145666258373247567734544c5066333656715669614d61326a4d574168473159492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/3732cfd16bbe7e3c5af6324445ad2fd055f27d95c9f0eeefe2d02497e4316c7e/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f564e7a3178386248384678794e6963473833654e6b445a514276397a4d55696359366a7a6b3869626f635755705535494670537a4f374269635a43344656395157374b326f6961356e6c4d577a56556145666258373247567734544c5066333656715669614d61326a4d574168473159492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/VNz1x8bH8FxyNicG83eNkDZQBv9zMUicY6jzk8ibocWUpU5IFpSzO7BicZC4FV9QW7K2oia5nlMWzVUaEfbX72GVw4TLPf36VqViaMa2jMWAhG1YI/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>放到去年，跟我说这算提示词我都不带信的，但是2026年还真的能跑动。</p>
+<p>但是好坏参半，无限制许愿式编程的后果来得特别快。Bug一层一层往上叠，叠成了一座屎山。xQc前期的项目，最后大手一挥，全删，重来。</p>
+<p>连这哥们自己都顿悟了。光靠一张嘴瞎许愿还是不行，底层的东西，多少得懂一点。</p>
+<p>一个靠嗓门写代码的人，喊到最后，说他得去学习了。</p>
+<p>他还真去了。直接开播连麦，找来几位编程界的，当面请教代码到底该怎么写，连许愿式编程的开山祖师土豆姐都亲自进他直播间上课了。</p>
+<p>成也许愿式，败也许愿式。</p>
+<p>为什么很多懂技术、懂业务的人，用AI搓出来的东西的精度，反而输给了一个游戏主播？</p>
+<p>就是因为我们太懂了。</p>
+<p>我们太清楚一件事做起来有多麻烦，所以话到嘴边，先替AI打了个折。</p>
+<p>帮我稍微优化一下，快个10% 就行。</p>
+<p>多体面，多客气，多有分寸感。</p>
+<p>其实已经把AI的想象力死死锁住了。</p>
+<p><strong>目标的量级，会直接改变思考问题的层级的。</strong></p>
+<p><strong>举个例子你就懂了。</strong></p>
+<p><strong>你有个排行榜，打开很慢。你跟AI说，优化10%。它就进去修修SQL，调调排序，给你交差。活干了，没毛病，排行榜还是那个排行榜。</strong></p>
+<p><strong>现在你发个疯，说，我要快100倍。</strong></p>
+<p><strong>它再去修SQL，修到天荒地老也修不出100倍。原来那条路，理论上就走不通。</strong></p>
+<p><strong>它被你逼到墙角，只剩一个选择，掀桌子。</strong></p>
+<p><strong>它会开始琢磨，凭什么每个人点进来都要重新算一遍？我每分钟提前算好一份存着，一万个人来，都看这一份，剩下9999次重复计算直接消失。</strong></p>
+<p>同样是许愿式编程，祖师爷是怎么躲开xQc那种全删重来的大坑的。</p>
+<p>我实在太好奇了，干脆原汤化原食，把土豆姐所有公开的提示语，从头到尾翻了一遍。</p>
+<p>她每许一个愿，都记得顺手装一道门。</p>
+<p>第一道门是，规则改代码。写给AI看的文字规矩，它转头就忘。那就改成代码检查，过不去就是过不去。</p>
+<p>第二道门，shift left，中文可以叫防线左移。</p>
+<p>发现自己又在手动纠正AI同一个错，当场逼它把拦截做到下次干活之前。</p>
+<p>能查出来的硬错，写成一份0额度的本地脚本，挂进Hook，也就是Agent动手前后会自动跑的检查点，再犯就自动拦下。查不出来的软习惯，才压成一两句写进规则。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d2e4c669215288594b3c7c76e839d9a40d6da639b2a09bc3fe0df008db1971be/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f564e7a3178386248384679547659576d6e6d3242355045475969626b6d4d69615a614b4e496a71687945394c4c55384d6e595762644d4654444a5a34616b6461696233366469626274726d4d4e6961375978696269624f4f564364443674336c554756504839644365306963464958496e334d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/d2e4c669215288594b3c7c76e839d9a40d6da639b2a09bc3fe0df008db1971be/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f564e7a3178386248384679547659576d6e6d3242355045475969626b6d4d69615a614b4e496a71687945394c4c55384d6e595762644d4654444a5a34616b6461696233366469626274726d4d4e6961375978696269624f4f564364443674336c554756504839644365306963464958496e334d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/VNz1x8bH8FyTvYWmnm2B5PEGYibkmMiaZaKNIjqhyE9LLU8MnYWbdMFTDJZ4akdaib36dibbtrmMNia7YxibibOOVCdD6t3lUGVPH9dCe0icFIXIn3M/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>话就这么短，可真到火气上来那一刻，谁还想得起来该怎么跟AI交代。所以，我照着这个思路做了一段零填空的提示语。</p>
+<div class="highlight highlight-source-diff"><pre class="notranslate">我又在手动纠正你了，别只嘴上说抱歉改好了就翻篇，现在直接把刚才这个踩坑做一次左移拦截（Shift Left）。
+
+<span class="pl-md"><span class="pl-md">-</span> 先判断它属于哪一类：如果是能用命令或代码客观查出来的硬错（比如误动目录、漏跑检查、格式出错），直接写成一份零模型消耗的本地校验脚本并挂到执行前后的 Hook 上，不靠记性、以后犯错当场拦住。</span>
+
+<span class="pl-md"><span class="pl-md">-</span> 如果属于没法靠脚本死判的工作偏好或表达习惯，就压缩成一两句极简硬约束，更新进我的项目或全局规则文件里，别把规则写肿。不要搞每轮结束自动唤醒模型复盘那种费额度的机制。先把你的归类判断、具体改法和最小验证动作拿给我看，确认真能拦住同类错再继续干活。</span></pre></div>
+<p>第三道门，倍数阶梯，专门负责把嘴撑大。这个说法来自做Claude Code的Addy Osmani，他写过一篇《Your Ambition is your Agent's Bottleneck》，意思是你的野心有多大，Agent的上限就有多高。</p>
+<p>他把野心分成四级。2倍，还是原来那份活，换个工具干得快点。5倍，几件活同时开工，你干活的流程得跟着改。10倍，连要做什么都得重新想，原来的计划直接作废。100倍，连问题本身都换掉，别开会争了，一口气做一堆实验，让结果说话，整套做事的方式都得换。</p>
+<p>他还配了个特别狠的练习，把工期直接除以30。三个月的计划，压到三天。三个星期的活，明天就要。这个日子不用真的答应谁，它<strong>是拿来逼你回答一个问题的，要想明天就交，哪些事必须变？</strong></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ae4dcb30f21fe7080038cca1eece2192e4ac1fa96d4cf04351831ec34d083adb/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f564e7a317838624838467a57696366796351615a4f56696271596257316f6c4d6a4453436963535063587766413461457547505442786b6241696159715570304866364e78325862337448633734654337476f6361505234503674736f62676c6f674c614d7471765a305276686a4d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35"><img src="https://camo.githubusercontent.com/ae4dcb30f21fe7080038cca1eece2192e4ac1fa96d4cf04351831ec34d083adb/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f564e7a317838624838467a57696366796351615a4f56696271596257316f6c4d6a4453436963535063587766413461457547505442786b6241696159715570304866364e78325862337448633734654337476f6361505234503674736f62676c6f674c614d7471765a305276686a4d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/VNz1x8bH8FzWicfycQaZOVibqYbW1olMjDSCicSPcXwfA4aEuGPTBxkbAiaYqUp0Hf6Nx2Xb3tHc74eC7GocaPR4P6tsobglogLaMtqvZ0RvhjM/640?wx_fmt=png&amp;from=appmsg#imgIndex=5" style="max-width: 100%;"></a></p>
+<p>嘴撑大了，总有咬不动的。</p>
+<p>所以还有第四道门，延迟实现，这是我跟大睡理论学的。</p>
+<p>怎么都优化不到100倍的，死活啃不动的，先记进一个叫IMPOSSIBLE.md的文件里候车。</p>
+<p>等下一代新模型发布，第一个要实现的就是这些目标。</p>
+<p>组合在一起，就是我要开源的这个Skill，狮子大开口，英文名叫big ask，非常直译。</p>
+<p>敲这一行，按提示选你用的Agent就能装好。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">npx skills add LearnPrompt/big-ask</pre></div>
+<p>装好以后，说人话就能用。</p>
+<p><strong>「用狮子大开口帮我审一遍这个项目」</strong></p>
+<p><strong>「狮子大开口，看看这篇口播稿能不能压到90秒，一个信息点都不漏」</strong></p>
+<p>这个Skill里我最得意的一条，就是让写作业的和判作业的，彻底不认识。</p>
+<p>写作业的，是1到6路探索子代理。脑洞随便开，但只能看不能动，文件一个字都不许改。</p>
+<p>判作业的，是一个全新上下文的挑剔模型。探索报告里那些漂亮话，它一句都不看，手里只有脚本抽出来的一张干巴巴的主张清单，得自己回到原始代码和材料里，一条一条复测。</p>
+<p>打完假还站得住的，才会端到你面前，就是下面这张四栏对照板。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/42ea43918f5bd0ff5ae7e42ffe48a69247a60b645d8457825b7e889a97ad4207/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f564e7a317838624838467a4a72386f3764467a6e4e75475165656e7649696352586a667a696176496636497767684b5a5869617a3873346534786c7547366575314a35446c49634e68514163684f6e7556666e62426962434e355664334466467179574d577272676d626e70476e6f2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36"><img src="https://camo.githubusercontent.com/42ea43918f5bd0ff5ae7e42ffe48a69247a60b645d8457825b7e889a97ad4207/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f564e7a317838624838467a4a72386f3764467a6e4e75475165656e7649696352586a667a696176496636497767684b5a5869617a3873346534786c7547366575314a35446c49634e68514163684f6e7556666e62426962434e355664334466467179574d577272676d626e70476e6f2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/VNz1x8bH8FzJr8o7dFznNuGQeenvIicRXjfziavIf6IwghKZXiaz8s4e4xluG6eu1J5DlIcNhQAchOnuVfnbBibCN5Vd3DfFqyWMWrrgmbnpGno/640?wx_fmt=png&amp;from=appmsg#imgIndex=6" style="max-width: 100%;"></a></p>
+<p>而且它绝不只是程序员能用。</p>
+<p>产品方案、内容压缩、运营降本，都能拿去跑。</p>
+<p>我干脆拿自己手上最肉疼的项目试了一把。</p>
+<p>前阵子我用Astra搭了一段秦始皇陵的3D场景，从地面一路穿进地宫，就10秒钟的镜头。听着不长，但Blender文件打开一看，18676个对象，光建模加布光，前前后后搞了好几天。65个精修段落，每个段落一套Python脚本，改一个灯位全链路重跑一遍。</p>
+<p>如果正常问AI，我大概会说，能不能帮我优化一下建模流程，快个百分之二三十就行。</p>
+<p>它会告诉你，把重复的柱子做成关联复制，渲染采样从11降到8，tile调大一点。</p>
+<p>谢谢，有用，但还是那个老活。</p>
+<p>我换了狮子大开口。</p>
+<p><strong>同样的镜头质量，建模搭建时间从5天压到半天，10倍。什么都不许偷工减料，18676个对象一个不能少，3840像素一个不能缩。</strong></p>
+<p>探索子代理回来的东西，说实话让我愣了一下。</p>
+<p>它没去动渲染参数。它掀了桌子。</p>
+<p><strong>第一刀，砍在建模方式上。我那18676个对象里，光兵马俑阵列和地砖就占了一大半。我是一个一个摆的，调位置调朝向，跟搬砖一样。它说，你写一份Geometry Nodes模板，输入阵列尺寸、随机种子和密度曲线，输出整个方阵。一千个俑，以前手摆两天，现在参数一填，三分钟。</strong></p>
+<p><strong>第二刀，砍在重跑链路上。我改一盏灯，整条65段精修流水线从头跑一遍。它说，你的scene_cache.py已经在做帧缓存了，但粒度太粗，改灯只影响光照段，把依赖图画出来，脏标记传播，只重跑被污染的12个段落，不是65个。</strong></p>
+<p><strong>第三刀最狠。我渲染预览用的Cycles，一帧3840像素11采样，在MacBook Pro上跑一帧要40多秒。它说，预览阶段全切EEVEE，一帧不到1秒。你有三台Mac，把最终渲染拆成三段分布式跑。</strong></p>
+<p>然后我把这三条扔给了验证子代理。验证者没看到探索者写的任何花哨论证，手里只有三条干巴巴的主张，自己打开我的代码逐行核实。</p>
+<p>结果：Geometry Nodes阵列那条，实测一份模板确实能在3分钟内铺满整个俑坑，对比手摆两天，倍数成立，大约300倍。但它标了个 <g-emoji class="g-emoji" alias="warning">⚠️</g-emoji>，说模板本身的开发时间没算进去，首次写模板大约半天，所以首次使用的净加速大约4倍，后续复用才能到百倍级。</p>
+<p>增量重跑那条，验证者去读了我的master.json和render.py，确认65段里真正受灯光影响的是12段不是8段，但即便如此，从65段缩到12段，加速5倍，成立。</p>
+<p>分布式渲染那条，验证者直接在三台机器上各跑了一帧计时。Pro 42秒，Mini 38秒，杭州机51秒。三机并行的瓶颈是最慢那台，理论加速2.5倍，不是3倍。再加上合并和传输开销，提升实际大约2倍。</p>
+<p>三条叠起来，4×5×2 = 40倍。</p>
+<p>我要的是10倍。</p>
+<p>拿到了40倍的理论上限。</p>
+<p>赚了。</p>
+<p>狮子大开口之后，总要咬下来点什么。</p>
+<p>你张嘴咬向100倍，独立验证帮你把水分挤干，最后真正能落地的，可能是8倍，可能是40倍打对折。但你回头看看，要是当初只敢要10%，连那个掀桌子的念头都不会冒出来。</p>
+<p>好，到这里，我算是看懂了土豆姐12月演讲里晒出来的那组数字。</p>
+<p>她一个人，单月合入2500到3000多个PR。</p>
+<p>整个团队，超过11000个。</p>
+<p>很多是在睡觉的时候，自动合进去的。</p>
+<p>看到这儿，任何一个写过代码的人，第一反应都应该是，完了，线上得炸成什么样啊？</p>
+<p>回滚率，大约0.5%。</p>
+<p>我当时真的把这个数字来回看了好几遍。</p>
+<p>xQc有128个子代理，跑出了一座屎山。</p>
+<p>土豆姐一个月几千个PR，睡着觉合，一千个里面大约只有五个要退回来。</p>
+<p>都是狮子大开口，到底差在哪？</p>
+<p>她左手把目标喊到100倍，逼出完全不同的架构。右手把每一次踩坑都咬下来，焊成一道自动拦人的门。喊得越狠，撞出来的坑越多，焊上的门越多，下一次就敢喊得更狠。</p>
+<p>两只手一起转起来，她才敢去睡觉。</p>
+<p>少了左手，你有一屋子的门，和一个永远只敢要10% 的自己。</p>
+<p>少了右手，欢迎来到xQc的直播间，先在地板上滚一圈。</p>
+<p>Addy那篇文章里，讲到一段特别老的历史。</p>
+<p>古腾堡的活字印刷。</p>
+<p>那会儿活字印刷刚冒出来，印一本好书的成本，一下子跌了一百倍。全欧洲都该开香槟了对吧？</p>
+<p>先别急着开。因为印一本一本正经胡说八道的垃圾书，成本也跌了一百倍。</p>
+<p>机器可不管你排的是真理还是鬼话，它只管印。</p>
+<p>于是好书和垃圾，手拉着手，一起涌上了街。</p>
+<p>后来人类花了整整一两百年，才慢慢长出了编辑，长出了出版社，长出了同行评审。有人专门挑错，有人专门把关，有人专门负责说一句，这段不对，拿回去重写。</p>
+<p>靠着这一整套较真的人和规矩，好书才终于把垃圾压了下去。</p>
+<p>你再看看今天。</p>
+<p>AI把干活的成本打穿了。做一个狠活，和做一坨垃圾，一样便宜，一样快，一样会在结尾自信地告诉你，已全部完成。</p>
+<p>我们又站在了那台印刷机前面。</p>
+<p>xQc在直播间里滚地板，烧掉八九千美金，把128个子代理逼到传出求救信。他替所有人，把前半场演了一遍。</p>
+<p>他证明了一件事，你完全可以张开大嘴，喊出那个100倍。不懂代码可以喊，不懂Git也可以喊，喊错了，大不了再滚一圈。</p>
+<p>但后半场，拼的是另一种本事。</p>
+<p>谁能在这一口之后，</p>
+<p>把规矩立住了，</p>
+<p>才能不烧心。</p>
+<p>@ 作者 / 卡尔</p>
+<hr>
+<p>最后，感谢你看到这里👏</p>
+<p>如果喜欢这篇文章，不妨顺手给我们</p>
+<p><em>点赞｜在看｜转发｜评论 📣</em></p>
+<p>如果想第一时间收到推送，不妨给个星标🌟</p>
+<p>如果你有更有趣的玩法，欢迎聊聊🤝</p>
+<p>更多的内容正在不断填坑中……</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8fd4f9dfdada34635772e95fb83053fdd3bd8d74295c10de508144102ac7e6bc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f564e7a31783862483846783565796d7548516131573269624a476b307858565967517a494e30364a36696246756a4234757a66367854666961426852326962544b464f39564e5862696249757362346373627639763179724341644332354c3255614435674755413870664470666963342f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d37"><img src="https://camo.githubusercontent.com/8fd4f9dfdada34635772e95fb83053fdd3bd8d74295c10de508144102ac7e6bc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f564e7a31783862483846783565796d7548516131573269624a476b307858565967517a494e30364a36696246756a4234757a66367854666961426852326962544b464f39564e5862696249757362346373627639763179724341644332354c3255614435674755413870664470666963342f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d37" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/VNz1x8bH8Fx5eymuHQa1W2ibJGk0xXVYgQzIN06J6ibFujB4uzf6xTfiaBhR2ibTKFO9VNXbibIusb4csbv9v1yrCAdC25L2UaD5gGUA8pfDpfic4/640?wx_fmt=jpeg&amp;from=appmsg#imgIndex=7" style="max-width: 100%;"></a></p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+
+
+</html>
