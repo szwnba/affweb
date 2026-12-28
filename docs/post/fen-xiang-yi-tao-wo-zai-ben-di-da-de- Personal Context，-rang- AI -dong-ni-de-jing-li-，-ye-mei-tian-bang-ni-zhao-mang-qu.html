@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="前阵子入职一家新公司的时候，有个感触特别深。">
+<meta property="og:title" content="分享一套我在本地搭的 Personal Context，让 AI 懂你的经历，也每天帮你找盲区">
+<meta property="og:description" content="前阵子入职一家新公司的时候，有个感触特别深。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/fen-xiang-yi-tao-wo-zai-ben-di-da-de-%20Personal%20Context%EF%BC%8C-rang-%20AI%20-dong-ni-de-jing-li-%EF%BC%8C-ye-mei-tian-bang-ni-zhao-mang-qu.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>分享一套我在本地搭的 Personal Context，让 AI 懂你的经历，也每天帮你找盲区</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">分享一套我在本地搭的 Personal Context，让 AI 懂你的经历，也每天帮你找盲区</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/896" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>前阵子入职一家新公司的时候，有个感触特别深。之前在老公司用 AI 磨合了挺久，习惯、背景、做事风格都调教得挺顺手，<strong>结果一换公司，电脑交回去了、账号换了，之前培养得那么顺的上下文全留在了老环境里，一切又得重新开始</strong>。</p>
+<p>等平时回到自己电脑上干活，又碰上另一个问题，手头同时用着好几个 Agent。可能有朋友会纳闷，干嘛要用这么多？其实挺现实的：一方面买了 GPT 和 Gemini，干这行本来就需要持续摸一摸国内外新模型的能力；另一方面真到日常高频干活的时候，也得算性价比，像 <strong>WorkBuddy 能顺手薅点羊毛，DeepSeek Harness 用起来又便宜实在</strong>。</p>
+<p>这么切来切去，单干某一件事的时候倒也没什么影响，写代码、改论文、整理面试、写文章各开各的就行。可一旦同一件事换个更顺手的 AI 接着干，或者遇到改简历、拿技术经验写内容、权衡现实选择这种需要把几块经历合一起看的事，<strong>单看哪一个软件里的聊天记录，它都只认识一小块我</strong>，前面的背景和进度又得重头交代。</p>
+<p>偏偏前两天连续刷到两篇公众号文章，一下把这两个别扭的地方全串起来了。</p>
+<p>一篇是 AI产品阿颖 写的《强烈推荐大家开始积累自己的 Personal Context》，里面提到 Garry Tan 在《Own Your Intelligence》里的一个观点，模型大家都能租，但自己这些年攒下来的经验、笔记和判断应该留在自己手里，需要时让 AI 自己去翻。另一篇是数字生命卡兹克写的《分享一个我连用了20天的Prompt，让AI每天主动帮你打破认知盲区》，我之前其实也让 ChatGPT 定时推过测试相关的知识，总觉得有点泛，他这种顺着 AI 对你的了解、专门找你平时想不到去问的东西推过来，思路明显更好。</p>
+<p>看完心里直痒痒，刚想照着试，立刻撞回刚才那个现实。卡兹克能直接跑起来，是因为他几乎所有聊天都集中在 ChatGPT 里；可我的经历既没法留在哪家公司的账号里，也不可能全塞进某一个 AI 软件里。</p>
+<p>于是这两天干脆在自己电脑本地做了个实验，搭了一套真正属于自己的个人上下文，把个人底稿、苹果备忘录随想、每日推荐和手机收 PDF 这条路子都串了起来。下面把现在的做法记下来分享一下。</p>
+<p>01 / FOUNDATION</p>
+<p>先搭好底子，个人上下文不是一份静态简历</p>
+<p>起步的时候我没搞太复杂，先在本地建了个目录，把关于自己的资料拆成两份核心文件来管，一份是 profile.md，一份是 now.md。</p>
+<p><strong>profile.md 放长期不太会变的东西。</strong> 比如我干了多年复杂金融科技测试，主力是 Python，做过支付、对账、清结算、资金账务和测试工具，再加上平时和 AI 配合的习惯，比如喜欢先听清思路再动手、讨厌套话。这份文件很短，底下附了一张目录索引表，把技术、学术、求职、自媒体这些长期在做的事情分别放进固定文件里，免得日后越建越乱。</p>
+<p><strong>now.md 放随时会变的当下状态。</strong> 眼下最重要的几条线推进到哪一步了，哪些事情已经收尾，哪些刚做到一半，最近面临什么现实约束，有哪些事明确不做。阶段一变，直接原地覆写刷新，不让 AI 拿几个月前的旧进度来给今天出主意。</p>
+<p>LOCAL DIRECTORY · 本地个人上下文骨架</p>
+<p>个人上下文目录/</p>
+<p>├── <strong>profile.md</strong>← 长期底色、协作习惯、领域索引表</p>
+<p>├── <strong>now.md</strong>← 当前优先级、阶段进展、现实约束</p>
+<p>├── <strong>各领域档案</strong>← 技术、学术、自媒体、求职分块沉淀与盲区</p>
+<p>├── <strong>随想索引</strong>← 同步苹果备忘录随想，按问题检索片段</p>
+<p>└── <strong>交接与规则</strong>← 分项目交接入口、按需读取范围与推送流程</p>
+<p>光听描述，很容易觉得这和写一份 Markdown 版简历差不多。真用起来其实差别很大。</p>
+<p><strong>简历是给别人看的成品结论，个人上下文得保留进行中的状态、还没想明白的问题，还得把确定的事实和临时猜想分开。</strong> 比如论文完成了一个阶段的定稿，就可以记成确定进展；一个小项目刚跑通本地测试、还没上线，就按进行中来写。平时和 AI 聊天，它偶尔会替你总结出某种优势或者短板，这种未经本人核实的推测，不能因为写进了一段摘要，就自动变成我的长期档案。</p>
+<p>资料慢慢攒多以后，马上会遇到另一个问题。如果每次开新对话都把整个文件夹拼成一段超长提示词塞给模型，上下文不仅吃不下，回答反而会变钝。</p>
+<p>我的做法是给论文、求职、个人上下文这些大主线分别留好交接入口。换个会话继续干活时，先根据当前问题判断涉及哪几个领域，<strong>再按授权范围只抽出相关的稳定背景、当前状态和经历片段</strong>，不把无关内容一股脑塞进去，私密资料和未脱敏原文也不会放进默认上下文。</p>
+<p>这么理顺之后，最直观的变化是几条原本分散的线有了同一个底子。平时单干某一件小活还是各干各的，但碰到改简历、挑公众号选题、或者综合权衡现实选择这种事，AI 就能顺着索引把几块相关的经历合在一起看，而不是只盯着单一聊天记录给泛泛的建议。<strong>更重要的是，哪怕以后再换公司、再换电脑，这个文件夹带走，前面攒下的习惯和经历都在。</strong></p>
+<p>02 / INPUT &amp; DISCOVERY</p>
+<p>把随手记接进来，让它每天主动帮我找盲区</p>
+<p>解决完跨工具接续，接下来就是卡兹克那篇文章勾起来的念头：怎么让这套上下文反过来主动帮我打开眼界。</p>
+<p>平时我有在 iPhone 自带备忘录里随手记几句话的习惯，专门建了个随想文件夹。很多时候就是走在路上或者看文章时冒出来半截念头，顺手记下来，过几天自己都忘了。一开始我想做成类似收件箱的机制，每条都人工确认再归档，没过两天就觉得太麻烦，肯定坚持不下去。</p>
+<p>后来改成更省心的办法。<strong>只放开这个随想文件夹，由本机同步程序自动读取并保留全文的本地索引。</strong> 平时提问或者生成推荐时，系统按主题去里面检索相关片段，既不用把整本备忘录塞进对话，也能让那些零散想法真的重新活起来。</p>
+<p>比如我之前在随想里记过一段关于信息过载的零散思考，聊怎么主动挑选信源、怎么核查观点背后的证据、怎么用复述检验自己是不是真懂了。这样的随想放在平时只是几句随笔，但在做认知推荐时，它就成了一个很好的问题种子，能提醒 AI 顺着信息筛选和理解验证往下延展，带我去碰更深一层的交叉视角。</p>
+<p>不过真把每日推荐跑起来的时候，我先走了一段弯路。</p>
+<p>刚开始我犯了个很典型的毛病：总觉得既然建了个人上下文，推荐出来的内容就得处处跟我的经历挂钩。结果跑出来一看，篇篇都能跟我扯上关系，看着特别个性化，自己点开却完全提不起兴趣。</p>
+<p>后来才想明白，什么都能联系到我，等于什么都没有真正打动我。再贴合的个人背景，也救不了一个本来就无聊的主题。</p>
+<p>想通这一点，我把推荐顺序彻底调了个个儿。</p>
+<p>现在第一步先不急着套我的档案，而是借用卡兹克的思路，先判断选题本身值不值得看。它得在好奇心、信息量和共鸣里至少占住两项。主题自己立住了，第二步再去翻我的经历和随想，看看有没有自然能搭上的地方，有就顺势连起来，没有也不硬凑。</p>
+<p>按这个顺序，我现在每天生成三条相互独立的推荐。<strong>两条和我的技术背景、正在做的事情保持适度关联</strong>，帮我往深处看；<strong>第三条故意只保留弱关联</strong>，专门拿来做探索，去碰一些我平时压根不会主动搜索的新领域。每条推荐都会配上真实案例、底层原理和适用边界，最后带一个反思问题和一个能落地的小建议。</p>
+<p>除了每天的三条，我还加了一个<strong>每 21 天触发一次的概念桥接</strong>。从备忘录里捞一条放了很久、一直没展开的老随想，去外部找一个真正相近的概念或者成熟框架，把两者的相似点、不同点和怎么验证写明白。人平时自己琢磨出来的零散想法，隔一阵跟另一个领域里的概念对上号，那种豁然开朗的感觉挺上瘾的。</p>
+<p>最后还要解决一个很实际的问题：在哪看。如果推荐只留在电脑桌面客户端里，平时忙起来很容易忘掉。为了让手机上随时能翻，我试过让几个客户端直接去接 QQ，很快发现没有稳定接口的客户端不适合硬塞进长期后台，干脆把职责拆开。<strong>DeepSeek Harness 专门负责稳定接收和发送 QQ 消息</strong>，其他 Agent 按规则调用上下文和推荐流程去生成内容，排成 PDF 之后通过 QQ 直接发到手机上，早上或者闲下来就能翻开读两页。</p>
+<p>03 / BOUNDARY</p>
+<p>了解我，但别拿过去给我定型</p>
+<p>整套东西搭到这一步，其实冒出了一个比写脚本更让我上心的问题。</p>
+<p>很多人一听长期个人记忆，第一反应都是担心一件事：AI 越了解你，会不会越容易把你归类、贴死标签，最后反过来把你困在过去的惯性里？</p>
+<p>比如它知道你干了多年测试，以后聊任何新方向都只顺着测试往窄了出主意；知道你以前做过某个求稳的选择，下次碰到新机会就先替你打退堂鼓。如果不提前立好规矩，上下文攒得越厚，反而越像自己亲手给自己筑起的信息茧房。</p>
+<p>CORE PRINCIPLE · 动手那天定下的底线</p>
+<p>AI 在了解我的同时，必须保留独立判断和不同视角，不能用我过去的经历来限制未来的发展。</p>
+<p>落到这套流程里，我特意留了三道防定型的口子。</p>
+<p>01把稳定背景和能力上限分开</p>
+<p>profile.md 里记的是我走过的路，不是我以后只能走的路。遇到重要选择或者需要客观评估的时候，我会要求 AI 先基于问题本身给出独立判断和不同视角，再去对照我的历史档案，而不是一上来就顺着旧标签往下滑。</p>
+<p>02随想可以影响推荐，但不能直接变成事实</p>
+<p>人随手记下来的东西里，有灵光一现的洞察，也有当下的情绪和半截猜想。拿它当探索新方向的线索很好，一旦写死成稳定的性格定论，后面的建议很容易跟着一起跑偏。</p>
+<p>03用弱关联推荐和 21 天桥接故意破惯性</p>
+<p>以前的算法推荐一直在迎合你已经表现出来的喜好，看来看去都在同一个圈子里打转。但人后来真正喜欢或者用得上的很多东西，一开始根本不会出现在自己的搜索框里。留出弱关联，就是故意给自己留一点跳出惯性的偶然。</p>
+<p>搞清自己走过哪些路，是为了心里有数、少走弯路，可不是拿以前干过什么来框死以后能干什么。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d3d49ca93e31cc08a28230ae163d70e77eba215b0760603137a6d8b9c8915001/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f307742696245424f35706559764a6f6a757272446e743454696258557249397a3954586d7547696263755347553537504b7964425875477a4e4e6e6c6766683978597343647130567978556961453552636574344e69635a5076376250474a6476734e33337a705833526470417a4e492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/d3d49ca93e31cc08a28230ae163d70e77eba215b0760603137a6d8b9c8915001/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f307742696245424f35706559764a6f6a757272446e743454696258557249397a3954586d7547696263755347553537504b7964425875477a4e4e6e6c6766683978597343647130567978556961453552636574344e69635a5076376250474a6476734e33337a705833526470417a4e492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0wBibEBO5peYvJojurrDnt4TibXUrI9z9TXmuGibcuSGU57PKydBXuGzNNnlgfh9xYsCdq0VyxUiaE5Rcet4NicZPv7bPGJdvsN33zpX3RdpAzNI/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>一套在本地跑起来的 Personal Context 结构与运转简图</p>
+<p>外面很多人喜欢把这类尝试叫成数字分身，我觉得那个词太大了。我现在做的东西简单得多，也实际得多。</p>
+<p>说白了，就是把散在各处的经历和手头的进展理出个头绪，换公司、换 AI 干活都不用每次从头再来，平时刷手机的空档还能顺手收到几篇能打开眼界的内容。它现在还很小，刚搭出个顺手的样子，后面就准备一边日常用着，一边让它跟着自己慢慢长。</p>
+<p>你平时如果也在同时用好几个 AI，是怎么管自己的个人背景和零散想法的？欢迎在评论区聊聊。</p>
+<p>觉得这篇有点启发的话，顺手点个赞、推荐或者收藏，方便后面翻。</p>
+<p>我是村夫，下篇见。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
