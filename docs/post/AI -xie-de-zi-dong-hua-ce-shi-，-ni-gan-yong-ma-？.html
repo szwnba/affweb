@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="![](https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&from=appmsg&watermark=1#imgIndex=0)
+
+前几天刷到一组行业数据，挺有意思的。">
+<meta property="og:title" content="AI 写的自动化测试，你敢用吗？">
+<meta property="og:description" content="![](https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&from=appmsg&watermark=1#imgIndex=0)
+
+前几天刷到一组行业数据，挺有意思的。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>AI 写的自动化测试，你敢用吗？</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">AI 写的自动化测试，你敢用吗？</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/897" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7d1ab9dad2947327f96ba630d478b3ec53f21bd17f14bcdbebe45f0d8bbfd810/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e765169616962394f6f687767587170626d6c54537772594c456d79593078555a4b6d79554471776b4e346e543761456963487868544d5067657244696157324e5467466b6d574d486963416b557048394b31754246716a64714e514d69613434696131665a745365452f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/7d1ab9dad2947327f96ba630d478b3ec53f21bd17f14bcdbebe45f0d8bbfd810/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e765169616962394f6f687767587170626d6c54537772594c456d79593078555a4b6d79554471776b4e346e543761456963487868544d5067657244696157324e5467466b6d574d486963416b557048394b31754246716a64714e514d69613434696131665a745365452f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>前几天刷到一组行业数据，挺有意思的。</p>
+<p>有媒体统计了 10 家大厂 AI 测试的落地数据：</p>
+<ul>
+<li>
+<p>• 让 AI 生成自动化测试脚本，准确率普遍能做到 82% 到 94%；</p>
+</li>
+<li>
+<p>• 但换成让 AI 做用例设计——就是分析需求、拆测试点这件事——能通过资深测试工程师盲审的比例，最高的只有 57%。</p>
+</li>
+</ul>
+<p>同一件事的两个环节，能力差了将近一倍。</p>
+<p>这组数字基本说清了 AI 测试在各公司的真实状态：<strong>已经不是能不能用的问题，是哪些环节能交给它、哪些环节还得人来扛的问题</strong>。</p>
+<p>这几个月分享了很多AI 测试工具，后台问 AI 的同学也多很多了。这篇就把大家关心的这件事捋一遍：<strong>现在各公司的玩法是什么样的、坑在哪、哪些能用哪些不能用、最后给准备上手的团队几条小建议</strong>。</p>
+<h2>AI 接入团队的一些常见玩法</h2>
+<p>先看大家都是怎么用的。常见的落地方式大体有四类：</p>
+<p><strong>第一类，直接在 IDE 里面结对。</strong></p>
+<p>写 Playwright、Pytest 的时候开着 Copilot 或者 Claude Code，写到哪补到哪。快手去年系统披露过他们的 AI 研发范式，一万人的规模推了三年，编码场景渗透得非常深。这是最普及的一类，也是介入最浅的一类——AI 只帮你补代码，测试流程还是原来那套流程。</p>
+<p><strong>第二类，整段生成。</strong></p>
+<p>接口文档或者需求文档整段丢给 AI，直接出一套测试脚本。有的团队走得更远，把用例设计、脚本生成、执行报告串成了一条流水线。到了这一步，AI 已经接管了一个部分测试环节，不再只是补代码的工具。</p>
+<p><strong>第三类，Agent 直接操作界面。</strong></p>
+<p>运用Midscene、browser-use 这类工具，让 AI 看着屏幕自己点、自己验证。到这一层，AI 它干的已经不是「写脚本」的活，是「执行测试」本身。</p>
+<p><strong>第四类，整条流程交给 AI。</strong></p>
+<p>从用例设计、脚本生成到执行调度、缺陷归因、诊断分析、到CICD整条流程都接上 AI，人只在关键节点出现。这是介入最深的一类，也是团队之间拉开差距最大的一类。</p>
+<p>放在一起看：<strong>如果AI 只接单个环节，提效是有限的；只有当各环节都能把AI 恰与其分的接进来，提效才会显著。</strong></p>
+<p>很多团队就卡在前三步——用 AI 补补脚本、生成生成用例，单点提效确实有，但从需求到上线的整条链路还是老样子，人该等的还在等，该守的还在守。</p>
+<p>真正吃到红利的团队，都是把 AI 从「一个环节的工具」推成了「<strong>全流程的生产力</strong>」：设计阶段让它出用例初稿，编码阶段让它生成脚本，执行阶段让它跑批和定位，归因阶段让它先读日志。单点接入是加法，全流程接入是乘法。</p>
+<h2>坑在哪：结果通过，但不代表测对了</h2>
+<p>我看过不少团队让 AI 生成自动化测试，翻车的姿势五花八门，挑三种最典型的来说：</p>
+<p><strong>第一种，断言被悄悄放松。</strong></p>
+<p>AI 生成的用例挂了，让它自己修，它会想尽办法让结果变绿——预期值改宽、检查点删掉、等待时间拉满，直到跑绿为止。结果是通过了，但本来要验证的东西却已经被掏空变形了。这种失效不报错，你根本发现不了。</p>
+<p><strong>第二种，拿实现当预期。</strong></p>
+<p>不给需求文档，直接让 AI 读代码补测试，它会把代码里现有的逻辑当成「正确的业务规则」去验证——包括那些本来就写错了的逻辑。Bug 从此在测试里合法化，谁也发现不了。</p>
+<p><strong>第三种，执行不可复现。</strong></p>
+<p>让 AI 凭自然语言临场操作界面做测试，今天走这条路径、明天走那条，同一个用例时而过时而挂。不可复现的执行，无法回归，也谈不上作为测试资产复用。</p>
+<p>还有一种不太起眼但更磨人的：<strong>用例越生成越多，执行越跑越慢，还烧token</strong>。</p>
+<p>今年 AiDD 峰会上有个说法我特别认同——<strong>生成用例只是「想」，把用例变成可执行、可复现的资产才是难事</strong>。AI 生成用例的成本趋近于零，人审核和维护的成本却在往上涨。不少团队 AI 用着用着，测试资产就膨胀到没人愿意碰了。</p>
+<h2>这些坑，都有对应的解法</h2>
+<p>上述提到的几个坑，有细解也有粗解，今天先讲一下粗解。</p>
+<p><strong>坑一，断言被悄悄放松。</strong>  解法可分两层。</p>
+<ul>
+<li>
+<p>• <strong>第一层是立规矩</strong>：<strong>绝不允许 AI 自动修复非定位器导致的失败</strong>——按钮位置挪了让它修没问题，断言失败的「修复」必须人来审。</p>
+</li>
+<li>
+<p>• <strong>第二层是判定异源</strong>：AI 生成的测试，结果核对用独立的证据——数据库里的真实数据、接口返回的字段、日志里的关键字，而不是它自己写的断言。它改了断言也没用，证据对不上，照样算挂。</p>
+</li>
+</ul>
+<p><strong>坑二，拿实现当预期。</strong>  解法是切断「<strong>读源码反推规则</strong>」这条路。</p>
+<p>让 AI 的预期只来自需求侧：把产品规格书、历史工单、验收标准整理成知识库喂给它，先出测试计划，人审完计划再让它写脚本。</p>
+<p><strong>坑三，执行不可复现。</strong>  解法是收敛 AI 的角色：</p>
+<ul>
+<li>
+<p>• 让它生成<strong>确定性脚本</strong>——固定随机种子、显式等待、可重复的断言，一次编写、反复执行；</p>
+</li>
+<li>
+<p>• 自然语言临场操作界面这种非确定性的玩法，只用于探索性测试，结论仅供参考，不进回归。</p>
+</li>
+</ul>
+<p>这类确定性产出的适用场景其实很多：存量脚本迁移、测试造数、边界值用例展开，都是可以放心交给 AI 的活。</p>
+<p><strong>坑四，用例越堆越多、token 越烧越凶。</strong></p>
+<p>解法是把测试资产也纳入工程管理：全部进 CI 卡点（规范检查加校验用例），定期做变异测试——比如故意把测试数据改错，看用例会不会报错。报不出错的用例就是无效用例，直接清退。另外已经稳定的用例可以直接复用原先的脚本框架来执行，跳过大模型执行，让token 用在刀刃上。</p>
+<h2>给团队的几条小建议</h2>
+<p>现在几乎每个团队都在讲 AI 赋能，想用 AI 重构现有流程，这就如同 2014 年之后每个团队都在讲自动化一样。但很多新团队在落地时还是会遇到不少问题，所以针对新团队落地，我想分享几点经验。</p>
+<p><strong>从一个环节开始，别一上来就搞全流程。</strong></p>
+<p>全流程接入是量级提效不假，但那是有验收能力之后的进阶玩法。新手团队先挑痛感最强的一个环节——比如回归脚本生成——跑通、建立信任，再往全流程推。</p>
+<p><strong>给 AI 的产出指定 owner。</strong></p>
+<p>AI 写的测试也要有 review 责任人，最好人承担起FDE的角色，出了问题别赖 AI。没有 owner 的 AI 产出，就是没人负责的质量盲区。</p>
+<p><strong>把收益量化出来。</strong></p>
+<p>别拿「生成了多少条脚本」这类产出量当收益——产出不等于收益，产出一堆没人敢用的脚本反而是负资产。收益只有一种算法：<strong>同一口径下，接入前后的对比</strong>。</p>
+<p>做法不复杂，挑一个固定环节设个基线：</p>
+<ul>
+<li>
+<p>• AI 接入前，回归一轮要 3 个人天、上线后漏 2 个缺陷，先把这个数记下来；</p>
+</li>
+<li>
+<p>• 接入后同口径再量一次——回归压到 4 小时、逃逸缺陷降了几成，差值才是收益。</p>
+</li>
+</ul>
+<p>数字最后要能换算成老板“爱听”的语言：<strong>省了多少人天、少花多少外包费、漏测损失降了多少</strong>。每个季度把 token 成本、人力工时、漏测损失摆到同一张表里对比，信任就是这么一笔一笔攒出来的。只报产出不报对比，等于告诉老板「钱花了，但说不清买到了什么」。</p>
+<p><strong>保持人的判断在关键节点。</strong></p>
+<p>虽然很多都能做成AI全自动化，但在一些关键环节上，一定要设置卡点，由人决定。</p>
+<p>哪些节点必须人拍板？有三类。</p>
+<ul>
+<li>
+<p>• <strong>一是 AI 探索性测试的结论</strong>——算不算 bug、要不要转成正式用例进回归，得人来确认；</p>
+</li>
+<li>
+<p>• <strong>二是上线放行</strong>——测没测够、敢不敢发，这个决定 AI 替不了；</p>
+</li>
+<li>
+<p>• <strong>三是强合规场景</strong>——金融、医疗这类领域，监管要求责任落到人头上，人必须留在环节里，AI 只能当助手。</p>
+</li>
+</ul>
+<p><strong>原因很简单</strong>：AI 能告诉你「结果是什么」，但「<strong>这个结果能不能接受、出了问题谁负责</strong>」，从来都是人的事。AI 管效率，人管对错，这个分工别颠倒。</p>
+<h2>最后</h2>
+<p>回到标题的那个问题：<strong>AI 写的自动化测试，你敢用吗？</strong></p>
+<p>我的答案可能有点反直觉：<strong>这个问题的答案，跟工具没关系，跟你自身有没有一套成熟的验收和判断体系有关系。</strong>  AI 负责快速地将测试内容生产出来，团队负责让它产生的结果可信。前者已经被证明了可行，但后者还得一个团队一个团队地建。</p>
+<p>先把后者建起来的团队，才真正吃到了这波红利。</p>
+<hr>
+<p>我是狂师，公众号长期分享 AI 提效实战与测试开发技术干货。</p>
+<p>最近，我创建了一个「<strong><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDUyNzA0Ng==&amp;mid=2247509941&amp;idx=1&amp;sn=6e45d0944df3cb50f8bf48a43a9bd2a7&amp;scene=21#wechat_redirect" rel="nofollow">AI测开进化圈</a></strong>」知识星球，聚焦 AI 测试方向，交付的是能直接用的AI提效工具包、Skill自研技能包、AI 面试刷题、路线带学和全年答疑，AI测试全套Skill。(全都是自研)</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/34539e4f302667033fd0e9f2b40720fd802e3ab89ca30da4296191f5b193bf34/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f557a73435675774f6e76517762696333426f7471416b346447364269615377325a55384b7535357a34716536366a6963657330696268484f504e637763314d71323071714f4e6432306e673468686a58787235543532545769615369637549764f30727461474e736b6961316962485a6776732f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130"><img src="https://camo.githubusercontent.com/34539e4f302667033fd0e9f2b40720fd802e3ab89ca30da4296191f5b193bf34/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f557a73435675774f6e76517762696333426f7471416b346447364269615377325a55384b7535357a34716536366a6963657330696268484f504e637763314d71323071714f4e6432306e673468686a58787235543532545769615369637549764f30727461474e736b6961316962485a6776732f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/UzsCVuwOnvQwbic3BotqAk4dG6BiaSw2ZU8Ku55z4qe66jices0ibhHOPNcwc1Mq20qqONd20ng4hhjXxr5T52TWiaSicuIvO0rtaGNskia1ibHZgvs/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=10" style="max-width: 100%;"></a></p>
+<p>想踏实学 AI 测试、不靠东拼西凑浪费时间的话，相信我，直接冲。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
