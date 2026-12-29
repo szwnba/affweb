@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">
 <meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
 <title>让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</title>
-
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
 
 
 </head>
@@ -98,8 +98,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>Mobile MCP 支持下面这些 MCP 的工具可以供 Agent 调用。</p>
 <p>包括设备管理、应用管理、屏幕交互、输入导航。</p>
 <p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1d4533c6a2742ac8386b72d454bb10dab1c0d8598ff6a9a07911ea548df1928c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f4d32696244424d64454355336e6c784c4851424a4e55574348344849584a584f7373475075637563774b6f636c6245343269634577724e37644b4d78646b6c5a614e7448504531426d486a39534170717469624148556754797a74526f324c576961794c5835374850716963354779732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/1d4533c6a2742ac8386b72d454bb10dab1c0d8598ff6a9a07911ea548df1928c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f4d32696244424d64454355336e6c784c4851424a4e55574348344849584a584f7373475075637563774b6f636c6245343269634577724e37644b4d78646b6c5a614e7448504531426d486a39534170717469624148556754797a74526f324c576961794c5835374850716963354779732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/M2ibDBMdECU3nlxLHQBJNUWCH4HIXJXOssGPucucwKoclbE42icEwrN7dKMxdklZaNtHPE1BmHj9SApqtibAHUgTyztRo2LWiayLX57HPqic5Gys/640?wx_fmt=png&amp;from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
-<pre lang="perl" class="notranslate"><code class="notranslate">地址：https://github.com/mobile-next/mobile-mcp
-</code></pre>
+<div class="highlight highlight-source-perl"><pre class="notranslate">地址：https://github.com/mobile-<span class="pl-k">next</span>/mobile-mcp</pre></div>
 <p>这个开源项目有一个特点，是优先利用系统提供的无障碍信息。</p>
 <p>无障碍信息就是 App 给页面元素附带的说明，主要用来帮助视障用户使用手机。</p>
 <p>这些信息能告诉 AI 页面上有哪些文字、按钮和输入框，以及它们的位置。</p>
@@ -120,35 +119,31 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>安卓需要安装 Android SDK Platform-Tools，设置 ANDROID_HOME 指向 SDK 目录，并确保终端能够运行 adb。</p>
 <p>使用真机时，开启开发者选项和 USB 调试，用支持数据传输的数据线连接电脑，再在手机上允许这台电脑调试。</p>
 <p>运行：</p>
-<pre lang="nginx" class="notranslate"><code class="notranslate">adb devices
-</code></pre>
+<div class="highlight highlight-source-nginx"><pre class="notranslate">adb devices</pre></div>
 <p>列表里出现设备编号，状态为 device，说明 ADB 已连接。</p>
 <p>如果显示 unauthorized，先检查手机上的授权提示。</p>
 <p>如果列表为空，检查数据线、USB 连接方式和驱动。</p>
 <p>使用安卓模拟器时，可以通过 Android Studio 创建设备并启动，再用同一条命令检查连接。</p>
 <p>iOS 模拟器可以在 Mac 上通过完整的 Xcode 准备。</p>
 <p>安装所需的 iOS 模拟器运行时，并在 Simulator 中启动一台设备，然后检查：</p>
-<pre lang="nginx" class="notranslate"><code class="notranslate">xcrun simctl list devices booted
-</code></pre>
+<div class="highlight highlight-source-nginx"><pre class="notranslate">xcrun simctl list devices booted</pre></div>
 <p>这里应能看到已启动的模拟器。</p>
 <p>iPhone 真机也在支持范围内，但除了 USB 连接和设备授权，还需要完成对应的 iOS 自动化环境配置。</p>
 <p>真机请结合当前官方文档与真机专项说明操作，旧教程中的组件和命令需按所用版本核对。</p>
 <p>第三步，把 Mobile MCP 加到客户端。</p>
 <p>如果使用 Claude Code，在准备开展任务的目录中执行：</p>
-<pre lang="css" class="notranslate"><code class="notranslate">claude mcp add mobile-mcp -- npx -y @mobilenext/mobile-mcp@latest
-</code></pre>
+<div class="highlight highlight-source-css"><pre class="notranslate"><span class="pl-ent">claude</span> <span class="pl-ent">mcp</span> <span class="pl-ent">add</span> <span class="pl-ent">mobile-mcp</span> <span class="pl-ent">--</span> <span class="pl-ent">npx</span> <span class="pl-ent">-y </span><span class="pl-k">@mobilenext</span><span class="pl-c1">/</span>mobile-mcp<span class="pl-k">@latest</span></pre></div>
 <p>这条命令会添加 MCP 服务配置，由客户端通过 npx 启动 Mobile MCP。</p>
 <p>首次启动时需要联网获取相应软件包。</p>
 <p>使用 Cursor 等支持 mcpServers 配置的客户端，可以在其 MCP 配置中合并以下内容：</p>
-<pre lang="perl" class="notranslate"><code class="notranslate">{
-  "mcpServers": {
-    "mobile-mcp": {
-      "command": "npx",
-      "args": ["-y", "@mobilenext/mobile-mcp@latest"]
+<div class="highlight highlight-source-perl"><pre class="notranslate">{
+  <span class="pl-s"><span class="pl-pds">"</span>mcpServers<span class="pl-pds">"</span></span>: {
+    <span class="pl-s"><span class="pl-pds">"</span>mobile-mcp<span class="pl-pds">"</span></span>: {
+      <span class="pl-s"><span class="pl-pds">"</span>command<span class="pl-pds">"</span></span>: <span class="pl-s"><span class="pl-pds">"</span>npx<span class="pl-pds">"</span></span>,
+      <span class="pl-s"><span class="pl-pds">"</span>args<span class="pl-pds">"</span></span>: [<span class="pl-s"><span class="pl-pds">"</span>-y<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">@mobilenext</span>/mobile-mcp<span class="pl-smi">@latest</span><span class="pl-pds">"</span></span>]
     }
   }
-}
-</code></pre>
+}</pre></div>
 <p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/497438953b95c3bebb0eb03bf8c40224467dfec0fab86654ee7992eebf71fc39/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f4d32696244424d64454355324e644e51583778556557376566456963723748374d3657544667654f416963325a53794b324569624b35775a52314f72307a79634d36484b5461424568465a6963784b726e4b514c484246757963306b39626963344a31553773496a783269634f4d345263552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/497438953b95c3bebb0eb03bf8c40224467dfec0fab86654ee7992eebf71fc39/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f4d32696244424d64454355324e644e51583778556557376566456963723748374d3657544667654f416963325a53794b324569624b35775a52314f72307a79634d36484b5461424568465a6963784b726e4b514c484246757963306b39626963344a31553773496a783269634f4d345263552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/M2ibDBMdECU2NdNQX7xUeW7efEicr7H7M6WTFgeOAic2ZSyK2EibK5wZR1Or0zycM6HKTaBEhFZicxKrnKQLHBFuyc0k9bic4J1U7sIjx2icOM4RcU/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
 <p>按所用客户端选择一种方式即可。</p>
 <p>保存后重新加载 MCP 服务，在 Claude Code 中，可以通过 /mcp 查看连接状态。</p>
