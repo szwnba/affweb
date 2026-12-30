@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="![](https://mmbiz.qpic.cn/mmbiz_gif/uyNBia7JOQa8oJ7vj6ykp3JpsiaDsq3XU4O6iaqsIv5LNIEoTQl2ax7jOxwdeFITy3E8Mycyhvnap2FV2Md4ynrd6rEosGrkNw76iaNnTAooISU/640?from=appmsg#imgIndex=0)
+
+双轴云台演示：底座水平丝滑转向，顶板抬头精准对准光源
+
+手腕不用碰设备，底座自己左右偏转、顶板跟着抬头对准方向——这种能把太阳能板自动拧向太阳、也能让手机隔空指哪打哪的双轴转台，其实只需要 **1 块经典 ESP32 + 2 只 9g 小舵机**，全部现货物料加起来也就 **¥65–95**！
+
+更爽的是，只要把今天这套双轴核心底座跑通，往顶板上换个几十块的小配件，它就能直接裂变成 **4 款完全不同方向的实用产品**（点下方「点赞 / 推荐」或顺手收藏，动手时随时翻出来照着接）：
+
+| 
+
+![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQa9xWsZWoWZBkN2YWmcUErN9dPrpSEYn7HxR99km9tibSIyY5ibS9dau7yJqmyp1WIfoZVNLwRWg2efgqJoJFk7kicqAuHbreVhFiac/640?from=appmsg#imgIndex=1)
+
+01**阳台追光太阳能板**
+
+加 4 颗光敏电阻，全天自动追太阳补电
+
+
+
+ | 
+
+![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQaicKur4BPoehP9ibuvhIY3sbsicJK7IibBXvvhBbiaPiaSCkCic2gia6wxZWNxBAyVHzEp8Seo0jTcHId6AP50LoZKkxXpQ8FxDIJW0ZUs/640?from=appmsg#imgIndex=2)
+
+02**手机远程逗猫云台**
+
+换红点激光头，上班点手机陪主子满屋跑
+
+
+
+ |
+| 
+
+![](https://mmbiz.qpic.cn/mmbiz_jpg/uyNBia7JOQaicmCRQqD1My0u96qpkcgEnR8ZaicVBpLuSFlEicicvHeVgPm328DXic364QFnNyDBUNhOhDHp32BVPibxicAk7xrNnVhiaHJfMCdKRNFQ/640?from=appmsg#imgIndex=3)
+
+03**户外定向寻优天线**
+
+换定向平板天线，露营阳台扫最强信号
+
+
+
+ | 
+
+![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQa8Fwjy994Kbibd4gK0X7O2LVJDicpqbUXSDLR8Pt8AEmQN6XSA8NeEIwWMJuPwicHEeP4A4A0l8yt4OORfTTEGfAsSPftF9xQNcys/640?from=appmsg#imgIndex=4)
+
+04**桌面看家延时云台**
+
+卡 30 元小镜头，远程环视或拍移动延时
+
+
+
+ |
+
+点击任意小图可放大查看：同一套 70 元底座换顶板配件衍生 4 款不同产品（概念示意）
+
+本篇保姆级手搓导览（预计阅读 8 分钟 · 含 3 段实拍感动图 + 2 张速查图解）
+
+1**0 到 1 实操直接开干**：70 元物料清单、防烧板接线、空载回中、4 步装支架到手机遥控一口气闭环
+
+2**源码级避坑与 30 秒排错**：柔性加减速防扫齿、软限位保护，上电不动/重启 6 步秒杀
+
+3**4 种完全不同的产品玩法**：追光太阳能、手机远程逗猫、定向天线与桌面看家延时云台
+
+4**一键复刻提示词与开源出处**：复制一段话让 AI 陪你改引脚、调角度、加传感器
+
+↓ 往下看正文（装机时随时翻出来照着接）
+
+01![](https://mmbiz.qpic.cn/sz_mmbiz_png/uyNBia7JOQa9MXFdLHCD7Bh6jv2onJfx5zR1Lz33FXZ5LjsCQTYLR6vMJhZVic8pMoE8oA6matSPWbMfMyurb6Ny1qD4TuoS4J1lh2EcrtIvY/640?from=appmsg#imgIndex=5)
+
+从 0 到 1 直接开干：70 元物料到手机遥控，一口气装完验收
+
+双轴转台的核心动作就两个：**下层水平轴（Pan / AZ）管左右转，上层俯仰轴（Tilt / EL）管抬头低头**。">
+<meta property="og:title" content="花 70 块用 ESP32 造了块会“长眼”的太阳能板！自动追着太阳转">
+<meta property="og:description" content="![](https://mmbiz.qpic.cn/mmbiz_gif/uyNBia7JOQa8oJ7vj6ykp3JpsiaDsq3XU4O6iaqsIv5LNIEoTQl2ax7jOxwdeFITy3E8Mycyhvnap2FV2Md4ynrd6rEosGrkNw76iaNnTAooISU/640?from=appmsg#imgIndex=0)
+
+双轴云台演示：底座水平丝滑转向，顶板抬头精准对准光源
+
+手腕不用碰设备，底座自己左右偏转、顶板跟着抬头对准方向——这种能把太阳能板自动拧向太阳、也能让手机隔空指哪打哪的双轴转台，其实只需要 **1 块经典 ESP32 + 2 只 9g 小舵机**，全部现货物料加起来也就 **¥65–95**！
+
+更爽的是，只要把今天这套双轴核心底座跑通，往顶板上换个几十块的小配件，它就能直接裂变成 **4 款完全不同方向的实用产品**（点下方「点赞 / 推荐」或顺手收藏，动手时随时翻出来照着接）：
+
+| 
+
+![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQa9xWsZWoWZBkN2YWmcUErN9dPrpSEYn7HxR99km9tibSIyY5ibS9dau7yJqmyp1WIfoZVNLwRWg2efgqJoJFk7kicqAuHbreVhFiac/640?from=appmsg#imgIndex=1)
+
+01**阳台追光太阳能板**
+
+加 4 颗光敏电阻，全天自动追太阳补电
+
+
+
+ | 
+
+![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQaicKur4BPoehP9ibuvhIY3sbsicJK7IibBXvvhBbiaPiaSCkCic2gia6wxZWNxBAyVHzEp8Seo0jTcHId6AP50LoZKkxXpQ8FxDIJW0ZUs/640?from=appmsg#imgIndex=2)
+
+02**手机远程逗猫云台**
+
+换红点激光头，上班点手机陪主子满屋跑
+
+
+
+ |
+| 
+
+![](https://mmbiz.qpic.cn/mmbiz_jpg/uyNBia7JOQaicmCRQqD1My0u96qpkcgEnR8ZaicVBpLuSFlEicicvHeVgPm328DXic364QFnNyDBUNhOhDHp32BVPibxicAk7xrNnVhiaHJfMCdKRNFQ/640?from=appmsg#imgIndex=3)
+
+03**户外定向寻优天线**
+
+换定向平板天线，露营阳台扫最强信号
+
+
+
+ | 
+
+![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQa8Fwjy994Kbibd4gK0X7O2LVJDicpqbUXSDLR8Pt8AEmQN6XSA8NeEIwWMJuPwicHEeP4A4A0l8yt4OORfTTEGfAsSPftF9xQNcys/640?from=appmsg#imgIndex=4)
+
+04**桌面看家延时云台**
+
+卡 30 元小镜头，远程环视或拍移动延时
+
+
+
+ |
+
+点击任意小图可放大查看：同一套 70 元底座换顶板配件衍生 4 款不同产品（概念示意）
+
+本篇保姆级手搓导览（预计阅读 8 分钟 · 含 3 段实拍感动图 + 2 张速查图解）
+
+1**0 到 1 实操直接开干**：70 元物料清单、防烧板接线、空载回中、4 步装支架到手机遥控一口气闭环
+
+2**源码级避坑与 30 秒排错**：柔性加减速防扫齿、软限位保护，上电不动/重启 6 步秒杀
+
+3**4 种完全不同的产品玩法**：追光太阳能、手机远程逗猫、定向天线与桌面看家延时云台
+
+4**一键复刻提示词与开源出处**：复制一段话让 AI 陪你改引脚、调角度、加传感器
+
+↓ 往下看正文（装机时随时翻出来照着接）
+
+01![](https://mmbiz.qpic.cn/sz_mmbiz_png/uyNBia7JOQa9MXFdLHCD7Bh6jv2onJfx5zR1Lz33FXZ5LjsCQTYLR6vMJhZVic8pMoE8oA6matSPWbMfMyurb6Ny1qD4TuoS4J1lh2EcrtIvY/640?from=appmsg#imgIndex=5)
+
+从 0 到 1 直接开干：70 元物料到手机遥控，一口气装完验收
+
+双轴转台的核心动作就两个：**下层水平轴（Pan / AZ）管左右转，上层俯仰轴（Tilt / EL）管抬头低头**。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/hua-%2070%20-kuai-yong-%20ESP32%20-zao-le-kuai-hui-%E2%80%9C-chang-yan-%E2%80%9D-de-tai-yang-neng-ban-%EF%BC%81-zi-dong-zhui-zhao-tai-yang-zhuan.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>花 70 块用 ESP32 造了块会“长眼”的太阳能板！自动追着太阳转</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">花 70 块用 ESP32 造了块会“长眼”的太阳能板！自动追着太阳转</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/899" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3a0cc1a202d674678f22ca51a775cc436170009f945edfac313513ab8036b692/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f75794e426961374a4f5161386f4a37766a36796b70334a70736961447371335855344f36696171734976354c4e49456f54516c326178376a4f78776465464954793345384d79637968766e6170324656324d6434796e72643672456f7347726b4e77373669614e6e54416f6f4953552f3634303f66726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/3a0cc1a202d674678f22ca51a775cc436170009f945edfac313513ab8036b692/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f75794e426961374a4f5161386f4a37766a36796b70334a70736961447371335855344f36696171734976354c4e49456f54516c326178376a4f78776465464954793345384d79637968766e6170324656324d6434796e72643672456f7347726b4e77373669614e6e54416f6f4953552f3634303f66726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/uyNBia7JOQa8oJ7vj6ykp3JpsiaDsq3XU4O6iaqsIv5LNIEoTQl2ax7jOxwdeFITy3E8Mycyhvnap2FV2Md4ynrd6rEosGrkNw76iaNnTAooISU/640?from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>双轴云台演示：底座水平丝滑转向，顶板抬头精准对准光源</p>
+<p>手腕不用碰设备，底座自己左右偏转、顶板跟着抬头对准方向——这种能把太阳能板自动拧向太阳、也能让手机隔空指哪打哪的双轴转台，其实只需要 <strong>1 块经典 ESP32 + 2 只 9g 小舵机</strong>，全部现货物料加起来也就 <strong>¥65–95</strong>！</p>
+<p>更爽的是，只要把今天这套双轴核心底座跑通，往顶板上换个几十块的小配件，它就能直接裂变成 <strong>4 款完全不同方向的实用产品</strong>（点下方「点赞 / 推荐」或顺手收藏，动手时随时翻出来照着接）：</p>
+<p>|</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/727c0bbb4c8c43f0705c884be297d086dc6ea45b7b0826fa3dfbef63338cb277/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f75794e426961374a4f5161397857735a576f575a426b4e3259576d635545724e39645072705345596e3748785239396b6d3974696253497959356962533964617537794a716d7970315749666f5a564e4c7752576732656667714a6f4a466b376b6963714175486272655668466961632f3634303f66726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/727c0bbb4c8c43f0705c884be297d086dc6ea45b7b0826fa3dfbef63338cb277/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f75794e426961374a4f5161397857735a576f575a426b4e3259576d635545724e39645072705345596e3748785239396b6d3974696253497959356962533964617537794a716d7970315749666f5a564e4c7752576732656667714a6f4a466b376b6963714175486272655668466961632f3634303f66726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQa9xWsZWoWZBkN2YWmcUErN9dPrpSEYn7HxR99km9tibSIyY5ibS9dau7yJqmyp1WIfoZVNLwRWg2efgqJoJFk7kicqAuHbreVhFiac/640?from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>01<strong>阳台追光太阳能板</strong></p>
+<p>加 4 颗光敏电阻，全天自动追太阳补电</p>
+<p>|</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/347c84cee4c2d710e9a8bf973e867b824ecce629ff547646f6f49218bf8eade5/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f75794e426961374a4f516169634b75723442506f65685039696275766849593373627369634a4b3749696242587676684262696150696153436b436963326769613677785a574e7842417956487a45703853656f306a546348496436415035304c6f5a4b6b7858705138467844494a57305a55732f3634303f66726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/347c84cee4c2d710e9a8bf973e867b824ecce629ff547646f6f49218bf8eade5/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f75794e426961374a4f516169634b75723442506f65685039696275766849593373627369634a4b3749696242587676684262696150696153436b436963326769613677785a574e7842417956487a45703853656f306a546348496436415035304c6f5a4b6b7858705138467844494a57305a55732f3634303f66726f6d3d6170706d736723696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQaicKur4BPoehP9ibuvhIY3sbsicJK7IibBXvvhBbiaPiaSCkCic2gia6wxZWNxBAyVHzEp8Seo0jTcHId6AP50LoZKkxXpQ8FxDIJW0ZUs/640?from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>02<strong>手机远程逗猫云台</strong></p>
+<p>换红点激光头，上班点手机陪主子满屋跑</p>
+<p>|<br>
+|</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1057784e9635c2e903cdf37952460fa3b48a88a5db14e3102ee1c4d56ea2c310/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f516169636d4352517144314d793075393671706b6367456e52385a6169635642704c7553466c45696369637648655667506d3332384458696333363451466e4e794442554e684f6844487033324256506962786963416b3778724e6e56686961484a664d43644b524e46512f3634303f66726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/1057784e9635c2e903cdf37952460fa3b48a88a5db14e3102ee1c4d56ea2c310/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f516169636d4352517144314d793075393671706b6367456e52385a6169635642704c7553466c45696369637648655667506d3332384458696333363451466e4e794442554e684f6844487033324256506962786963416b3778724e6e56686961484a664d43644b524e46512f3634303f66726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/uyNBia7JOQaicmCRQqD1My0u96qpkcgEnR8ZaicVBpLuSFlEicicvHeVgPm328DXic364QFnNyDBUNhOhDHp32BVPibxicAk7xrNnVhiaHJfMCdKRNFQ/640?from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>03<strong>户外定向寻优天线</strong></p>
+<p>换定向平板天线，露营阳台扫最强信号</p>
+<p>|</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/cd82394a0de9d0ca1e799623cba53a3433b1440fc92c4e74de179ca007d2aaf6/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f75794e426961374a4f51613846776a793939344b6269626434674b3058374f324c564a446963707162555853444c523850743841456d514e36585341384e65454977574d4a75507769634845655034413441306c387974344f4f52665454454766417353506674463978514e6379732f3634303f66726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/cd82394a0de9d0ca1e799623cba53a3433b1440fc92c4e74de179ca007d2aaf6/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f75794e426961374a4f51613846776a793939344b6269626434674b3058374f324c564a446963707162555853444c523850743841456d514e36585341384e65454977574d4a75507769634845655034413441306c387974344f4f52665454454766417353506674463978514e6379732f3634303f66726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQa8Fwjy994Kbibd4gK0X7O2LVJDicpqbUXSDLR8Pt8AEmQN6XSA8NeEIwWMJuPwicHEeP4A4A0l8yt4OORfTTEGfAsSPftF9xQNcys/640?from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>04<strong>桌面看家延时云台</strong></p>
+<p>卡 30 元小镜头，远程环视或拍移动延时</p>
+<p>|</p>
+<p>点击任意小图可放大查看：同一套 70 元底座换顶板配件衍生 4 款不同产品（概念示意）</p>
+<p>本篇保姆级手搓导览（预计阅读 8 分钟 · 含 3 段实拍感动图 + 2 张速查图解）</p>
+<p>1<strong>0 到 1 实操直接开干</strong>：70 元物料清单、防烧板接线、空载回中、4 步装支架到手机遥控一口气闭环</p>
+<p>2<strong>源码级避坑与 30 秒排错</strong>：柔性加减速防扫齿、软限位保护，上电不动/重启 6 步秒杀</p>
+<p>3<strong>4 种完全不同的产品玩法</strong>：追光太阳能、手机远程逗猫、定向天线与桌面看家延时云台</p>
+<p>4<strong>一键复刻提示词与开源出处</strong>：复制一段话让 AI 陪你改引脚、调角度、加传感器</p>
+<p>↓ 往下看正文（装机时随时翻出来照着接）</p>
+<p>01<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/01e146d9e40f0b4ab9691c29d505c8da52c04efe291c364a2b334b659114155a/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f75794e426961374a4f5161394d5846644c484344374268366a76326f6e4a6678357a52314c7a333346585a354c6a73435154594c5236764d4a685a56696338704d6f45386f41366d6174535057624d664d79757262364e793171443454756f53344a316c6832456372744976592f3634303f66726f6d3d6170706d736723696d67496e6465783d35"><img src="https://camo.githubusercontent.com/01e146d9e40f0b4ab9691c29d505c8da52c04efe291c364a2b334b659114155a/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f75794e426961374a4f5161394d5846644c484344374268366a76326f6e4a6678357a52314c7a333346585a354c6a73435154594c5236764d4a685a56696338704d6f45386f41366d6174535057624d664d79757262364e793171443454756f53344a316c6832456372744976592f3634303f66726f6d3d6170706d736723696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/uyNBia7JOQa9MXFdLHCD7Bh6jv2onJfx5zR1Lz33FXZ5LjsCQTYLR6vMJhZVic8pMoE8oA6matSPWbMfMyurb6Ny1qD4TuoS4J1lh2EcrtIvY/640?from=appmsg#imgIndex=5" style="max-width: 100%;"></a></p>
+<p>从 0 到 1 直接开干：70 元物料到手机遥控，一口气装完验收</p>
+<p>双轴转台的核心动作就两个：<strong>下层水平轴（Pan / AZ）管左右转，上层俯仰轴（Tilt / EL）管抬头低头</strong>。下面直接从摊开零件开始，一口气走完备料、接线、刷机、装支架到手机无线遥控。</p>
+<p>STEP 00<strong>备齐 6 样现货物料（总计约 ¥65–95，全程免焊接）</strong></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2e07f92cda79e5b06d04a474eeacf889401d081518c2519ab9c0ee4cc83cee89/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f51616962715a4a64543159335844766e4f5a68393572714a794a6963717370666f4a78754866736f50567950357356786a58726f62744d6639455831777a7a735a57576d4c69636a675954707a633162723072456441776f69616d44564f376961323459565074512f3634303f66726f6d3d6170706d736723696d67496e6465783d36"><img src="https://camo.githubusercontent.com/2e07f92cda79e5b06d04a474eeacf889401d081518c2519ab9c0ee4cc83cee89/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f51616962715a4a64543159335844766e4f5a68393572714a794a6963717370666f4a78754866736f50567950357356786a58726f62744d6639455831777a7a735a57576d4c69636a675954707a633162723072456441776f69616d44564f376961323459565074512f3634303f66726f6d3d6170706d736723696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/uyNBia7JOQaibqZJdT1Y3XDvnOZh95rqJyJicqspfoJxuHfsoPVyP5sVxjXrobtMf9EX1wzzsZWWmLicjgYTpzc1br0rEdAwoiamDVO7ia24YVPtQ/640?from=appmsg#imgIndex=6" style="max-width: 100%;"></a></p>
+<p>6 样核心物料清单与国内参考价，全程杜邦线直插免焊接</p>
+<p>买零件唯一必避的大坑：舵机一定要认准 <strong>180° 位置舵机（SG90 / MG90S）</strong>！千万别买成「360° 连续旋转舵机」——那种收到 PWM 信号只会一直转圈调速，停不住角度。</p>
+<p>STEP 01<strong>认准 ESP32 丝印引脚，先接单轴 + 独立供电共地</strong></p>
+<p>接线前记住两条保命口诀：第一，<strong>按板子丝印的 GPIO 编号找脚</strong>（USB 口朝下），别数排针物理顺序；第二，<strong>两只舵机必须走外接 4.8V–5V 独立电源</strong>，并把外接电源负极引一根线连到 ESP32 的 <strong>GND</strong>（共地），严禁把舵机红线直接插在开发板 3V3 上，否则一动就把板子拉重启。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/740fcd9b9eb9dc9038be90f4d942d5175d7ce7f0a14495b6b8a0307adc4963bf/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f516138504761356c724a734751327874654a37535953454733425a4d7442596676633359727a666963754b50627472664b59456f6c6e314e7876624f5a37656e686c4f6b5831526f7a64627942683531336b50643050333339576e46746963436365646963552f3634303f66726f6d3d6170706d736723696d67496e6465783d37"><img src="https://camo.githubusercontent.com/740fcd9b9eb9dc9038be90f4d942d5175d7ce7f0a14495b6b8a0307adc4963bf/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f516138504761356c724a734751327874654a37535953454733425a4d7442596676633359727a666963754b50627472664b59456f6c6e314e7876624f5a37656e686c4f6b5831526f7a64627942683531336b50643050333339576e46746963436365646963552f3634303f66726f6d3d6170706d736723696d67496e6465783d37" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/uyNBia7JOQa8PGa5lrJsGQ2xteJ7SYSEG3BZMtBYfvc3YrzficuKPbtrfKYEoln1NxvbOZ7enhlOkX1RozdbyBh513kPd0P339WnFticCcedicU/640?from=appmsg#imgIndex=7" style="max-width: 100%;"></a></p>
+<p>ESP32 引脚编号速查与舵机独立供电共地接线法则</p>
+<p>新手先只接第一只水平舵机（GPIO18）+ 右键（GPIO26）+ 回中键（GPIO33），第二只先放一边：<br>
+• <strong>水平舵机</strong>：橙/黄信号线 → <strong>GPIO18</strong>；红线 → 外接 4.8–5V 正极；棕/黑线 → 外接负极并连开发板 <strong>GND</strong>。<br>
+• <strong>按键防坑</strong>：四脚轻触开关有两对常通脚，跨面包板中缝对角插，确认“松手断开、按下才通”，一端接 GPIO26 / 33，另一端接 GND。</p>
+<p>STEP 02<strong>3 分钟刷入 MicroPython 与单文件代码，先空载回中 90°</strong></p>
+<p>很多新手装完云台一通电就把塑料支架顶崩，原因几乎都是<strong>没先让舵机回中 90° 就拧紧了舵盘</strong>。务必先通电回中，再断电装支架：</p>
+<p>1. <strong>刷固件</strong>：只插 ESP32 USB 线，打开免费软件 <strong>Thonny</strong>，右下角选 MicroPython (ESP32) 与对应串口；空白板在「解释器 → 安装或更新」选经典 <strong>ESP32_GENERIC</strong> 稳定版一键刷入。<br>
+2. <strong>存 main.py</strong>：把单文件代码保存进 MicroPython 设备根目录，文件名必须为 <strong>main.py</strong>（此时先保持 <code class="notranslate">ENABLE_WIFI = False</code>）。<br>
+3. <strong>验单轴</strong>：按开发板复位键（EN），串口打印 <code class="notranslate">INIT manual az=90 el=90</code>；再开外接舵机电源，按一次右键，水平输出轴顺滑转过 5°。<br>
+4. <strong>补第二轴并统一回中</strong>：断电接上俯仰舵机（<strong>GPIO19</strong>）和剩余三键（左 25 / 抬 27 / 低 32）；空载测试两轴互不干扰后，按一次回中让两只舵机都停在 <strong>正中 90°</strong> 再断电。</p>
+<p>STEP 03<strong>4 步组装双轴云台支架（不夹线、不顶穿、不扫齿）</strong></p>
+<p>确认两只舵机都已停在 90° 且彻底断电，按下面 4 步合上支架：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d0a54cd463124f773e9ef78f253f99c8c189d31327a6e29960e33ae394ee1501/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f5161696378655342716c7870464446656431544d55686c305768346c52736961774451705246414b3551494d446a536a3259514b465067746a506573385150336248775a345633506e48683558634269627470793845304a5567546a536449454744775449552f3634303f66726f6d3d6170706d736723696d67496e6465783d38"><img src="https://camo.githubusercontent.com/d0a54cd463124f773e9ef78f253f99c8c189d31327a6e29960e33ae394ee1501/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f5161696378655342716c7870464446656431544d55686c305768346c52736961774451705246414b3551494d446a536a3259514b465067746a506573385150336248775a345633506e48683558634269627470793845304a5567546a536449454744775449552f3634303f66726f6d3d6170706d736723696d67496e6465783d38" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/uyNBia7JOQaicxeSBqlxpFDFed1TMUhl0Wh4lRsiawDQpRFAK5QIMDjSj2YQKFPgtjPes8QP3bHwZ4V3PnHh5XcBibtpy8E0JUgTjSdIEGDwTIU/640?from=appmsg#imgIndex=8" style="max-width: 100%;"></a></p>
+<p>第 1 步：白色带齿输出轴朝外放入半边框，三色导线从侧面顺出</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/934f702b007d4ae2449742c09a574ddcc1b9f2ec56f54d59e28b043da00140eb/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f75794e426961374a4f5161696365583043456a445833564e69637867344834766f6f6c5a34317153696142696369626f535a6f736d3578584f51636130564e726a474d4150616568556a65786f416632476c4f5452706f56426c345871716678705148533152783775784d544f637647512f3634303f66726f6d3d6170706d736723696d67496e6465783d39"><img src="https://camo.githubusercontent.com/934f702b007d4ae2449742c09a574ddcc1b9f2ec56f54d59e28b043da00140eb/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f75794e426961374a4f5161696365583043456a445833564e69637867344834766f6f6c5a34317153696142696369626f535a6f736d3578584f51636130564e726a474d4150616568556a65786f416632476c4f5452706f56426c345871716678705148533152783775784d544f637647512f3634303f66726f6d3d6170706d736723696d67496e6465783d39" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQaiceX0CEjDX3VNicxg4H4voolZ41qSiaBiciboSZosm5xXOQca0VNrjGMAPaehUjexoAf2GlOTRpoVBl4XqqfxpQHS1Rx7uxMTOcvGQ/640?from=appmsg#imgIndex=9" style="max-width: 100%;"></a></p>
+<p>第 2 步：合上另一半边框前检查接缝，防止塑料壳压破导线皮</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/cdf70a9c889ebf3be5572fbc21cf94aea97605ad8274494a5b055b11adbf1aa2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f51613833575473577553785a31786a55614336436666423167726b47344b59747069636870396f54676d445972424e4b7866634367495875344d6962384e72584250636435417066503271514d47353943413454723477747a744e334f3569635a59715975412f3634303f66726f6d3d6170706d736723696d67496e6465783d3130"><img src="https://camo.githubusercontent.com/cdf70a9c889ebf3be5572fbc21cf94aea97605ad8274494a5b055b11adbf1aa2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f51613833575473577553785a31786a55614336436666423167726b47344b59747069636870396f54676d445972424e4b7866634367495875344d6962384e72584250636435417066503271514d47353943413454723477747a744e334f3569635a59715975412f3634303f66726f6d3d6170706d736723696d67496e6465783d3130" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/uyNBia7JOQa83WTsWuSxZ1xjUaC6CffB1grkG4KYtpichp9oTgmDYrBNKxfcCgIXu4Mib8NrXBPcd5ApfP2qQMG59CA4Tr4wtztN3O5icZYqYuA/640?from=appmsg#imgIndex=10" style="max-width: 100%;"></a></p>
+<p>第 3 步：已回中 90° 后再套四臂舵盘，务必用最短的中心螺钉拧紧</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7d411dab8692ada7f44d22627d3a9a02c9dc2d34ff2b2a0896286371d5e4997c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f75794e426961374a4f5161394f59384e687a525a6f5a6c796e4e3445707a396532736d724354344c4e69636c325133707758506a5a6c506e427a7866424b34303261375554696178397a6d75534e4f765359585550547045367337596963546150674d36656e72324c414b6c3551632f3634303f66726f6d3d6170706d736723696d67496e6465783d3131"><img src="https://camo.githubusercontent.com/7d411dab8692ada7f44d22627d3a9a02c9dc2d34ff2b2a0896286371d5e4997c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f75794e426961374a4f5161394f59384e687a525a6f5a6c796e4e3445707a396532736d724354344c4e69636c325133707758506a5a6c506e427a7866424b34303261375554696178397a6d75534e4f765359585550547045367337596963546150674d36656e72324c414b6c3551632f3634303f66726f6d3d6170706d736723696d67496e6465783d3131" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQa9OY8NhzRZoZlynN4Epz9e2smrCT4LNicl2Q3pwXPjZlPnBzxfBK402a7UTiax9zmuSNOvSYXUPTpE6s7YicTaPgM6enr2LAKl5Qc/640?from=appmsg#imgIndex=11" style="max-width: 100%;"></a></p>
+<p>第 4 步：对齐另一侧支点孔扣上俯仰托架，给上层导线留出抬头余量</p>
+<p>STEP 04<strong>打开手机 Wi-Fi 无线遥控，点哪转哪</strong></p>
+<p>把代码第 232 行的 <strong>ENABLE_WIFI = False</strong> 改成 <strong>True</strong> 保存并重启，串口会打印热点名 <strong>NOKNOOK-POINTER</strong>、10 位随机安全口令和 IP。手机连上热点、浏览器打开 <code class="notranslate">http://串口IP</code>，免装任何 App，直接点屏幕就能隔空遥控两根轴：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ce3934d99006741a4bb68f9aba6eff06f75d43ced483a50c69bb6688e360a21d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f75794e426961374a4f516138767936324b396674706c73634c72614569624a69635a7069637648346c45646f52536f524b545475567a54674435366d73443355504352696272716d63554a61324779644346674e76357257334659323774656f717477486963324177416869624b6d3672452f3634303f66726f6d3d6170706d736723696d67496e6465783d3132"><img src="https://camo.githubusercontent.com/ce3934d99006741a4bb68f9aba6eff06f75d43ced483a50c69bb6688e360a21d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f75794e426961374a4f516138767936324b396674706c73634c72614569624a69635a7069637648346c45646f52536f524b545475567a54674435366d73443355504352696272716d63554a61324779644346674e76357257334659323774656f717477486963324177416869624b6d3672452f3634303f66726f6d3d6170706d736723696d67496e6465783d3132" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/uyNBia7JOQa8vy62K9ftplscLraEibJicZpicvH4lEdoRSoRKTTuVzTgD56msD3UPCRibrqmcUJa2GydCFgNv5rW3FY27teoqtwHic2AwAhibKm6rE/640?from=appmsg#imgIndex=12" style="max-width: 100%;"></a></p>
+<p>手机连上本地热点后，点按方向键实时遥控双轴云台转向与抬头</p>
+<p>底座下垫一张普通量角器即可验收：点两次「右转」水平到 100° 且俯仰不动；点一次「抬头」顶板抬起且底座不晃；点「居中」两轴平滑归位 90°。</p>
+<p>02<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/14bdd53dd9fafd5bacfa2022e69a6d38cf3ee625520422d50b4b894cd983d394/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f75794e426961374a4f5161394d5846644c484344374268366a76326f6e4a6678357a52314c7a333346585a354c6a73435154594c5236764d4a685a56696338704d6f45386f41366d6174535057624d664d79757262364e793171443454756f53344a316c6832456372744976592f3634303f66726f6d3d6170706d736723696d67496e6465783d3133"><img src="https://camo.githubusercontent.com/14bdd53dd9fafd5bacfa2022e69a6d38cf3ee625520422d50b4b894cd983d394/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f75794e426961374a4f5161394d5846644c484344374268366a76326f6e4a6678357a52314c7a333346585a354c6a73435154594c5236764d4a685a56696338704d6f45386f41366d6174535057624d664d79757262364e793171443454756f53344a316c6832456372744976592f3634303f66726f6d3d6170706d736723696d67496e6465783d3133" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/uyNBia7JOQa9MXFdLHCD7Bh6jv2onJfx5zR1Lz33FXZ5LjsCQTYLR6vMJhZVic8pMoE8oA6matSPWbMfMyurb6Ny1qD4TuoS4J1lh2EcrtIvY/640?from=appmsg#imgIndex=13" style="max-width: 100%;"></a></p>
+<p>源码级避坑与 30 秒排错：为什么别人的转台一动就重启、一转就卡死？</p>
+<p>普通三行代码的舵机教程一装支架就猛抖、甚至拧断塑料架，我们在单文件代码里专门埋了 <strong>4 道工程保险</strong>：</p>
+<p>1. <strong>1° / 20ms 柔性步进</strong>：每次按键下发 5° 目标，主循环按每 20ms 走 1° 平滑逼近，彻底消掉猛甩抖动和电流尖峰。<br>
+2. <strong>1000–2000μs 保守脉宽</strong>：锁死安全区间，避免廉价舵机顶到物理死点滋滋烧电机。<br>
+3. <strong>双轴软件软限位（水平 25°–155° / 俯仰 35°–125°）</strong>：就算狂点方向键也会自动拦截，保住支架和排线。<br>
+4. <strong>POST + 303 防重复触发</strong>：手机浏览器下拉刷新不会让云台误多转 5°。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4c591ba9dc84984425e84537dedab8ec90f03d2873276acf747a3079fa579087/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f75794e426961374a4f51616963327656737049716249356963656167776c5a66596330366b344b4f634d717a59456f68666d696335714949444b564a4f6963306451707a724c4979733835315745566b7470777a623332415a46446e4a36755746584a41586168644834555969625973342f3634303f66726f6d3d6170706d736723696d67496e6465783d3134"><img src="https://camo.githubusercontent.com/4c591ba9dc84984425e84537dedab8ec90f03d2873276acf747a3079fa579087/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f75794e426961374a4f51616963327656737049716249356963656167776c5a66596330366b344b4f634d717a59456f68666d696335714949444b564a4f6963306451707a724c4979733835315745566b7470777a623332415a46446e4a36755746584a41586168644834555969625973342f3634303f66726f6d3d6170706d736723696d67496e6465783d3134" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/uyNBia7JOQaic2vVspIqbI5iceagwlZfYc06k4KOcMqzYEohfmic5qIIDKVJOic0dQpzrLIys851WEVktpwzb32AZFDnJ6uWFXJAXahdH4UYibYs4/640?from=appmsg#imgIndex=14" style="max-width: 100%;"></a></p>
+<p>两只 9g 舵机独立驱动双轴联动，限位区间内平滑顺畅不打架</p>
+<p>上板调试遇到问题，直接对照下面这张 30 秒排错速查卡分层定位：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2473c095a4a546ee20b5553fe18780051d6140d08aca47c58b478f5e7c9a49a5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f51616963696375465a5238486e553574347a59427346396d6d39503338754730775572726f744b4669634c4b773443486d3970586f784c776f356f69627644344135766349463331536568577a5679784e38436456684d4c704c486c345069614d4e64545063664d2f3634303f66726f6d3d6170706d736723696d67496e6465783d3135"><img src="https://camo.githubusercontent.com/2473c095a4a546ee20b5553fe18780051d6140d08aca47c58b478f5e7c9a49a5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f51616963696375465a5238486e553574347a59427346396d6d39503338754730775572726f744b4669634c4b773443486d3970586f784c776f356f69627644344135766349463331536568577a5679784e38436456684d4c704c486c345069614d4e64545063664d2f3634303f66726f6d3d6170706d736723696d67496e6465783d3135" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/uyNBia7JOQaicicuFZR8HnU5t4zYBsF9mm9P38uG0wUrrotKFicLKw4CHm9pXoxLwo5oibvD4A5vcIF31SehWzVyxN8CdVhMLpLHl4PiaMNdTPcfM/640?from=appmsg#imgIndex=15" style="max-width: 100%;"></a></p>
+<p>30 秒高频排错速查卡：按串口日志分清程序、供电与机械问题</p>
+<p>03<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/75c1c3e529159bb7184f12462bf992be40a5da3988d547f70572d3e203d36bae/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f75794e426961374a4f5161394d5846644c484344374268366a76326f6e4a6678357a52314c7a333346585a354c6a73435154594c5236764d4a685a56696338704d6f45386f41366d6174535057624d664d79757262364e793171443454756f53344a316c6832456372744976592f3634303f66726f6d3d6170706d736723696d67496e6465783d3136"><img src="https://camo.githubusercontent.com/75c1c3e529159bb7184f12462bf992be40a5da3988d547f70572d3e203d36bae/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f75794e426961374a4f5161394d5846644c484344374268366a76326f6e4a6678357a52314c7a333346585a354c6a73435154594c5236764d4a685a56696338704d6f45386f41366d6174535057624d664d79757262364e793171443454756f53344a316c6832456372744976592f3634303f66726f6d3d6170706d736723696d67496e6465783d3136" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/uyNBia7JOQa9MXFdLHCD7Bh6jv2onJfx5zR1Lz33FXZ5LjsCQTYLR6vMJhZVic8pMoE8oA6matSPWbMfMyurb6Ny1qD4TuoS4J1lh2EcrtIvY/640?from=appmsg#imgIndex=16" style="max-width: 100%;"></a></p>
+<p>不止于 DIY：同一套底座改出 4 款完全不同的产品</p>
+<p>跑通上面这套纯手动双轴核心后，往顶板换一个传感器或执行器、加二十行代码，就能改出 4 个面向不同人群的实用硬件：</p>
+<p>• <strong>方向 1 · 阳台自动追光迷你太阳能板</strong>：顶板装迷你太阳能板，四角各贴一只几毛钱的光敏电阻，对比光强差值让转台全天跟着太阳转，给阳台传感器或充电宝持续补电。<br>
+• <strong>方向 2 · 手机远程逗猫激光云台</strong>：顶板换一颗低功率红点激光头（注意避开眼睛直射），上班午休打开手机划两下就能远程陪家里主子满屋跑。<br>
+• <strong>方向 3 · 户外 Wi-Fi / 4G 定向寻优天线</strong>：顶板换定向平板天线，边扫描水平/俯仰网格边读取 <code class="notranslate">wlan.status('rssi')</code>，扫完自动停在信号最强方位。<br>
+• <strong>方向 4 · 桌面远程看家 / 移动延时摄影云台</strong>：顶板卡上 30 元 ESP32-CAM 摄像头或轻质手机夹，既能远程环视桌面，也能定时按 1° 步进拍丝滑双轴延时。</p>
+<p>04<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/649217c474d904ccedc97c7226c5113057cc74ec9904e8be210b2338ff05f7da/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f75794e426961374a4f5161394d5846644c484344374268366a76326f6e4a6678357a52314c7a333346585a354c6a73435154594c5236764d4a685a56696338704d6f45386f41366d6174535057624d664d79757262364e793171443454756f53344a316c6832456372744976592f3634303f66726f6d3d6170706d736723696d67496e6465783d3137"><img src="https://camo.githubusercontent.com/649217c474d904ccedc97c7226c5113057cc74ec9904e8be210b2338ff05f7da/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f75794e426961374a4f5161394d5846644c484344374268366a76326f6e4a6678357a52314c7a333346585a354c6a73435154594c5236764d4a685a56696338704d6f45386f41366d6174535057624d664d79757262364e793171443454756f53344a316c6832456372744976592f3634303f66726f6d3d6170706d736723696d67496e6465783d3137" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/uyNBia7JOQa9MXFdLHCD7Bh6jv2onJfx5zR1Lz33FXZ5LjsCQTYLR6vMJhZVic8pMoE8oA6matSPWbMfMyurb6Ny1qD4TuoS4J1lh2EcrtIvY/640?from=appmsg#imgIndex=17" style="max-width: 100%;"></a></p>
+<p>一键复刻提示词与原项目出处</p>
+<p>手里如果是 ESP32-S3 / C3，或想把按键改成摇杆、加上光敏电阻自动追光，把下面这段提示词直接发给 AI，它会按同一套防呆结构帮你生成完整可刷的 <code class="notranslate">main.py</code>：</p>
+<p>📋 复制下面这段话发给 AI，让它按你的板型陪你从 0 调通</p>
+<p>我想从 0 到 1 用 1 块 ESP32-DevKitC V4 + 2 只 SG90 位置舵机 + 5 枚轻触按键，手搓一台支持实体键和手机热点网页遥控的双轴转台（水平 GPIO18 限位 25–155°，俯仰 GPIO19 限位 35–125°，按键 GPIO25/26/27/32/33 接 GND，舵机走外接 4.8–5V 独立电源并与 ESP32 共地）。请帮我生成可直接保存为 MicroPython main.py 的完整单文件代码：要求包含 1°/20ms 柔性步进、1000–2000μs 保守脉宽、开机自动回中 90°、以及 POST+303 防重复触发的本地热点控制页（热点名 NOKNOOK-POINTER，每次重启生成随机口令）。然后再一步步带我用 Thonny 刷机和排错。</p>
+<p><strong>原项目与资料出处：</strong> 灵感源自 Nevon Projects（ARM Processor Based Antenna Positioning System）；云台装配参考图源自 Bill Earl / Adafruit Mini Pan-Tilt Kit Assembly（CC BY-SA 3.0）及 Product #1967；芯片与舵机参数对照 Espressif ESP32-DevKitC V4 与 TowerPro SG90 手册；文内双轴控制状态机与手机网页遥控路径已在本地验证，实机通电偏角留待上板实测。</p>
+<p>📚 往期推荐 · 点击标题直接阅读</p>
+<p>如果你喜欢「ESP32 舵机联动与无线手搓硬件」，这 4 篇也值得一起收藏：</p>
+<p>01📡 无线通信 · ESP32 户外远距</p>
+<p><a href="https://mp.weixin.qq.com/s?__biz=MzU1OTgzOTM2OA==&amp;mid=2247486002&amp;idx=1&amp;sn=c0508fc092bfbaa5e3f4c6eea3316cd5&amp;scene=21#wechat_redirect" rel="nofollow">户外徒步没信号？用 ESP32 搭个 47 克的开源小网，最远传过 331 公里</a></p>
+<p>02💡 舵机联动 · 会点头撒娇的开源AI台灯</p>
+<p><a href="https://mp.weixin.qq.com/s?__biz=MzU1OTgzOTM2OA==&amp;mid=2247486254&amp;idx=1&amp;sn=6c313eb342f8e8ed2d95b57fa9c77e82&amp;scene=21#wechat_redirect" rel="nofollow">300块手搓一个“有生命”的 AI 台灯：会点头撒娇、能追着你转，图纸代码全开源</a></p>
+<p>03🦾 ESP32+5舵机 · 桌面AI写代码提醒助手</p>
+<p><a href="https://mp.weixin.qq.com/s?__biz=MzU1OTgzOTM2OA==&amp;mid=2247484809&amp;idx=1&amp;sn=d2f2fb796b615919d28ed5892c3074db&amp;scene=21#wechat_redirect" rel="nofollow">ESP32加5个舵机：等AI写代码总忍不住切回去看？让它结束时叫你</a></p>
+<p>04⚡ 零基础入门 · ESP32 第一步</p>
+<p><a href="https://mp.weixin.qq.com/s?__biz=MzU1OTgzOTM2OA==&amp;mid=2247485410&amp;idx=1&amp;sn=f577d11c16da541135b614cc53a2be02&amp;scene=21#wechat_redirect" rel="nofollow">第一次玩 ESP32，到底该从哪里开始？从零跑通第一个程序</a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7492f3661328f5ebad813c3e9cb2c3f4696784d588be803fccd61abc2254f563/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f75794e426961374a4f5161387877557a69634d61534857627233524e636f6962314e75436e5269634c4a72464c3868656e53653678463564616b543369617768415a6e47763665706961465269637a644b4266716e4478696261716769634d557a6b584b4f456d3842696266476d5039774e59686b2f3634303f66726f6d3d6170706d736723696d67496e6465783d3138"><img src="https://camo.githubusercontent.com/7492f3661328f5ebad813c3e9cb2c3f4696784d588be803fccd61abc2254f563/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f75794e426961374a4f5161387877557a69634d61534857627233524e636f6962314e75436e5269634c4a72464c3868656e53653678463564616b543369617768415a6e47763665706961465269637a644b4266716e4478696261716769634d557a6b584b4f456d3842696266476d5039774e59686b2f3634303f66726f6d3d6170706d736723696d67496e6465783d3138" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/uyNBia7JOQa8xwUzicMaSHWbr3RNcoib1NuCnRicLJrFL8henSe6xF5dakT3iawhAZnGv6epiaFRiczdKBfqnDxibaqgicMUzkXKOEm8BibfGmP9wNYhk/640?from=appmsg#imgIndex=18" style="max-width: 100%;"></a></p>
+<p>你好，这里是 noknook。</p>
+<p>记录值得上手的 AI、开源工具和生活小发明。</p>
+<p>把 AI 用起来，让生活更有意思。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c66468c2c44ab1862268e4807939161c360d83fba1af5570af393756a4d531ca/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f5161696237317a3142414b3570767953324d533648524546444a566e356a7739517356476961756e4e744a4e6c69616b36776d744246595a6f6b57563237354f3835786963794e65784a6e5268746f486f5870306961744570447036544a494d4b62516961634a70672f3634303f66726f6d3d6170706d736723696d67496e6465783d3139"><img src="https://camo.githubusercontent.com/c66468c2c44ab1862268e4807939161c360d83fba1af5570af393756a4d531ca/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f75794e426961374a4f5161696237317a3142414b3570767953324d533648524546444a566e356a7739517356476961756e4e744a4e6c69616b36776d744246595a6f6b57563237354f3835786963794e65784a6e5268746f486f5870306961744570447036544a494d4b62516961634a70672f3634303f66726f6d3d6170706d736723696d67496e6465783d3139" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/uyNBia7JOQaib71z1BAK5pvyS2MS6HREFDJVn5jw9QsVGiaunNtJNliak6wmtBFYZokWV275O85xicyNexJnRhtoHoXp0iatEpDp6TJIMKbQiacJpg/640?from=appmsg#imgIndex=19" style="max-width: 100%;"></a></p>
+<p>长按识别二维码，关注 noknook</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>

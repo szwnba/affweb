@@ -1,5 +1,74 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>Johnson的备忘录</title><link>https://126.plus</link><description>这是我的备忘录空间,收集有关AI、IT、自媒体相关领域的内容</description><copyright>Johnson的备忘录</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png</url><title>avatar</title><link>https://126.plus</link></image><lastBuildDate>Tue, 29 Dec 2026 10:29:31 +0000</lastBuildDate><managingEditor>Johnson的备忘录</managingEditor><ttl>60</ttl><webMaster>Johnson的备忘录</webMaster><item><title>是时候，用Vibe Coding改造物理世界了！</title><link>https://126.plus/post/shi-shi-hou-%EF%BC%8C-yong-Vibe%20Coding-gai-zao-wu-li-shi-jie-le-%EF%BC%81.html</link><description>最近我有个新思路，在玩一些你乍看起来可能有些奇怪的东西，我称之为：**Vibe物理世界。</description><guid isPermaLink="true">https://126.plus/post/shi-shi-hou-%EF%BC%8C-yong-Vibe%20Coding-gai-zao-wu-li-shi-jie-le-%EF%BC%81.html</guid><pubDate>Tue, 29 Dec 2026 10:29:08 +0000</pubDate></item><item><title>AI 写的自动化测试，你敢用吗？</title><link>https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html</link><description>![](https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&amp;from=appmsg&amp;watermark=1#imgIndex=0)
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>Johnson的备忘录</title><link>https://126.plus</link><description>这是我的备忘录空间,收集有关AI、IT、自媒体相关领域的内容</description><copyright>Johnson的备忘录</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png</url><title>avatar</title><link>https://126.plus</link></image><lastBuildDate>Wed, 30 Dec 2026 01:52:48 +0000</lastBuildDate><managingEditor>Johnson的备忘录</managingEditor><ttl>60</ttl><webMaster>Johnson的备忘录</webMaster><item><title>花 70 块用 ESP32 造了块会“长眼”的太阳能板！自动追着太阳转</title><link>https://126.plus/post/hua-%2070%20-kuai-yong-%20ESP32%20-zao-le-kuai-hui-%E2%80%9C-chang-yan-%E2%80%9D-de-tai-yang-neng-ban-%EF%BC%81-zi-dong-zhui-zhao-tai-yang-zhuan.html</link><description>![](https://mmbiz.qpic.cn/mmbiz_gif/uyNBia7JOQa8oJ7vj6ykp3JpsiaDsq3XU4O6iaqsIv5LNIEoTQl2ax7jOxwdeFITy3E8Mycyhvnap2FV2Md4ynrd6rEosGrkNw76iaNnTAooISU/640?from=appmsg#imgIndex=0)
+
+双轴云台演示：底座水平丝滑转向，顶板抬头精准对准光源
+
+手腕不用碰设备，底座自己左右偏转、顶板跟着抬头对准方向——这种能把太阳能板自动拧向太阳、也能让手机隔空指哪打哪的双轴转台，其实只需要 **1 块经典 ESP32 + 2 只 9g 小舵机**，全部现货物料加起来也就 **¥65–95**！
+
+更爽的是，只要把今天这套双轴核心底座跑通，往顶板上换个几十块的小配件，它就能直接裂变成 **4 款完全不同方向的实用产品**（点下方「点赞 / 推荐」或顺手收藏，动手时随时翻出来照着接）：
+
+| 
+
+![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQa9xWsZWoWZBkN2YWmcUErN9dPrpSEYn7HxR99km9tibSIyY5ibS9dau7yJqmyp1WIfoZVNLwRWg2efgqJoJFk7kicqAuHbreVhFiac/640?from=appmsg#imgIndex=1)
+
+01**阳台追光太阳能板**
+
+加 4 颗光敏电阻，全天自动追太阳补电
+
+
+
+ | 
+
+![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQaicKur4BPoehP9ibuvhIY3sbsicJK7IibBXvvhBbiaPiaSCkCic2gia6wxZWNxBAyVHzEp8Seo0jTcHId6AP50LoZKkxXpQ8FxDIJW0ZUs/640?from=appmsg#imgIndex=2)
+
+02**手机远程逗猫云台**
+
+换红点激光头，上班点手机陪主子满屋跑
+
+
+
+ |
+| 
+
+![](https://mmbiz.qpic.cn/mmbiz_jpg/uyNBia7JOQaicmCRQqD1My0u96qpkcgEnR8ZaicVBpLuSFlEicicvHeVgPm328DXic364QFnNyDBUNhOhDHp32BVPibxicAk7xrNnVhiaHJfMCdKRNFQ/640?from=appmsg#imgIndex=3)
+
+03**户外定向寻优天线**
+
+换定向平板天线，露营阳台扫最强信号
+
+
+
+ | 
+
+![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/uyNBia7JOQa8Fwjy994Kbibd4gK0X7O2LVJDicpqbUXSDLR8Pt8AEmQN6XSA8NeEIwWMJuPwicHEeP4A4A0l8yt4OORfTTEGfAsSPftF9xQNcys/640?from=appmsg#imgIndex=4)
+
+04**桌面看家延时云台**
+
+卡 30 元小镜头，远程环视或拍移动延时
+
+
+
+ |
+
+点击任意小图可放大查看：同一套 70 元底座换顶板配件衍生 4 款不同产品（概念示意）
+
+本篇保姆级手搓导览（预计阅读 8 分钟 · 含 3 段实拍感动图 + 2 张速查图解）
+
+1**0 到 1 实操直接开干**：70 元物料清单、防烧板接线、空载回中、4 步装支架到手机遥控一口气闭环
+
+2**源码级避坑与 30 秒排错**：柔性加减速防扫齿、软限位保护，上电不动/重启 6 步秒杀
+
+3**4 种完全不同的产品玩法**：追光太阳能、手机远程逗猫、定向天线与桌面看家延时云台
+
+4**一键复刻提示词与开源出处**：复制一段话让 AI 陪你改引脚、调角度、加传感器
+
+↓ 往下看正文（装机时随时翻出来照着接）
+
+01![](https://mmbiz.qpic.cn/sz_mmbiz_png/uyNBia7JOQa9MXFdLHCD7Bh6jv2onJfx5zR1Lz33FXZ5LjsCQTYLR6vMJhZVic8pMoE8oA6matSPWbMfMyurb6Ny1qD4TuoS4J1lh2EcrtIvY/640?from=appmsg#imgIndex=5)
+
+从 0 到 1 直接开干：70 元物料到手机遥控，一口气装完验收
+
+双轴转台的核心动作就两个：**下层水平轴（Pan / AZ）管左右转，上层俯仰轴（Tilt / EL）管抬头低头**。</description><guid isPermaLink="true">https://126.plus/post/hua-%2070%20-kuai-yong-%20ESP32%20-zao-le-kuai-hui-%E2%80%9C-chang-yan-%E2%80%9D-de-tai-yang-neng-ban-%EF%BC%81-zi-dong-zhui-zhao-tai-yang-zhuan.html</guid><pubDate>Wed, 30 Dec 2026 01:52:17 +0000</pubDate></item><item><title>是时候，用Vibe Coding改造物理世界了！</title><link>https://126.plus/post/shi-shi-hou-%EF%BC%8C-yong-Vibe%20Coding-gai-zao-wu-li-shi-jie-le-%EF%BC%81.html</link><description>最近我有个新思路，在玩一些你乍看起来可能有些奇怪的东西，我称之为：**Vibe物理世界。</description><guid isPermaLink="true">https://126.plus/post/shi-shi-hou-%EF%BC%8C-yong-Vibe%20Coding-gai-zao-wu-li-shi-jie-le-%EF%BC%81.html</guid><pubDate>Tue, 29 Dec 2026 10:29:08 +0000</pubDate></item><item><title>AI 写的自动化测试，你敢用吗？</title><link>https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html</link><description>![](https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&amp;from=appmsg&amp;watermark=1#imgIndex=0)
 
 前几天刷到一组行业数据，挺有意思的。</description><guid isPermaLink="true">https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html</guid><pubDate>Tue, 29 Dec 2026 01:08:24 +0000</pubDate></item><item><title>分享一套我在本地搭的 Personal Context，让 AI 懂你的经历，也每天帮你找盲区</title><link>https://126.plus/post/fen-xiang-yi-tao-wo-zai-ben-di-da-de-%20Personal%20Context%EF%BC%8C-rang-%20AI%20-dong-ni-de-jing-li-%EF%BC%8C-ye-mei-tian-bang-ni-zhao-mang-qu.html</link><description>前阵子入职一家新公司的时候，有个感触特别深。</description><guid isPermaLink="true">https://126.plus/post/fen-xiang-yi-tao-wo-zai-ben-di-da-de-%20Personal%20Context%EF%BC%8C-rang-%20AI%20-dong-ni-de-jing-li-%EF%BC%8C-ye-mei-tian-bang-ni-zhao-mang-qu.html</guid><pubDate>Mon, 28 Dec 2026 06:38:19 +0000</pubDate></item><item><title>逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。</title><link>https://126.plus/post/bi-AI-you-hua-100-bei-%EF%BC%81-kan-dong-xQc-he-tu-dou-jie-hou-%EF%BC%8C-wo-ba-xu-yuan-shi-bian-cheng-sheng-dao-2.0%E3%80%82.html</link><description>我本来自认为我已经精通GrokBot的大佬土豆姐的许愿式编程了，
 
