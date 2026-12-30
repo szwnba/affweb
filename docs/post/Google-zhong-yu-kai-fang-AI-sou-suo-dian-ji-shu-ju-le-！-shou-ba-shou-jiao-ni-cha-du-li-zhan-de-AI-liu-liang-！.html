@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="假如你每个月花1000美金，请人给独立站做GEO（生成式引擎优化）。">
+<meta property="og:title" content="Google终于开放AI搜索点击数据了！手把手教你查独立站的AI流量！">
+<meta property="og:description" content="假如你每个月花1000美金，请人给独立站做GEO（生成式引擎优化）。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/Google-zhong-yu-kai-fang-AI-sou-suo-dian-ji-shu-ju-le-%EF%BC%81-shou-ba-shou-jiao-ni-cha-du-li-zhan-de-AI-liu-liang-%EF%BC%81.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>Google终于开放AI搜索点击数据了！手把手教你查独立站的AI流量！</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">Google终于开放AI搜索点击数据了！手把手教你查独立站的AI流量！</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/900" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>假如你每个月花1000美金，请人给独立站做GEO（生成式引擎优化）。月底，对方发来一张截图，上面写着“本月Google AI展示4万次”。</p>
+<p>这笔钱花得值不值？换成我，先不急着续费。我会请对方把截图往下拉一拉，看看这4万次展示带来了多少点击，排在前面的又是哪几个网址。</p>
+<p>假如排第一的是教老客户怎么退货的页面，排第二的是物流查询页，那咱们就得坐下来重新聊聊了。</p>
+<p>以前想单独查Google AI搜索带来的点击，确实有点麻烦。现在，咱们自己打开后台就能看。</p>
+<p>12月1日，Google给Search Console里的生成式AI效果报告加了两项数据，点击次数和平均点击率。</p>
+<p>之前这张报表主要看展示次数，现在终于能把这三个数放在一起看了。</p>
+<p>举个例子，Google在AI回答里展示了你家网站的链接，累计展示4万次，有1000次点击进站，平均点击率就是2.5%。</p>
+<p>这1000次点击里，同一个人可能点了好几回。拿它算流量可以，跟老板汇报时可别说来了1000个新客户。</p>
+<p>还有个地方容易多算。</p>
+<p>Google常规搜索效果报告的网页搜索数据里，已经包含了这部分AI搜索表现。</p>
+<p>假如同一时期、同样筛选条件下，网页搜索一共拿到5000次点击，其中AI贡献1000次，合计还是5000次，不能报成6000次。</p>
+<p>电脑上登录Google Search Console。</p>
+<p>网址：<a href="https://search.google.com/search-console/" rel="nofollow">https://search.google.com/search-console/</a></p>
+<p>左上角选好已经验证的独立站域名。左侧展开“效果”，找到“搜索结果”下面的“生成式AI”。</p>
+<p>英文后台认准 Search results 下面的 Generative AI，</p>
+<p>别点到下面的 Discover。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ed7adbbb29b02a83cc8b2dc8f8097dab68aaa183de7f2b79addf7225ee920cf2/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f7a5a3239774571494c326253586738567147486137736d6b316a51556961396f4445663574523449696274363672386d6635466963484a7265593743416c436d326b43746d346351627355494e46393052363248643068495973356577696158344d6961454d776e567476504b5475732f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/ed7adbbb29b02a83cc8b2dc8f8097dab68aaa183de7f2b79addf7225ee920cf2/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f7a5a3239774571494c326253586738567147486137736d6b316a51556961396f4445663574523449696274363672386d6635466963484a7265593743416c436d326b43746d346351627355494e46393052363248643068495973356577696158344d6961454d776e567476504b5475732f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/zZ29wEqIL2bSXg8VqGHa7smk1jQUia9oDEf5tR4Iibt66r8mf5FicHJreY7CAlCm2kCtm4cQbsUINF90R62Hd0hIYs5ewiaX4MiaEMwnVtvPKTus/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>图1｜取自PPC Land刊载的6月后台界面，供查找入口参考。旧图仅显示展示次数，12月新增指标见：Google官方更新图：</p>
+<p><a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights?utm%5C_source=chatgpt.com" rel="nofollow">https://developers.google.com/search/blog/2026/12/search-generative-ai-insights?utm\_source=chatgpt.com</a></p>
+<p>老铁们也可以直接收藏下面这个后台入口。</p>
+<p>点击直接进入Google AI搜索效果报告：</p>
+<p><a href="https://search.google.com/search-console/performance/search-analytics/ai" rel="nofollow">https://search.google.com/search-console/performance/search-analytics/ai</a></p>
+<p>把日期改成过去28天，点亮图表上方的总点击次数、总展示次数和平均点击率。</p>
+<p>先记下全站总数，再往下拉，点“网页”，按点击次数从高到低排列，点右上角“导出”。</p>
+<p>如果你主要做美国市场，建议再按国家或地区筛选美国，单独导一份。</p>
+<p>一个只发美国仓的站，哪怕某篇文章在其他国家流量翻倍，也未必能多卖出去一个包。</p>
+<p>为什么我的后台没有这个报告？</p>
+<p>找不到报表的老铁，先核对左上角选的域名，再问问负责网站的同事，有没有设置退出Google搜索的生成式AI功能。</p>
+<p>Google还提到，网站在这类结果里的展示次数太少，也可能看不到报告。先别急着花钱找人开通。</p>
+<p>昨天聊了妈咪包，今天咱们接着拿这个产品算。</p>
+<p>假设一家卖妈咪包的独立站，过去28天有下面四个页面拿到了AI流量。</p>
+<p>|</p>
+<p>页面</p>
+<p>|</p>
+<p>展示次数</p>
+<p>|</p>
+<p>点击次数</p>
+<p>|</p>
+<p>点击率</p>
+<p>|<br>
+| --- | --- | --- | --- |<br>
+|</p>
+<p>网站首页</p>
+<p>|</p>
+<p>3,000</p>
+<p>|</p>
+<p>30</p>
+<p>|</p>
+<p>1%</p>
+<p>|<br>
+|</p>
+<p>妈咪包产品页</p>
+<p>|</p>
+<p>5,000</p>
+<p>|</p>
+<p>150</p>
+<p>|</p>
+<p>3%</p>
+<p>|<br>
+|</p>
+<p>妈咪包选购指南</p>
+<p>|</p>
+<p>12,000</p>
+<p>|</p>
+<p>600</p>
+<p>|</p>
+<p>5%</p>
+<p>|<br>
+|</p>
+<p>妈咪包与普通背包对比</p>
+<p>|</p>
+<p>8,000</p>
+<p>|</p>
+<p>480</p>
+<p>|</p>
+<p>6%</p>
+<p>|</p>
+<p>以上为教学模拟数据，和开头的全站算例分开。</p>
+<p>产品页拿了150次点击，选购指南拿了600次。</p>
+<p>假如这家店归我管，今天我会先拿手机打开那篇选购指南。</p>
+<p>一个妈妈搜的是“带两个孩子出门，背多大的包才够用”。文章洋洋洒洒写了两千字，读完她知道该买大号了。</p>
+<p>结果翻到最下面，只有一个按钮，点进去是店铺首页，几十款包又得从头挑一遍。</p>
+<p>咱们花钱把人请进店，客人好不容易挑好了，店员又把她领回了大门口。</p>
+<p>我会在讲容量的那一段，放一张两套换洗衣服、奶瓶和尿布装进包里的实拍图。</p>
+<p>旁边写清楚拍的是哪一款、多大尺寸，点一下就能进对应的商品页。</p>
+<p>改之前，先记下有多少读者从这篇指南点进商品页，改完再比一次。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b671ff6a4f3b5f9c9af4fcbd91cd1445d0db76c3d5b295e6281139d2039b2dcf/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a5a3239774571494c3259576c4a3734444a66574849386b66317a346875655364374745544667546d32696273546963496a30756e56683939367935307050666963654e49456e78756d556962394d696165644f315975475651696374316b334d5a796b737a4d785961416c44646b6a302f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/b671ff6a4f3b5f9c9af4fcbd91cd1445d0db76c3d5b295e6281139d2039b2dcf/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7a5a3239774571494c3259576c4a3734444a66574849386b66317a346875655364374745544667546d32696273546963496a30756e56683939367935307050666963654e49456e78756d556962394d696165644f315975475651696374316b334d5a796b737a4d785961416c44646b6a302f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/zZ29wEqIL2YWlJ74DJfWHI8kf1z4hueSd7GETFgTm2ibsTicIj0unVh996y50pPficeNIEnxumUib9MiaedO1YuGVQict1k3MZykszMxYaAlDdkj0/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>图2｜配套Excel里的页面分析表。浅蓝格可以替换，筛选门槛按自己的站调整。</p>
+<p>回到左侧的 Insights，找到“引导用户访问您网站的查询”对应的区域，英文叫 Queries leading to your site。</p>
+<p>看看有没有 Generative AI features 这张卡片。</p>
+<p>这个功能还在分批开放，没有卡片也不影响前面查点击。</p>
+<p>Google会把意思相近的问法归到一起。</p>
+<p>比如“带两个孩子怎么选包”“二胎家庭用多大的妈咪包”，可以把它们理解成一组需求。</p>
+<p>“100美金以内买哪款”“普通背包能不能代替妈咪包”，又是另外两种购买顾虑。</p>
+<p>这里用的是举例，后台不会把每个买家的提问原话交给我们。</p>
+<p>这张卡里能看热门、上升和下降的查询组。</p>
+<p>我最想看的是展示份额（Impression Share）。</p>
+<p>某组查询的展示超过100次后，Google会用区间显示，有多大比例的相关AI回答至少放了一条你家网站的链接。</p>
+<p>假如看到20%到40%，先别高兴得太早。它说的是回答里有你家链接的比例，跟多少人点了链接是两回事。</p>
+<p>我的做法是先挑一组正在增长、店里又有现货的需求，再回头看商品页。</p>
+<p>买家关心两套东西能不能装下，页面只写了一个“29升”，就补一张装包实拍图，商品页和常见问题里也写清楚装得下什么。</p>
+<p>回到开头那笔账。</p>
+<p>咱们先往乐观了算，假设1000次点击每次都带来一次有效访问，购买转化率2%，平均每单60美金，商品毛利率50%。</p>
+<p>算下来是20单，销售额1200美金，商品毛利600美金。</p>
+<p>光是付1000美金的GEO服务费，就还差400美金。</p>
+<p>每单毛利30美金，至少得有34笔新增订单才能覆盖这笔服务费。</p>
+<p>假如每单还要承担5美金的运费、支付费和退款损失，剩下25美金，回本就得40单。同样按2%的转化率算，要有2000次有效访问。</p>
+<p>这里最容易漏掉的两个字，叫“新增”。</p>
+<p>假如上个月不请人做，靠以前写的文章也能出15单，这个月出了20单，哪能把20单都算到服务商头上？</p>
+<p>多出的5单，还得看看同期有没有降价、做活动。</p>
+<p>已经把Search Console关联到GA4、也发布了对应报告集的老铁，可以在“报告 → Search Console → Generative AI”里查数据。</p>
+<p>目前这张报表里的点击还不能直接和购买事件一一对应。上面算的是回本条件，实际出了多少单，单靠这张图证明不了。</p>
+<p>打开后台，导出过去28天的数据，把点击最多的10个网址找出来。</p>
+<p>再挑几个展示多、点击率低的页面，跟同类页面比一比，看看标题答应解决的问题，点进去能不能马上找到答案。</p>
+<p>如果今天只来得及做一件事，我建议拿自己的手机，从点击最多的那篇文章进去，假装第一次来你家买东西。</p>
+<p>试试看，不回首页、不找客服，能不能直接买到文中推荐的那一款。</p>
+<p>考虑到有些老铁平时工作比较忙，也懒得自己去折腾Excel公式，今天Jason顺手给大家做了一份表格。</p>
+<p>《独立站Jason｜AI搜索流量分析与GEO投入测算表》</p>
+<p>里面主要有4个实用功能。</p>
+<p>|</p>
+<p>功能</p>
+<p>|</p>
+<p>实际用途</p>
+<p>|<br>
+| --- | --- |<br>
+|</p>
+<p>月度流量记录</p>
+<p>|</p>
+<p>记录24个月的AI搜索流量变化</p>
+<p>|<br>
+|</p>
+<p>页面流量分析</p>
+<p>|</p>
+<p>支持200个页面的点击排名</p>
+<p>|<br>
+|</p>
+<p>高展示低点击筛选</p>
+<p>|</p>
+<p>自动找出值得重点优化的页面</p>
+<p>|<br>
+|</p>
+<p>GEO投入测算</p>
+<p>|</p>
+<p>自动计算销售额、毛利和回本所需订单量</p>
+<p>|</p>
+<p>大家下载之后，把里面的模拟数据替换成自己独立站的真实数据就可以了。浅蓝色区域可以直接修改，其他区域已经设置好了计算公式。</p>
+<p>尤其是正在花钱请第三方公司做SEO、GEO优化的老铁，建议你们拿自己店铺的数据算一算。</p>
+<p>每个月花了多少钱，带来了多少流量，需要增加多少订单才能回本，自己心里多少要有一本账。</p>
+<p>这份Excel表格免费分享给大家，点击文章左下角的「阅读原文」即可下载。</p>
+<p>最后再提醒一下，今天分享的这个方法，主要查看的是Google搜索里面的AI流量。</p>
+<p>那么，ChatGPT、Claude、Perplexity这些AI工具，到底有没有给咱们的独立站带来流量？又该去哪里查看？</p>
+<p>这个话题如果大家感兴趣，可以在评论区给我留个言，回头咱们再专门写一篇。</p>
+<p>好了，今天就先分享到这里，我去喝杯咖啡。</p>
+<p>我是独立站Jason，咱们下期见！</p>
+<p>#独立站运营#Google搜索#AI搜索#GEO#跨境电商</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
