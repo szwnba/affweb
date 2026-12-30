@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="你好，我是小 G。">
+<meta property="og:title" content="终于有一款让我眼前一亮的 AI 编程工作台！">
+<meta property="og:description" content="你好，我是小 G。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>终于有一款让我眼前一亮的 AI 编程工作台！</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">终于有一款让我眼前一亮的 AI 编程工作台！</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/902" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>你好，我是小 G。前阵子有不少朋友问我，想找个 T3 Code 的平替，有没有啥好用的？</p>
+<p>我当时给大家推荐的是 <strong>Orca</strong>。</p>
+<p>今天再给大家介绍一款国产 AI 编程工作台，叫 <strong>Mira</strong>。</p>
+<p>你可以把平时用的 Codex、Claude Code、ZCode 等 Coding Agent 都接到 Mira 里，让多个 Coding Agent 互相协作。比如，让 Codex 帮你定方案，再让 ZCode 写代码。</p>
+<p>我喜欢 T3 Code，主要是因为切换 Agent 方便。跟 Claude Code 聊好的方案，在原对话里切到 Codex 就能接着写。至于 Orca，我最喜欢它的分屏功能，左边改代码，右边直接看效果。</p>
+<p><strong>那 Mira 有什么亮点呢？</strong></p>
+<p>平时我习惯在 Codex 里聊需求、定方案，前端页面经常交给其他 Coding Agent 来写。</p>
+<p>有时候，代码写完了，我还会让另一个 Agent 帮忙审核一下。</p>
+<p>几个 Agent 倒是各有所长，就是我这个中间人有点忙。。。</p>
+<p>我就想，干脆给自己组建一支 AI 开发团队得了。写 Java 的配上 Java 开发 Skills，画图的就把我之前开源的那几个绘图 Skills 给它装上。</p>
+<p>再找个专门分活儿、盯进度的，以后有啥需求，我直接跟它说就行了。</p>
+<p><strong>嗯，连项目经理这个岗位我也想让 AI 干了。</strong></p>
+<p>Orca 里也有 Bot，可以自己给它配好职责和 Skills，让它帮忙协调多个 Agent 干活。</p>
+<p>Mira 更省事，直接给你配了个现成的 AI 项目经理，叫 <strong>Mira Bot</strong>。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c507c21a340bed75d85728e4faa6a0f04221d5ae297fe726a565981b8638baed/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a5271673478364d67317739764d5875364f6d4f7a567a755a5a7a356751564e42553349776c4b69634a6d6a325930644d616a33485941645347337964696379324f46423358364f4c42486a5436377a345462494778384a6642643770326c6e306654675952412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/c507c21a340bed75d85728e4faa6a0f04221d5ae297fe726a565981b8638baed/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a5271673478364d67317739764d5875364f6d4f7a567a755a5a7a356751564e42553349776c4b69634a6d6a325930644d616a33485941645347337964696379324f46423358364f4c42486a5436377a345462494778384a6642643770326c6e306654675952412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/icJuV9QZRqg4x6Mg1w9vMXu6OmOzVzuZZz5gQVNBU3IwlKicJmj2Y0dMaj3HYAdSG3ydicy2OFB3X6OLBHjT67z4TbIGx8JfBd7p2ln0fTgYRA/640?wx_fmt=png&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>Mira 工作台概览</p>
+<p>每个助手擅长干啥、手头有哪些活儿，它都知道。平时有啥需求，直接跟它说就行了，具体交给谁干、谁来复核、干完了怎么交接，它来安排。</p>
+<p>更有意思的是，<strong>连招人的活儿都可以交给它干。。。</strong></p>
+<h2>快速上手 Mira</h2>
+<p>Mira 官网： <strong><a href="https://mira.pro/zh" rel="nofollow">https://mira.pro/zh</a></strong></p>
+<p>顺带提一嘴，Mira 这官网做得也太牛了，看着好有感觉。。。你们看右边，连举牌子这活儿都给 Agent 安排上了。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/513bf8ab758321624b437fdfa6e99f665a9393f19b31feaa8785da4a70a8f31f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f69634a755639515a52716736454d66517251796639656377756c4148586268596373786768416768587068534841433253724a75476f4b73696136664b6569624b46356433444e726962666b636e6470314435356d756a6d6573336459557371523649624265496446506535696238382f3634303f77785f666d743d6769662666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/513bf8ab758321624b437fdfa6e99f665a9393f19b31feaa8785da4a70a8f31f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f69634a755639515a52716736454d66517251796639656377756c4148586268596373786768416768587068534841433253724a75476f4b73696136664b6569624b46356433444e726962666b636e6470314435356d756a6d6573336459557371523649624265496446506535696238382f3634303f77785f666d743d6769662666726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/icJuV9QZRqg6EMfQrQyf9ecwulAHXbhYcsxghAghXphSHAC2SrJuGoKsia6fKeibKF5d3DNribfkcndp1D55mujmes3dYUsqR6IbBeIdFPe5ib88/640?wx_fmt=gif&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>Mira 官网轮换标题，右侧小机器人挥动 Product Hunt 牌子</p>
+<p>装好后打开 Mira，点左侧“工作区”旁边的 <strong>“+”</strong>，再点“选择文件夹”，选中电脑上的项目目录就行了。</p>
+<p>之前一直用 Orca 的朋友，留意一下这个菜单，里面还有个 <strong>“从 Orca 导入”</strong> 的选项。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/dfd86938bb45ba37464b3138c6f08b333505554f8df849b6cd665369e5a4bfb9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a52716737426654664d684369625a3169636e6469615172516c34334961483841526a593234494237596962373654723848556c685179474259546a30535467767941446567415537454e304d42734e524444715849696274633963686f385a776a454e426d477239512f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/dfd86938bb45ba37464b3138c6f08b333505554f8df849b6cd665369e5a4bfb9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a52716737426654664d684369625a3169636e6469615172516c34334961483841526a593234494237596962373654723848556c685179474259546a30535467767941446567415537454e304d42734e524444715849696274633963686f385a776a454e426d477239512f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/icJuV9QZRqg7BfTfMhCibZ1icndiaQrQl43IaH8ARjY24IB7Yib76Tr8HUlhQyGBYTj0STgvyADegAU7EN0MBsNRDDqXIibtc9cho8ZwjENBmGr9Q/640?wx_fmt=png&amp;from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>Mira 工作区的“从 Orca 导入”入口</p>
+<p>在自己的电脑上用 Mira，Codex 和 Claude Code 原来的订阅可以接着用。我这次给 Codex 选的额度来源就是 <strong>“本机账号”</strong>。</p>
+<p>我电脑上明明装了 ZCode，Mira 一开始却提示“这里没装”。后来才发现，桌面版自带的命令行工具版本太低。我在 Mira 的“设置”里找到“智能体”，单独装了一下 ZCode CLI，就能识别了。</p>
+<p>平时用的这些 Coding Agent，也可以直接在这里统一管理。哪些有新版本了，额度用了多少，一眼就能看到。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/bace64157a6258068dd41dfc2b8b6fc35f11d112c613f064764252193dbaa4e5/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a527167364469634d6745477273564c45524c4e456832614c51797167736466635068417562696330324f59505a655861414e4e7034455374766f737a6a3369617a306248514a394a61476a42635869634a6e6a564a564f4372614e336f35575248714673674541412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/bace64157a6258068dd41dfc2b8b6fc35f11d112c613f064764252193dbaa4e5/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a527167364469634d6745477273564c45524c4e456832614c51797167736466635068417562696330324f59505a655861414e4e7034455374766f737a6a3369617a306248514a394a61476a42635869634a6e6a564a564f4372614e336f35575248714673674541412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/icJuV9QZRqg6DicMgEGrsVLERLNEh2aLQyqgsdfcPhAubic02OYPZeXaANNp4EStvoszj3iaz0bHQJ9JaGjBcXicJnjVJVOCraN3o5WRHqFsgEAA/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>Mira 智能体设置中的版本更新和额度用量（局部）</p>
+<h2>Mira Bot 怎么给 5 个助手分活儿？</h2>
+<p>点开“消息”，找到 Mira Bot。我直接让它帮我建了 5 个助手。</p>
+<p>技术负责人帮我定方案、审代码，Java 开发、前端开发、写文档和画图各有一个助手。</p>
+<p>这 5 个助手，我可没挨个去建。</p>
+<p>每个助手负责啥、用哪个 Agent、配哪些 Skills，我写在一条消息里发给了 Mira Bot。</p>
+<p>Mira Bot 回了我一张“新建助手”卡片，5 个岗位默认都勾上了。我点了一下“建这几个”，等它配置完，再去“成员”里挨个检查了一遍。</p>
+<p>点开其中的 Mira Bot，在“协作与能力”里就能选它可以把活儿派给谁。我选了“全部助手”。</p>
+<p>可以看到，Mira Bot 自己用的是 Codex，模型选了 GPT-6.3 Astra，推理强度是 <code class="notranslate">high</code>。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/26e051bd82f85434c1dfa099ea8df1d2239f6be5dc5e04c8f8d407db52b8bf2b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a527167354f62554d45634e7a6f5a52546873736c766730727076455769616a49386175477873464b595a4e6653757557645862564f7235737248386770426130345459666351774c48586368423047435a68707952434b316e493942786963713472726651732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/26e051bd82f85434c1dfa099ea8df1d2239f6be5dc5e04c8f8d407db52b8bf2b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a527167354f62554d45634e7a6f5a52546873736c766730727076455769616a49386175477873464b595a4e6653757557645862564f7235737248386770426130345459666351774c48586368423047435a68707952434b316e493942786963713472726651732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/icJuV9QZRqg5ObUMEcNzoZRThsslvg0rpvEWiajI8auGxsFKYZNfSuuWdXbVOr5srH8gpBa04TYfcQwLHXchB0GCZhpyRCK1nI9Bxicq4rrfQs/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>Mira Bot 的模型设置和可调用的 5 个助手</p>
+<p>我平时维护 JavaGuide、InterviewGuide 和手写 RPC 框架，总不能改个错别字也喊技术负责人来审一遍吧。。。所以，我在 Mira Bot 的“你的规矩”里加了这么一条：</p>
+<blockquote>
+<p>这三个项目涉及核心逻辑、并发、数据一致性、重要技术结论或多人交接的成果，请技术负责人独立复核，只审不改，问题交回原负责人。改错字、排版和简单样式无需另审。</p>
+</blockquote>
+<p>审 PR、查重复出题的问题、跑 RPC 示例，<strong>三个项目的活儿，我一条消息就发完了。</strong></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e245a0013aef02c174ea2c2302ccfce05cd5d9338d78f6fe877aaef3cb24057c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a52716737397934776136533279716962324551454b4c6c4a4a557177696342546e78504e3045416f71704934696268626349696349356279754b4350714e6b556147504f6d6437586544366d375872726962357031377761584877524c4f3433616d7133456e6d774d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35"><img src="https://camo.githubusercontent.com/e245a0013aef02c174ea2c2302ccfce05cd5d9338d78f6fe877aaef3cb24057c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a52716737397934776136533279716962324551454b4c6c4a4a557177696342546e78504e3045416f71704934696268626349696349356279754b4350714e6b556147504f6d6437586544366d375872726962357031377761584877524c4f3433616d7133456e6d774d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/icJuV9QZRqg79y4wa6S2yqib2EQEKLlJJUqwicBTnxPN0EAoqpI4ibhbcIicI5byuKCPqNkUaGPOmd7XeD6m7Xrrib5p17waXHwRLO43amq3EnmwM/640?wx_fmt=png&amp;from=appmsg#imgIndex=5" style="max-width: 100%;"></a></p>
+<p>我一次交代三个项目的需求，Mira Bot 安排前后端分头排查 InterviewGuide</p>
+<p>我没点名让谁干哪件事。Mira Bot 给每个项目单独建了个事项，等着我回话的会排在“助手事项”前面。</p>
+<p>想看出题的问题查得怎么样了，点开 InterviewGuide 这一条，前端在看哪个文件、后端跑了几个测试，都能看到。</p>
+<h3>让 ZCode 和 Codex 审核 JavaGuide 的 9 个 PR</h3>
+<p>就几天时间没看，JavaGuide 攒了 9 个 PR。</p>
+<p>最开始把三个项目一起发过去的时候，Mira Bot 把审核 PR 这个活儿交给了技术负责人（Codex）。</p>
+<p>不过，光让一个 AI 审，我肯定不放心。我一般会让另一个 AI 帮我复核一遍。</p>
+<p>这 9 个 PR 正好拿来试试多 Agent 协作，我就把它们单独拎了出来。</p>
+<p><strong>这回我直接点名了。</strong>  让 Java 开发工程师（ZCode）先挨个过一遍，再交给技术负责人（Codex）复核。</p>
+<p>哪些能合，哪些还得改，我也想看看他俩会不会有分歧。</p>
+<p>下面是我给他俩配的模型和 Skills。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7c0680a99d91986e9de6914675c20fa4753b88b03d6f484dbc35d2532027431a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a5271673666563878596d455449536154596e316866584d724876636a4c5477663434674b7a776961616f3833754d7a69625834396962506157424969624b656b67496a596c725053655054574377646d4469616e37457a49696363516c66776856686b623871356155302f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36"><img src="https://camo.githubusercontent.com/7c0680a99d91986e9de6914675c20fa4753b88b03d6f484dbc35d2532027431a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a5271673666563878596d455449536154596e316866584d724876636a4c5477663434674b7a776961616f3833754d7a69625834396962506157424969624b656b67496a596c725053655054574377646d4469616e37457a49696363516c66776856686b623871356155302f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/icJuV9QZRqg6fV8xYmETISaTYn1hfXMrHvcjLTwf44gKzwiaao83uMzibX49ibPaWBIibKekgIjYlrPSePTWCwdmDian7EzIiccQlfwhVhkb8q5aU0/640?wx_fmt=png&amp;from=appmsg#imgIndex=6" style="max-width: 100%;"></a></p>
+<p>两位助手的设置局部对照，Java 开发工程师用 ZCode 和 GLM-5.3 Flash，技术负责人用 Codex 和 GPT-6.3 Astra</p>
+<p>他俩勾选的 Skills 就差一个。排查 Bug、设计测试的都有，剩下一个，Java 开发工程师用 <code class="notranslate">xg-java-dev</code>，技术负责人用 <code class="notranslate">xg-review-code</code>。</p>
+<p>Mira Bot 分活儿的时候会参考每个助手的“职责”。技术负责人这儿我特意写了 <strong>“默认只审不改”</strong>。哪儿有问题、为啥有问题，告诉我就行，先别顺手给我改了。。。</p>
+<p>为了让他俩看的是同一版 Diff，我把这批 PR 的快照交给了 Mira Bot。</p>
+<blockquote>
+<p>JavaGuide 这 9 个 PR，先让 Java 开发工程师挨个审，审完再交给技术负责人复核。哪些能合、哪些要改，帮我汇总一下。他俩意见不一致的，单独拎出来跟我说。先别改，也别合并。</p>
+</blockquote>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8568073a4cfe5c32e4584af2128ad162ffc68b0a37b13e67755640d18ce9d7c4/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a527167344c4a66644566524e66746a3346387a41384d323455696175696171536f446f505a75574254626c4b357773483838464b376d3469614b6a43643269616e5a49466164784e765266484c38447174674b597a73355376654a356b796633525a316566354b342f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d37"><img src="https://camo.githubusercontent.com/8568073a4cfe5c32e4584af2128ad162ffc68b0a37b13e67755640d18ce9d7c4/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a527167344c4a66644566524e66746a3346387a41384d323455696175696171536f446f505a75574254626c4b357773483838464b376d3469614b6a43643269616e5a49466164784e765266484c38447174674b597a73355376654a356b796633525a316566354b342f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d37" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/icJuV9QZRqg4LJfdEfRNftj3F8zA8M24UiauiaqSoDoPZuWBTblK5wsH88FK7m4iaKjCd2ianZIFadxNvRfHL8DqtgKYzs5SveJ5kyf3RZ1ef5K4/640?wx_fmt=png&amp;from=appmsg#imgIndex=7" style="max-width: 100%;"></a></p>
+<p>Java 开发工程师 11 点 10 分交出初审意见，技术负责人接手后在 11 点 11 分给出复核结论</p>
+<p>Java 开发工程师（ZCode）审完，技术负责人（Codex）接着看。9 个 PR 里，他俩只在 #2973 上有分歧。</p>
+<p>这个 PR 讲的是 <code class="notranslate">CopyOnWriteArrayList</code> 修改元素时，什么情况下需要复制数组。</p>
+<p>他俩都建议把“是否等价”改成“引用是否相同”。</p>
+<p>Java 开发工程师觉得这几个字不影响合并，技术负责人担心会误导读者，建议先改再合。</p>
+<p>这回我也站技术负责人这边。这种容易让人产生误解的地方，还是得较真一点。</p>
+<p>最后，Java 开发工程师也采纳了这个意见。</p>
+<p>9 个 PR 审下来，1 个可以直接合并，7 个还得等自动化检查通过，剩下 1 个改完再合。</p>
+<h3>排查 InterviewGuide 重复出题的问题</h3>
+<p>前面不是说我给自己配了 5 个助手嘛，技术负责人就一个。</p>
+<p><strong>你们看，怎么突然冒出来俩了？</strong></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c90f2141118d0aba9f761da2f9036b95a561073453f3a2db4f60f43863a02bb8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a527167354d41706446504568686452705a4c4b57426963486c526d56586773455474784842324669636e3669616671733541696241784b504b784638416a4e38766962465a3639597a533063664b7948666d316c6b446961557532506645696374724968464f57344b37672f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d38"><img src="https://camo.githubusercontent.com/c90f2141118d0aba9f761da2f9036b95a561073453f3a2db4f60f43863a02bb8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a527167354d41706446504568686452705a4c4b57426963486c526d56586773455474784842324669636e3669616671733541696241784b504b784638416a4e38766962465a3639597a533063664b7948666d316c6b446961557532506645696374724968464f57344b37672f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d38" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/icJuV9QZRqg5MApdFPEhhdRpZLKWBicHlRmVXgsETtxHB2Ficn6iafqs5AibAxKPKxF8AjN8vibFZ69YzS0cfKyHfm1lkDiaUu2PfEictrIhFOW4K7g/640?wx_fmt=png&amp;from=appmsg#imgIndex=8" style="max-width: 100%;"></a></p>
+<p>同一个技术负责人同时跟进两个项目</p>
+<p>这是我最开始把三个项目一起交给 Mira Bot 时截的图。</p>
+<p>右边在帮我审核 JavaGuide 的 PR，左边已经在排查 InterviewGuide 的问题了。</p>
+<p>年初我开源了一个基于 Spring AI 的模拟面试项目，叫 InterviewGuide。之前有个挺有意思的 Bug，赶上 AI 还在出题，你要是刷新一下页面，前端就会再调一次创建面试的接口。</p>
+<p><strong>第一场面试一道题都还没答呢，第二场就给你安排上了。。。</strong></p>
+<p>后来，GitHub 上一位小伙伴提了 <strong>PR #45</strong>，通过 <code class="notranslate">requestId</code> 解决了重复创建面试的问题。</p>
+<p>不过，面试只创建了一场，<strong>大模型会不会出了两遍题呢？</strong></p>
+<p>这就是我交给 Mira Bot 的第二件事。</p>
+<p>这回我连人都没挑。Mira Bot 安排前端工程师和 Java 开发工程师分头排查。</p>
+<p>前端确认刷新前后的 <code class="notranslate">requestId</code> 一致，前后端 9 个测试也全部通过了。</p>
+<p>到这里，看起来没啥问题吧？</p>
+<p><strong>还记得我前面给 Mira Bot 定的那条规矩吗？涉及并发问题，得让技术负责人独立复核。</strong></p>
+<p>这一复核，还真发现了个遗漏。</p>
+<p>技术负责人（Codex）发现，现有的测试没有覆盖两个请求同时抢一把 Redis 锁的情况。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4d412940d11d2f9ee9ff5ba449d6eff51060da9fe77c5b815b8440fa6e49568a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a527167367770687451624a53615a35785a766c653841544570415855354c514c616c506470714e5748556871344764493238687250513330696157715a73676e6f673355384d68765548334e7634744c436f666d6961715038595077414e4f507671474e4f552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d39"><img src="https://camo.githubusercontent.com/4d412940d11d2f9ee9ff5ba449d6eff51060da9fe77c5b815b8440fa6e49568a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a527167367770687451624a53615a35785a766c653841544570415855354c514c616c506470714e5748556871344764493238687250513330696157715a73676e6f673355384d68765548334e7634744c436f666d6961715038595077414e4f507671474e4f552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d39" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/icJuV9QZRqg6wphtQbJSaZ5xZvle8ATEpAXU5LQLalPdpqNWHUhq4GdI28hrPQ30iaWqZsgnog3U8MhvUH3Nv4tLCofmiaqP8YPwANOPvqGNOU/640?wx_fmt=png&amp;from=appmsg#imgIndex=9" style="max-width: 100%;"></a></p>
+<p>技术负责人发现测试没覆盖真实锁竞争，正在补测</p>
+<p>它又拿当时 <code class="notranslate">master</code> 分支的代码跑了个并发测试。Redis 用的是真的，大模型用 Mock 代替，方便统计调用次数。趁第一批题还没出完，用同一个 <code class="notranslate">requestId</code> 再发一次请求，模拟刷新页面。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3363999118a6e8ee0f7d30217e4c036023fe9ac47f8c18e093a18f117a19a74d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a52716736564f584562744d4e6b66324b535a4e75686c386d4864626175616a726e4f7730677a5469614243347038397168516a6a4544356c684472734c4931657a6e384332304e734a4c69624b6757446f564d3859764969633333355630717843366d353649512f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3130"><img src="https://camo.githubusercontent.com/3363999118a6e8ee0f7d30217e4c036023fe9ac47f8c18e093a18f117a19a74d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a52716736564f584562744d4e6b66324b535a4e75686c386d4864626175616a726e4f7730677a5469614243347038397168516a6a4544356c684472734c4931657a6e384332304e734a4c69624b6757446f564d3859764969633333355630717843366d353649512f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3130" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/icJuV9QZRqg6VOXEbtMNkf2KSZNuhl8mHdbauajrnOw0gzTiaBC4p89qhQjjED5lhDrsLI1ezn8C20NsJLibKgWDoVM8YvIic335V0qxC6m56IQ/640?wx_fmt=png&amp;from=appmsg#imgIndex=10" style="max-width: 100%;"></a></p>
+<p>模拟出题中刷新，通用面试和简历面试各只创建了一场</p>
+<p>两种面试都只创建了一场。通用面试调了 1 次模型，简历面试调了 2 次，一次根据简历出题，一次根据面试方向出题，都符合预期。</p>
+<p>不过，换了个条件，还真就重复出题了。</p>
+<p>假设大模型已经把题出好了，往数据库里写的时候却失败了。再拿同一个 <code class="notranslate">requestId</code> 重试，后端找不到之前的结果，只好重新出题。</p>
+<p><strong>最后数据库里只有一条面试记录，模型却调了两次。</strong></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/34d4d5205f5644a2c9fe15a8a1225ce8d704acd42cc3aed8474234fbfba68736/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a5271673731376f794b73464b74584e4a787748463874324a6b6a43696241655a566c6961415477527369624831445549656f4e416443333063346161794d4b696158773173324f3669636279705869624d64757864673647594a575262786d726961566c7649726344504d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3131"><img src="https://camo.githubusercontent.com/34d4d5205f5644a2c9fe15a8a1225ce8d704acd42cc3aed8474234fbfba68736/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a5271673731376f794b73464b74584e4a787748463874324a6b6a43696241655a566c6961415477527369624831445549656f4e416443333063346161794d4b696158773173324f3669636279705869624d64757864673647594a575262786d726961566c7649726344504d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3131" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/icJuV9QZRqg717oyKsFKtXNJxwHF8t2JkjCibAeZVliaATwRsibH1DUIeoNAdC30c4aayMKiaXw1s2O6icbypXibMduxdg6GYJWRbxmriaVlvIrcDPM/640?wx_fmt=png&amp;from=appmsg#imgIndex=11" style="max-width: 100%;"></a></p>
+<p>Redis 缓存失效和写库失败后重试的模型调用次数对比</p>
+<p>上次用 Orca 改知识书架的搜索功能，我没用 Orca Bot，直接在同一个工作区开了两个终端。Codex 出方案，另一个 Coding Agent 审方案、改代码。项目文件是共用的，对话记录却是各自的。</p>
+<p>我干啥呢？</p>
+<p><strong>我负责把 Codex 写的那一大段方案，复制到另一个终端里发出去。。。</strong></p>
+<p>这回前端、后端、技术负责人三个助手一起查，<strong>总算不用我在中间传话了。。。</strong>  我在哪儿提的需求，Mira Bot 就在哪儿把结果回给我，连验证日志的链接也一块儿带上了。</p>
+<h3>根据手写 RPC 框架的运行日志画流程图</h3>
+<p>平时写技术文章，除了写代码、跑 Demo，我还经常需要画各种流程图、架构图。</p>
+<p>这也是为啥我前面专门给自己配了个技术绘图师。</p>
+<p>正好，我之前手写的 RPC 框架里有个订单查询的 Demo，就拿它来试试。</p>
+<p>这是我最开始交给 Mira Bot 的第三件事：</p>
+<blockquote>
+<p>帮我跑一下手写 RPC 框架里的订单查询示例，模拟一次物流超时，再根据实际运行日志画张可编辑的 draw.io 流程图。你自己安排分工和审核，最后统一跟我说。</p>
+</blockquote>
+<p>这回，Java 开发工程师（ZCode）一口气跑了 4 个场景，画了张总图。</p>
+<p>Demo 用的是自带的 Mock 模式，RPC 请求倒是实打实地发给了本机启动的 Netty 服务端。</p>
+<p>先给大家看看最后改好的总图。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8fa86e2ddb2b5883edded7feae1fe34360915424d2da32429786ed4db32b6c8d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a52716736476254735a30636a4b3738345469634e4a69636d7549645672454c435232464931454a32346c7a6474706866354779484374356f58585651576d59344a34584445597147467337325a6764696137753075764c41484967566768467a73756961573371732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3132"><img src="https://camo.githubusercontent.com/8fa86e2ddb2b5883edded7feae1fe34360915424d2da32429786ed4db32b6c8d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a52716736476254735a30636a4b3738345469634e4a69636d7549645672454c435232464931454a32346c7a6474706866354779484374356f58585651576d59344a34584445597147467337325a6764696137753075764c41484967566768467a73756961573371732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3132" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/icJuV9QZRqg6GbTsZ0cjK784TicNJicmuIdVrELCR2FI1EJ24lzdtphf5GyHCt5oXXVQWmY4J4XDEYqGFs72Zgdia7u0uvLAHIgVghFzsuiaW3qs/640?wx_fmt=png&amp;from=appmsg#imgIndex=12" style="max-width: 100%;"></a></p>
+<p>订单查询的 4 个场景，最左边是正常查询，最右边是物流超时</p>
+<p>这张图放在电脑上看倒是挺方便。要是放到公众号里，估计大家又得把手机横过来了。。。</p>
+<p>还是让专业画图的来吧。</p>
+<p>我又让 Mira Bot 把物流查询超时这个场景单独画成一张适合手机看的竖图。</p>
+<p>点开“助手事项”一看，两个助手已经同时忙起来了。</p>
+<ul>
+<li>
+<p>技术绘图师直接拿 Java 开发工程师跑出来的两份日志画竖图。</p>
+</li>
+<li>
+<p>技术负责人（Codex）对照运行日志审核刚才那张总图。</p>
+</li>
+</ul>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/be1c1dda908eac9338023a59e0b15e437fb7c63e2c33dcb64d5114737e98b8ba/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a5271673775734a6d5a6b46456c5747506e4578776f563478376e4f50767477334438676962376b58463669635741596a4a696156594533783864453842556254784f4269625738574a3572446241315276625170796c42436d62644a436638585a743435773772552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3133"><img src="https://camo.githubusercontent.com/be1c1dda908eac9338023a59e0b15e437fb7c63e2c33dcb64d5114737e98b8ba/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a5271673775734a6d5a6b46456c5747506e4578776f563478376e4f50767477334438676962376b58463669635741596a4a696156594533783864453842556254784f4269625738574a3572446241315276625170796c42436d62644a436638585a743435773772552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3133" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/icJuV9QZRqg7usJmZkFElWGPnExwoV4x7nOPvtw3D8gib7kXF6icWAYjJiaVYE3x8dE8BUbTxOBibW8WJ5rDbA1RvbQpylBCmbdJCf8XZt45w7rU/640?wx_fmt=png&amp;from=appmsg#imgIndex=13" style="max-width: 100%;"></a></p>
+<p>绘图师沿用两份日志画竖图，技术负责人同时复核总图</p>
+<p><strong>有意思的是，我和技术负责人各挑出了一个问题。</strong></p>
+<p>我觉得竖图上的字太小了，让它去掉一些不必要的 ID 和错误码，把字号调大一点。</p>
+<p>技术负责人则发现，总图初稿里“取消原请求”这个说法不太准确。</p>
+<p>顺着同一个 <code class="notranslate">requestId</code> 翻了下日志，客户端这边已经超时了，服务端那边却正常执行完了。</p>
+<p><strong>客户端不等了，服务端可没停下来。</strong></p>
+<p>客户端取消的只是自己这边的 <code class="notranslate">Future</code>。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f20648fefce10d6b42f018843dea040f8318fd1f920dc7844338a758fc613ac6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a5271673730596f6d7747663931793450743847647369615076536e416656593245796e544451634969636652567878326e7162745049793465346a794578705a3862774b447149656962486c37384a705a5a6f52343033696277725a4531587445596c596b5979592f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3134"><img src="https://camo.githubusercontent.com/f20648fefce10d6b42f018843dea040f8318fd1f920dc7844338a758fc613ac6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f69634a755639515a5271673730596f6d7747663931793450743847647369615076536e416656593245796e544451634969636652567878326e7162745049793465346a794578705a3862774b447149656962486c37384a705a5a6f52343033696277725a4531587445596c596b5979592f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3134" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/icJuV9QZRqg70YomwGf91y4Pt8GdsiaPvSnAfVY2EynTDQcIicfRVxx2nqbtPIy4e4jyExpZ8bwKDqIeibHl78JpZZoR403ibwrZE1XtEYlYkYyY/640?wx_fmt=png&amp;from=appmsg#imgIndex=14" style="max-width: 100%;"></a></p>
+<p>物流超时后只取消客户端的 Future，右边的库存查询正常完成</p>
+<p>接下来，技术绘图师改竖图，Java 开发工程师改总图，技术负责人再统一复核。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f10a44d66a3ce4dc17ef57581a03890be219ee011e2fa9d2fa2d53daf8941aa1/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a5271673554527269624145576848565449446455676661523063626848754746723969626f3252726c3164463863396f3576355431794a4a6256696149587438466a6962674e62703948656341723569616a4b38716855556e35304a7249706962394c3251484133616b2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3135"><img src="https://camo.githubusercontent.com/f10a44d66a3ce4dc17ef57581a03890be219ee011e2fa9d2fa2d53daf8941aa1/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a5271673554527269624145576848565449446455676661523063626848754746723969626f3252726c3164463863396f3576355431794a4a6256696149587438466a6962674e62703948656341723569616a4b38716855556e35304a7249706962394c3251484133616b2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3135" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/icJuV9QZRqg5TRribAEWhHVTIDdUgfaR0cbhHuGFr9ibo2Rrl1dF8c9o5v5T1yJJbViaIXt8FjibgNbp9HecAr5iajK8qhUUn50JrIpib9L2QHA3ak/640?wx_fmt=png&amp;from=appmsg#imgIndex=15" style="max-width: 100%;"></a></p>
+<p>技术负责人复核通过，Java 开发工程师发回两张图</p>
+<p><strong>三个助手分头干活，最后我只用在一个地方收图。</strong></p>
+<p>给大家看看改完的竖图，这张就可以直接放进公众号了。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/369094b410509e000240531a6544e13a66ebe6c7139d6aeaeb540bea908109da/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a52716737556c575037356155366963634536724c4b69614f547653344d6c7870587670427a546174696249784e7272453547493179456963596a3969636535696230546a375245633955557851726171686559415348306e346a59585652415270566448595569626252382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3136"><img src="https://camo.githubusercontent.com/369094b410509e000240531a6544e13a66ebe6c7139d6aeaeb540bea908109da/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f69634a755639515a52716737556c575037356155366963634536724c4b69614f547653344d6c7870587670427a546174696249784e7272453547493179456963596a3969636535696230546a375245633955557851726171686559415348306e346a59585652415270566448595569626252382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d3136" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/icJuV9QZRqg7UlWP75aU6iccE6rLKiaOTvS4MlxpXvpBzTatibIxNrrE5GI1yEicYj9ice5ib0Tj7REc9UUxQraqheYASH0n4jYXVRARpVdHYUibbR8/640?wx_fmt=png&amp;from=appmsg#imgIndex=16" style="max-width: 100%;"></a></p>
+<p>订单 10001 已发货，物流超时后仍返回 42 件可用库存</p>
+<h2>已经在用 Orca，还有必要换 Mira 吗？</h2>
+<p>前阵子刚给大家推荐完 Orca，今天又来推荐 Mira，估计有朋友要问了。</p>
+<p>小 G，这两个工具你自己更喜欢哪个？</p>
+<p>就我平时维护这几个开源项目的需求来说，<strong>我个人更喜欢 Mira。</strong></p>
+<p>以前用 Orca 的时候，我很喜欢给不同的 Agent 安排不同的活儿。Codex 帮我定方案，其他 Coding Agent 帮我写前端，有时候还会找另外一个 Agent 帮忙审核代码。</p>
+<p>不过，几个 Agent 同时忙起来，我自己也没闲着。。。</p>
+<p>谁干完了，谁还在等我回复，刚才那个 Agent 写的方案有没有交给下一个 Agent，时不时就得去看一眼。</p>
+<p><strong>用上 Mira 之后，这些事情总算有人帮我盯着了。</strong></p>
+<p>这也是我这次用下来，最喜欢 <strong>Mira Bot</strong> 的地方。</p>
+<p>我可以提前给每个助手配好模型、Skills 和职责，再把平时维护项目的一些习惯告诉 Mira Bot。</p>
+<p>比如，涉及核心逻辑的改动，让技术负责人独立复核。改个错别字、调个样式，就没必要再折腾一遍了。</p>
+<p>以后有啥需求，直接跟 Mira Bot 说。具体怎么分工、谁来复核、最后怎么把结果汇总给我，这些活儿都可以交给它。</p>
+<p>至于 JavaGuide 那几个 PR 到底能不能合，RPC 流程图适不适合放进公众号，这些事情我自己来决定。</p>
+<p>当然，同时开这么多 Agent 干活，Token 消耗也得留意一下。</p>
+<p>Mira 还提供了一个用量统计功能，可以按智能体、模型等维度查看 Token 消耗情况。</p>
+<p>哪个 Agent 是 Token 消耗大户，一目了然。。。</p>
+<p><strong>如果你平时也经常用 Orca、T3 Code，同时开好几个 Agent 干活，我非常推荐你试试 Mira。</strong></p>
+<p>之前在 Orca 里维护的项目，也可以直接从 Mira 的工作区里导入。</p>
+<p>文章开头我说想给自己招个 AI 项目经理。</p>
+<p><strong>嗯，这个岗位算是招到人了。。。</strong></p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
