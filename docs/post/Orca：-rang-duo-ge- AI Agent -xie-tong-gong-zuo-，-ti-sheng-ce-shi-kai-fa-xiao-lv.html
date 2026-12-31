@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="哈喽，我是 Raina。">
+<meta property="og:title" content="Orca：让多个 AI Agent 协同工作，提升测试开发效率">
+<meta property="og:description" content="哈喽，我是 Raina。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">
+<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<title>Orca：让多个 AI Agent 协同工作，提升测试开发效率</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">Orca：让多个 AI Agent 协同工作，提升测试开发效率</h1>
+<div class="title-right">
+    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/szwnba/affweb/issues/905" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>哈喽，我是 Raina。</p>
+<p>在日常测试工作中，我们已经可以借助 Claude Code、Codex 等 AI 工具进行需求分析、测试用例设计、自动化脚本编写等任务。</p>
+<p>但大多数情况下，我们还是习惯让一个 Agent 从头到尾完成整个任务。</p>
+<p>如果换一种方式，让多个 Agent 分工协作呢？</p>
+<p>比如在设计测试用例时，让一个 Agent 分析业务逻辑并生成测试用例，另一个 Agent 独立分析源码、识别潜在风险，再结合两者的结果检查测试覆盖情况。</p>
+<p>今天给大家分享一个 GitHub 开源项目：<strong>Orca</strong>。</p>
+<p>它将 Claude Code、Codex、Cursor CLI 等多个 AI Agent 集成到统一的工作环境中，支持并行执行、代码工作区隔离、代码审查及多 Agent 任务编排。</p>
+<p>下面就结合几个测试场景，看看如何借助 Orca 实现多 Agent 分工协作，提升测试效率与质量。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/18f2ef03dee9c4b1a26e898781636f7e3464a973b88cfec4f1c0e5bb6dd004f3/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55696172577863777758746d41485a5461516b314d6d774276784331696369634142696352516b71464b5361667562524c5a78666f416c4f324259666962534b6666547178696370465376456961484d726f565347575855306e397a306e6142784b646d506b4a514d2f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/18f2ef03dee9c4b1a26e898781636f7e3464a973b88cfec4f1c0e5bb6dd004f3/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55696172577863777758746d41485a5461516b314d6d774276784331696369634142696352516b71464b5361667562524c5a78666f416c4f324259666962534b6666547178696370465376456961484d726f565347575855306e397a306e6142784b646d506b4a514d2f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUiarWxcwwXtmAHZTaQk1MmwBvxC1icicABicRQkqFKSafubRLZxfoAlO2BYfibSKffTqxicpFSvEiaHMroVSGWXU0n9z0naBxKdmPkJQM/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<h2>1、Orca 是什么？</h2>
+<p>Orca 是 Stably AI 开源的 Agent Development Environment（ADE），可以理解为一个专门管理 AI Agent 的开发工作台。</p>
+<p>它本身不是新的大模型，也不是自动化测试框架，而是将 Claude Code、Codex 等已有的命令行 Agent 集中管理起来，让多个 Agent 能够在统一环境中工作。</p>
+<p>项目地址：<a href="https://github.com/stablyai/orca">https://github.com/stablyai/orca</a></p>
+<p>目前支持的 Agent 包括 Claude Code、Codex、Cursor CLI、OpenCode、DeepSeek Harness 等。</p>
+<p>具体可用能力取决于对应 CLI 的安装、认证及权限配置。</p>
+<h2>核心功能：</h2>
+<ul>
+<li>
+<p>多 Agent 并行执行： 同时启动多个 Agent，分别处理不同任务。</p>
+</li>
+<li>
+<p>Git Worktree 隔离： 为不同 Agent 创建独立的代码工作区，减少代码修改冲突。</p>
+</li>
+<li>
+<p>代码 Diff 审查： 查看 Agent 修改了哪些文件，并针对具体代码行进行反馈。</p>
+</li>
+<li>
+<p>多 Agent 任务编排： 支持协调者拆分任务、分配 Worker，并汇总执行结果。</p>
+</li>
+<li>
+<p>外部工具集成： 通过 Orca Bots 对接 GitHub、Slack、Linear 等工具，需要单独配置。</p>
+</li>
+<li>
+<p>远程与移动端协作： 可以连接远程运行环境，在手机上处理 Agent 的消息。</p>
+</li>
+</ul>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/53289ad582122685db4f8eda3a98f8f8f95803ddd013b7a163766001edf513f7/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d556a393769623250724e563054307450593078457a49506d6a486455373755724a4c75543137677654326963794f6e525233644c6e3432323077696339746d326474666d557a6a31347a69627956307155756453335a4c59687966504b4675357042566a6963342f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/53289ad582122685db4f8eda3a98f8f8f95803ddd013b7a163766001edf513f7/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d556a393769623250724e563054307450593078457a49506d6a486455373755724a4c75543137677654326963794f6e525233644c6e3432323077696339746d326474666d557a6a31347a69627956307155756453335a4c59687966504b4675357042566a6963342f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUj97ib2PrNV0T0tPY0xEzIPmjHdU77UrJLuT17gvT2icyOnRR3dLn4220wic9tm2dtfmUzj14zibyV0qUudS3ZLYhyfPKFu5pBVjic4/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<h2>2、多个 Agent 是如何协作的？</h2>
+<p>这里需要先区分两个概念：<strong>多个 Agent 同时运行，并不意味着它们能够自动协作。</strong></p>
+<p>Orca 主要提供了两种工作方式。</p>
+<h3>2.1 多 Agent 并行执行</h3>
+<p>在同一个 Git 仓库中创建多个独立的 Worktree，分别启动 Claude Code、Codex 等 Agent，并为它们分配不同的任务。</p>
+<p>例如，针对一个用户管理模块，可以进行如下分工：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0919439f7c4190999d7472959cdb9aff5031d165b33a8aa03d2db723d42ba8bc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d55696141424a68796359613766696243566a5953786a6d66796963486b3232696371327869616d62646573767477366857686a7550755469616652787955386b68385276696257616c53573134346c5672696269617952374164385454554272363148314631536b5565382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/0919439f7c4190999d7472959cdb9aff5031d165b33a8aa03d2db723d42ba8bc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d55696141424a68796359613766696243566a5953786a6d66796963486b3232696371327869616d62646573767477366857686a7550755469616652787955386b68385276696257616c53573134346c5672696269617952374164385454554272363148314631536b5565382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/U0CAj2sKmUiaABJhycYa7fibCVjYSxjmfyicHk22icq2xiambdesvtw6hWhjuPuTiafRxyU8kh8RvibWalSW144lVribiayR7Ad8TTUBr61H1F1SkUe8/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>不同 Agent 在各自的工作区内执行任务，互不干扰，最终由测试人员统一审查和整合结果。</p>
+<h3>2.2 多 Agent 协调执行</h3>
+<p>如果希望进一步减少人工分配任务的操作，则可以使用 Orca 的 Orchestration 能力。</p>
+<p>由一个协调 Agent 负责拆分任务、启动 Worker、跟踪执行状态，并汇总各个 Agent 的执行结果。</p>
+<p>这种方式更接近真正的多 Agent 协作。</p>
+<p>不过，目前结构化 Orchestration 仍属于实验性能力，初次使用建议先从并行 Worktree 的方式开始。</p>
+<h2>3、安装和环境准备</h2>
+<h3>3.1 准备环境</h3>
+<p>使用 Orca 前，需要先准备以下环境：</p>
+<ul>
+<li>
+<p>macOS、Windows 或 Linux 系统；</p>
+</li>
+<li>
+<p>Git，以及一个已经克隆到本地的项目仓库；</p>
+</li>
+<li>
+<p>至少一个可以正常使用的命令行 AI Agent，例如 Claude Code 或 Codex。</p>
+</li>
+</ul>
+<p>如果需要同时使用多个不同的 Agent，则需要分别完成对应工具的安装和认证。</p>
+<h3>3.2 安装 Orca</h3>
+<p>官方下载地址：<a href="https://orca.dev/download" rel="nofollow">https://orca.dev/download</a></p>
+<p>根据自己的操作系统选择对应的安装包即可。</p>
+<p>Mac 用户也可以通过 Homebrew 安装：</p>
+<pre class="notranslate"><code class="notranslate">brew install --cask stablyai/orca/orca
+</code></pre>
+<h3>3.3 添加项目</h3>
+<p>首次打开 Orca 后，按照提示完成项目目录授权，并根据需要导入已有的 Claude Code 或 Codex 配置。</p>
+<p>接下来，点击侧边栏的 <strong>Add Repo</strong>，选择本地 Git 项目。</p>
+<p>如果没有现成的项目，也可以先准备一个用于练习的 Git 仓库。</p>
+<p>完成配置后，就可以在 Orca 中管理项目和启动不同的 Agent 了。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1247866b27112a191dec81d53982c0e3b3b79c667621b373f0e3742a17129e8c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d556758423553314a344666396f6352484d7a684b6d6c30575359716462335633586a3944397371567044644d7362484544796b624257346d656761594a39797a4367473935366535557a7864323457743379526b4f497a6962426a62485a77687555382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/1247866b27112a191dec81d53982c0e3b3b79c667621b373f0e3742a17129e8c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d556758423553314a344666396f6352484d7a684b6d6c30575359716462335633586a3944397371567044644d7362484544796b624257346d656761594a39797a4367473935366535557a7864323457743379526b4f497a6962426a62485a77687555382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/U0CAj2sKmUgXB5S1J4Ff9ocRHMzhKml0WSYqdb3V3Xj9D9sqVpDdMsbHEDykbBW4megaYJ9yzCgG956e5Uzxd24Wt3yRkOIzibBjbHZwhuU8/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<h2>4、实战一：让多个 Agent 并行分析测试需求</h2>
+<p>假设现在有一个用户管理模块，需要测试人员完成业务逻辑分析、测试场景设计、接口自动化方案设计和风险检查。</p>
+<p>借助 Orca，我们可以创建多个独立工作区，让不同 Agent 同时处理这些任务。</p>
+<h3>4.1 创建多个 Worktree</h3>
+<p>打开本地 Git 仓库后，点击仓库名称旁边的 “+”，分别创建三个工作区：</p>
+<ul>
+<li>
+<p>qa-claude</p>
+</li>
+<li>
+<p>qa-codex</p>
+</li>
+<li>
+<p>qa-review</p>
+</li>
+</ul>
+<p>每个工作区可以选择不同的 Agent。</p>
+<p>Orca 会通过 Git Worktree 为它们创建独立的代码工作区，避免多个 Agent 同时修改同一份工作目录。</p>
+<h3>4.2 为不同 Agent 分配任务</h3>
+<p><strong>Agent 1：需求分析与测试场景设计</strong></p>
+<pre class="notranslate"><code class="notranslate">请阅读当前项目的用户管理相关代码，梳理新增、查询、编辑、删除的主要业务流程。输出 test-plan.md，内容包括：1. 核心业务测试场景2. 正常流程与异常流程3. 输入参数边界4. 权限及数据安全风险先不要修改业务代码。
+</code></pre>
+<p><strong>Agent 2：接口自动化方案设计</strong></p>
+<pre class="notranslate"><code class="notranslate">请检查项目现有 API 和测试目录，围绕用户管理接口设计自动化测试方案。重点关注：1. 正常请求与异常请求2. 参数校验3. 未授权访问4. 数据准备与清理5. 项目现有测试框架的复用优先使用项目已有的测试规范，不要假设不存在的接口。
+</code></pre>
+<p><strong>Agent 3：独立质量审查</strong></p>
+<pre class="notranslate"><code class="notranslate">请独立审查当前项目用户管理模块的测试风险。重点关注：1. 越权访问2. 重复提交3. 非法参数4. 数据一致性5. 异常返回输出 qa-review.md，注明对应代码位置或接口依据，不要编造实际执行结果。
+</code></pre>
+<p>这样，三个 Agent 就可以同时从不同维度分析项目，测试人员不需要等待一个任务完成后，再启动下一个任务。</p>
+<h3>4.3 查看执行结果</h3>
+<p>任务执行过程中，可以通过 Orca 侧边栏切换不同的 Worktree，查看各个 Agent 的运行状态、生成文件和代码修改记录。</p>
+<p>如果某个 Agent 的分析结果不符合预期，也可以继续向它反馈，让它进行调整。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2b1c05905623f10a42b50aeda338def5529b5f2dca89e6e2897bfcd68626734c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55673041554c52696139714657793731765675424837564c4642757335744a304f483164545a66513977544d414e7732456e6e4638336b53784e63535a314c647272594e696345547838303547553367785352796d4b38574469634e59444867316b5377302f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/2b1c05905623f10a42b50aeda338def5529b5f2dca89e6e2897bfcd68626734c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55673041554c52696139714657793731765675424837564c4642757335744a304f483164545a66513977544d414e7732456e6e4638336b53784e63535a314c647272594e696345547838303547553367785352796d4b38574469634e59444867316b5377302f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUg0AULRia9qFWy71vVuBH7VLFBus5tJ0OH1dTZfQ9wTMANw2EnnF83kSxNcSZ1LdrrYNicETx805GU3gxSRymK8WDicNYDHg1kSw0/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+<p>需要注意的是，三个 Worktree 的修改结果相互独立，并不会自动合并到同一个分支。</p>
+<p>最终还需要测试人员对分析结果进行审查，选择需要保留的内容，再通过 Git 完成合并或让 Agent 辅助整合。</p>
+<h2>5、实战二：并行编写接口和 UI 自动化脚本</h2>
+<p>除了需求分析，还可以将 Orca 应用到日常自动化测试开发中。</p>
+<p>例如，一个项目既需要接口自动化，又需要 UI 自动化，就可以将这两项任务分别交给不同的 Agent。</p>
+<h3>5.1 接口自动化 Agent</h3>
+<p>在一个独立 Worktree 中启动 Claude Code 或 Codex，输入以下任务：</p>
+<pre class="notranslate"><code class="notranslate">请检查项目现有 API 和测试目录，围绕用户登录及用户信息查询编写 pytest 用例。要求：1. 覆盖成功、参数错误、未授权访问、   登录态失效等场景。2. 优先复用项目已有请求封装和 fixture。3. 加入必要的断言和测试数据清理。4. 在环境允许的情况下执行测试。5. 记录真实的执行结果和失败信息。如果项目环境不支持执行，请说明具体原因，不要虚构测试结果。
+</code></pre>
+<h3>5.2 UI 自动化 Agent</h3>
+<p>在另一个 Worktree 中启动不同的 Agent，负责 UI 自动化脚本：</p>
+<pre class="notranslate"><code class="notranslate">请检查项目的 Web 页面和自动化测试基础设施，使用 Playwright 编写登录及用户信息展示的 UI 测试。要求：1. 优先使用 role、label 或 test id 定位。2. 加入必要的页面断言。3. 考虑登录态和测试数据管理。4. 加入必要的超时处理。5. 在环境允许的情况下执行测试并记录结果。6. 不要把未执行的测试标记为通过。
+</code></pre>
+<h3>5.3 检查代码修改结果</h3>
+<p>两个 Agent 分别完成任务后，就可以通过 Orca 查看对应的代码 Diff。重点检查脚本是否符合项目规范、测试断言是否有效，以及是否存在重复代码、公共配置修改冲突、环境或数据依赖冲突，同时确认测试脚本是否经过真实执行。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/fad62cccefa47569f257fb3841d4c280574878221c6afc8488e4c6a685765d4e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f553043416a32734b6d556a475a7a794e556f5a324178506963633250784b7a7169634e79305546303576335049487161493765453252634b79714777387a6351494769633230386a736e755746786e62416b644a656f6d744630557755324f6876584e354456314d6a68725539382f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35"><img src="https://camo.githubusercontent.com/fad62cccefa47569f257fb3841d4c280574878221c6afc8488e4c6a685765d4e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f553043416a32734b6d556a475a7a794e556f5a324178506963633250784b7a7169634e79305546303576335049487161493765453252634b79714777387a6351494769633230386a736e755746786e62416b644a656f6d744630557755324f6876584e354456314d6a68725539382f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/U0CAj2sKmUjGZzyNUoZ2AxPicc2PxKzqicNy0UF05v3PIHqaI7eE2RcKyqGw8zcQIGic208jsnuWFxnbAkdJeomtF0UwU2OhvXN5DV1MjhrU98/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=5" style="max-width: 100%;"></a></p>
+<p>这种方式比较适合已经具备一定自动化测试基础的团队，让不同 Agent 分别承担不同工作，再由测试人员统一审核和整合。</p>
+<h2>6、进阶：尝试真正的多 Agent 任务编排</h2>
+<p>前面两个案例，本质上还是多个 Agent 并行工作，任务需要由人工进行分配。</p>
+<p>如果希望进一步实现自动化协作，例如：</p>
+<ol>
+<li>
+<p>协调 Agent 接收测试任务；</p>
+</li>
+<li>
+<p>自动拆分需求分析、接口测试和质量审查任务；</p>
+</li>
+<li>
+<p>分别启动不同的 Worker；</p>
+</li>
+<li>
+<p>Worker 完成后汇报执行结果；</p>
+</li>
+<li>
+<p>协调 Agent 汇总结果并处理后续任务。</p>
+</li>
+</ol>
+<p>那么就可以进一步研究 Orca 的 <strong>Orchestration</strong> 能力。</p>
+<p>它提供了 Run、Task、Dispatch、Worker、Message 等机制，用于管理任务创建、分配、执行及消息传递。</p>
+<p>需要说明的是，这部分目前仍属于实验性能力，具体使用方式可能随版本变化。</p>
+<h3>6.1 启用实验性功能</h3>
+<p>在 Orca 的 Settings → Experimental 中启用相关编排能力。</p>
+<p>然后在 Orca 管理的终端中查看运行状态：</p>
+<pre class="notranslate"><code class="notranslate">orca status --json
+</code></pre>
+<h3>6.2 创建编排任务</h3>
+<p>例如，我们希望协调 Agent 帮助分析用户管理模块的测试风险。</p>
+<p>首先创建一次 Run：</p>
+<pre class="notranslate"><code class="notranslate">orca orchestration run-create \--objective "分析用户管理模块的测试风险并形成检查清单"
+</code></pre>
+<p>然后创建具体任务：</p>
+<pre class="notranslate"><code class="notranslate">orca orchestration task-create \--spec "审查用户管理接口的认证、授权及边界场景" \  --task-title "接口风险审查"
+</code></pre>
+<h3>6.3 启动 Worker</h3>
+<p>根据上一步返回的 Task ID，启动对应的 Worker：</p>
+<pre class="notranslate"><code class="notranslate">orca orchestration worker-start \--task &lt;task-id&gt; \--worktree new-child \--name api-audit \--agent codex \--setup run
+</code></pre>
+<p>其中，<code class="notranslate">&lt;task-id&gt;</code> 需要替换为实际返回的任务 ID。</p>
+<p>Worker 启动后，就可以在独立工作区中执行对应任务。完成后，再通过编排机制汇报执行结果，由协调者继续处理。</p>
+<p>实验性编排能力的具体命令和参数应以当前安装版本为准，实际执行前可以先通过以下命令查看使用说明：</p>
+<pre class="notranslate"><code class="notranslate">orca skills get orchestration --full
+</code></pre>
+<h2>7、Orca 对测试工程师有哪些价值？</h2>
+<p>Orca 并不是直接帮我们完成某一种自动化测试，而是提供了一个组织多个 AI Agent 工作的统一环境。</p>
+<p>结合日常测试工作，我认为有以下几个比较值得尝试的方向：</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/815f9501158af2e2cfaf3915dc7ffde602f93130544262fb9b4f2311afd45a15/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d5567424e4356474d744b75424b57656b6a37517635337955494956763557584e45396531354c675531644d30436b366354376a32423450685550774a43317a6334784b5a6451436c7444797948507a587262384841584c49437053505663325735512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36"><img src="https://camo.githubusercontent.com/815f9501158af2e2cfaf3915dc7ffde602f93130544262fb9b4f2311afd45a15/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d5567424e4356474d744b75424b57656b6a37517635337955494956763557584e45396531354c675531644d30436b366354376a32423450685550774a43317a6334784b5a6451436c7444797948507a587262384841584c49437053505663325735512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/U0CAj2sKmUgBNCVGMtKuBKWekj7Qv53yUIIVv5WXNE9e15LgU1dM0Ck6cT7j2B4PhUPwJC1zc4xKZdQCltDyyHPzXrb8HAXLICpSPVc2W5Q/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=6" style="max-width: 100%;"></a></p>
+<p>当然，多 Agent 并不意味着一定比单 Agent 效率更高，实际使用多 Agent 时，需要综合考虑 Token 成本、测试环境隔离、任务协调、权限安全及测试结果的真实性，并不是 Agent 越多，测试效率就越高。</p>
+<h2>8、写在最后</h2>
+<p>Orca 比较值得关注的地方，在于它将多个 AI Agent 的运行、代码隔离、代码审查和任务编排整合到了一个工作环境中。对于测试工程师，我建议先从两个 Agent 分工开始：一个负责编写自动化脚本，另一个负责独立审查。等流程稳定后，再逐步扩展到需求分析、接口自动化、UI 自动化和质量审查等多个方向。</p>
+<p>如果你也对 AI 测试、Agent 测试、AI 赋能测试提效等方向感兴趣，欢迎加入我的知识星球<a href="https://mp.weixin.qq.com/s?__biz=Mzk2NDQzMzMwNA==&amp;mid=2247490206&amp;idx=1&amp;sn=6bba82533e71931c8a31d56355b5ef9f&amp;scene=21#wechat_redirect" rel="nofollow">「Raina 的 AI 测试实战圈」</a>。</p>
+<p>星球内持续分享 AI 测试实战教程、测试提效 Skill、自研 AI 测试平台、Agent 评测平台及多个实战项目源码，帮助大家将 AI 真正应用到日常测试工作中。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+
+
+</html>
