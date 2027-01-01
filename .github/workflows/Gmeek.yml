@@ -26,51 +26,18 @@ jobs:
           echo "====== check config.josn file ======"
           cat config.json
           echo "====== check config.josn end  ======"
-          sudo apt-get install jq
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: 3.11
 
+      # 生成器源码托管在自己的仓库 szwnba/Gmeek（自用版，不再同步上游），改动直接提交到该仓库即可
       - name: Clone source code
         run: |
-          GMEEK_VERSION=$(jq -r ".GMEEK_VERSION" config.json)
-          git clone https://github.com/Meekdai/Gmeek.git /opt/Gmeek;
+          git clone https://x-access-token:${{ secrets.PAT_TOKEN }}@github.com/szwnba/Gmeek.git /opt/Gmeek;
           cd /opt/Gmeek/
-          lastTag=$(git describe --tags `git rev-list --tags --max-count=1`)
-          if [ $GMEEK_VERSION == 'last' ]; then git checkout $lastTag; else git checkout $GMEEK_VERSION; fi;
-
-          python3 - <<'EOF'
-          p='/opt/Gmeek/Gmeek.py'
-          s=open(p, encoding='utf-8').read()
-          applied=[]
-          oldA='''            response = requests.post("https://api.github.com/markdown", json=payload, headers=headers)
-                      response.raise_for_status()  # Raises an exception if status code is not 200'''
-          newA='''            for attempt in range(5):
-                          response = requests.post("https://api.github.com/markdown", json=payload, headers=headers)
-                          if response.status_code == 200:
-                              break
-                          if response.status_code in (403, 429) and attempt < 4:
-                              time.sleep(20 * (attempt + 1))
-                              continue
-                          response.raise_for_status()
-                      response.raise_for_status()'''
-          if oldA in s:
-              s=s.replace(oldA,newA); applied.append('markdown-retry')
-          oldB='''        if len(issue.labels)>=1:
-                      if issue.labels[0].name in self.blogBase["singlePage"]:'''
-          newB='''        if True:
-                      if len(issue.labels)>=1 and issue.labels[0].name in self.blogBase["singlePage"]:'''
-          if oldB in s:
-              s=s.replace(oldB,newB); applied.append('unlabeled-gate')
-          oldC='''self.blogBase[listJsonName][postNum]["labels"]=[label.name for label in issue.labels]'''
-          newC='''self.blogBase[listJsonName][postNum]["labels"]=[label.name for label in issue.labels] or ["随笔"]'''
-          if oldC in s:
-              s=s.replace(oldC,newC); applied.append('default-label')
-          open(p,'w',encoding='utf-8').write(s)
-          print('patched:', applied)
-          EOF
+          git checkout main
 
       - name: Install dependencies
         run: |
@@ -88,7 +55,7 @@ jobs:
           
       - name: update html
         run: |
-          git config --local user.email "$(jq -r ".email" config.json)"
+          git config --local user.email "${{ github.repository_owner }}@users.noreply.github.com"
           git config --local user.name "${{ github.repository_owner }}"
           git add .
           git commit -a -m '🎉auto update by Gmeek action' || echo "nothing to commit"
