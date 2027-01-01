@@ -10,7 +10,9 @@
     <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
     <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
+        let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
+        document.documentElement.setAttribute("data-scheme", scheme);
     </script>
 <meta name="description" content="标签「Devops」下的 28 篇文章 - Johnson的备忘录">
 <meta property="og:title" content="Devops - Johnson的备忘录">
@@ -24,370 +26,404 @@
     
 </head>
 <style>
-body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
-#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
-#footer {margin-top:64px; text-align: center;font-size: small;}
+/* ============ 备忘录主题：白纸黑字 · 朱砂点缀 · 细线台账 ============ */
+:root{
+    --bg:#FFFFFF;
+    --fg:#1F2328;
+    --muted:#57606A;
+    --faint:#8C959F;
+    --border:#D8DEE4;
+    --border-strong:#AFB8C1;
+    --accent:#B03A22;
+    --wash:#F6F8FA;
+    --font-display:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+    --font-body:"PingFang SC","MiSans","HarmonyOS Sans SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+html[data-scheme="dark"]{
+    --bg:#171512;
+    --fg:#EDE8DB;
+    --muted:#A79F8D;
+    --faint:#6E6858;
+    --border:#2C2822;
+    --border-strong:#4A4438;
+    --accent:#E06A45;
+    --wash:#211E19;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--font-body);transition:background-color .25s ease,color .25s ease}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 
-</style>
+/* ---- 页面骨架：760px 居中栏，页头/页脚双细线 ---- */
+#header{max-width:760px;margin:0 auto;padding:38px clamp(16px,4vw,32px) 20px;display:flex;align-items:center;gap:16px;border-bottom:3px double var(--border-strong)}
+#content{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+#footer{max-width:760px;margin:64px auto 48px;padding:22px clamp(16px,4vw,32px) 0;border-top:3px double var(--border-strong)}
+#footer .foot-line{margin:0 0 6px;font-size:13px}
+#footer .foot-meta{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+#footer a{color:var(--muted);border-bottom:1px solid var(--border-strong);transition:color .15s ease,border-color .15s ease}
+#footer a:hover{color:var(--accent);border-color:var(--accent)}
 
-<style>
-.avatar {transition: 0.8s;width:64px;height:64px;object-fit: cover;}
-.avatar:hover{transform: scale(1.15) rotate(360deg);}
-.title-left a{color:inherit;text-decoration:none;vertical-align: bottom;font-size:40px;font-weight: bold;font-family:Monaco;margin-left:8px;}
-.title-right{display:flex;margin:auto 0 0 auto;}
-.title-right button{margin-right:8px;padding:16px;}
-.title-right .circle{padding: 14px 16px;}
+/* ---- 页头品牌区 ---- */
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.brand:hover .avatar{transform:rotate(360deg)}
+.avatar{width:56px;height:56px;border-radius:50%;border:1px solid var(--border-strong);object-fit:cover;display:block;flex-shrink:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.site-title{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5.4vw,32px);line-height:1.2;letter-spacing:-0.01em}
+.site-sub{margin:5px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.brand-bar{display:flex;align-items:center;gap:10px;min-width:0;color:inherit}
+.brand-bar:hover .avatar-sm{transform:rotate(360deg)}
+.avatar-sm{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-strong);object-fit:cover;display:block;flex-shrink:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title-right{display:flex;gap:2px;margin-left:auto;align-items:center;flex-shrink:0}
+.iconbtn{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:6px;color:var(--muted);cursor:pointer;transition:color .15s ease,background-color .15s ease}
+.iconbtn:hover{color:var(--fg);background:var(--wash)}
 
-.SideNav{min-width: 360px;}
-.SideNav-icon{margin-right: 16px}
-.SideNav-item .Label{color: #fff;margin-left:4px;}
-.d-flex{min-width:0;}
-.listTitle{overflow:hidden;white-space:nowrap;text-overflow: ellipsis;max-width: 100%;}
-h2.listTitle{font-size:inherit;font-weight:inherit;line-height:inherit;margin:0;padding:0;border:0;}
-.labelPostLink{color:inherit;text-decoration:none;min-width:0;flex:1 1 auto;}
-.labelPostLink:hover .listTitle{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
-.listLabels{white-space:nowrap;display:flex;}
-.listLabels object{max-height:16px;max-width:24px;}
-.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));}
-.postMeta a{color:inherit;}
-.labelTitle{font-size:32px;font-weight:bold;margin:16px 0 4px;display:flex;align-items:center;gap:10px;}
-.labelTitle .Label{font-size:14px;padding:2px 8px;}
-.labelDesc{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:16px;}
+/* ---- 索引头（列表页顶部那行小字） ---- */
+.index-head{display:flex;justify-content:space-between;align-items:baseline;padding:26px 2px 10px;border-bottom:1px solid var(--border-strong)}
+.index-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.index-count{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
 
-@media (max-width: 600px) {
-    body {padding: 8px;}
-    .avatar {width:40px;height:40px;}
-    .blogTitle{display:none;}
-    #buttonRSS{display:none;}
-    .LabelTime{display:none;}
+/* ---- 文章索引：台账式两栏（日期 | 标题） ---- */
+.entries{display:block;padding:0 2px}
+.entry{position:relative;display:grid;grid-template-columns:96px 1fr;column-gap:22px;padding:18px 0;border-bottom:1px solid var(--border)}
+.entry .date{font-family:var(--font-mono);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);white-space:nowrap;padding-top:4px}
+.badge{display:inline-block;font-family:var(--font-mono);font-weight:600;font-size:12px;line-height:1;letter-spacing:.1em;color:var(--accent);border:1px solid currentColor;border-radius:2px;padding:3px 5px}
+.entry .date .badge{display:block;width:max-content;margin-bottom:6px}
+.e-body{min-width:0}
+.entry-title{margin:0;font-size:17px;font-weight:600;line-height:1.5}
+.entry-link{color:inherit;transition:color .15s ease}
+.entry-link::after{content:"";position:absolute;inset:0}
+.entry:hover .entry-link{color:var(--accent)}
+.entry-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.entry-desc{margin:6px 0 10px;font-size:14px;line-height:1.7;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.entry-meta{margin:0;font-family:var(--font-mono);font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;border:1px solid var(--border-strong);border-radius:2px;padding:2px 7px;font-size:12px;letter-spacing:.02em;line-height:1.6;color:var(--muted);position:relative;z-index:1;transition:color .15s ease,border-color .15s ease}
+a.chip:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- 分页 ---- */
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:26px 2px 6px}
+.pager-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid var(--border-strong);border-radius:2px;font-size:15px;transition:border-color .15s ease,color .15s ease}
+a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
+.pager-btn.is-disabled{color:var(--faint);border-color:var(--border)}
+.pager-pos{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+
+/* ---- 面包屑 / 大标题 ---- */
+.crumb{margin:30px 0 0;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.crumb a{color:var(--muted);padding:5px 0;margin:-5px 0;transition:color .15s ease}
+.crumb a:hover{color:var(--accent)}
+.crumb .sep{color:var(--faint)}
+.page-title{margin:16px 0 14px;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5.6vw,36px);line-height:1.3;letter-spacing:-0.01em}
+.title-rule{width:44px;height:3px;background:var(--accent);margin-bottom:10px}
+.labelDesc{margin:0 0 18px;font-size:13px;color:var(--muted)}
+
+/* ---- 正文 ---- */
+.markdown-body{font-size:16px;line-height:1.85}
+.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4{font-family:var(--font-display)}
+.markdown-body img{border:1px solid var(--border);border-radius:4px}
+.markdown-body a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+.markdown-body a:hover{text-decoration-color:var(--accent)}
+#postBody{margin-top:10px;padding-bottom:8px}
+.g-emoji{font-size:24px}
+.bottomText{margin-top:12px;font-size:13px;color:var(--muted);text-align:right}
+
+/* ---- 相关文章 ---- */
+.relatedPosts{max-width:680px;margin-top:52px;border-top:1px solid var(--border-strong);padding-top:16px}
+.relatedTitle{margin:0 0 4px;font-size:16px;font-weight:600}
+.relatedPosts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.relatedPosts li{padding:12px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.6}
+.relatedPosts a{color:inherit;transition:color .15s ease}
+.relatedPosts a:hover{color:var(--accent)}
+.rdate{display:block;margin-top:4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+
+/* ---- 评论入口 ---- */
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:34px;min-height:44px;padding:10px 20px;border:1px solid var(--border-strong);border-radius:2px;background:none;color:var(--fg);font:600 15px var(--font-body);cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.cta:hover{border-color:var(--accent);color:var(--accent)}
+.cta .Counter{background:var(--wash);color:var(--muted);border:1px solid var(--border);border-radius:2px;padding:0 6px;font-family:var(--font-mono);font-size:12px;margin-left:8px}
+.comments{margin-top:34px}
+
+/* ---- 标签页 ---- */
+.tagTitle{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#staticTags{margin:22px 0 12px;font-size:13px;color:var(--muted);line-height:1.9}
+#staticTags a{color:inherit;transition:color .15s ease}
+#staticTags a:hover{color:var(--accent)}
+#taglabel .chipbtn{margin:0 8px 8px 0}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;padding:2px 7px;border:1px solid var(--border-strong);border-radius:2px;background:none;color:var(--muted);font:12px/1.6 var(--font-body);cursor:pointer;transition:color .15s ease,border-color .15s ease}
+.chipbtn:hover{color:var(--accent);border-color:var(--accent)}
+.chipnum{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+.notFind{font-size:15px;color:var(--muted);margin:12px 2px}
+.sitesearch{display:flex;align-items:center;gap:6px;margin-right:8px}
+.sitesearch-input{width:150px;height:32px;padding:0 10px;border:1px solid var(--border-strong);border-radius:2px;background:var(--bg);color:var(--fg);font:13px var(--font-body)}
+.sitesearch-btn{height:32px;padding:0 12px;border:1px solid var(--border-strong);border-left:0;border-radius:0 2px 2px 0;background:var(--wash);color:var(--fg);font:13px var(--font-body);cursor:pointer}
+.sitesearch-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- 入场动效（尊重系统"减弱动态效果"设置） ---- */
+@media (prefers-reduced-motion: no-preference){
+    .entry{animation:entry-in .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*40ms)}
+    @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* ---- 窄屏 ---- */
+@media (max-width:640px){
+    #header{flex-wrap:wrap;padding-top:26px}
+    .avatar{width:40px;height:40px}
+    #buttonRSS{display:none}
+    .sitesearch{display:none}
+    .entry{grid-template-columns:1fr;column-gap:0;row-gap:4px;padding:16px 0}
+    .entry .date{padding-top:0;display:flex;align-items:center;gap:8px}
+    .entry .date .badge{display:inline-block;width:auto;margin:0}
+    .relatedPosts ul{grid-template-columns:1fr}
+    .pager-btn{padding:10px 16px}
 }
 </style>
 
 
 <body>
     <div id="header">
-<div class="title-left">
-    <img src="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png" class="avatar circle" id="avatarImg" alt="avatar">
-    <a class="blogTitle" href="https://126.plus/">Johnson的备忘录</a>
-</div>
+<a class="brand-bar" href="https://126.plus/">
+    <img src="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png" class="avatar-sm" id="avatarImg" alt="avatar">
+    <span class="brand-name">Johnson的备忘录</span>
+</a>
 <div class="title-right">
-    <a href="https://126.plus/tag.html" id="buttonSearch" class="btn btn-invisible circle" title="搜索">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://126.plus/tag.html" id="buttonSearch" class="iconbtn" title="搜索" aria-label="搜索">
+        <svg class="octicon" width="16" height="16">
             <path id="pathSearch" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a href="https://github.com/szwnba" class="btn btn-invisible circle" title="github" target="_blank">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://github.com/szwnba" class="iconbtn" title="github" target="_blank" rel="noopener noreferrer" aria-label="github">
+        <svg class="octicon" width="16" height="16">
             <path id="github" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a href="https://126.plus/about.html" class="btn btn-invisible circle" title="关于">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://126.plus/about.html" class="iconbtn" title="关于" aria-label="关于">
+        <svg class="octicon" width="16" height="16">
             <path id="关于" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a href="https://126.plus/rss.xml" target="_blank" id="buttonRSS" class="btn btn-invisible circle" title="RSS">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://126.plus/rss.xml" target="_blank" rel="noopener noreferrer" id="buttonRSS" class="iconbtn" title="RSS" aria-label="RSS">
+        <svg class="octicon" width="16" height="16">
             <path id="pathRSS" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a class="btn btn-invisible circle" onclick="modeSwitch()" title="切换主题">
-        <svg class="octicon" width="16" height="16" >
+    <a class="iconbtn" onclick="modeSwitch()" title="切换主题" aria-label="切换主题">
+        <svg class="octicon" width="16" height="16">
             <path id="themeSwitch" fill-rule="evenodd"></path>
         </svg>
     </a>
 </div>
 </div>
     <div id="content">
-<nav class="postMeta" aria-label="breadcrumb"><a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag.html">标签</a> › Devops</nav>
-<h1 class="labelTitle"><span class="Label" style="background-color:#AAE0A7">Devops</span></h1>
-<div class="labelDesc">28 篇文章</div>
-<nav class="SideNav border">
-<div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/bie-zhi-ding-zhao-%20Codex%EF%BC%8C-fen-xiang-yi-kuan-mian-fei-qie-zhi-chi-sui-shi-sui-di-yuan-cheng-kong-zhi-gong-ju-UU%EF%BC%8C%20-wo-ye-zai-yong-....html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">别只盯着 Codex，分享一款免费且支持随时随地远程控制工具UU， 我也在用...</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-24</span>
+<nav class="crumb" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <a href="https://126.plus/tag.html">标签</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <span>Devops</span>
+</nav>
+<h1 class="page-title">Devops</h1>
+<div class="title-rule" aria-hidden="true"></div>
+<p class="labelDesc">28 篇文章</p>
+<nav class="entries" aria-label="Devops">
+<div class="entry" style="--i:0">
+    <span class="date">2026-09-24</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bie-zhi-ding-zhao-%20Codex%EF%BC%8C-fen-xiang-yi-kuan-mian-fei-qie-zhi-chi-sui-shi-sui-di-yuan-cheng-kong-zhi-gong-ju-UU%EF%BC%8C%20-wo-ye-zai-yong-....html">别只盯着 Codex，分享一款免费且支持随时随地远程控制工具UU， 我也在用...</a></h2><p class="entry-desc">前段时间 Codex的 Remote Control 功能挺火的。在电脑上跑一个编程任务，然后掏出手机，扫个码，就能从沙发上继续盯着这个任务跑。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>6101 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yong-jiu-you-xiao-de-mian-fei-yu-ming-lai-le-%EF%BC%814-ge-hou-zhui-ke-xuan-%EF%BC%8C-bai-piao-dang-bie-cuo-guo.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">永久有效的免费域名来了！4个后缀可选，白嫖党别错过</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-11</span>
+</div>
+<div class="entry" style="--i:1">
+    <span class="date">2026-09-11</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-jiu-you-xiao-de-mian-fei-yu-ming-lai-le-%EF%BC%814-ge-hou-zhui-ke-xuan-%EF%BC%8C-bai-piao-dang-bie-cuo-guo.html">永久有效的免费域名来了！4个后缀可选，白嫖党别错过</a></h2><p class="entry-desc">还在为买域名需要花钱而犹豫吗？如果你只是想搭建个人博客、导航网站、工具站，或者拿来做项目测试，其实可以先了解一下这个免费域名平台：</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>1833 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ling-cheng-ben-da-jian-si-ren-dao-hang-zhan-%EF%BD%9CCloudflare%20Workers-bu-shu-jiao-cheng-%EF%BC%8C-mi-ma-deng-lu-%2B-quan-qiu-CDN-jia-su.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">零成本搭建私人导航站｜Cloudflare Workers部署教程，密码登录+全球CDN加速</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-08</span>
+</div>
+<div class="entry" style="--i:2">
+    <span class="date">2026-09-08</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ling-cheng-ben-da-jian-si-ren-dao-hang-zhan-%EF%BD%9CCloudflare%20Workers-bu-shu-jiao-cheng-%EF%BC%8C-mi-ma-deng-lu-%2B-quan-qiu-CDN-jia-su.html">零成本搭建私人导航站｜Cloudflare Workers部署教程，密码登录+全球CDN加速</a></h2><p class="entry-desc">平时收藏的网站越来越多，是不是经常遇到这种情况？收藏夹乱七八糟 😵‍💫常用网站找半天 🔍AI 工具、在线工具、开发工具混在一起……</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>2159 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Cloudflare%20Workers%20-mian-fei-ban-sheng-dao-%2064MB%EF%BC%8C-wo-zhao-le-%2010%20-ge-zhi-de-bu-shu-de-kai-yuan-xiang-mu.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Cloudflare Workers 免费版升到 64MB，我找了 10 个值得部署的开源项目</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-07</span>
+</div>
+<div class="entry" style="--i:3">
+    <span class="date">2026-09-07</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Cloudflare%20Workers%20-mian-fei-ban-sheng-dao-%2064MB%EF%BC%8C-wo-zhao-le-%2010%20-ge-zhi-de-bu-shu-de-kai-yuan-xiang-mu.html">Cloudflare Workers 免费版升到 64MB，我找了 10 个值得部署的开源项目</a></h2><p class="entry-desc">前几天，Cloudflare 做了一次很有意思的更新：Workers 免费版的大小限制提高到了 64MB。以前免费用户只有 3MB，稍微复杂一点的项目，打包以后可能就放不进去了。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>6413 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/UU-yuan-cheng-shi-shi-ji-sheng-ji-%EF%BC%8C-zhe-jiu-shi-ru-jin-yuan-cheng-Vibe%20Coding-de-di-yi-shen-qi-%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">UU远程史诗级升级，这就是如今远程Vibe Coding的第一神器。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-02</span>
+</div>
+<div class="entry" style="--i:4">
+    <span class="date">2026-09-02</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/UU-yuan-cheng-shi-shi-ji-sheng-ji-%EF%BC%8C-zhe-jiu-shi-ru-jin-yuan-cheng-Vibe%20Coding-de-di-yi-shen-qi-%E3%80%82.html">UU远程史诗级升级，这就是如今远程Vibe Coding的第一神器。</a></h2><p class="entry-desc">今天，UU远程上线了一个新版本，我觉得对于远程Vibe Coding的体验，是史诗级强化。重点优化了他们的终端功能，补上了完整的TUI交互与终端会话管理能力。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>11493 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/teng-xun-yun-guo-ji-zhan-ti-gong-EdgeOne%20Pages-fu-wu-%EF%BC%8C-mian-fei-bu-shu-wang-zhan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">腾讯云国际站提供EdgeOne Pages服务，免费部署网站</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-10-28</span>
+</div>
+<div class="entry" style="--i:5">
+    <span class="date">2024-10-28</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/teng-xun-yun-guo-ji-zhan-ti-gong-EdgeOne%20Pages-fu-wu-%EF%BC%8C-mian-fei-bu-shu-wang-zhan.html">腾讯云国际站提供EdgeOne Pages服务，免费部署网站</a></h2><p class="entry-desc">今年9月份EdgeOne Pages低调上线了！该功能基于EdgeOne边缘安全加速，提供了静动态WEB平台的部署。EdgeOne是腾讯云最近几年比较力推的服务，提供国内版和海外版。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>3947 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/hong-mi-AX6000%20-an-zhuang-%20Openwrt.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">红米AX6000 安装 Openwrt</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-10-23</span>
+</div>
+<div class="entry" style="--i:6">
+    <span class="date">2024-10-23</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/hong-mi-AX6000%20-an-zhuang-%20Openwrt.html">红米AX6000 安装 Openwrt</a></h2><p class="entry-desc">Redmi 红米 AX6000 双频5952M 家用千兆Mesh无线路由器 Wi-Fi 6通电后，原生系统，基本上不理。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>5597 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ru-he-zai-ubuntu-shi-yong-Docker-bu-shu-Jupyter%20Notebook-bing-shi-xian-gong-wang-yuan-cheng-fang-wen.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">如何在ubuntu使用Docker部署Jupyter Notebook并实现公网远程访问</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-10-20</span>
+</div>
+<div class="entry" style="--i:7">
+    <span class="date">2024-10-20</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ru-he-zai-ubuntu-shi-yong-Docker-bu-shu-Jupyter%20Notebook-bing-shi-xian-gong-wang-yuan-cheng-fang-wen.html">如何在ubuntu使用Docker部署Jupyter Notebook并实现公网远程访问</a></h2><p class="entry-desc">docker run -d -it --rm -p 3002:8888 -v /home/notebook:/home/jovyan/work quay.io/jupyter/datascience-notebook:2024-10-07</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>5809 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ruan-lu-you-zen-me-xuan-%EF%BC%8C-kan-zhe-yi-pian-jiu-gou-le.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">软路由怎么选，看这一篇就够了</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-10-18</span>
+</div>
+<div class="entry" style="--i:8">
+    <span class="date">2024-10-18</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ruan-lu-you-zen-me-xuan-%EF%BC%8C-kan-zhe-yi-pian-jiu-gou-le.html">软路由怎么选，看这一篇就够了</a></h2><p class="entry-desc">陆陆续续折腾软路由2年多了，越来越发现，软路由不单纯是一个路由器了，更多是一个家用服务器。之前写过一篇关于软路由能干啥的，其实很多都超出路由上网的范畴了。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>3167 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/22K%2B%20Star%EF%BC%81-bi-bao-ta-geng-hao-yong-de-kai-yuan-%20Linux%20-mian-ban-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">22K+ Star！比宝塔更好用的开源 Linux 面板！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-10-15</span>
+</div>
+<div class="entry" style="--i:9">
+    <span class="date">2024-10-15</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/22K%2B%20Star%EF%BC%81-bi-bao-ta-geng-hao-yong-de-kai-yuan-%20Linux%20-mian-ban-%EF%BC%81.html">22K+ Star！比宝塔更好用的开源 Linux 面板！</a></h2><p class="entry-desc">公众号关注 “GitHubDaily”设为 “星标”，每天带你逛 GitHub！运维工程师和个人站长都有这种体会：与单纯依靠命令行的操作相比，使用具备图形用户界面的运维管理面板管理服务器要轻松容易很多。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>4474 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/hexo%20-shi-zhan-%EF%BC%9A%EF%BC%88-san-%EF%BC%89-du-li-bo-ke-yun-ying-zong-jie.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">hexo 实战：（三）独立博客运营总结</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-08-29</span>
+</div>
+<div class="entry" style="--i:10">
+    <span class="date">2024-08-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/hexo%20-shi-zhan-%EF%BC%9A%EF%BC%88-san-%EF%BC%89-du-li-bo-ke-yun-ying-zong-jie.html">hexo 实战：（三）独立博客运营总结</a></h2><p class="entry-desc">通过前面两个步骤，完成了静态博客从搭建到基本功能和界面优化。那么，这次就要介绍一下搭在 GitHub 上的静态博客我是如何开始运营。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>3509 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/hexo-shi-zhan-%EF%BC%9A%EF%BC%88-er-%EF%BC%89-ge-ren-du-li-bo-ke-hao-hua-zhuang-xiu-he-ji.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">hexo实战：（二）个人独立博客豪华装修合集</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-08-29</span>
+</div>
+<div class="entry" style="--i:11">
+    <span class="date">2024-08-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/hexo-shi-zhan-%EF%BC%9A%EF%BC%88-er-%EF%BC%89-ge-ren-du-li-bo-ke-hao-hua-zhuang-xiu-he-ji.html">hexo实战：（二）个人独立博客豪华装修合集</a></h2><p class="entry-desc">上次介绍了通过Hexo+GitHub Pages，零成本搭建一个专属自己的独立博客网站。我觉得那篇文章是没有入门门槛的，不管你是什么行业，只要想打造个人IP，又不太想受博客平台的约束，那么读完后动手操作一下也能轻松完成。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>16765 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Hexo-zui-xin-shi-zhan-%EF%BC%9A%EF%BC%88-yi-%EF%BC%89-ling-cheng-ben-da-jian-ge-ren-du-li-wang-zhan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Hexo最新实战：（一）零成本搭建个人独立网站</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-08-29</span>
+</div>
+<div class="entry" style="--i:12">
+    <span class="date">2024-08-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Hexo-zui-xin-shi-zhan-%EF%BC%9A%EF%BC%88-yi-%EF%BC%89-ling-cheng-ben-da-jian-ge-ren-du-li-wang-zhan.html">Hexo最新实战：（一）零成本搭建个人独立网站</a></h2><p class="entry-desc">很多平台都能写博客还有创作激励，为什么我又要搭一个？为什么这次要选择用Hexo框架？对应的原因是流量自由和省钱，第一个，很多平台能写但不是都有收益，而且平台有自身的规则，比如会屏蔽一些推广类信息。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>8243 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ling-cheng-ben-da-jian-ge-ren-tu-chuang-fu-wu-qi.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">零成本搭建个人图床服务器</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-08-29</span>
+</div>
+<div class="entry" style="--i:13">
+    <span class="date">2024-08-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ling-cheng-ben-da-jian-ge-ren-tu-chuang-fu-wu-qi.html">零成本搭建个人图床服务器</a></h2><p class="entry-desc">图床服务器是一种用于存储和管理图片的服务器，可以给我们提供图片上传后能让外部访问浏览的服务。这样我们在写文章时插入的说明图片，就可以集中放到图床里，既方便多平台文章发布，又能统一管理和备份。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>3612 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ling-cheng-ben-%20API%20-fu-wu-da-jian-%EF%BC%8C-yong-%20GitHub%20Actions%20-zi-dong-pa-qu-wen-zhang-%EF%BC%9F.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">零成本 API 服务搭建，用 GitHub Actions 自动爬取文章？</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-08-29</span>
+</div>
+<div class="entry" style="--i:14">
+    <span class="date">2024-08-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ling-cheng-ben-%20API%20-fu-wu-da-jian-%EF%BC%8C-yong-%20GitHub%20Actions%20-zi-dong-pa-qu-wen-zhang-%EF%BC%9F.html">零成本 API 服务搭建，用 GitHub Actions 自动爬取文章？</a></h2><p class="entry-desc">本着将成本降到最低，我目前做的应用或小程序都是单机的，也就是不用请求接口，只要一上架就没有任何支出。但是写死的数据毕竟有限，应用的内容单一无法紧跟时事热点，每次打开一个样，自然就没有留存。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>5656 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ling-cheng-ben-da-jian-ge-ren-%20APP%20-he-xiao-cheng-xu-hou-tai.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">零成本搭建个人 APP 和小程序后台</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-08-29</span>
+</div>
+<div class="entry" style="--i:15">
+    <span class="date">2024-08-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ling-cheng-ben-da-jian-ge-ren-%20APP%20-he-xiao-cheng-xu-hou-tai.html">零成本搭建个人 APP 和小程序后台</a></h2><p class="entry-desc">前面也说了，通过 GitHub Pages+GitHub Actions 只是解决了动态数据的展示，但是要零成本完成将用户信息存储下来，并实现数据交互呢？</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>5937 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Deploy%20a%20Django%20app%20with%20PostgreSQL%20database%20on%20Vercel%20-%20DEV%20Community.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Deploy a Django app with PostgreSQL database on Vercel - DEV Community</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-07-24</span>
+</div>
+<div class="entry" style="--i:16">
+    <span class="date">2024-07-24</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Deploy%20a%20Django%20app%20with%20PostgreSQL%20database%20on%20Vercel%20-%20DEV%20Community.html">Deploy a Django app with PostgreSQL database on Vercel - DEV Community</a></h2><p class="entry-desc">I was facing the question: How can I deploy my Django project on Vercel?</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>8900 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/jiang-%20Node%20-ying-yong-%20Express.js%20-bu-shu-dao-%20Vercel%20-%20-jue-jin.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">将 Node 应用 Express.js 部署到 Vercel - 掘金</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-07-21</span>
+</div>
+<div class="entry" style="--i:17">
+    <span class="date">2024-07-21</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/jiang-%20Node%20-ying-yong-%20Express.js%20-bu-shu-dao-%20Vercel%20-%20-jue-jin.html">将 Node 应用 Express.js 部署到 Vercel - 掘金</a></h2><p class="entry-desc">之前有期视频介绍过，在 Vercel 上可以免费部署很多应用，包括 Next.js、Nuxt、Remix。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>4660 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ru-he-da-zao-yi-ge-hua-li-hu-shao-de-Github-ge-ren-zhu-ye-%EF%BC%9F%20-%20jack_Meng%20-%20-bo-ke-yuan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">如何打造一个花里胡哨的Github个人主页？ - jack_Meng - 博客园</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-07-20</span>
+</div>
+<div class="entry" style="--i:18">
+    <span class="date">2024-07-20</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ru-he-da-zao-yi-ge-hua-li-hu-shao-de-Github-ge-ren-zhu-ye-%EF%BC%9F%20-%20jack_Meng%20-%20-bo-ke-yuan.html">如何打造一个花里胡哨的Github个人主页？ - jack_Meng - 博客园</a></h2><p class="entry-desc">2.3.4、GitHub contributions贪吃蛇游戏今天介绍下 GitHub 的一项特色功能 \- GitHub profile，以及一些列开源工具、项目来帮助打造自己特色的 GitHub profile。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>3641 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Gmeek-kuai-su-shang-shou.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Gmeek快速上手</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-07-18</span>
+</div>
+<div class="entry" style="--i:19">
+    <span class="date">2024-07-18</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Gmeek-kuai-su-shang-shou.html">Gmeek快速上手</a></h2><p class="entry-desc">Gmeek 一个博客框架，超轻量级个人博客模板，完全基于Github Pages 、 Github Issues 和 Github Actions，可以称作All in Github。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>5619 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ying-dao-RPA-zi-dong-hua-xiao-bai-jiao-cheng---xiao-hong-shu-zi-dong-fa-bu-ji-qi-ren-%EF%BC%88-er-%EF%BC%89%EF%BC%8C-shou-ba-shou-xiao-bai-jiao-cheng-%EF%BC%8C-lao-nai-nai-du-neng-xue-hui.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">影刀RPA自动化小白教程-小红书自动发布机器人（二），手把手小白教程，老奶奶都能学会</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-06-09</span>
+</div>
+<div class="entry" style="--i:20">
+    <span class="date">2024-06-09</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ying-dao-RPA-zi-dong-hua-xiao-bai-jiao-cheng---xiao-hong-shu-zi-dong-fa-bu-ji-qi-ren-%EF%BC%88-er-%EF%BC%89%EF%BC%8C-shou-ba-shou-xiao-bai-jiao-cheng-%EF%BC%8C-lao-nai-nai-du-neng-xue-hui.html">影刀RPA自动化小白教程-小红书自动发布机器人（二），手把手小白教程，老奶奶都能学会</a></h2><p class="entry-desc">影刀RPA自动化小白教程-小红书自动发布机器人（一），手把手小白教程，老奶奶都能学会在上一节中，我们准备好了发布内容，本节，我们将内容填写到小红书发布页面中，晚上发布</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>5534 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ru-he-zai-wei-xin-shang-shi-xian-zi-dong-hua-%EF%BC%9F-zhe-ge-bao-cang-gong-ju-yi-ding-yao-get%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">如何在微信上实现自动化？这个宝藏工具一定要get！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-06-04</span>
+</div>
+<div class="entry" style="--i:21">
+    <span class="date">2024-06-04</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ru-he-zai-wei-xin-shang-shi-xian-zi-dong-hua-%EF%BC%9F-zhe-ge-bao-cang-gong-ju-yi-ding-yao-get%EF%BC%81.html">如何在微信上实现自动化？这个宝藏工具一定要get！</a></h2><p class="entry-desc">随着微信使用频率的增加，许多人都面临一个共同的问题：如何提高效率并实现微信的自动化管理？想要解决这个问题，那必然少不了工具的帮助。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>2157 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zui-xin-wei-xin-gong-zhong-hao-cai-ji-fang-an-xiang-xi-jie-shao--CSDN-bo-ke.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">最新微信公众号采集方案详细介绍-CSDN博客</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-25</span>
+</div>
+<div class="entry" style="--i:22">
+    <span class="date">2024-05-25</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zui-xin-wei-xin-gong-zhong-hao-cai-ji-fang-an-xiang-xi-jie-shao--CSDN-bo-ke.html">最新微信公众号采集方案详细介绍-CSDN博客</a></h2><p class="entry-desc">目前比较有效的几种微信公众号的采集方式: 1、通过web端素材管理接口的方式 2、通过appium从手机端 3、通过逆向工程暴力获取 4、通过第三方服务接口 5、搜狗微信公众号接口(已凉) 个人及小团体对公众号内容获取数量不多的情况下一般都会采用前两种相对简单便捷成本低的方式去获取内容,不差钱的团队肯定就买…</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>7177 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/shu-ju-de-biao-da-%20-%20-ying-dao-bang-zhu-zhong-xin.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">数据的表达 - 影刀帮助中心</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-08</span>
+</div>
+<div class="entry" style="--i:23">
+    <span class="date">2024-05-08</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/shu-ju-de-biao-da-%20-%20-ying-dao-bang-zhu-zhong-xin.html">数据的表达 - 影刀帮助中心</a></h2><p class="entry-desc">流程传递的实质数据在流程内流动网页、软件、Excel等都只是数据的载体在影刀中如何表达数据：数字、字符串、列表等分类：整数/小数</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>1436 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/san-da-luo-ji-%EF%BC%9A-pan-duan-%E3%80%81-deng-dai-yu-xun-huan-%20-%20-ying-dao-bang-zhu-zhong-xin.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">三大逻辑：判断、等待与循环 - 影刀帮助中心</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-08</span>
+</div>
+<div class="entry" style="--i:24">
+    <span class="date">2024-05-08</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/san-da-luo-ji-%EF%BC%9A-pan-duan-%E3%80%81-deng-dai-yu-xun-huan-%20-%20-ying-dao-bang-zhu-zhong-xin.html">三大逻辑：判断、等待与循环 - 影刀帮助中心</a></h2><p class="entry-desc">05三大逻辑：判断、等待与循环&gt;一定能搜索出职位吗？元素还未加载出来，就去处理，会不会有问题？能批量循环搜索多个职位吗？</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>1634 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/da-zao-shu-shi-de-vscode-kai-fa-huan-jing.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">打造舒适的vscode开发环境</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-03-09</span>
+</div>
+<div class="entry" style="--i:25">
+    <span class="date">2024-03-09</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/da-zao-shu-shi-de-vscode-kai-fa-huan-jing.html">打造舒适的vscode开发环境</a></h2><p class="entry-desc">❝ &gt; &gt; 前方高能,长文警告!!&gt; &gt; ❞vue-snippet-hero.gif个人比较喜欢在一个集成的平台上进行各种开发, 「vscode」正好满足我的需求,下面我会介绍一些我比较常用的插件.</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>12647 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/bu-xu-dai-ma-%20Automa%EF%BC%9A-tuo-zhuai-lian-yi-lian-%EF%BC%8C-liu-lan-qi-zi-dong-hua-%EF%BC%8C-ban-gong-shen-qi-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">不需代码 Automa：拖拽连一连，浏览器自动化，办公神器！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-01-26</span>
+</div>
+<div class="entry" style="--i:26">
+    <span class="date">2024-01-26</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bu-xu-dai-ma-%20Automa%EF%BC%9A-tuo-zhuai-lian-yi-lian-%EF%BC%8C-liu-lan-qi-zi-dong-hua-%EF%BC%8C-ban-gong-shen-qi-%EF%BC%81.html">不需代码 Automa：拖拽连一连，浏览器自动化，办公神器！</a></h2><p class="entry-desc">之前给大家安利的一款效率神器，Automa，在小红书上，得到了很多欢迎。这款自动化工具，最大的亮点，不需要写代码，使用模块拖拽，连线的方式，就可以实现自动化流程。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>12137 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/VS%20Code-mian-fei-ti-gong-nei-wang-chuan-tou-duan-kou-zhuan-fa-fu-wu-%EF%BC%8C-zhi-chi-HTTP%28S%29-xie-yi.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">VS Code免费提供内网穿透端口转发服务，支持HTTP(S)协议</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#AAE0A7"><object><a style="color:#fff" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a></object></span>
-        <span class="Label LabelTime" style="background-color:#A333D0">2023-12-08</span>
+</div>
+<div class="entry" style="--i:27">
+    <span class="date">2023-12-08</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/VS%20Code-mian-fei-ti-gong-nei-wang-chuan-tou-duan-kou-zhuan-fa-fu-wu-%EF%BC%8C-zhi-chi-HTTP%28S%29-xie-yi.html">VS Code免费提供内网穿透端口转发服务，支持HTTP(S)协议</a></h2><p class="entry-desc">Visual Studio Code是一款由微软开发且跨平台的免费源代码编辑器。该软件以扩展的方式支持语法高亮、代码自动补全、代码重构功能，并且内置了命令行工具和Git 版本控制系统。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span>2778 字</span></p>
     </div>
 </div>
 </nav>
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
-<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <div id="footer"><div id="footer1" class="foot-line">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2" class="foot-meta"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
     <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>
 
@@ -408,14 +444,18 @@ var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 
 var utterancesLoad=0;
 
 let themeSettings={
-    "dark": ["dark","moon","#00f0ff","dark-blue"],
-    "light": ["light","sun","#ff5000","github-light"],
+    "dark": ["dark","moon","","dark-blue"],
+    "light": ["light","sun","","github-light"],
     "auto": ["auto","sync","","preferred-color-scheme"]
 };
+function themeScheme(mode){
+    return mode==="dark" ? "dark" : mode==="light" ? "light" : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
 function changeTheme(mode, icon, color, utheme){
     document.documentElement.setAttribute("data-color-mode",mode);
+    document.documentElement.setAttribute("data-scheme",themeScheme(mode));
     document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
-    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(color){document.getElementById("themeSwitch").parentNode.style.color=color;}
     if(utterancesLoad==1){utterancesTheme(utheme);}
 }
 function modeSwitch(){
@@ -432,21 +472,19 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+try{
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){
+        if(document.documentElement.getAttribute("data-color-mode")=="auto"){
+            document.documentElement.setAttribute("data-scheme",themeScheme("auto"));
+        }
+    });
+}catch(e){}
 console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>
 document.getElementById("pathSearch").setAttribute("d",IconList["search"]);
 document.getElementById("pathRSS").setAttribute("d",IconList["rss"]);
-iconTOP=document.getElementsByClassName("svgTop1");
-iconPost=document.getElementsByClassName("svgTop0");
-for(var i=0;i<iconTOP.length;i++){
-    iconTOP[i].setAttribute("d",IconList["upload"]);
-    iconTOP[i].parentNode.style.color="red";
-}
-for(var i=0;i<iconPost.length;i++){
-    iconPost[i].setAttribute("d",IconList["post"]);
-}
 
 
 document.getElementById("github").setAttribute("d",value=IconList["github"]);

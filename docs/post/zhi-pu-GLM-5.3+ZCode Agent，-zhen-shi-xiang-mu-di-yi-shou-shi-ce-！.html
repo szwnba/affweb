@@ -10,7 +10,9 @@
     <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
     <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
+        let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
+        document.documentElement.setAttribute("data-scheme", scheme);
     </script>
 <meta name="description" content="上周 AI 圈的火药味，大家应该都闻到了。8 月 13 号，ZCode 全面升级；紧接着，8 月 14 号，智谱发布了最新旗舰模型 GLM-5.3。">
 <meta property="og:title" content="智谱GLM-5.3+ZCode Agent，真实项目第一手实测！">
@@ -29,34 +31,158 @@
     
 </head>
 <style>
-body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
-#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
-#footer {margin-top:64px; text-align: center;font-size: small;}
+/* ============ 备忘录主题：白纸黑字 · 朱砂点缀 · 细线台账 ============ */
+:root{
+    --bg:#FFFFFF;
+    --fg:#1F2328;
+    --muted:#57606A;
+    --faint:#8C959F;
+    --border:#D8DEE4;
+    --border-strong:#AFB8C1;
+    --accent:#B03A22;
+    --wash:#F6F8FA;
+    --font-display:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+    --font-body:"PingFang SC","MiSans","HarmonyOS Sans SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+html[data-scheme="dark"]{
+    --bg:#171512;
+    --fg:#EDE8DB;
+    --muted:#A79F8D;
+    --faint:#6E6858;
+    --border:#2C2822;
+    --border-strong:#4A4438;
+    --accent:#E06A45;
+    --wash:#211E19;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--font-body);transition:background-color .25s ease,color .25s ease}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 
+/* ---- 页面骨架：760px 居中栏，页头/页脚双细线 ---- */
+#header{max-width:760px;margin:0 auto;padding:38px clamp(16px,4vw,32px) 20px;display:flex;align-items:center;gap:16px;border-bottom:3px double var(--border-strong)}
+#content{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+#footer{max-width:760px;margin:64px auto 48px;padding:22px clamp(16px,4vw,32px) 0;border-top:3px double var(--border-strong)}
+#footer .foot-line{margin:0 0 6px;font-size:13px}
+#footer .foot-meta{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+#footer a{color:var(--muted);border-bottom:1px solid var(--border-strong);transition:color .15s ease,border-color .15s ease}
+#footer a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- 页头品牌区 ---- */
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.brand:hover .avatar{transform:rotate(360deg)}
+.avatar{width:56px;height:56px;border-radius:50%;border:1px solid var(--border-strong);object-fit:cover;display:block;flex-shrink:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.site-title{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5.4vw,32px);line-height:1.2;letter-spacing:-0.01em}
+.site-sub{margin:5px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.brand-bar{display:flex;align-items:center;gap:10px;min-width:0;color:inherit}
+.brand-bar:hover .avatar-sm{transform:rotate(360deg)}
+.avatar-sm{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-strong);object-fit:cover;display:block;flex-shrink:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title-right{display:flex;gap:2px;margin-left:auto;align-items:center;flex-shrink:0}
+.iconbtn{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:6px;color:var(--muted);cursor:pointer;transition:color .15s ease,background-color .15s ease}
+.iconbtn:hover{color:var(--fg);background:var(--wash)}
+
+/* ---- 索引头（列表页顶部那行小字） ---- */
+.index-head{display:flex;justify-content:space-between;align-items:baseline;padding:26px 2px 10px;border-bottom:1px solid var(--border-strong)}
+.index-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.index-count{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+
+/* ---- 文章索引：台账式两栏（日期 | 标题） ---- */
+.entries{display:block;padding:0 2px}
+.entry{position:relative;display:grid;grid-template-columns:96px 1fr;column-gap:22px;padding:18px 0;border-bottom:1px solid var(--border)}
+.entry .date{font-family:var(--font-mono);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);white-space:nowrap;padding-top:4px}
+.badge{display:inline-block;font-family:var(--font-mono);font-weight:600;font-size:12px;line-height:1;letter-spacing:.1em;color:var(--accent);border:1px solid currentColor;border-radius:2px;padding:3px 5px}
+.entry .date .badge{display:block;width:max-content;margin-bottom:6px}
+.e-body{min-width:0}
+.entry-title{margin:0;font-size:17px;font-weight:600;line-height:1.5}
+.entry-link{color:inherit;transition:color .15s ease}
+.entry-link::after{content:"";position:absolute;inset:0}
+.entry:hover .entry-link{color:var(--accent)}
+.entry-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.entry-desc{margin:6px 0 10px;font-size:14px;line-height:1.7;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.entry-meta{margin:0;font-family:var(--font-mono);font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;border:1px solid var(--border-strong);border-radius:2px;padding:2px 7px;font-size:12px;letter-spacing:.02em;line-height:1.6;color:var(--muted);position:relative;z-index:1;transition:color .15s ease,border-color .15s ease}
+a.chip:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- 分页 ---- */
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:26px 2px 6px}
+.pager-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid var(--border-strong);border-radius:2px;font-size:15px;transition:border-color .15s ease,color .15s ease}
+a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
+.pager-btn.is-disabled{color:var(--faint);border-color:var(--border)}
+.pager-pos{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+
+/* ---- 面包屑 / 大标题 ---- */
+.crumb{margin:30px 0 0;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.crumb a{color:var(--muted);padding:5px 0;margin:-5px 0;transition:color .15s ease}
+.crumb a:hover{color:var(--accent)}
+.crumb .sep{color:var(--faint)}
+.page-title{margin:16px 0 14px;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5.6vw,36px);line-height:1.3;letter-spacing:-0.01em}
+.title-rule{width:44px;height:3px;background:var(--accent);margin-bottom:10px}
+.labelDesc{margin:0 0 18px;font-size:13px;color:var(--muted)}
+
+/* ---- 正文 ---- */
+.markdown-body{font-size:16px;line-height:1.85}
+.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4{font-family:var(--font-display)}
+.markdown-body img{border:1px solid var(--border);border-radius:4px}
+.markdown-body a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+.markdown-body a:hover{text-decoration-color:var(--accent)}
+#postBody{margin-top:10px;padding-bottom:8px}
+.g-emoji{font-size:24px}
+.bottomText{margin-top:12px;font-size:13px;color:var(--muted);text-align:right}
+
+/* ---- 相关文章 ---- */
+.relatedPosts{max-width:680px;margin-top:52px;border-top:1px solid var(--border-strong);padding-top:16px}
+.relatedTitle{margin:0 0 4px;font-size:16px;font-weight:600}
+.relatedPosts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.relatedPosts li{padding:12px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.6}
+.relatedPosts a{color:inherit;transition:color .15s ease}
+.relatedPosts a:hover{color:var(--accent)}
+.rdate{display:block;margin-top:4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+
+/* ---- 评论入口 ---- */
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:34px;min-height:44px;padding:10px 20px;border:1px solid var(--border-strong);border-radius:2px;background:none;color:var(--fg);font:600 15px var(--font-body);cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.cta:hover{border-color:var(--accent);color:var(--accent)}
+.cta .Counter{background:var(--wash);color:var(--muted);border:1px solid var(--border);border-radius:2px;padding:0 6px;font-family:var(--font-mono);font-size:12px;margin-left:8px}
+.comments{margin-top:34px}
+
+/* ---- 标签页 ---- */
+.tagTitle{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#staticTags{margin:22px 0 12px;font-size:13px;color:var(--muted);line-height:1.9}
+#staticTags a{color:inherit;transition:color .15s ease}
+#staticTags a:hover{color:var(--accent)}
+#taglabel .chipbtn{margin:0 8px 8px 0}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;padding:2px 7px;border:1px solid var(--border-strong);border-radius:2px;background:none;color:var(--muted);font:12px/1.6 var(--font-body);cursor:pointer;transition:color .15s ease,border-color .15s ease}
+.chipbtn:hover{color:var(--accent);border-color:var(--accent)}
+.chipnum{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+.notFind{font-size:15px;color:var(--muted);margin:12px 2px}
+.sitesearch{display:flex;align-items:center;gap:6px;margin-right:8px}
+.sitesearch-input{width:150px;height:32px;padding:0 10px;border:1px solid var(--border-strong);border-radius:2px;background:var(--bg);color:var(--fg);font:13px var(--font-body)}
+.sitesearch-btn{height:32px;padding:0 12px;border:1px solid var(--border-strong);border-left:0;border-radius:0 2px 2px 0;background:var(--wash);color:var(--fg);font:13px var(--font-body);cursor:pointer}
+.sitesearch-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- 入场动效（尊重系统"减弱动态效果"设置） ---- */
+@media (prefers-reduced-motion: no-preference){
+    .entry{animation:entry-in .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*40ms)}
+    @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* ---- 窄屏 ---- */
+@media (max-width:640px){
+    #header{flex-wrap:wrap;padding-top:26px}
+    .avatar{width:40px;height:40px}
+    #buttonRSS{display:none}
+    .sitesearch{display:none}
+    .entry{grid-template-columns:1fr;column-gap:0;row-gap:4px;padding:16px 0}
+    .entry .date{padding-top:0;display:flex;align-items:center;gap:8px}
+    .entry .date .badge{display:inline-block;width:auto;margin:0}
+    .relatedPosts ul{grid-template-columns:1fr}
+    .pager-btn{padding:10px 16px}
+}
 </style>
 
 <style>
-.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
-.title-right{display:flex;margin:auto 0 0 auto;}
-.title-right .circle{padding: 14px 16px;margin-right:8px;}
-#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
-#postBody hr{height:2px;}
-#cmButton{height:48px;margin-top:48px;}
-#comments{margin-top:64px;}
-.g-emoji{font-size:24px;}
-.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
-.postMeta a{color:inherit;}
-.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
-.relatedPosts{margin-top:16px;}
-.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
-.relatedPosts ul{list-style:none;padding:0;margin:0;}
-.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
-.relatedPosts li:last-child{border-bottom:0;}
-.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
-@media (max-width: 600px) {
-    body {padding: 8px;}
-    .postTitle{font-size:24px;}
-}
 
 </style>
 
@@ -65,35 +191,33 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 
 <body>
     <div id="header">
-<h1 class="postTitle">智谱GLM-5.3+ZCode Agent，真实项目第一手实测！</h1>
+<a class="brand-bar" href="https://126.plus/">
+    <img src="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png" class="avatar-sm" id="avatarImg" alt="avatar">
+    <span class="brand-name">Johnson的备忘录</span>
+</a>
 <div class="title-right">
-    <a href="https://126.plus" id="buttonHome" class="btn btn-invisible circle" title="首页">
-        <svg class="octicon" width="16" height="16">
-            <path id="pathHome" fill-rule="evenodd"></path>
-        </svg>
-    </a>
     
-    <a href="https://github.com/szwnba/affweb/issues/737" target="_blank" class="btn btn-invisible circle" title="Issue">
+    <a href="https://github.com/szwnba/affweb/issues/737" target="_blank" rel="noopener noreferrer" class="iconbtn" title="Issue" aria-label="Issue">
         <svg class="octicon" width="16" height="16">
             <path id="pathIssue" fill-rule="evenodd"></path>
         </svg>
     </a>
     
-
-    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
-        <svg class="octicon" width="16" height="16" >
+    <a class="iconbtn" onclick="modeSwitch();" title="切换主题" aria-label="切换主题">
+        <svg class="octicon" width="16" height="16">
             <path id="themeSwitch" fill-rule="evenodd"></path>
         </svg>
     </a>
-
 </div>
 </div>
     <div id="content">
 
-<nav class="postMeta" aria-label="breadcrumb">
-    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2026-08-20">2026-08-20</time>
+<nav class="crumb" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a><span class="sep" aria-hidden="true">›</span><a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span class="sep" aria-hidden="true">·</span><span><time datetime="2026-08-20">2026-08-20</time></span><span class="sep" aria-hidden="true">·</span><span>约 26 分钟</span><span class="sep" aria-hidden="true">·</span><span>12814 字</span>
 </nav>
 
+<h1 class="page-title">智谱GLM-5.3+ZCode Agent，真实项目第一手实测！</h1>
+<div class="title-rule" aria-hidden="true"></div>
 <div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/fea468fb3d49fbd5add82cd49fdbfcc6ba52334d2b0da20ea451ae08e6f5ad52/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e7654515a6961627833613466755241773239655631684f6e65625851383541646e51696164556e6e6d524e683738364a51494b78754859323658364e706c48446962794b51584f67655069635367327042796c334b6f673056594376536c466b594c574851552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/fea468fb3d49fbd5add82cd49fdbfcc6ba52334d2b0da20ea451ae08e6f5ad52/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f557a73435675774f6e7654515a6961627833613466755241773239655631684f6e65625851383541646e51696164556e6e6d524e683738364a51494b78754859323658364e706c48446962794b51584f67655069635367327042796c334b6f673056594376536c466b594c574851552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="智谱GLM-5.3+ZCode Agent，真实项目第一手实测！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/UzsCVuwOnvTQZiabx3a4fuRAw29eV1hOnebXQ85AdnQiadUnnmRNh786JQIKxuHY26X6NplHDibyKQXOgePicSg2pByl3Kog0VYCvSlFkYLWHQU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>上周 AI 圈的火药味，大家应该都闻到了。</p>
 <p>8 月 13 号，ZCode 全面升级；紧接着，8 月 14 号，智谱发布了最新旗舰模型 GLM-5.3。</p>
@@ -272,27 +396,27 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>如果你手上也有那个"想动很久、一直没动"的项目，或者你日常主力就是 GLM，别犹豫，开个 ZCode 试一试。</p>
 <p>当然，老规矩不能省：改前先提交 git，改后 Diff 自己过。这两步，AI 替不了你。</p>
 <p>对了，文中重构的快捷导航（<code class="notranslate">https://www.kjdaohang.com</code>）已经正式上线了——找工具神器，不要钱，免费用，上面还有免费学习资源可以领取，感兴趣的去逛逛。</p></div>
-<div style="font-size:small;margin-top:8px;float:right;"></div>
+<div class="bottomText"></div>
 
 <nav class="relatedPosts" aria-label="相关文章">
     <h2 class="relatedTitle">相关文章</h2>
     <ul>
-        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
-        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
-        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="relatedDate">2026-09-26</span></li>
-        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
-        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
-        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="rdate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="rdate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="rdate">2026-09-26</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="rdate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="rdate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="rdate">2026-09-24</span></li>
     </ul>
 </nav>
 
 
-<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<button class="cta" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
 
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
-<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <div id="footer"><div id="footer1" class="foot-line">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2" class="foot-meta"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
     <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>
 
@@ -313,14 +437,18 @@ var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 
 var utterancesLoad=0;
 
 let themeSettings={
-    "dark": ["dark","moon","#00f0ff","dark-blue"],
-    "light": ["light","sun","#ff5000","github-light"],
+    "dark": ["dark","moon","","dark-blue"],
+    "light": ["light","sun","","github-light"],
     "auto": ["auto","sync","","preferred-color-scheme"]
 };
+function themeScheme(mode){
+    return mode==="dark" ? "dark" : mode==="light" ? "light" : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
 function changeTheme(mode, icon, color, utheme){
     document.documentElement.setAttribute("data-color-mode",mode);
+    document.documentElement.setAttribute("data-scheme",themeScheme(mode));
     document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
-    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(color){document.getElementById("themeSwitch").parentNode.style.color=color;}
     if(utterancesLoad==1){utterancesTheme(utheme);}
 }
 function modeSwitch(){
@@ -337,11 +465,17 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+try{
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){
+        if(document.documentElement.getAttribute("data-color-mode")=="auto"){
+            document.documentElement.setAttribute("data-scheme",themeScheme("auto"));
+        }
+    });
+}catch(e){}
 console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>
-document.getElementById("pathHome").setAttribute("d",IconList["home"]);
 document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
 
 

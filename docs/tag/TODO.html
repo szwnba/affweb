@@ -10,7 +10,9 @@
     <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
     <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
+        let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
+        document.documentElement.setAttribute("data-scheme", scheme);
     </script>
 <meta name="description" content="标签「TODO」下的 25 篇文章 - Johnson的备忘录">
 <meta property="og:title" content="TODO - Johnson的备忘录">
@@ -24,340 +26,383 @@
     
 </head>
 <style>
-body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
-#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
-#footer {margin-top:64px; text-align: center;font-size: small;}
+/* ============ 备忘录主题：白纸黑字 · 朱砂点缀 · 细线台账 ============ */
+:root{
+    --bg:#FFFFFF;
+    --fg:#1F2328;
+    --muted:#57606A;
+    --faint:#8C959F;
+    --border:#D8DEE4;
+    --border-strong:#AFB8C1;
+    --accent:#B03A22;
+    --wash:#F6F8FA;
+    --font-display:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+    --font-body:"PingFang SC","MiSans","HarmonyOS Sans SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+html[data-scheme="dark"]{
+    --bg:#171512;
+    --fg:#EDE8DB;
+    --muted:#A79F8D;
+    --faint:#6E6858;
+    --border:#2C2822;
+    --border-strong:#4A4438;
+    --accent:#E06A45;
+    --wash:#211E19;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--font-body);transition:background-color .25s ease,color .25s ease}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 
-</style>
+/* ---- 页面骨架：760px 居中栏，页头/页脚双细线 ---- */
+#header{max-width:760px;margin:0 auto;padding:38px clamp(16px,4vw,32px) 20px;display:flex;align-items:center;gap:16px;border-bottom:3px double var(--border-strong)}
+#content{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+#footer{max-width:760px;margin:64px auto 48px;padding:22px clamp(16px,4vw,32px) 0;border-top:3px double var(--border-strong)}
+#footer .foot-line{margin:0 0 6px;font-size:13px}
+#footer .foot-meta{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+#footer a{color:var(--muted);border-bottom:1px solid var(--border-strong);transition:color .15s ease,border-color .15s ease}
+#footer a:hover{color:var(--accent);border-color:var(--accent)}
 
-<style>
-.avatar {transition: 0.8s;width:64px;height:64px;object-fit: cover;}
-.avatar:hover{transform: scale(1.15) rotate(360deg);}
-.title-left a{color:inherit;text-decoration:none;vertical-align: bottom;font-size:40px;font-weight: bold;font-family:Monaco;margin-left:8px;}
-.title-right{display:flex;margin:auto 0 0 auto;}
-.title-right button{margin-right:8px;padding:16px;}
-.title-right .circle{padding: 14px 16px;}
+/* ---- 页头品牌区 ---- */
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.brand:hover .avatar{transform:rotate(360deg)}
+.avatar{width:56px;height:56px;border-radius:50%;border:1px solid var(--border-strong);object-fit:cover;display:block;flex-shrink:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.site-title{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5.4vw,32px);line-height:1.2;letter-spacing:-0.01em}
+.site-sub{margin:5px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.brand-bar{display:flex;align-items:center;gap:10px;min-width:0;color:inherit}
+.brand-bar:hover .avatar-sm{transform:rotate(360deg)}
+.avatar-sm{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-strong);object-fit:cover;display:block;flex-shrink:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title-right{display:flex;gap:2px;margin-left:auto;align-items:center;flex-shrink:0}
+.iconbtn{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:6px;color:var(--muted);cursor:pointer;transition:color .15s ease,background-color .15s ease}
+.iconbtn:hover{color:var(--fg);background:var(--wash)}
 
-.SideNav{min-width: 360px;}
-.SideNav-icon{margin-right: 16px}
-.SideNav-item .Label{color: #fff;margin-left:4px;}
-.d-flex{min-width:0;}
-.listTitle{overflow:hidden;white-space:nowrap;text-overflow: ellipsis;max-width: 100%;}
-h2.listTitle{font-size:inherit;font-weight:inherit;line-height:inherit;margin:0;padding:0;border:0;}
-.labelPostLink{color:inherit;text-decoration:none;min-width:0;flex:1 1 auto;}
-.labelPostLink:hover .listTitle{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
-.listLabels{white-space:nowrap;display:flex;}
-.listLabels object{max-height:16px;max-width:24px;}
-.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));}
-.postMeta a{color:inherit;}
-.labelTitle{font-size:32px;font-weight:bold;margin:16px 0 4px;display:flex;align-items:center;gap:10px;}
-.labelTitle .Label{font-size:14px;padding:2px 8px;}
-.labelDesc{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:16px;}
+/* ---- 索引头（列表页顶部那行小字） ---- */
+.index-head{display:flex;justify-content:space-between;align-items:baseline;padding:26px 2px 10px;border-bottom:1px solid var(--border-strong)}
+.index-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.index-count{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
 
-@media (max-width: 600px) {
-    body {padding: 8px;}
-    .avatar {width:40px;height:40px;}
-    .blogTitle{display:none;}
-    #buttonRSS{display:none;}
-    .LabelTime{display:none;}
+/* ---- 文章索引：台账式两栏（日期 | 标题） ---- */
+.entries{display:block;padding:0 2px}
+.entry{position:relative;display:grid;grid-template-columns:96px 1fr;column-gap:22px;padding:18px 0;border-bottom:1px solid var(--border)}
+.entry .date{font-family:var(--font-mono);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);white-space:nowrap;padding-top:4px}
+.badge{display:inline-block;font-family:var(--font-mono);font-weight:600;font-size:12px;line-height:1;letter-spacing:.1em;color:var(--accent);border:1px solid currentColor;border-radius:2px;padding:3px 5px}
+.entry .date .badge{display:block;width:max-content;margin-bottom:6px}
+.e-body{min-width:0}
+.entry-title{margin:0;font-size:17px;font-weight:600;line-height:1.5}
+.entry-link{color:inherit;transition:color .15s ease}
+.entry-link::after{content:"";position:absolute;inset:0}
+.entry:hover .entry-link{color:var(--accent)}
+.entry-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.entry-desc{margin:6px 0 10px;font-size:14px;line-height:1.7;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.entry-meta{margin:0;font-family:var(--font-mono);font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;border:1px solid var(--border-strong);border-radius:2px;padding:2px 7px;font-size:12px;letter-spacing:.02em;line-height:1.6;color:var(--muted);position:relative;z-index:1;transition:color .15s ease,border-color .15s ease}
+a.chip:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- 分页 ---- */
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:26px 2px 6px}
+.pager-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid var(--border-strong);border-radius:2px;font-size:15px;transition:border-color .15s ease,color .15s ease}
+a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
+.pager-btn.is-disabled{color:var(--faint);border-color:var(--border)}
+.pager-pos{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+
+/* ---- 面包屑 / 大标题 ---- */
+.crumb{margin:30px 0 0;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.crumb a{color:var(--muted);padding:5px 0;margin:-5px 0;transition:color .15s ease}
+.crumb a:hover{color:var(--accent)}
+.crumb .sep{color:var(--faint)}
+.page-title{margin:16px 0 14px;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5.6vw,36px);line-height:1.3;letter-spacing:-0.01em}
+.title-rule{width:44px;height:3px;background:var(--accent);margin-bottom:10px}
+.labelDesc{margin:0 0 18px;font-size:13px;color:var(--muted)}
+
+/* ---- 正文 ---- */
+.markdown-body{font-size:16px;line-height:1.85}
+.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4{font-family:var(--font-display)}
+.markdown-body img{border:1px solid var(--border);border-radius:4px}
+.markdown-body a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+.markdown-body a:hover{text-decoration-color:var(--accent)}
+#postBody{margin-top:10px;padding-bottom:8px}
+.g-emoji{font-size:24px}
+.bottomText{margin-top:12px;font-size:13px;color:var(--muted);text-align:right}
+
+/* ---- 相关文章 ---- */
+.relatedPosts{max-width:680px;margin-top:52px;border-top:1px solid var(--border-strong);padding-top:16px}
+.relatedTitle{margin:0 0 4px;font-size:16px;font-weight:600}
+.relatedPosts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.relatedPosts li{padding:12px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.6}
+.relatedPosts a{color:inherit;transition:color .15s ease}
+.relatedPosts a:hover{color:var(--accent)}
+.rdate{display:block;margin-top:4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+
+/* ---- 评论入口 ---- */
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:34px;min-height:44px;padding:10px 20px;border:1px solid var(--border-strong);border-radius:2px;background:none;color:var(--fg);font:600 15px var(--font-body);cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.cta:hover{border-color:var(--accent);color:var(--accent)}
+.cta .Counter{background:var(--wash);color:var(--muted);border:1px solid var(--border);border-radius:2px;padding:0 6px;font-family:var(--font-mono);font-size:12px;margin-left:8px}
+.comments{margin-top:34px}
+
+/* ---- 标签页 ---- */
+.tagTitle{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#staticTags{margin:22px 0 12px;font-size:13px;color:var(--muted);line-height:1.9}
+#staticTags a{color:inherit;transition:color .15s ease}
+#staticTags a:hover{color:var(--accent)}
+#taglabel .chipbtn{margin:0 8px 8px 0}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;padding:2px 7px;border:1px solid var(--border-strong);border-radius:2px;background:none;color:var(--muted);font:12px/1.6 var(--font-body);cursor:pointer;transition:color .15s ease,border-color .15s ease}
+.chipbtn:hover{color:var(--accent);border-color:var(--accent)}
+.chipnum{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+.notFind{font-size:15px;color:var(--muted);margin:12px 2px}
+.sitesearch{display:flex;align-items:center;gap:6px;margin-right:8px}
+.sitesearch-input{width:150px;height:32px;padding:0 10px;border:1px solid var(--border-strong);border-radius:2px;background:var(--bg);color:var(--fg);font:13px var(--font-body)}
+.sitesearch-btn{height:32px;padding:0 12px;border:1px solid var(--border-strong);border-left:0;border-radius:0 2px 2px 0;background:var(--wash);color:var(--fg);font:13px var(--font-body);cursor:pointer}
+.sitesearch-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- 入场动效（尊重系统"减弱动态效果"设置） ---- */
+@media (prefers-reduced-motion: no-preference){
+    .entry{animation:entry-in .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*40ms)}
+    @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* ---- 窄屏 ---- */
+@media (max-width:640px){
+    #header{flex-wrap:wrap;padding-top:26px}
+    .avatar{width:40px;height:40px}
+    #buttonRSS{display:none}
+    .sitesearch{display:none}
+    .entry{grid-template-columns:1fr;column-gap:0;row-gap:4px;padding:16px 0}
+    .entry .date{padding-top:0;display:flex;align-items:center;gap:8px}
+    .entry .date .badge{display:inline-block;width:auto;margin:0}
+    .relatedPosts ul{grid-template-columns:1fr}
+    .pager-btn{padding:10px 16px}
 }
 </style>
 
 
 <body>
     <div id="header">
-<div class="title-left">
-    <img src="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png" class="avatar circle" id="avatarImg" alt="avatar">
-    <a class="blogTitle" href="https://126.plus/">Johnson的备忘录</a>
-</div>
+<a class="brand-bar" href="https://126.plus/">
+    <img src="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png" class="avatar-sm" id="avatarImg" alt="avatar">
+    <span class="brand-name">Johnson的备忘录</span>
+</a>
 <div class="title-right">
-    <a href="https://126.plus/tag.html" id="buttonSearch" class="btn btn-invisible circle" title="搜索">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://126.plus/tag.html" id="buttonSearch" class="iconbtn" title="搜索" aria-label="搜索">
+        <svg class="octicon" width="16" height="16">
             <path id="pathSearch" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a href="https://github.com/szwnba" class="btn btn-invisible circle" title="github" target="_blank">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://github.com/szwnba" class="iconbtn" title="github" target="_blank" rel="noopener noreferrer" aria-label="github">
+        <svg class="octicon" width="16" height="16">
             <path id="github" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a href="https://126.plus/about.html" class="btn btn-invisible circle" title="关于">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://126.plus/about.html" class="iconbtn" title="关于" aria-label="关于">
+        <svg class="octicon" width="16" height="16">
             <path id="关于" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a href="https://126.plus/rss.xml" target="_blank" id="buttonRSS" class="btn btn-invisible circle" title="RSS">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://126.plus/rss.xml" target="_blank" rel="noopener noreferrer" id="buttonRSS" class="iconbtn" title="RSS" aria-label="RSS">
+        <svg class="octicon" width="16" height="16">
             <path id="pathRSS" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a class="btn btn-invisible circle" onclick="modeSwitch()" title="切换主题">
-        <svg class="octicon" width="16" height="16" >
+    <a class="iconbtn" onclick="modeSwitch()" title="切换主题" aria-label="切换主题">
+        <svg class="octicon" width="16" height="16">
             <path id="themeSwitch" fill-rule="evenodd"></path>
         </svg>
     </a>
 </div>
 </div>
     <div id="content">
-<nav class="postMeta" aria-label="breadcrumb"><a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag.html">标签</a> › TODO</nav>
-<h1 class="labelTitle"><span class="Label" style="background-color:#E6B022">TODO</span></h1>
-<div class="labelDesc">25 篇文章</div>
-<nav class="SideNav border">
-<div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zha-lie-%EF%BC%81-wen-zhang-fang-xie-%EF%BC%8C-yong-kimi-da-zao-zuo-bi-shen-qi-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">炸裂！文章仿写，用kimi打造作弊神器！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#5319e7"><object><a style="color:#fff" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a></object></span><span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span><span class="Label LabelName" style="background-color:#006b75"><object><a style="color:#fff" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-07-12</span>
+<nav class="crumb" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <a href="https://126.plus/tag.html">标签</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <span>TODO</span>
+</nav>
+<h1 class="page-title">TODO</h1>
+<div class="title-rule" aria-hidden="true"></div>
+<p class="labelDesc">25 篇文章</p>
+<nav class="entries" aria-label="TODO">
+<div class="entry" style="--i:0">
+    <span class="date">2024-07-12</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zha-lie-%EF%BC%81-wen-zhang-fang-xie-%EF%BC%8C-yong-kimi-da-zao-zuo-bi-shen-qi-%EF%BC%81.html">炸裂！文章仿写，用kimi打造作弊神器！</a></h2><p class="entry-desc">今天是文章仿写的提示词！关于文章仿写，大家可能都比较在意有2点：我们先看结果，先用我的提示词试试结果是否如我所料！本次的主人公还是kimi</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><a class="chip" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>5664 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yong-AI-fang-xie-wen-zhang-%EF%BC%8C10w%2B-bo-zhu-yuan-lai-shi-zhe-yang-zuo-de-%EF%BC%88-han-dui-hua-liu-cheng-%EF%BC%89.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">用AI仿写文章，10w+博主原来是这样做的（含对话流程）</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-07-08</span>
+</div>
+<div class="entry" style="--i:1">
+    <span class="date">2024-07-08</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-AI-fang-xie-wen-zhang-%EF%BC%8C10w%2B-bo-zhu-yuan-lai-shi-zhe-yang-zuo-de-%EF%BC%88-han-dui-hua-liu-cheng-%EF%BC%89.html">用AI仿写文章，10w+博主原来是这样做的（含对话流程）</a></h2><p class="entry-desc">对于洗搞、仿写指令，许多人都有着不同的看法。在过去的经验里，很多人都觉得给AI的指令应该“高大上”、应该用结构化指令组成。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3621 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/shou-ba-shou-jiao-ni-ru-he-yong-kou-zi-%EF%BC%88COZE%EF%BC%89-da-zao-yi-ge-qi-ye-ji-de-zhi-shi-ku-ji-qi-ren.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">手把手教你如何用扣子（COZE）打造一个企业级的知识库机器人</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-06-11</span>
+</div>
+<div class="entry" style="--i:2">
+    <span class="date">2024-06-11</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/shou-ba-shou-jiao-ni-ru-he-yong-kou-zi-%EF%BC%88COZE%EF%BC%89-da-zao-yi-ge-qi-ye-ji-de-zhi-shi-ku-ji-qi-ren.html">手把手教你如何用扣子（COZE）打造一个企业级的知识库机器人</a></h2><p class="entry-desc">本文分为三个部分第一部分介绍AI大模型（LLM）和AI Agent的区别。AI Agent的能力为什么变强了？第二部分通过一个实际案例，手把手的教你如何使用扣子（COZE）</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>13111 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yi-ge-ren-ru-he-kai-tong-gong-zhong-hao-%EF%BC%8C-xiao-bai-qi-hao-hou-bu-de-bu-zhi-de-shi-yong-xiao-gong-ju-%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">一个人如何开通公众号，小白起号后不得不知的实用小工具。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-06-06</span>
+</div>
+<div class="entry" style="--i:3">
+    <span class="date">2024-06-06</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yi-ge-ren-ru-he-kai-tong-gong-zhong-hao-%EF%BC%8C-xiao-bai-qi-hao-hou-bu-de-bu-zhi-de-shi-yong-xiao-gong-ju-%E3%80%82.html">一个人如何开通公众号，小白起号后不得不知的实用小工具。</a></h2><p class="entry-desc">屏幕前的你，如果喜欢用文字表达自己，那赶紧注册一个属于自己的公众号吧。一个人怎么开通公众号？方法在下文的链接里，点击下面文字，手把手教你怎么注册公众号。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>2729 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI-chuang-yi-xiang-mu-%EF%BC%9A-yong-Coze-tu-xiang-liu-da-zao-gao-jia-er-tong-yi-shu-xiang-ce-%20-yi-ben-qing-song-shou-mai-300-yuan-%EF%BC%88-fu-jiao-cheng-ji-Midjourney%20Prompt%EF%BC%89.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI创意项目：用Coze图像流打造高价儿童艺术相册 一本轻松售卖300元（附教程及Midjourney Prompt）</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-06-06</span>
+</div>
+<div class="entry" style="--i:4">
+    <span class="date">2024-06-06</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-chuang-yi-xiang-mu-%EF%BC%9A-yong-Coze-tu-xiang-liu-da-zao-gao-jia-er-tong-yi-shu-xiang-ce-%20-yi-ben-qing-song-shou-mai-300-yuan-%EF%BC%88-fu-jiao-cheng-ji-Midjourney%20Prompt%EF%BC%89.html">AI创意项目：用Coze图像流打造高价儿童艺术相册 一本轻松售卖300元（附教程及Midjourney Prompt）</a></h2><p class="entry-desc">最近，我在推特上看到一个非常有创意的AI项目，通过人工智能技术，将孩子的照片和历史上十多位伟大画家的风格相结合，生成一本个性化的儿童书籍。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4422 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/mian-fei-wu-xian-zhi-%EF%BC%81-yong-zhe-ge-%20AI%20-gong-ju-yi-jian-sheng-cheng-yuan-chuang-duan-shi-pin-%EF%BC%81-fu-xiang-xi-jiao-cheng.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">免费无限制！用这个 AI 工具一键生成原创短视频！附详细教程</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-06-06</span>
+</div>
+<div class="entry" style="--i:5">
+    <span class="date">2024-06-06</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/mian-fei-wu-xian-zhi-%EF%BC%81-yong-zhe-ge-%20AI%20-gong-ju-yi-jian-sheng-cheng-yuan-chuang-duan-shi-pin-%EF%BC%81-fu-xiang-xi-jiao-cheng.html">免费无限制！用这个 AI 工具一键生成原创短视频！附详细教程</a></h2><p class="entry-desc">GitHub 上有一个非常火的短视频生成项目，叫做 MoneyPrinterTurbo，它可以利用 AI 来一键生成高清原创短视频。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>5528 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/wo-shi-ru-he-yong-kou-zi-AI-gong-zuo-liu-da-zao-ge-ren-zi-mei-ti-qing-bao-sou-ji-xi-tong-de.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">我是如何用扣子AI工作流打造个人自媒体情报搜集系统的</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-06-05</span>
+</div>
+<div class="entry" style="--i:6">
+    <span class="date">2024-06-05</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-shi-ru-he-yong-kou-zi-AI-gong-zuo-liu-da-zao-ge-ren-zi-mei-ti-qing-bao-sou-ji-xi-tong-de.html">我是如何用扣子AI工作流打造个人自媒体情报搜集系统的</a></h2><p class="entry-desc">但是，目前市面上还没有一款产品能够满足我的需求，于是，我尝试自己动手来解决这个问题。我的策略就是通过抓取对标公众号的数据，来获取我关注的内容并存入数据库，然后在通过扣子的AI工作流来处理这些数据，进行一定的总结和分析，从而得到我关注的内容。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>12359 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/dou-yin-gao-de-%EF%BC%81-zhen-niu-bi-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">抖音搞的！真牛逼！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-30</span>
+</div>
+<div class="entry" style="--i:7">
+    <span class="date">2024-05-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/dou-yin-gao-de-%EF%BC%81-zhen-niu-bi-%EF%BC%81.html">抖音搞的！真牛逼！</a></h2><p class="entry-desc">6月5号晚上八点，我会在视频号上分享一场内部直播，主要分享几个搞钱项目，比如抖/快无人直播带货、小红书引流变现、IP合伙人项目等等，务必不要错过，抓紧预约！</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8058 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI-zhi-neng-ti-%EF%BD%9C-shi-yong-kou-zi-Coze-chuang-jian-AI-hui-hua-gong-zuo-liu.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI智能体｜使用扣子Coze创建AI绘画工作流</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-30</span>
+</div>
+<div class="entry" style="--i:8">
+    <span class="date">2024-05-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-zhi-neng-ti-%EF%BD%9C-shi-yong-kou-zi-Coze-chuang-jian-AI-hui-hua-gong-zuo-liu.html">AI智能体｜使用扣子Coze创建AI绘画工作流</a></h2><p class="entry-desc">免费的AI学习交流群，加我微信发送暗号“W001”，邀请进群往期精彩内容：【绝对干货】AI提示工程(Prompt Engineering)最佳实践</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4448 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yong-Fiddler-qing-song-fu-zhi-fu-fei-wen-zhang.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">用Fiddler轻松复制付费文章</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-30</span>
+</div>
+<div class="entry" style="--i:9">
+    <span class="date">2024-05-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-Fiddler-qing-song-fu-zhi-fu-fei-wen-zhang.html">用Fiddler轻松复制付费文章</a></h2><p class="entry-desc">读书▶提升认知工具▶提高效率付费文章是无法复制、打印的，且只能使用微信内置浏览器才能阅读全文，因此无法使用浏览器插件。教你个一劳永逸、免费、无需注册的好办法。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4998 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/a-li-kai-yuan-de-zi-dong-hua-shi-pin-jian-ji-gong-ju-%EF%BC%8C-mian-fei-shi-yong.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">阿里开源的自动化视频剪辑工具，免费使用</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-29</span>
+</div>
+<div class="entry" style="--i:10">
+    <span class="date">2024-05-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/a-li-kai-yuan-de-zi-dong-hua-shi-pin-jian-ji-gong-ju-%EF%BC%8C-mian-fei-shi-yong.html">阿里开源的自动化视频剪辑工具，免费使用</a></h2><p class="entry-desc">这几年短视频非常火爆，尤其是抖音等短视频平台的崛起，很多人都可以把自己的日常生活或者工作发到网上，吸引很多人的关注，也有一些人因此赚到了人生第一桶金。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3058 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI-xie-zuo---wo-quan-da-jia-du-qu-yan-jiu-yi-xia-Coze-gong-zuo-liu-..html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI写作|我劝大家都去研究一下Coze工作流.</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-28</span>
+</div>
+<div class="entry" style="--i:11">
+    <span class="date">2024-05-28</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-xie-zuo---wo-quan-da-jia-du-qu-yan-jiu-yi-xia-Coze-gong-zuo-liu-..html">AI写作|我劝大家都去研究一下Coze工作流.</a></h2><p class="entry-desc">这是我的第186篇原创内容很干，记得星标点击查看更多优质内容最近发现Coze这个词出现在我的信息源里面的次数很多，然后我又顺着秘塔AI搜索＆其他知识库的经验沉淀，小小的参考了看了下。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8132 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/a-li-tui-chu-de-%EF%BC%8C-zi-dong-hua-AI-shi-pin-jian-ji-gong-ju-%EF%BC%9AFunClip.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">阿里推出的，自动化AI视频剪辑工具：FunClip</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-24</span>
+</div>
+<div class="entry" style="--i:12">
+    <span class="date">2024-05-24</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/a-li-tui-chu-de-%EF%BC%8C-zi-dong-hua-AI-shi-pin-jian-ji-gong-ju-%EF%BC%9AFunClip.html">阿里推出的，自动化AI视频剪辑工具：FunClip</a></h2><p class="entry-desc">今天给大家介绍一个非常有用的AI工具，它能够实现对视频的快速剪辑，帮你节省大量的体力劳动！它就是：FunClipFunClip是什么？</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>5351 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/wo-shi-yong-coze-zuo-le-yi-ge-yun-ding-zhi-yi-zhu-shou-%EF%BC%8C-bang-zhu-wo-shang-fen.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">我使用coze做了一个云顶之弈助手，帮助我上分</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-24</span>
+</div>
+<div class="entry" style="--i:13">
+    <span class="date">2024-05-24</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-shi-yong-coze-zuo-le-yi-ge-yun-ding-zhi-yi-zhu-shou-%EF%BC%8C-bang-zhu-wo-shang-fen.html">我使用coze做了一个云顶之弈助手，帮助我上分</a></h2><p class="entry-desc">阵容推荐网站地址：https://lol.qq.com/tft/#/index数据查询网站地址：https://tactics.tools/zh</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>13611 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Coze%20-bao-mu-ji-jiao-cheng-%EF%BC%9A-yong-tu-xiang-liu-%EF%BC%8C-gei-lao-ban-lai-yi-tao-biao-qing-bao.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Coze 保姆级教程：用图像流，给老板来一套表情包</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-20</span>
+</div>
+<div class="entry" style="--i:14">
+    <span class="date">2024-05-20</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Coze%20-bao-mu-ji-jiao-cheng-%EF%BC%9A-yong-tu-xiang-liu-%EF%BC%8C-gei-lao-ban-lai-yi-tao-biao-qing-bao.html">Coze 保姆级教程：用图像流，给老板来一套表情包</a></h2><p class="entry-desc">《如何用 Coze 搞定文字工作》这次我们来聊聊如何用 Coze 搞定图片工作答案是用「图像流」因为这是今天刚出的官网还没发通知呢😊</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>6733 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/gong-zhong-hao-bao-wen-zi-dong-hua-liu-cheng-ti-xiao.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">公众号爆文自动化流程提效</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-10</span>
+</div>
+<div class="entry" style="--i:15">
+    <span class="date">2024-05-10</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/gong-zhong-hao-bao-wen-zi-dong-hua-liu-cheng-ti-xiao.html">公众号爆文自动化流程提效</a></h2><p class="entry-desc">公众号爆文自动化流程提效</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>432 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ri-geng-gong-zhong-hao-bao-wen-300%2B-pian-%EF%BC%8C-yuan-lai-shi-yong-le-zhe-ge-shen-qi-%EF%BC%8C-zhe-yang-zhuan-qian-huan-you-nan-du-ma-%EF%BC%9F.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">日更公众号爆文300+篇，原来是用了这个神器，这样赚钱还有难度吗？</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-05-08</span>
+</div>
+<div class="entry" style="--i:16">
+    <span class="date">2024-05-08</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ri-geng-gong-zhong-hao-bao-wen-300%2B-pian-%EF%BC%8C-yuan-lai-shi-yong-le-zhe-ge-shen-qi-%EF%BC%8C-zhe-yang-zhuan-qian-huan-you-nan-du-ma-%EF%BC%9F.html">日更公众号爆文300+篇，原来是用了这个神器，这样赚钱还有难度吗？</a></h2><p class="entry-desc">大家还记得前段时间在爆文圈很火的“燕子职场30”的账号吗？这个账号已经注销，带大家简单回顾下非常夸张的数据，实际收益未经考证，但根据我的爆文经验，相差应该不大。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4554 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/gong-zhong-hao-kai-pian---an-li-yi-kuan-hao-yong-de-gong-zhong-hao-bian-ji-qi-gong-ju-_-wei-xin-gong-zhong-hao-md-CSDN-bo-ke.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">公众号开篇-安利一款好用的公众号编辑器工具_微信公众号md-CSDN博客</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-04-17</span>
+</div>
+<div class="entry" style="--i:17">
+    <span class="date">2024-04-17</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/gong-zhong-hao-kai-pian---an-li-yi-kuan-hao-yong-de-gong-zhong-hao-bian-ji-qi-gong-ju-_-wei-xin-gong-zhong-hao-md-CSDN-bo-ke.html">公众号开篇-安利一款好用的公众号编辑器工具_微信公众号md-CSDN博客</a></h2><p class="entry-desc">经过一番思索和考证，最终还是决定把微信公众号也捡起来。以前没怎么搞过公众号，只是做了个注册并没有做后期维护和运营，所以这次如果要做的话也算是比较干净的从0到1的过程。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4550 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/le-jie-kou-zi-%EF%BC%9A-ru-he-yong-%20CozeIDE%20-zhi-zuo-yi-ge-cha-jian.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">了解扣子：如何用 CozeIDE 制作一个插件</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-04-17</span>
+</div>
+<div class="entry" style="--i:18">
+    <span class="date">2024-04-17</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/le-jie-kou-zi-%EF%BC%9A-ru-he-yong-%20CozeIDE%20-zhi-zuo-yi-ge-cha-jian.html">了解扣子：如何用 CozeIDE 制作一个插件</a></h2><p class="entry-desc">CozeIDE 是扣子给你提供的插件开发利器，你可以在 CozeIDE 上开发、测试插件，并由扣子帮你托管运行插件代码，你无需关心购买服务器、配置域名等事项。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8566 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zhuan-mei-yuan-%EF%BC%8C-fu-zhi-gong-zhong-hao-wen-zhang-dao-wang-zhan-%EF%BC%8C-yue-liu-liang-qing-song-po-qian-wan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">赚美元，复制公众号文章到网站，月流量轻松破千万</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#006b75"><object><a style="color:#fff" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a></object></span><span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-02-20</span>
+</div>
+<div class="entry" style="--i:19">
+    <span class="date">2024-02-20</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhuan-mei-yuan-%EF%BC%8C-fu-zhi-gong-zhong-hao-wen-zhang-dao-wang-zhan-%EF%BC%8C-yue-liu-liang-qing-song-po-qian-wan.html">赚美元，复制公众号文章到网站，月流量轻松破千万</a></h2><p class="entry-desc">我痴迷于赚美元，大家都知道。但大家可能不知道为什么。我经常说的三个理由是，出海没那么卷、美元汇率高、我自己具备技术和英语能力。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>1553 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI-xie-zuo-%EF%BC%9A-ru-he-gen-ju-fan-wen-%EF%BC%8C-yi-jian-sheng-cheng-yuan-chuang-wen-zhang-%EF%BC%9F.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI写作：如何根据范文，一键生成原创文章？</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-02-20</span>
+</div>
+<div class="entry" style="--i:20">
+    <span class="date">2024-02-20</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-xie-zuo-%EF%BC%9A-ru-he-gen-ju-fan-wen-%EF%BC%8C-yi-jian-sheng-cheng-yuan-chuang-wen-zhang-%EF%BC%9F.html">AI写作：如何根据范文，一键生成原创文章？</a></h2><p class="entry-desc">一起写作、搞钱、进化...让成长不再孤独！经常有同学问我“洗稿”的提示词。首先，我不会去写这样的提示词，我也是一个创作者，我的文章也经常被抄袭，被洗稿，己所不欲，勿施于人。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>1866 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/rang-ChatGPT-xie-chu-zui-jia-de-Prompt-wan-neng-fang-fa-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">让ChatGPT写出最佳的Prompt万能方法！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-01-20</span>
+</div>
+<div class="entry" style="--i:21">
+    <span class="date">2024-01-20</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/rang-ChatGPT-xie-chu-zui-jia-de-Prompt-wan-neng-fang-fa-%EF%BC%81.html">让ChatGPT写出最佳的Prompt万能方法！</a></h2><p class="entry-desc">我们用实践来讲述这个让ChatGPT写出最佳的Prompt万能方法！你现在是一位优秀的Prompt创作专家，你的目标是帮助我创建最佳适用于ChatGPT的最佳Prompt。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>2259 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI-xie-zuo-Prompt-gun-15-ge-chao-shi-yong-de-Prompt-ti-shi-ci.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI写作Prompt丨15个超实用的Prompt提示词</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#bc4c00">2024-01-20</span>
+</div>
+<div class="entry" style="--i:22">
+    <span class="date">2024-01-20</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-xie-zuo-Prompt-gun-15-ge-chao-shi-yong-de-Prompt-ti-shi-ci.html">AI写作Prompt丨15个超实用的Prompt提示词</a></h2><p class="entry-desc">请对给定的文章进行润色，以提高文章的吸引力和阅读体验。请根据以下要求撰写文章润色指南：润色重点：增强叙述的吸引力，改善语言风格，使文章更加引人入胜。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>2645 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ChatGPT%2B-gong-zhong-hao-%EF%BC%8C-pian-pian-10-wan-%2B.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">ChatGPT+公众号，篇篇10万+</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#A333D0">2023-12-29</span>
+</div>
+<div class="entry" style="--i:23">
+    <span class="date">2023-12-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ChatGPT%2B-gong-zhong-hao-%EF%BC%8C-pian-pian-10-wan-%2B.html">ChatGPT+公众号，篇篇10万+</a></h2><p class="entry-desc">ChatGPT+公众号，篇篇10万+ 公众号作为老牌自媒体平台，虽然发展到现在阅读量急剧下滑，但是瘦死的骆驼比马大，背靠13亿月活用户的微信，公众号流量就算再怎么下滑，也是自媒体平台中无法忽视的一个存在。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3144 字</span></p>
     </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/15-ge-Midjourney%20-si-cang-%20prompt%20-fen-xiang-%EF%BC%8C-rang-ni-miao-bian-AI-zuo-tu-da-shen.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">15个Midjourney 私藏 prompt 分享，让你秒变AI做图大神</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#5319e7"><object><a style="color:#fff" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a></object></span><span class="Label LabelName" style="background-color:#E6B022"><object><a style="color:#fff" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a></object></span>
-        <span class="Label LabelTime" style="background-color:#A333D0">2023-06-10</span>
+</div>
+<div class="entry" style="--i:24">
+    <span class="date">2023-06-10</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/15-ge-Midjourney%20-si-cang-%20prompt%20-fen-xiang-%EF%BC%8C-rang-ni-miao-bian-AI-zuo-tu-da-shen.html">15个Midjourney 私藏 prompt 分享，让你秒变AI做图大神</a></h2><p class="entry-desc">Midjourney的出现让那些没有绘画基础，但想要创作出独特且令人兴奋的高质量图像的人们，发现了一条新的道路，只需几个提示词（prompts），就能轻松生成他们想象中的画面。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>10076 字</span></p>
     </div>
 </div>
 </nav>
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
-<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <div id="footer"><div id="footer1" class="foot-line">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2" class="foot-meta"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
     <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>
 
@@ -378,14 +423,18 @@ var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 
 var utterancesLoad=0;
 
 let themeSettings={
-    "dark": ["dark","moon","#00f0ff","dark-blue"],
-    "light": ["light","sun","#ff5000","github-light"],
+    "dark": ["dark","moon","","dark-blue"],
+    "light": ["light","sun","","github-light"],
     "auto": ["auto","sync","","preferred-color-scheme"]
 };
+function themeScheme(mode){
+    return mode==="dark" ? "dark" : mode==="light" ? "light" : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
 function changeTheme(mode, icon, color, utheme){
     document.documentElement.setAttribute("data-color-mode",mode);
+    document.documentElement.setAttribute("data-scheme",themeScheme(mode));
     document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
-    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(color){document.getElementById("themeSwitch").parentNode.style.color=color;}
     if(utterancesLoad==1){utterancesTheme(utheme);}
 }
 function modeSwitch(){
@@ -402,21 +451,19 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+try{
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){
+        if(document.documentElement.getAttribute("data-color-mode")=="auto"){
+            document.documentElement.setAttribute("data-scheme",themeScheme("auto"));
+        }
+    });
+}catch(e){}
 console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>
 document.getElementById("pathSearch").setAttribute("d",IconList["search"]);
 document.getElementById("pathRSS").setAttribute("d",IconList["rss"]);
-iconTOP=document.getElementsByClassName("svgTop1");
-iconPost=document.getElementsByClassName("svgTop0");
-for(var i=0;i<iconTOP.length;i++){
-    iconTOP[i].setAttribute("d",IconList["upload"]);
-    iconTOP[i].parentNode.style.color="red";
-}
-for(var i=0;i<iconPost.length;i++){
-    iconPost[i].setAttribute("d",IconList["post"]);
-}
 
 
 document.getElementById("github").setAttribute("d",value=IconList["github"]);

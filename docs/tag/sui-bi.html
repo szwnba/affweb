@@ -10,7 +10,9 @@
     <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
     <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
+        let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
+        document.documentElement.setAttribute("data-scheme", scheme);
     </script>
 <meta name="description" content="标签「随笔」下的 105 篇文章 - Johnson的备忘录">
 <meta property="og:title" content="随笔 - Johnson的备忘录">
@@ -24,1140 +26,943 @@
     
 </head>
 <style>
-body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
-#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
-#footer {margin-top:64px; text-align: center;font-size: small;}
+/* ============ 备忘录主题：白纸黑字 · 朱砂点缀 · 细线台账 ============ */
+:root{
+    --bg:#FFFFFF;
+    --fg:#1F2328;
+    --muted:#57606A;
+    --faint:#8C959F;
+    --border:#D8DEE4;
+    --border-strong:#AFB8C1;
+    --accent:#B03A22;
+    --wash:#F6F8FA;
+    --font-display:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+    --font-body:"PingFang SC","MiSans","HarmonyOS Sans SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+html[data-scheme="dark"]{
+    --bg:#171512;
+    --fg:#EDE8DB;
+    --muted:#A79F8D;
+    --faint:#6E6858;
+    --border:#2C2822;
+    --border-strong:#4A4438;
+    --accent:#E06A45;
+    --wash:#211E19;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--font-body);transition:background-color .25s ease,color .25s ease}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 
-</style>
+/* ---- 页面骨架：760px 居中栏，页头/页脚双细线 ---- */
+#header{max-width:760px;margin:0 auto;padding:38px clamp(16px,4vw,32px) 20px;display:flex;align-items:center;gap:16px;border-bottom:3px double var(--border-strong)}
+#content{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+#footer{max-width:760px;margin:64px auto 48px;padding:22px clamp(16px,4vw,32px) 0;border-top:3px double var(--border-strong)}
+#footer .foot-line{margin:0 0 6px;font-size:13px}
+#footer .foot-meta{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+#footer a{color:var(--muted);border-bottom:1px solid var(--border-strong);transition:color .15s ease,border-color .15s ease}
+#footer a:hover{color:var(--accent);border-color:var(--accent)}
 
-<style>
-.avatar {transition: 0.8s;width:64px;height:64px;object-fit: cover;}
-.avatar:hover{transform: scale(1.15) rotate(360deg);}
-.title-left a{color:inherit;text-decoration:none;vertical-align: bottom;font-size:40px;font-weight: bold;font-family:Monaco;margin-left:8px;}
-.title-right{display:flex;margin:auto 0 0 auto;}
-.title-right button{margin-right:8px;padding:16px;}
-.title-right .circle{padding: 14px 16px;}
+/* ---- 页头品牌区 ---- */
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.brand:hover .avatar{transform:rotate(360deg)}
+.avatar{width:56px;height:56px;border-radius:50%;border:1px solid var(--border-strong);object-fit:cover;display:block;flex-shrink:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.site-title{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5.4vw,32px);line-height:1.2;letter-spacing:-0.01em}
+.site-sub{margin:5px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.brand-bar{display:flex;align-items:center;gap:10px;min-width:0;color:inherit}
+.brand-bar:hover .avatar-sm{transform:rotate(360deg)}
+.avatar-sm{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-strong);object-fit:cover;display:block;flex-shrink:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title-right{display:flex;gap:2px;margin-left:auto;align-items:center;flex-shrink:0}
+.iconbtn{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:6px;color:var(--muted);cursor:pointer;transition:color .15s ease,background-color .15s ease}
+.iconbtn:hover{color:var(--fg);background:var(--wash)}
 
-.SideNav{min-width: 360px;}
-.SideNav-icon{margin-right: 16px}
-.SideNav-item .Label{color: #fff;margin-left:4px;}
-.d-flex{min-width:0;}
-.listTitle{overflow:hidden;white-space:nowrap;text-overflow: ellipsis;max-width: 100%;}
-h2.listTitle{font-size:inherit;font-weight:inherit;line-height:inherit;margin:0;padding:0;border:0;}
-.labelPostLink{color:inherit;text-decoration:none;min-width:0;flex:1 1 auto;}
-.labelPostLink:hover .listTitle{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
-.listLabels{white-space:nowrap;display:flex;}
-.listLabels object{max-height:16px;max-width:24px;}
-.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));}
-.postMeta a{color:inherit;}
-.labelTitle{font-size:32px;font-weight:bold;margin:16px 0 4px;display:flex;align-items:center;gap:10px;}
-.labelTitle .Label{font-size:14px;padding:2px 8px;}
-.labelDesc{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:16px;}
+/* ---- 索引头（列表页顶部那行小字） ---- */
+.index-head{display:flex;justify-content:space-between;align-items:baseline;padding:26px 2px 10px;border-bottom:1px solid var(--border-strong)}
+.index-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.index-count{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
 
-@media (max-width: 600px) {
-    body {padding: 8px;}
-    .avatar {width:40px;height:40px;}
-    .blogTitle{display:none;}
-    #buttonRSS{display:none;}
-    .LabelTime{display:none;}
+/* ---- 文章索引：台账式两栏（日期 | 标题） ---- */
+.entries{display:block;padding:0 2px}
+.entry{position:relative;display:grid;grid-template-columns:96px 1fr;column-gap:22px;padding:18px 0;border-bottom:1px solid var(--border)}
+.entry .date{font-family:var(--font-mono);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);white-space:nowrap;padding-top:4px}
+.badge{display:inline-block;font-family:var(--font-mono);font-weight:600;font-size:12px;line-height:1;letter-spacing:.1em;color:var(--accent);border:1px solid currentColor;border-radius:2px;padding:3px 5px}
+.entry .date .badge{display:block;width:max-content;margin-bottom:6px}
+.e-body{min-width:0}
+.entry-title{margin:0;font-size:17px;font-weight:600;line-height:1.5}
+.entry-link{color:inherit;transition:color .15s ease}
+.entry-link::after{content:"";position:absolute;inset:0}
+.entry:hover .entry-link{color:var(--accent)}
+.entry-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.entry-desc{margin:6px 0 10px;font-size:14px;line-height:1.7;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.entry-meta{margin:0;font-family:var(--font-mono);font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;border:1px solid var(--border-strong);border-radius:2px;padding:2px 7px;font-size:12px;letter-spacing:.02em;line-height:1.6;color:var(--muted);position:relative;z-index:1;transition:color .15s ease,border-color .15s ease}
+a.chip:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- 分页 ---- */
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:26px 2px 6px}
+.pager-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid var(--border-strong);border-radius:2px;font-size:15px;transition:border-color .15s ease,color .15s ease}
+a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
+.pager-btn.is-disabled{color:var(--faint);border-color:var(--border)}
+.pager-pos{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+
+/* ---- 面包屑 / 大标题 ---- */
+.crumb{margin:30px 0 0;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.crumb a{color:var(--muted);padding:5px 0;margin:-5px 0;transition:color .15s ease}
+.crumb a:hover{color:var(--accent)}
+.crumb .sep{color:var(--faint)}
+.page-title{margin:16px 0 14px;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5.6vw,36px);line-height:1.3;letter-spacing:-0.01em}
+.title-rule{width:44px;height:3px;background:var(--accent);margin-bottom:10px}
+.labelDesc{margin:0 0 18px;font-size:13px;color:var(--muted)}
+
+/* ---- 正文 ---- */
+.markdown-body{font-size:16px;line-height:1.85}
+.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4{font-family:var(--font-display)}
+.markdown-body img{border:1px solid var(--border);border-radius:4px}
+.markdown-body a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+.markdown-body a:hover{text-decoration-color:var(--accent)}
+#postBody{margin-top:10px;padding-bottom:8px}
+.g-emoji{font-size:24px}
+.bottomText{margin-top:12px;font-size:13px;color:var(--muted);text-align:right}
+
+/* ---- 相关文章 ---- */
+.relatedPosts{max-width:680px;margin-top:52px;border-top:1px solid var(--border-strong);padding-top:16px}
+.relatedTitle{margin:0 0 4px;font-size:16px;font-weight:600}
+.relatedPosts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.relatedPosts li{padding:12px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.6}
+.relatedPosts a{color:inherit;transition:color .15s ease}
+.relatedPosts a:hover{color:var(--accent)}
+.rdate{display:block;margin-top:4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+
+/* ---- 评论入口 ---- */
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:34px;min-height:44px;padding:10px 20px;border:1px solid var(--border-strong);border-radius:2px;background:none;color:var(--fg);font:600 15px var(--font-body);cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.cta:hover{border-color:var(--accent);color:var(--accent)}
+.cta .Counter{background:var(--wash);color:var(--muted);border:1px solid var(--border);border-radius:2px;padding:0 6px;font-family:var(--font-mono);font-size:12px;margin-left:8px}
+.comments{margin-top:34px}
+
+/* ---- 标签页 ---- */
+.tagTitle{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#staticTags{margin:22px 0 12px;font-size:13px;color:var(--muted);line-height:1.9}
+#staticTags a{color:inherit;transition:color .15s ease}
+#staticTags a:hover{color:var(--accent)}
+#taglabel .chipbtn{margin:0 8px 8px 0}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;padding:2px 7px;border:1px solid var(--border-strong);border-radius:2px;background:none;color:var(--muted);font:12px/1.6 var(--font-body);cursor:pointer;transition:color .15s ease,border-color .15s ease}
+.chipbtn:hover{color:var(--accent);border-color:var(--accent)}
+.chipnum{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+.notFind{font-size:15px;color:var(--muted);margin:12px 2px}
+.sitesearch{display:flex;align-items:center;gap:6px;margin-right:8px}
+.sitesearch-input{width:150px;height:32px;padding:0 10px;border:1px solid var(--border-strong);border-radius:2px;background:var(--bg);color:var(--fg);font:13px var(--font-body)}
+.sitesearch-btn{height:32px;padding:0 12px;border:1px solid var(--border-strong);border-left:0;border-radius:0 2px 2px 0;background:var(--wash);color:var(--fg);font:13px var(--font-body);cursor:pointer}
+.sitesearch-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- 入场动效（尊重系统"减弱动态效果"设置） ---- */
+@media (prefers-reduced-motion: no-preference){
+    .entry{animation:entry-in .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*40ms)}
+    @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* ---- 窄屏 ---- */
+@media (max-width:640px){
+    #header{flex-wrap:wrap;padding-top:26px}
+    .avatar{width:40px;height:40px}
+    #buttonRSS{display:none}
+    .sitesearch{display:none}
+    .entry{grid-template-columns:1fr;column-gap:0;row-gap:4px;padding:16px 0}
+    .entry .date{padding-top:0;display:flex;align-items:center;gap:8px}
+    .entry .date .badge{display:inline-block;width:auto;margin:0}
+    .relatedPosts ul{grid-template-columns:1fr}
+    .pager-btn{padding:10px 16px}
 }
 </style>
 
 
 <body>
     <div id="header">
-<div class="title-left">
-    <img src="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png" class="avatar circle" id="avatarImg" alt="avatar">
-    <a class="blogTitle" href="https://126.plus/">Johnson的备忘录</a>
-</div>
+<a class="brand-bar" href="https://126.plus/">
+    <img src="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png" class="avatar-sm" id="avatarImg" alt="avatar">
+    <span class="brand-name">Johnson的备忘录</span>
+</a>
 <div class="title-right">
-    <a href="https://126.plus/tag.html" id="buttonSearch" class="btn btn-invisible circle" title="搜索">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://126.plus/tag.html" id="buttonSearch" class="iconbtn" title="搜索" aria-label="搜索">
+        <svg class="octicon" width="16" height="16">
             <path id="pathSearch" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a href="https://github.com/szwnba" class="btn btn-invisible circle" title="github" target="_blank">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://github.com/szwnba" class="iconbtn" title="github" target="_blank" rel="noopener noreferrer" aria-label="github">
+        <svg class="octicon" width="16" height="16">
             <path id="github" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a href="https://126.plus/about.html" class="btn btn-invisible circle" title="关于">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://126.plus/about.html" class="iconbtn" title="关于" aria-label="关于">
+        <svg class="octicon" width="16" height="16">
             <path id="关于" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a href="https://126.plus/rss.xml" target="_blank" id="buttonRSS" class="btn btn-invisible circle" title="RSS">
-        <svg class="octicon" width="16" height="16" >
+    <a href="https://126.plus/rss.xml" target="_blank" rel="noopener noreferrer" id="buttonRSS" class="iconbtn" title="RSS" aria-label="RSS">
+        <svg class="octicon" width="16" height="16">
             <path id="pathRSS" fill-rule="evenodd"></path>
         </svg>
     </a>
-    <a class="btn btn-invisible circle" onclick="modeSwitch()" title="切换主题">
-        <svg class="octicon" width="16" height="16" >
+    <a class="iconbtn" onclick="modeSwitch()" title="切换主题" aria-label="切换主题">
+        <svg class="octicon" width="16" height="16">
             <path id="themeSwitch" fill-rule="evenodd"></path>
         </svg>
     </a>
 </div>
 </div>
     <div id="content">
-<nav class="postMeta" aria-label="breadcrumb"><a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag.html">标签</a> › 随笔</nav>
-<h1 class="labelTitle"><span class="Label" style="background-color:#BFD4F2">随笔</span></h1>
-<div class="labelDesc">105 篇文章</div>
-<nav class="SideNav border">
-<div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-31</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Orca：让多个 AI Agent 协同工作，提升测试开发效率</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-31</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">50% 佣金不一定比 20% 赚得多</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-30</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-30</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">终于有一款让我眼前一亮的 AI 编程工作台！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-30</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-30</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Google-zhong-yu-kai-fang-AI-sou-suo-dian-ji-shu-ju-le-%EF%BC%81-shou-ba-shou-jiao-ni-cha-du-li-zhan-de-AI-liu-liang-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Google终于开放AI搜索点击数据了！手把手教你查独立站的AI流量！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-30</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/hua-%2070%20-kuai-yong-%20ESP32%20-zao-le-kuai-hui-%E2%80%9C-chang-yan-%E2%80%9D-de-tai-yang-neng-ban-%EF%BC%81-zi-dong-zhui-zhao-tai-yang-zhuan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">花 70 块用 ESP32 造了块会“长眼”的太阳能板！自动追着太阳转</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-30</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/shi-shi-hou-%EF%BC%8C-yong-Vibe%20Coding-gai-zao-wu-li-shi-jie-le-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">是时候，用Vibe Coding改造物理世界了！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-29</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI 写的自动化测试，你敢用吗？</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-29</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/fen-xiang-yi-tao-wo-zai-ben-di-da-de-%20Personal%20Context%EF%BC%8C-rang-%20AI%20-dong-ni-de-jing-li-%EF%BC%8C-ye-mei-tian-bang-ni-zhao-mang-qu.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">分享一套我在本地搭的 Personal Context，让 AI 懂你的经历，也每天帮你找盲区</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-28</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/bi-AI-you-hua-100-bei-%EF%BC%81-kan-dong-xQc-he-tu-dou-jie-hou-%EF%BC%8C-wo-ba-xu-yuan-shi-bian-cheng-sheng-dao-2.0%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-28</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/GitHub-kuang-lan-3.4-wan-xing-%EF%BC%81-gui-gu-ding-ji-%20AI%20-zhi-shi-ku-fang-an-sheng-ji-le.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">GitHub狂揽3.4万星！硅谷顶级 AI 知识库方案升级了</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-27</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Muse%20-bu-zhi-shi-liao-tian-%EF%BC%81-shi-ce-mian-fei-zuo-shi-pin-%E3%80%81-zi-dong-yun-ying-zi-mei-ti-zhang-hao-%EF%BC%8C-huan-neng-yi-ye-da-hao-du-li-zhan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Muse 不只是聊天！实测免费做视频、自动运营自媒体账号，还能一夜搭好独立站</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-26</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Muse-dao-di-neng-gan-sha-%EF%BC%9F-wei-sha-wo-shuo-ta-shi-jin-nian-zui-bang-de-AI-chan-pin-%EF%BC%9F.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Muse到底能干啥？为啥我说它是今年最棒的AI产品？</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-26</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Muse-he-Dots-hen-hao-yong-%EF%BC%8C-dan-wo-huan-shi-zai-xian-zhi-xiao-zhu-ji-shang-zhuang-le-OpenBot.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Muse和Dots很好用，但我还是在闲置小主机上装了OpenBot</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-26</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/gei-%20Muse%20-zhuang-shang-zhe-%206%20-ge-cha-jian-%EF%BC%8C-zhi-jie-qi-fei-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">给 Muse 装上这 6 个插件，直接起飞！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-25</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/wo-men-yi-jing-zhuang-le-%20Muse%20%EF%BC%8C-que-mei-zhuan-dao-qian-%EF%BC%9F-zhe-%208%20-ge-%20GitHub%20-xiang-mu-zhi-de-shou-cang-%20%21.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">我们已经装了 Muse ，却没赚到钱？这 8 个 GitHub 项目值得收藏 !</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-25</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Chat%20Memo%EF%BC%9A-zi-dong-bao-cun-%20AI%20-dui-hua-%EF%BC%8C-rang-suo-you-%20AI%20-gong-xiang-ji-yi.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Chat Memo：自动保存 AI 对话，让所有 AI 共享记忆</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-25</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Muse-de-jiao-cheng-qian-qian-wan-%EF%BC%8C-shen-du-yong-le-liang-ge-yue-%EF%BC%8C-wo-cai-gan-xie-zhe-pian-jiao-cheng.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Muse的教程千千万，深度用了两个月，我才敢写这篇教程</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-25</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zhe-duan-hua-diu-gei-%20Muse%EF%BC%8C-kan-kan-ni-neng-na-dao-shen-me.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">这段话丢给 Muse，看看你能拿到什么</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-24</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/lu-you-qi-shua-wan-%20OpenWrt%EF%BC%8C-huan-neng-zen-me-wan-%EF%BC%9F.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">路由器刷完 OpenWrt，还能怎么玩？</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-24</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/quan-wang-bao-huo-de-liu-xiao-yan-xing-dong-%EF%BC%8C-ba-bei-dan-ci-zuo-cheng-le-kai-qiang-you-xi-%EF%BC%8CGitHub%20-mian-fei-kai-yuan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">全网爆火的刘晓艳行动，把背单词做成了开枪游戏，GitHub 免费开源</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-23</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/8%20-ge-%20GitHub%20-cang-ku-quan-shi-gao-qian-li-qi-%EF%BC%8C-shuai-gei-%20Muse%20-zi-ji-jiu-ti-ni-tiao.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">8 个 GitHub 仓库全是搞钱利器，甩给 Muse 自己就替你挑</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-23</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zhe-shi-yi-ge-hao-shi-dai.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">这是一个好时代</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-22</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/GitHub%20-shang-jin-%203%20-wan-xing-de-liu-lan-qi-%EF%BC%8C-rang-%20AI%20-zai-bei-hou-ti-wo-gan-huo.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">GitHub 上近 3 万星的浏览器，让 AI 在背后替我干活</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-22</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/hao-lai-de-%20Muse%20-mian-fei-e-du-bie-fang-zhao-chi-hui-%EF%BC%81-yong-zhe-ge-kai-yuan-xiang-mu-ba-ta-jie-jin-wei-xin-%EF%BC%8C-bian-shen-%2024%20-xiao-shi-si-ren-zhu-li.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">薅来的 Muse 免费额度别放着吃灰！用这个开源项目把它接进微信，变身 24 小时私人助理</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-22</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yi-ge-kai-yuan-mian-fei-de-AI-gong-ju-%EF%BC%8C-rang-AI%20Agent%20-neng-fang-wen-quan-wang-%2015%2B-zhu-liu-ping-tai-de-shu-ju-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">一个开源免费的AI工具，让AI Agent 能访问全网 15+主流平台的数据！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-21</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zcode-token-usage-statusbar%EF%BC%9A-gei-%20ZCode%20-zhuang-shang-shi-shi-%20Token%20-yu-shang-xia-wen-yi-biao-pan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-17</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/WorkBuddy%20%2B%20Playwright%EF%BC%9A-rang-%20AI%20-du-qu-%20Trace%E3%80%81-jie-tu-he-ri-zhi-%EF%BC%8C-zi-dong-sheng-cheng-ce-shi-zhen-duan-bao-gao-%EF%BC%88-fu-yuan-ma-%EF%BC%89.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-16</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yong-%20SoduWork%20-da-jian-%202-ge-xian-yu-tuan-dui-%EF%BC%9A7%20-ge-%20AI%20-yuan-gong-%EF%BC%8C7%C3%9724%20-xiao-shi-pao-fu-ye-ye-wu-%EF%BC%81--teng-xun-yun-kai-fa-zhe-she-qu---teng-xun-yun.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">用 SoduWork 搭建 2个闲鱼团队：7 个 AI 员工，7×24 小时跑副业业务！-腾讯云开发者社区-腾讯云</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-16</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yao-wo-shuo-%EF%BC%8C-guan-li-Agent-zhi-qian-%EF%BC%8C-de-xian-xue-hui-guan-li-ji-yi-%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">要我说，管理Agent之前，得先学会管理记忆。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-15</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ba-4000-dan-ci-zuo-cheng-ying-yu-chong-wu-you-xi-%EF%BC%81-wo-yong-WorkBuddy-pei-5-sui-er-zi-chong-dao-6-nian-ji-%EF%BC%88-fu-ti-shi-ci-%EF%BC%89%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">把4000单词做成英语宠物游戏！我用WorkBuddy陪5岁儿子冲到6年级（附提示词）！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-13</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI%20-quan-zi-dong-xian-yu-yun-ying-%EF%BC%9A-shi-ye-hou-%EF%BC%8C-wo-yong-yi-tai-mi-ni-zhu-ji-zuo-le-ge---wu-ren-fa-huo---de-sheng-yi-kai-pian-%EF%BC%9A-shi-ye-di-qi-tian-%EF%BC%8C-wo-suan-le-yi-bi-zhang-%20-shi-ye-di-qi-tian-%EF%BC%8C-tang-zai-chu-%20-%20-jue-jin.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI 全自动闲鱼运营：失业后，我用一台迷你主机做了个&#34;无人发货&#34;的生意开篇：失业第七天，我算了一笔账 失业第七天，躺在出 - 掘金</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-13</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI%20-shua-ji-%20OpenWrt%EF%BC%8C-shua-ji-jie-men-jian-jiang-di.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI 刷机 OpenWrt，刷机界门槛降低</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-12</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/fen-xiang-yi-ge-wo-zi-ji-de-Agent-diao-du-Skill%EF%BC%8C-rang-Claude%E3%80%81GPT-he-Gemini-wan-mei-xie-tong-%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">分享一个我自己的Agent调度Skill，让Claude、GPT和Gemini完美协同。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-10</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/wei-ruan-kai-yuan-shen-qi-%20Skill%20Recorder%EF%BC%9A-yi-kuan-neng-jiang-ping-mu-cao-zuo-lu-zhi-cheng-AI%20Skill-de-zhuo-mian-ying-yong-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">微软开源神器 Skill Recorder：一款能将屏幕操作录制成AI Skill的桌面应用！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-10</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/bu-dong-ji-shu-ye-neng-zuo-chu-zi-ji-de-shou-ji-%20App%20Android%20%2B%20iOS%20-shou-ba-shou-quan-liu-cheng.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">不懂技术也能做出自己的手机 App Android + iOS 手把手全流程</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-09</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/liu-lan-po-qian-wan-%EF%BC%81-quan-wang-shua-ping-de-%E3%80%8C-tu-dou-jie-%E3%80%8D-ti-shi-ci-%EF%BC%8C-he-xin-ju-ran-zhe-me-jian-dan-%EF%BC%9F.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">浏览破千万！全网刷屏的「土豆姐」提示词，核心居然这么简单？</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-08</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/juan-feng-le-%EF%BC%81-zhe-ge-AI-ce-shi-kai-yuan-xiang-mu-rang-20-tai-shou-ji-bing-xing-ce-App%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">卷疯了！这个AI测试开源项目让20台手机并行测App！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-08</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/2026%20-yong-%20AI%20-duo-zhuan-yi-fen-shou-ru-%EF%BC%9A-wo-bang-ni-ba-guo-nei-neng-zou-tong-de-%2012%20-tiao-lu-du-chai-kai-le-%20-%20-ren-ren-du-shi-chan-pin-jing-li.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">2026 用 AI 多赚一份收入：我帮你把国内能走通的 12 条路都拆开了 | 人人都是产品经理</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-06</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI-fu-ye-zai-xian-yu-shang-huo-le--36-ke.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI副业在闲鱼上火了-36氪</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-06</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/2026-nian-AI-fu-ye-shou-ru-quan-pu-guang-%EF%BC%9A-xie-zuo-1500-6000%E3%80%81-jiao-cheng-3000-20000%E3%80%81-she-ji-2000-8000%EF%BC%8C-na-tiao-lu-shi-he-ni-%EF%BC%9F%20-%20-zhi-hu.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">2026年AI副业收入全曝光：写作1500-6000、教程3000-20000、设计2000-8000，哪条路适合你？ - 知乎</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-06</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/li-pu-%EF%BC%8150-wan-ge-Star%EF%BC%8C-gei-WorkBuddy-yi-ge-wang-zhi-%EF%BC%8C-ta-zi-dong-ni-xiang-fu-ke-chu-yi-mo-yi-yang-de-%EF%BC%81-qu-xian-yu-jie-dan-shi-zhen-xiang-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">离谱！50万个Star，给WorkBuddy一个网址，它自动逆向复刻出一模一样的！去闲鱼接单是真香！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-06</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/wo-ba-pao-le-1-nian-duo-de-AI-zi-dong-hua-ce-shi-ping-tai-kai-yuan-le.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">我把跑了1年多的AI自动化测试平台开源了</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-06</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">一句话让Agent自己复盘，1小时的活几分钟干完</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-05</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/guo-chan-ban-%20Codex%EF%BC%8C-xian-shi-mian-fei-bai-piao-%EF%BC%81-fu-bao-mu-ji-jiao-cheng.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">国产版 Codex，限时免费白嫖！附保姆级教程</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-03</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">基于开源 Web 自动化框架 tester-arymy-e2e 的 AI 实践：自然语言写用例，回放不烧 token</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-03</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/magpie%EF%BC%9A-ba-%20AI%20-ding-yue-chi-hua-cheng-ben-di-wang-guan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">magpie：把 AI 订阅池化成本地网关 · 刘进浩的技术小站</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-02</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/bu-yong-mai-fu-wu-qi-%EF%BC%81Cloudflare%20-mian-fei-da-jian-%20USDT%20-shou-kuan-xi-tong-%EF%BC%8C-huan-neng-dui-jie-zi-ji-de-fa-qia-shang-cheng-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-02</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yong-%20orca%20-da-jian-le-yi-tao-wu-di-%20AI%20-gong-zuo-liu-%EF%BC%8CNeon%2BOpus%205.5%20-de-shen-zu-he.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">用 orca 搭建了一套无敌 AI 工作流，Neon+Opus 5.5 的神组合</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-01</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Orca%20-he-%20T3%20Code%20-shi-ce-%EF%BC%9A-ni-dao-di-gai-yong-na-ge.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Orca 和 T3 Code 实测：你到底该用哪个</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-12-01</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/shou-ba-shou-jiao-da-jia-yong-WorkBuddy-cao-kong-wei-xin-APP-pa-qu-gong-zhong-hao-bao-kuan-xuan-ti-%EF%BC%813-tian-xie-chu-5-pian-10-wan-%2B-bao-wen-de-mi-mi-du-zai-zhe-le-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">手把手教大家用WorkBuddy操控微信APP爬取公众号爆款选题！3天写出5篇10万+爆文的秘密都在这了！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-30</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zheng-li-le-zui-xin-Grok%20Bot-de-quan-wang-bao-huo-yong-fa-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">整理了最新Grok Bot的全网爆火用法！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-28</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/wo-zhong-yu-fa-xian-le-shi-jie-shang-zui-hao-de-gong-zuo.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">我终于发现了世界上最好的工作</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-27</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/fen-xiang-yi-ge-wo-jue-de-mei-ge-ren-du-gai-shi-shi-de-Prompt%EF%BC%8C-bang-ni-she-ji-chu-ren-sheng-de-yi-yi-%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">分享一个我觉得每个人都该试试的Prompt，帮你设计出人生的意义。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-26</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/huo-la-la-UI-zi-dong-hua-xin-fan-shi-%EF%BC%9A-cong-ren-gong-qu-dong-dao-AI-qu-dong-bi-huan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">货拉拉UI自动化新范式：从人工驱动到AI驱动闭环</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-26</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/hao-wu-bao-liu-di-fen-xiang-yi-xia-%EF%BC%8C-wo-shi-ru-he-rang-Claude%E3%80%81GPT-he-Gemini-wan-mei-xie-tong-de-%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">毫无保留地分享一下，我是如何让Claude、GPT和Gemini完美协同的。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-24</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/hao-wu-bao-liu-di-fen-xiang-yi-xia-%EF%BC%8C-wo-shi-ru-he-rang-Claude%E3%80%81GPT-he-Gemini-wan-mei-xie-tong-de-%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">毫无保留地分享一下，我是如何让Claude、GPT和Gemini完美协同的。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-23</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/shao-le-shang-wan-kuai-%EF%BC%8C-wo-rang-%20AI%20-zuo-le-%20500%20-duo-ge-wang-zhan-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">烧了上万块，我让 AI 做了 500 多个网站！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-21</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yong-AI-xie-Playwright-jiao-ben-%EF%BC%8C-neng-zhi-jie-yong-ma-%EF%BC%9F-wo-shi-ce-le-20-ge-chang-jing.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">用AI写Playwright脚本，能直接用吗？我实测了20个场景</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-20</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/20-sui-xiao-huo-yong-250-ge-AI%20-ba-zheng-ge-di-qiu-ban-jin-%E3%80%8A-wo-de-shi-jie-%E3%80%8B%EF%BC%8C-bi-%E3%80%8AGTA%206%E3%80%8B-huan-hao-guang-%EF%BC%9F.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">20岁小伙用250个AI 把整个地球搬进《我的世界》，比《GTA 6》还好逛？</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-19</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yong-%20DeepSeek%20Harness%20%2B%20REA%20-fu-ke-yi-qie-%20AI%20-chan-pin-%EF%BC%81%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">用 DeepSeek Harness + REA 复刻一切 AI 产品！！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-18</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/%E3%80%90Muse%20-shi-zhan-xi-lie-er-%E3%80%91Muse%20-de-wang-zha-wan-fa-%EF%BC%9A-yuan-cheng-%20SSH%20%2B%20AI%20API%EF%BC%8C-rang-zhu-liu-bian-cheng-%20Harness%20-du-neng-yong-shang-%20Muse%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">【Muse 实战系列二】Muse 的王炸玩法：远程 SSH + AI API，让主流编程 Harness 都能用上 Muse！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-14</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/%E3%80%90Muse%20AI%20-quan-tong-guan-zhi-nan-%E3%80%91-cong-ling-jie-suo-%20300%20-yi-%20Token%20-dao-da-zao-yun-duan-shuang-%20AI%20-gong-zuo-zhan-%EF%BC%885%20-pian-ying-he-shi-zhan-he-ji-%EF%BC%89.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">【Muse AI 全通关指南】从零解锁 300 亿 Token 到打造云端双 AI 工作站（5 篇硬核实战合集）</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-14</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ba-gao-pin-ri-chang-xie-cheng-%20SOP%EF%BC%8C-zhen-de-fei-chang-shuang.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">把高频日常写成 SOP，真的非常爽</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-13</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ZCode%C3%97Godot%C3%97Blender%EF%BC%9A4-xiao-shi-bao-gai-3D-du-li-you-xi.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">ZCode×Godot×Blender：4小时爆改3D独立游戏</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-10</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/WorkBuddy-cao-zuo-liu-lan-qi-Browser%20Use%EF%BC%8C-de-que-hen-xiang-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">WorkBuddy操作浏览器Browser Use，的确很香！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-10</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/wo-zuo-le-yi-ge-jian-kong-quan-wang-mian-fei-Token-de-wang-zhan-%EF%BC%8C-jin-tian-xiang-suo-you-ren-mian-fei-kai-fang-%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">我做了一个监控全网免费Token的网站，今天向所有人免费开放。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-09</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/li-pu-%EF%BC%8111-wan-xing-de-xiang-mu-%EF%BC%8C-rang-WorkBuddy-ba-ren-he-app--wang-zhan-du-neng-li-ma-fu-ke-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">离谱！11万星的项目，让WorkBuddy把任何app/网站都能立马复刻！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-06</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ge-ren-kai-fa-zhe-%EF%BC%8C-ye-neng-kai-xu-ni-zhi-fu-%EF%BC%8C-zai-xiao-cheng-xu-shou-kuan-le.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">个人开发者，也能开虚拟支付，在小程序收款了</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-04</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/kai-yuan-wo-zhe-zhe-teng-le-1-nian-de-%E3%80%8CAgent-zi-dong-hua-xi-tong-%E3%80%8D%EF%BC%8C-yuan-suo-you-ren-du-neng-gan-shou-Agent-de-mei-li-%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-04</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yong-%20Agent%20-zuo-ce-shi-%20%E2%91%A6%EF%BC%9A-da-yi-ge-zi-ji-de-ce-shi-%20Agent%20-zhu-shou-%E2%80%94%E2%80%94-gong-ju-zhu-ce-%20%2B%20-ji-yi-%20%2B%20-liu-cheng.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">用 Agent 做测试 ⑦：搭一个自己的测试 Agent 助手——工具注册 + 记忆 + 流程</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-02</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zhe-teng-le-zheng-zheng-1-nian-%EF%BC%8C-hao-wu-bao-liu-di-fen-xiang-yi-xia-wo-zhe-tao-Agent-zi-dong-hua-xi-tong-%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-11-02</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/di-di-zheng-shi-kai-yuan-AI%20Coding-gong-cheng-hua-kuang-jia-HelixHarness%EF%BC%8C-mian-xiang-tuan-dui-gui-mo-hua-yan-fa-chang-jing.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">滴滴正式开源AI Coding工程化框架HelixHarness，面向团队规模化研发场景</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-30</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/qing-song-xue-hui-yong-WorkBuddy-zi-dong-kong-zhi-liu-lan-qi.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">轻松学会用WorkBuddy自动控制浏览器</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-29</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zhu-ce-jiu-bai-song-tai-%202-he-4G-ke-root-de-VPS%EF%BC%81-a-li-yun-%20QwenPaw%2010%20-fen-zhong-lian-shang-SSH%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">注册就白送台 2核4G可root的VPS！阿里云 QwenPaw 10 分钟连上SSH！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-28</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/a-li-zai-song-%202%20-he-%204G%20-de-yun-duan-ji-qi-%EF%BC%9A-bang-ge-%20GitHub%20-jiu-neng-ling-%EF%BC%8C-guan-ji-le-ren-wu-zhao-yang-pao.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">阿里在送 2 核 4G 的云端机器：绑个 GitHub 就能领，关机了任务照样跑</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-28</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Codex-ke-yi-zhi-jie-xie-jin-cao-gao-xiang-la-%EF%BC%8C-gong-zhong-hao-zheng-qian-yue-lai-yue-jian-dan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Codex可以直接写进草稿箱啦，公众号挣钱越来越简单</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-18</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yong-%20GPT-6%20-mo-gai-%20Kindle%EF%BC%8C-wo-you-zhao-dao-le-yue-yu-de-le-qu.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">用 GPT-6 魔改 Kindle，我又找到了越狱的乐趣</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-18</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yong-Playwright%20MCP%20%2B%20GitHub%20Copilot-shi-xian-zi-dong-hua-jiao-ben-zi-dong-sheng-cheng.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">用Playwright MCP + GitHub Copilot实现自动化脚本自动生成</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-17</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/REA%20%2B%20Reverse-skill%20%2B%20PentAGI-fu-ke-ren-he-ruan-jian.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">REA + Reverse-skill + PentAGI复刻任何软件</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-17</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI-xie-dai-ma-yue-lai-yue-kuai-%EF%BC%8C-ce-shi-que-gen-bu-shang-le-%EF%BC%9F-zhe-ge-kai-yuan-kuang-jia-xiang-huan-yi-zhong-huo-fa-%20-%20e2e.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI写代码越来越快，测试却跟不上了？这个开源框架想换一种活法 | e2e</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-16</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Playwright%20MCP%20vs%20CLI%20%2B%20Skills%EF%BC%9AAI%20-liu-lan-qi-zi-dong-hua-ce-shi-jia-gou-yu-zhi-xing-xiao-lv-dui-bi.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-16</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/REA%20-ni-xiang-gong-cheng-shi-zhan-%20-di-2-qi-%EF%BC%9A10%20-fen-zhong-zhuang-hao-%E2%80%94%E2%80%94-ba-%20REA%20-jie-jin-ni-de-%20AI%20-zhu-shou.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">REA 逆向工程实战 第2期：10 分钟装好——把 REA 接进你的 AI 助手</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-16</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/REA%20-ni-xiang-gong-cheng-shi-zhan-%20-di-1-qi-%EF%BC%9A-ren-shi-%20REA%E2%80%94%E2%80%94-rang-%20AI%20-dang-ni-de-ruan-jian-jie-pou-shi.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">REA 逆向工程实战 第1期：认识 REA——让 AI 当你的软件解剖师</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-16</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/hen-ren-%EF%BC%81-lao-ge-zhi-jie-yong-%20AI%20-zuo-le-ge-%20Photoshop%EF%BC%8C-huan-kai-yuan-le-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">狠人！老哥直接用 AI 做了个 Photoshop，还开源了！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-16</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zha-le-%EF%BC%81Codex%2BPlaywright%20MCP-zuo-UI-zi-dong-hua-%EF%BC%8C-ce-shi-xiao-lv-zhi-jie-la-man-300-bei-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">炸了！Codex+Playwright MCP做UI自动化，测试效率直接拉满300倍！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-16</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/AI%20Native-ce-shi-gong-cheng-shi-jian-%EF%BC%9A-yong-zhi-shi-tu-pu-yu-da-mo-xing-zhong-gou-cang-chu-ji-qi-ren-diao-du-xi-tong-de-duan-dao-duan-ce-shi-gong-zuo-liu.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">AI Native测试工程实践：用知识图谱与大模型重构仓储机器人调度系统的端到端测试工作流</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-13</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/bao-huo-%EF%BC%81-xin-yi-dai-e2e%20AI-ce-shi-kuang-jia-%EF%BC%8C-dan-ri-kuang-lan-1500%20star%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">爆火！新一代e2e AI测试框架，单日狂揽1500 star！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-13</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Agent%20Skills%20%2B%20Playwright%EF%BC%9A-da-zao-hui-zi-ji-xie-%20UI%20-zi-dong-hua-jiao-ben-de-zhi-neng-ti.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Agent Skills + Playwright：打造会自己写 UI 自动化脚本的智能体</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-13</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ni-guang-yun-suan.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">逆光运算</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-12</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/rang-%20Agent%20-zhi-jie-cao-kong-shou-ji-de-shen-qi-%EF%BC%8C-kai-yuan-le-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">让 Agent 直接操控手机的神器，开源了！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-10</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/di-yi-pi-yong-shang-huashu-art-motion-de-ren-%EF%BC%8C-yi-jing-kai-shi-na-dao-jie-guo-le-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">第一批用上huashu-art-motion的人，已经开始拿到结果了！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-07</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/259-yuan-%EF%BC%8C-kai-fang-gu-jian-mo-shui-ping-%20AI%20-bian-li-tie-%EF%BC%8C-nei-zhi-Qwen-da-mo-xing-%EF%BC%8C-yu-yin-chuang-jian-dai-ban-shi-xiang-%EF%BC%8C-shi-pei-Codex%E3%80%81WorkBuddy%EF%BC%8C-xian-shi-tian-qi-%E3%80%81-shi-jian-he-ri-qi-%EF%BC%8C-chao-chang-dai-ji-3-ge-yue.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">259元，开放固件墨水屏 AI 便利贴，内置Qwen大模型，语音创建待办事项，适配Codex、WorkBuddy，显示天气、时间和日期，超长待机3个月</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-05</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/wo-ba-chi-hui-de-%20Kindle%20-gai-zao-cheng-le-%20Workbuddy-de-mo-shui-ping-kan-ban.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">我把吃灰的 Kindle 改造成了 Workbuddy的墨水屏看板</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-10-05</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/wo-ba-zi-ji-de-shi-pin-liu-shui-xian-zuo-cheng-le-yi-fen-%20Skill%EF%BC%8C-fen-xiang-gei-ni.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">我把自己的视频流水线做成了一份 Skill，分享给你</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-30</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/shen-du-ce-shi-wan-Muse%EF%BC%8C-wo-geng-xiang-yong-you-yi-ge-zi-ji-de-%20AI%20-guan-jia-le.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">深度测试完Muse，我更想拥有一个自己的 AI 管家了</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-30</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/zhu-ce-le-Meta%20Muse-bu-zhi-dao-zen-me-wan-%EF%BC%9F-zhe-1081-ge-zhen-shi-yong-li-zhi-jie-chao-zuo-ye-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">注册了Meta Muse不知道怎么玩？这1081个真实用例直接抄作业！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-29</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/kai-yuan-bai-wan-yue-huo-ji-chan-pin-AIHOT%EF%BC%8C-yuan-mei-ge-xing-ye-ye-du-you-zi-ji-de-%E3%80%8CAIHOT%E3%80%8D%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">开源百万月活级产品AIHOT，愿每个行业也都有自己的「AIHOT」。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-29</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/wo-wan-le-ji-tian-%20Muse%EF%BC%9A-zhe-ke-neng-shi-di-yi-ge---chang-de-dui---de-AI%20Agent.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">我玩了几天 Muse：这可能是第一个&#34;长得对&#34;的AI Agent</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-29</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/ji-yu-%20JEV%20-de-%20UI%20-zi-dong-hua-gai-zao-shi-jian-%EF%BC%9A-cong-ye-mian-tan-suo-dao-shi-bai-xiu-fu.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">基于 JEV 的 UI 自动化改造实践：从页面探索到失败修复</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-29</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/kai-yuan-100-wan-yue-huo-ji-chan-pin-AIHOT%EF%BC%8C-yuan-mei-ge-xing-ye-ye-du-you-zi-ji-de-%E3%80%8CAIHOT%E3%80%8D%E3%80%82.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">开源100万月活级产品AIHOT，愿每个行业也都有自己的「AIHOT」。</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-29</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/Muse%20-zhang-hao-chao-jian-dan-zhu-ce-jiao-cheng-%EF%BC%883-5-fen-zhong-gao-ding-%EF%BC%89.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">Muse 账号超简单注册教程（3-5分钟搞定）</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-29</span>
-    </div>
-</div><div class="SideNav-item d-flex flex-items-center flex-justify-between">
-    <a class="d-flex flex-items-center labelPostLink" href="https://126.plus/post/yi-ge-shou-ji-jiu-neng-yuan-cheng-cao-kong-suo-you-%20AI%20Agent%EF%BC%8C-zhe-ye-tai-fang-bian-le-%EF%BC%81.html">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <h2 class="listTitle">一个手机就能远程操控所有 AI Agent，这也太方便了！</h2>
-    </a>
-    <div class="listLabels">
-        <span class="Label LabelName" style="background-color:#BFD4F2"><object><a style="color:#fff" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#1f883d">2026-09-28</span>
+<nav class="crumb" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <a href="https://126.plus/tag.html">标签</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <span>随笔</span>
+</nav>
+<h1 class="page-title">随笔</h1>
+<div class="title-rule" aria-hidden="true"></div>
+<p class="labelDesc">105 篇文章</p>
+<nav class="entries" aria-label="随笔">
+<div class="entry" style="--i:0">
+    <span class="date">2026-12-31</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a></h2><p class="entry-desc">40块，闲鱼包邮，一台小米小爱音箱Play，型号LX05。能刷机，能开SSH，能root，还能接上大模型变成AI对话音箱。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3242 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:1">
+    <span class="date">2026-12-31</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a></h2><p class="entry-desc">在日常测试工作中，我们已经可以借助 Claude Code、Codex 等 AI 工具进行需求分析、测试用例设计、自动化脚本编写等任务。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7239 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:2">
+    <span class="date">2026-12-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a></h2><p class="entry-desc">前两天翻一份海外 SaaS 联盟项目榜单，我差点又犯老毛病，眼睛死死盯着「佣金率」那一栏从上往下划，60%、50%、终身返佣，看见低于 25% 的，大拇指想都不想就划过去了。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7179 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:3">
+    <span class="date">2026-12-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a></h2><p class="entry-desc">前面一直在折腾 Muse，还让它接管过一台 ThinkSmart。我的新玩具 ThinkSmart View，200 块钱捡到宝了！</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>2441 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:4">
+    <span class="date">2026-12-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a></h2><p class="entry-desc">前阵子有不少朋友问我，想找个 T3 Code 的平替，有没有啥好用的？我当时给大家推荐的是 Orca。今天再给大家介绍一款国产 AI 编程工作台，叫 Mira。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>9561 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:5">
+    <span class="date">2026-12-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a></h2><p class="entry-desc">如果你在国内做独立站或者外贸，手上有成熟的供应链和产品，想找一个熟悉美国市场的合伙人，去哪里找这样的人呢？美国硅谷有一家非常知名的创业孵化器叫作Y Combinator（简称YC），它专门开发了一个叫作Co-Founder Matching（联合创始人匹配平台）的网站，帮助世界各地的创业者寻找合伙人。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3186 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:6">
+    <span class="date">2026-12-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Google-zhong-yu-kai-fang-AI-sou-suo-dian-ji-shu-ju-le-%EF%BC%81-shou-ba-shou-jiao-ni-cha-du-li-zhan-de-AI-liu-liang-%EF%BC%81.html">Google终于开放AI搜索点击数据了！手把手教你查独立站的AI流量！</a></h2><p class="entry-desc">假如你每个月花1000美金，请人给独立站做GEO（生成式引擎优化）。月底，对方发来一张截图，上面写着“本月Google AI展示4万次”。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4182 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:7">
+    <span class="date">2026-12-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/hua-%2070%20-kuai-yong-%20ESP32%20-zao-le-kuai-hui-%E2%80%9C-chang-yan-%E2%80%9D-de-tai-yang-neng-ban-%EF%BC%81-zi-dong-zhui-zhao-tai-yang-zhuan.html">花 70 块用 ESP32 造了块会“长眼”的太阳能板！自动追着太阳转</a></h2><p class="entry-desc">双轴云台演示：底座水平丝滑转向，顶板抬头精准对准光源手腕不用碰设备，底座自己左右偏转、顶板跟着抬头对准方向——这种能把太阳能板自动拧向太阳、也能让手机隔空指哪打哪的双轴转台，其实只需要 1 块经典 ESP32 + 2 只 9g 小舵机，全部现货物料加起来也就 ¥65–95！</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>8629 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:8">
+    <span class="date">2026-12-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/shi-shi-hou-%EF%BC%8C-yong-Vibe%20Coding-gai-zao-wu-li-shi-jie-le-%EF%BC%81.html">是时候，用Vibe Coding改造物理世界了！</a></h2><p class="entry-desc">最近我有个新思路，在玩一些你乍看起来可能有些奇怪的东西，我称之为：Vibe物理世界。前几天我让agent把梵高、莫奈、雷诺阿的四幅名画，画成了电路板，然后发到了X上：</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>8505 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:9">
+    <span class="date">2026-12-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html">AI 写的自动化测试，你敢用吗？</a></h2><p class="entry-desc">前几天刷到一组行业数据，挺有意思的。有媒体统计了 10 家大厂 AI 测试的落地数据：• 让 AI 生成自动化测试脚本，准确率普遍能做到 82% 到 94%；</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4324 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:10">
+    <span class="date">2026-12-28</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/fen-xiang-yi-tao-wo-zai-ben-di-da-de-%20Personal%20Context%EF%BC%8C-rang-%20AI%20-dong-ni-de-jing-li-%EF%BC%8C-ye-mei-tian-bang-ni-zhao-mang-qu.html">分享一套我在本地搭的 Personal Context，让 AI 懂你的经历，也每天帮你找盲区</a></h2><p class="entry-desc">前阵子入职一家新公司的时候，有个感触特别深。之前在老公司用 AI 磨合了挺久，习惯、背景、做事风格都调教得挺顺手，结果一换公司，电脑交回去了、账号换了，之前培养得那么顺的上下文全留在了老环境里，一切又得重新开始。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4614 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:11">
+    <span class="date">2026-12-28</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bi-AI-you-hua-100-bei-%EF%BC%81-kan-dong-xQc-he-tu-dou-jie-hou-%EF%BC%8C-wo-ba-xu-yuan-shi-bian-cheng-sheng-dao-2.0%E3%80%82.html">逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。</a></h2><p class="entry-desc">我本来自认为我已经精通GrokBot的大佬土豆姐的许愿式编程了，起手就是开发速度提升100倍，不破坏任何功能前提下删除一半代码库等等，最简单的方式就是在任何形容词后面加一个\100的这个固定短语，然后就让模型自由发挥想象力吧。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7017 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:12">
+    <span class="date">2026-12-27</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/GitHub-kuang-lan-3.4-wan-xing-%EF%BC%81-gui-gu-ding-ji-%20AI%20-zhi-shi-ku-fang-an-sheng-ji-le.html">GitHub狂揽3.4万星！硅谷顶级 AI 知识库方案升级了</a></h2><p class="entry-desc">Datawhale干货开源项目：GBrainY Combinator（YC）总裁 Garry Tan 每天都在用的 AI 知识库 GBrain（garrytan/gbrain），已经在 GitHub 上狂揽超过 3.4 万星，以 MIT 协议开源。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4728 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:13">
+    <span class="date">2026-12-26</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Muse%20-bu-zhi-shi-liao-tian-%EF%BC%81-shi-ce-mian-fei-zuo-shi-pin-%E3%80%81-zi-dong-yun-ying-zi-mei-ti-zhang-hao-%EF%BC%8C-huan-neng-yi-ye-da-hao-du-li-zhan.html">Muse 不只是聊天！实测免费做视频、自动运营自媒体账号，还能一夜搭好独立站</a></h2><p class="entry-desc">导读把 Muse 当普通聊天工具用，有点浪费。真人带场景视频、30 秒带货一镜到底、自动化运营自媒体、睡一觉搭好电商独立站，再加语音练外语，4 个场景一次测完，额度怎么算、坑在哪都写清楚了。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>8362 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:14">
+    <span class="date">2026-12-26</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Muse-dao-di-neng-gan-sha-%EF%BC%9F-wei-sha-wo-shuo-ta-shi-jin-nian-zui-bang-de-AI-chan-pin-%EF%BC%9F.html">Muse到底能干啥？为啥我说它是今年最棒的AI产品？</a></h2><p class="entry-desc">上一篇推荐Muse的文章，我自己觉得写得挺好，结果阅读量就几百。复盘了一下，问题出在我身上：写得太长、塞得太满，读者看完都不知道Muse到底好在哪。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4802 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:15">
+    <span class="date">2026-12-26</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Muse-he-Dots-hen-hao-yong-%EF%BC%8C-dan-wo-huan-shi-zai-xian-zhi-xiao-zhu-ji-shang-zhuang-le-OpenBot.html">Muse和Dots很好用，但我还是在闲置小主机上装了OpenBot</a></h2><p class="entry-desc">先说好，这篇文章不是广告，不是广告，不是广告（之前的文章总是有人说广告，谁来给我结下广告费 ）最近好用的个人 AI Agent 确实越来越多，像我之前用过的 Muse、ChatGPT Dots 这类云端托管助理，最大的优点就是开箱即用。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6106 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:16">
+    <span class="date">2026-12-25</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/gei-%20Muse%20-zhuang-shang-zhe-%206%20-ge-cha-jian-%EF%BC%8C-zhi-jie-qi-fei-%EF%BC%81.html">给 Muse 装上这 6 个插件，直接起飞！</a></h2><p class="entry-desc">平时用 Muse 的朋友大概都有同感：光靠裸机对话已经挺好用，但一旦要跨平台找资料、管一大堆技能或者拍长视频，还是得给它装趁手的插件。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>1580 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:17">
+    <span class="date">2026-12-25</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-men-yi-jing-zhuang-le-%20Muse%20%EF%BC%8C-que-mei-zhuan-dao-qian-%EF%BC%9F-zhe-%208%20-ge-%20GitHub%20-xiang-mu-zhi-de-shou-cang-%20%21.html">我们已经装了 Muse ，却没赚到钱？这 8 个 GitHub 项目值得收藏 !</a></h2><p class="entry-desc">装了 Muse 却没赚到钱？这 8 个 GitHub 项目值得收藏 💰很多人安装了 Muse，却不知道怎么用它开展副业。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>1941 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:18">
+    <span class="date">2026-12-25</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Chat%20Memo%EF%BC%9A-zi-dong-bao-cun-%20AI%20-dui-hua-%EF%BC%8C-rang-suo-you-%20AI%20-gong-xiang-ji-yi.html">Chat Memo：自动保存 AI 对话，让所有 AI 共享记忆</a></h2><p class="entry-desc">你终于可以一键打通各家 AI 记忆，实时同步你的 AI 对话，换哪个 AI 都能接着聊了。过去一年里，不知道你有没有被这些事困扰过？</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>11733 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:19">
+    <span class="date">2026-12-25</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Muse-de-jiao-cheng-qian-qian-wan-%EF%BC%8C-shen-du-yong-le-liang-ge-yue-%EF%BC%8C-wo-cai-gan-xie-zhe-pian-jiao-cheng.html">Muse的教程千千万，深度用了两个月，我才敢写这篇教程</a></h2><p class="entry-desc">Muse的教程千千万，为什么我到现在才来写？因为我花了两个月时间去深度体验。刚上线那阵，网上全是照搬官方介绍的快餐帖，看着热闹，真上手照做却处处卡壳。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5883 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:20">
+    <span class="date">2026-12-24</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhe-duan-hua-diu-gei-%20Muse%EF%BC%8C-kan-kan-ni-neng-na-dao-shen-me.html">这段话丢给 Muse，看看你能拿到什么</a></h2><p class="entry-desc">方法就一句话：把下面这段话原样丢给 Muse，等它一项一项跑完，你只在需要登录和验证的时候出面。方法就这么简单很多人用 Muse 的方式是问问题，一问一答。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>2481 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:21">
+    <span class="date">2026-12-24</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/lu-you-qi-shua-wan-%20OpenWrt%EF%BC%8C-huan-neng-zen-me-wan-%EF%BC%9F.html">路由器刷完 OpenWrt，还能怎么玩？</a></h2><p class="entry-desc">不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。买回来一台路由器，原厂系统用着明明没什么问题，但总有人不满足，非要想办法刷个第三方固件。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3976 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:22">
+    <span class="date">2026-12-23</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/quan-wang-bao-huo-de-liu-xiao-yan-xing-dong-%EF%BC%8C-ba-bei-dan-ci-zuo-cheng-le-kai-qiang-you-xi-%EF%BC%8CGitHub%20-mian-fei-kai-yuan.html">全网爆火的刘晓艳行动，把背单词做成了开枪游戏，GitHub 免费开源</a></h2><p class="entry-desc">GitHub上一个的开源项目，这两周在国内火了。几个粉丝把考研英语老师刘晓艳做进了射击游戏，答对一个单词开一枪，答错掉血，没记住的词下一轮接着出现。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3088 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:23">
+    <span class="date">2026-12-23</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/8%20-ge-%20GitHub%20-cang-ku-quan-shi-gao-qian-li-qi-%EF%BC%8C-shuai-gei-%20Muse%20-zi-ji-jiu-ti-ni-tiao.html">8 个 GitHub 仓库全是搞钱利器，甩给 Muse 自己就替你挑</a></h2><p class="entry-desc">8 个 GitHub 仓库，全是搞钱利器。AI 副业、闲鱼捡漏、远程工作、信息差、自动化工作流，翻开来全是压箱底的干货。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5093 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:24">
+    <span class="date">2026-12-22</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhe-shi-yi-ge-hao-shi-dai.html">这是一个好时代</a></h2><p class="entry-desc">这确实是一个好时代，至少在我看来对我个人来讲，在我38岁这个年龄，又赶上了AI，让我能力和生命力2个维度，都同时得到了巨大延伸。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>1360 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:25">
+    <span class="date">2026-12-22</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/GitHub%20-shang-jin-%203%20-wan-xing-de-liu-lan-qi-%EF%BC%8C-rang-%20AI%20-zai-bei-hou-ti-wo-gan-huo.html">GitHub 上近 3 万星的浏览器，让 AI 在背后替我干活</a></h2><p class="entry-desc">EgoliteHi，我是 Peter。最近在玩一个专门给 AI 用的浏览器，叫 ego lite，有点意思。简单说，它是给 Claude Code、Codex 这些 Agent 单独准备的一个浏览器。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>2848 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:26">
+    <span class="date">2026-12-22</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/hao-lai-de-%20Muse%20-mian-fei-e-du-bie-fang-zhao-chi-hui-%EF%BC%81-yong-zhe-ge-kai-yuan-xiang-mu-ba-ta-jie-jin-wei-xin-%EF%BC%8C-bian-shen-%2024%20-xiao-shi-si-ren-zhu-li.html">薅来的 Muse 免费额度别放着吃灰！用这个开源项目把它接进微信，变身 24 小时私人助理</a></h2><p class="entry-desc">前阵子 Meta 的个人 AI 助理 Muse 开放体验，不少人第一时间去注册，顺手把每周刷新的基础免费额度（加上注册 48 小时内填邀请码叠加的大额免费 Token）都薅到了手。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6524 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:27">
+    <span class="date">2026-12-21</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yi-ge-kai-yuan-mian-fei-de-AI-gong-ju-%EF%BC%8C-rang-AI%20Agent%20-neng-fang-wen-quan-wang-%2015%2B-zhu-liu-ping-tai-de-shu-ju-%EF%BC%81.html">一个开源免费的AI工具，让AI Agent 能访问全网 15+主流平台的数据！</a></h2><p class="entry-desc">作为天天使唤 AI Agent 干活的人，下面这几件事你多半碰过。让它帮你调研个选题，小红书上的笔记它一篇都搜不到。让它总结一个 B站视频，它拿不到字幕，只能靠标题和简介猜。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6290 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:28">
+    <span class="date">2026-12-17</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zcode-token-usage-statusbar%EF%BC%9A-gei-%20ZCode%20-zhuang-shang-shi-shi-%20Token%20-yu-shang-xia-wen-yi-biao-pan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html">zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站</a></h2><p class="entry-desc">先说结论：zcode-token-usage-statusbar 是 ZCode 桌面端的用量与上下文可观测插件（MIT 协议，纯 Python 标准库 + 原生 JS，零第三方依赖），把每回合生成速度、Token 消耗、缓存命中率、上下文容量占比、订阅额度和 Git 状态直接浮在输入框下方，同时提供 /u…</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7756 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:29">
+    <span class="date">2026-12-16</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/WorkBuddy%20%2B%20Playwright%EF%BC%9A-rang-%20AI%20-du-qu-%20Trace%E3%80%81-jie-tu-he-ri-zhi-%EF%BC%8C-zi-dong-sheng-cheng-ce-shi-zhen-duan-bao-gao-%EF%BC%88-fu-yuan-ma-%EF%BC%89.html">WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）</a></h2><p class="entry-desc">本篇聊聊用WorkBuddy诊断测试失败实操，具体说就是：让 WorkBuddy 读取 Playwright 留下的测试证据，辅助生成一份结构化诊断报告。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5016 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:30">
+    <span class="date">2026-12-16</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-%20SoduWork%20-da-jian-%202-ge-xian-yu-tuan-dui-%EF%BC%9A7%20-ge-%20AI%20-yuan-gong-%EF%BC%8C7%C3%9724%20-xiao-shi-pao-fu-ye-ye-wu-%EF%BC%81--teng-xun-yun-kai-fa-zhe-she-qu---teng-xun-yun.html">用 SoduWork 搭建 2个闲鱼团队：7 个 AI 员工，7×24 小时跑副业业务！-腾讯云开发者社区-腾讯云</a></h2><p class="entry-desc">我是热爱折腾AI的LucianaiB。说实话，这两年各种 AI Agent 工具我测了不少，但大多数用完都有同一个毛病：</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>21684 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:31">
+    <span class="date">2026-12-15</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yao-wo-shuo-%EF%BC%8C-guan-li-Agent-zhi-qian-%EF%BC%8C-de-xian-xue-hui-guan-li-ji-yi-%E3%80%82.html">要我说，管理Agent之前，得先学会管理记忆。</a></h2><p class="entry-desc">AI时代，每个人都可能是这个世界上最薄情的老板。今天Claude 牛逼了，那我们就用Claude；过两礼拜GPT大杀四方的时候，那就开始用Codex；再后面Gemini雄起了，那对不起，我从没黑过反重力。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7442 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:32">
+    <span class="date">2026-12-13</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ba-4000-dan-ci-zuo-cheng-ying-yu-chong-wu-you-xi-%EF%BC%81-wo-yong-WorkBuddy-pei-5-sui-er-zi-chong-dao-6-nian-ji-%EF%BC%88-fu-ti-shi-ci-%EF%BC%89%EF%BC%81.html">把4000单词做成英语宠物游戏！我用WorkBuddy陪5岁儿子冲到6年级（附提示词）！</a></h2><p class="entry-desc">一个4年来猛搓AI的宝爸人生就像瑞士卷有人分到了瑞士 我分到了卷前两天刷到一个用AI做的算术骑士闯关视频，手痒得不行。我差点直接照抄换个英语词库就直接搓，结果刚起步就BUG。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>9636 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:33">
+    <span class="date">2026-12-13</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20-quan-zi-dong-xian-yu-yun-ying-%EF%BC%9A-shi-ye-hou-%EF%BC%8C-wo-yong-yi-tai-mi-ni-zhu-ji-zuo-le-ge---wu-ren-fa-huo---de-sheng-yi-kai-pian-%EF%BC%9A-shi-ye-di-qi-tian-%EF%BC%8C-wo-suan-le-yi-bi-zhang-%20-shi-ye-di-qi-tian-%EF%BC%8C-tang-zai-chu-%20-%20-jue-jin.html">AI 全自动闲鱼运营：失业后，我用一台迷你主机做了个&#34;无人发货&#34;的生意开篇：失业第七天，我算了一笔账 失业第七天，躺在出 - 掘金</a></h2><p class="entry-desc">开篇：失业第七天，我算了一笔账失业第七天，躺在出租屋里，我算了笔账：房贷车贷加孩子学费，每月雷打不动的支出摆在那手里的存款见底，信用卡账单越来越长</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6890 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:34">
+    <span class="date">2026-12-12</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20-shua-ji-%20OpenWrt%EF%BC%8C-shua-ji-jie-men-jian-jiang-di.html">AI 刷机 OpenWrt，刷机界门槛降低</a></h2><p class="entry-desc">不知道关注我的伙伴里面，有没有喜欢折腾路由器的。以前刷机还是有一定门槛的，哪怕网上有大佬分享了非常详细的教程，自己操作起来也经常出问题。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3864 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:35">
+    <span class="date">2026-12-10</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/fen-xiang-yi-ge-wo-zi-ji-de-Agent-diao-du-Skill%EF%BC%8C-rang-Claude%E3%80%81GPT-he-Gemini-wan-mei-xie-tong-%E3%80%82.html">分享一个我自己的Agent调度Skill，让Claude、GPT和Gemini完美协同。</a></h2><p class="entry-desc">前段时间我给大家也分享过，我自己是如何进行多模型协同的。在这篇文章：毫无保留地分享一下，我是如何让Claude、GPT和Gemini完美协同的和前两天的分享一个我最近玩上瘾的Prompt，一句话把一切优化100倍里都分享过。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>9061 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:36">
+    <span class="date">2026-12-10</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wei-ruan-kai-yuan-shen-qi-%20Skill%20Recorder%EF%BC%9A-yi-kuan-neng-jiang-ping-mu-cao-zuo-lu-zhi-cheng-AI%20Skill-de-zhuo-mian-ying-yong-%EF%BC%81.html">微软开源神器 Skill Recorder：一款能将屏幕操作录制成AI Skill的桌面应用！</a></h2><p class="entry-desc">2026 年走到现在，Agent Skill 已经成了 AI 圈的标配，Claude Code、Codex 这些编程 Agent 都认 SKILL.md 这一套，各家仓库里挂的 Skill 一个比一个多。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5548 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:37">
+    <span class="date">2026-12-09</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bu-dong-ji-shu-ye-neng-zuo-chu-zi-ji-de-shou-ji-%20App%20Android%20%2B%20iOS%20-shou-ba-shou-quan-liu-cheng.html">不懂技术也能做出自己的手机 App Android + iOS 手把手全流程</a></h2><p class="entry-desc">Android + iOS约 3,745 字阅读 9 分钟6 节 · 6 图从一台空电脑到 App 装进别人手机：四样必装的软件、那个必须勾上的 AVD、iOS 的七天签名、Google Play 的 12 人 14 天，去哪下、哪个勾要打，都在这儿。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7842 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:38">
+    <span class="date">2026-12-08</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/liu-lan-po-qian-wan-%EF%BC%81-quan-wang-shua-ping-de-%E3%80%8C-tu-dou-jie-%E3%80%8D-ti-shi-ci-%EF%BC%8C-he-xin-ju-ran-zhe-me-jian-dan-%EF%BC%9F.html">浏览破千万！全网刷屏的「土豆姐」提示词，核心居然这么简单？</a></h2><p class="entry-desc">最近几个月，如果你经常刷 X，大概率会看到一个吃烤红薯卡通头像的女生，中文圈都亲切地叫她「土豆姐」。土豆姐以前是 Meta 的 React Compiler 核心作者，现在在 SpaceX 旗下 AI 团队负责 Grok Bot。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>13660 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:39">
+    <span class="date">2026-12-08</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/juan-feng-le-%EF%BC%81-zhe-ge-AI-ce-shi-kai-yuan-xiang-mu-rang-20-tai-shou-ji-bing-xing-ce-App%EF%BC%81.html">卷疯了！这个AI测试开源项目让20台手机并行测App！</a></h2><p class="entry-desc">今天给大家分享一个手机 App 测试 Agent开源项目：mobile-agent-testers，由个人开发者 Pierre Raffalli 开发的，2026 年 11 月 16 日刚开源，目前在 GitHub 上已经拿到了超3k Star，半个月时间，最新版本 v0.2.0 是 11 月 25 日发的…</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>8724 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:40">
+    <span class="date">2026-12-06</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/2026%20-yong-%20AI%20-duo-zhuan-yi-fen-shou-ru-%EF%BC%9A-wo-bang-ni-ba-guo-nei-neng-zou-tong-de-%2012%20-tiao-lu-du-chai-kai-le-%20-%20-ren-ren-du-shi-chan-pin-jing-li.html">2026 用 AI 多赚一份收入：我帮你把国内能走通的 12 条路都拆开了 | 人人都是产品经理</a></h2><p class="entry-desc">2025年，AI变现不再是玄学，而是可复制的工作流重构。从网文创作、短剧生产到本地商家赋能，12条已验证路径揭示：普通人靠国产AI工具赚钱的关键，在于将AI嵌入“人机耦合”的闭环流程，用20%的人类判断撬动80%的自动化产出。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>9405 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:41">
+    <span class="date">2026-12-06</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-fu-ye-zai-xian-yu-shang-huo-le--36-ke.html">AI副业在闲鱼上火了-36氪</a></h2><p class="entry-desc">如果实现不了财务自由，能不能实现零花钱自由？近期一篇关于闲鱼数字新职场的报道中提到，近2000万人在以闲鱼为代表的生活服务类数字平台上从事着某种形式的“工作”。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4826 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:42">
+    <span class="date">2026-12-06</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/2026-nian-AI-fu-ye-shou-ru-quan-pu-guang-%EF%BC%9A-xie-zuo-1500-6000%E3%80%81-jiao-cheng-3000-20000%E3%80%81-she-ji-2000-8000%EF%BC%8C-na-tiao-lu-shi-he-ni-%EF%BC%9F%20-%20-zhi-hu.html">2026年AI副业收入全曝光：写作1500-6000、教程3000-20000、设计2000-8000，哪条路适合你？ - 知乎</a></h2><p class="entry-desc">昨天在知乎刷到一个帖子，标题很炸：&#39;用AI做副业月入4500，这是我的完整流程&#39;。点进去一看，发帖人是个HR，白天上班，晚上用AI帮人写方案、改简历，每天花2小时，月收入稳定在4500左右。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>12034 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:43">
+    <span class="date">2026-12-06</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/li-pu-%EF%BC%8150-wan-ge-Star%EF%BC%8C-gei-WorkBuddy-yi-ge-wang-zhi-%EF%BC%8C-ta-zi-dong-ni-xiang-fu-ke-chu-yi-mo-yi-yang-de-%EF%BC%81-qu-xian-yu-jie-dan-shi-zhen-xiang-%EF%BC%81.html">离谱！50万个Star，给WorkBuddy一个网址，它自动逆向复刻出一模一样的！去闲鱼接单是真香！</a></h2><p class="entry-desc">你好呀，我是五竹。前两天刷到一个竞品的落地页，动效做得特别好——滚动视差、微交互、渐入动画一套全有。以前遇到这种情况，你只能：打开浏览器开发者工具 → 翻 Elements → 翻 Sources → 一个个扒 CSS 和 JS → 猜它用了什么库 → 自己试着复现。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>2643 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:44">
+    <span class="date">2026-12-06</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-ba-pao-le-1-nian-duo-de-AI-zi-dong-hua-ce-shi-ping-tai-kai-yuan-le.html">我把跑了1年多的AI自动化测试平台开源了</a></h2><p class="entry-desc">OPEN SOURCE · AI TESTING2026.11脚本跑一次就报废？写人话，AI 跑真机成功即生成脚本Astra · 自然语言用例 · Android / iOS</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4218 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:45">
+    <span class="date">2026-12-05</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html">一句话让Agent自己复盘，1小时的活几分钟干完</a></h2><p class="entry-desc">人可以不断的进行自我复盘进行迭代，那么agent是不是也可以啊？于是尝试在它每天的定时任务后面加了一句话，结果，agent仿佛开了挂，之前一个小时的任务，现在几分钟干完。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3426 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:46">
+    <span class="date">2026-12-03</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/guo-chan-ban-%20Codex%EF%BC%8C-xian-shi-mian-fei-bai-piao-%EF%BC%81-fu-bao-mu-ji-jiao-cheng.html">国产版 Codex，限时免费白嫖！附保姆级教程</a></h2><p class="entry-desc">作为一名 AI 编程博主，我分享过很多套 AI 工具的教程，比如 Cursor、Claude Code、Codex 和前段时间爆火的 Antigravity。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>21578 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:47">
+    <span class="date">2026-12-03</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html">基于开源 Web 自动化框架 tester-arymy-e2e 的 AI 实践：自然语言写用例，回放不烧 token</a></h2><p class="entry-desc">摘要： 本文记录我在开源 Web 自动化测试框架 tester-arymy-e2e 上的探索实践：搭建示例工程、写用例、接 CI、踩坑。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5628 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:48">
+    <span class="date">2026-12-02</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/magpie%EF%BC%9A-ba-%20AI%20-ding-yue-chi-hua-cheng-ben-di-wang-guan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html">magpie：把 AI 订阅池化成本地网关 · 刘进浩的技术小站</a></h2><p class="entry-desc">magpie 是一个本地 AI 网关：把你所有付费的 AI 订阅（Claude、ChatGPT、Copilot、Gemini、Grok）和 API key（GLM、Kimi、DeepSeek 等）汇聚成一个本地池子，统一暴露给任何 agent CLI 使用，额度用完自动切换到下一个。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3005 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:49">
+    <span class="date">2026-12-02</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bu-yong-mai-fu-wu-qi-%EF%BC%81Cloudflare%20-mian-fei-da-jian-%20USDT%20-shou-kuan-xi-tong-%EF%BC%8C-huan-neng-dui-jie-zi-ji-de-fa-qia-shang-cheng-%EF%BC%81.html">不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！</a></h2><p class="entry-desc">前几期分享过一个可以通过 Cloudflare 部署的开源发卡系统 CFFK，不少朋友对自己搭建数字商品商城比较感兴趣。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6321 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:50">
+    <span class="date">2026-12-01</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-%20orca%20-da-jian-le-yi-tao-wu-di-%20AI%20-gong-zuo-liu-%EF%BC%8CNeon%2BOpus%205.5%20-de-shen-zu-he.html">用 orca 搭建了一套无敌 AI 工作流，Neon+Opus 5.5 的神组合</a></h2><p class="entry-desc">昨天花了一天时间，做出了第一个长达 6 分 40 多秒的短视频。内容是之前分享过的美股科技股长牛的思考，视频里补充了数据来源和详细分析。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3015 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:51">
+    <span class="date">2026-12-01</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Orca%20-he-%20T3%20Code%20-shi-ce-%EF%BC%9A-ni-dao-di-gai-yong-na-ge.html">Orca 和 T3 Code 实测：你到底该用哪个</a></h2><p class="entry-desc">只跑一个编程智能体，比如 Codex、OpenCode 或者 Pi，其实很简单。但同时跑三个、四个甚至五个，场面就开始乱了。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>12995 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:52">
+    <span class="date">2026-11-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/shou-ba-shou-jiao-da-jia-yong-WorkBuddy-cao-kong-wei-xin-APP-pa-qu-gong-zhong-hao-bao-kuan-xuan-ti-%EF%BC%813-tian-xie-chu-5-pian-10-wan-%2B-bao-wen-de-mi-mi-du-zai-zhe-le-%EF%BC%81.html">手把手教大家用WorkBuddy操控微信APP爬取公众号爆款选题！3天写出5篇10万+爆文的秘密都在这了！</a></h2><p class="entry-desc">你好呀，我是五竹。稍微有点实战经验的小伙伴们都知道，做内容最重要的就是选题。它决定了你的内容能否成为爆款。现在所有的自媒体平台，都是算法推荐机制，爆过的内容大概率还会再爆。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4514 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:53">
+    <span class="date">2026-11-28</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zheng-li-le-zui-xin-Grok%20Bot-de-quan-wang-bao-huo-yong-fa-%EF%BC%81.html">整理了最新Grok Bot的全网爆火用法！</a></h2><p class="entry-desc">大多数人第一次打开 AI 助手，依然习惯把它当成一个“问一句、答一句”的聊天窗口。一旦遇到需要跨软件操作、长期跟进进度或者按固定节奏重复处理的日常工作，最后往往还是得自己亲手去点鼠标、填表格、发消息。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7954 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:54">
+    <span class="date">2026-11-27</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-zhong-yu-fa-xian-le-shi-jie-shang-zui-hao-de-gong-zuo.html">我终于发现了世界上最好的工作</a></h2><p class="entry-desc">© cybernetics Photos我们从小到大，被灌输了太多太多关于“好工作”的标准。总结起来，离不开这几个词：稳定、体面、薪水高、压力小。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6430 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:55">
+    <span class="date">2026-11-26</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/fen-xiang-yi-ge-wo-jue-de-mei-ge-ren-du-gai-shi-shi-de-Prompt%EF%BC%8C-bang-ni-she-ji-chu-ren-sheng-de-yi-yi-%E3%80%82.html">分享一个我觉得每个人都该试试的Prompt，帮你设计出人生的意义。</a></h2><p class="entry-desc">人生的意义，一直是一个永恒的命题，特别是在AI时代。老粉可能还记得，之前我写过一篇文章，把斯坦福最火的一门课《人生设计课》做成了Prompt，帮大家用设计师的思维来设计人生，当时发出来以后，就广受好评。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>14722 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:56">
+    <span class="date">2026-11-26</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/huo-la-la-UI-zi-dong-hua-xin-fan-shi-%EF%BC%9A-cong-ren-gong-qu-dong-dao-AI-qu-dong-bi-huan.html">货拉拉UI自动化新范式：从人工驱动到AI驱动闭环</a></h2><p class="entry-desc">整理编辑｜TesterHome社区对所有移动端测试团队而言，UI自动化都是一道绕不开的坎——写脚本慢、维护更累，迭代越快，死循环就越明显。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>13966 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:57">
+    <span class="date">2026-11-24</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/hao-wu-bao-liu-di-fen-xiang-yi-xia-%EF%BC%8C-wo-shi-ru-he-rang-Claude%E3%80%81GPT-he-Gemini-wan-mei-xie-tong-de-%E3%80%82.html">毫无保留地分享一下，我是如何让Claude、GPT和Gemini完美协同的。</a></h2><p class="entry-desc">最近新模型哐哐发，比如上周三凌晨，GPT-6.2 Astra来了。然后Gemini也跟机关枪一样，上周四凌晨，又发布了一个备受好评的Gemini 4 Neon。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>12267 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:58">
+    <span class="date">2026-11-23</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/hao-wu-bao-liu-di-fen-xiang-yi-xia-%EF%BC%8C-wo-shi-ru-he-rang-Claude%E3%80%81GPT-he-Gemini-wan-mei-xie-tong-de-%E3%80%82.html">毫无保留地分享一下，我是如何让Claude、GPT和Gemini完美协同的。</a></h2><p class="entry-desc">最近新模型哐哐发，比如上周三凌晨，GPT-6.2 Astra来了。然后Gemini也跟机关枪一样，上周四凌晨，又发布了一个备受好评的Gemini 4 Neon。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>12267 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:59">
+    <span class="date">2026-11-21</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/shao-le-shang-wan-kuai-%EF%BC%8C-wo-rang-%20AI%20-zuo-le-%20500%20-duo-ge-wang-zhan-%EF%BC%81.html">烧了上万块，我让 AI 做了 500 多个网站！</a></h2><p class="entry-desc">前段时间我注册了一家新公司「赛博锦鲤」，上线了自己的第一个出海产品 memecub，一个给人和 AI 用的表情包搜索引擎。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>12497 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:60">
+    <span class="date">2026-11-20</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-AI-xie-Playwright-jiao-ben-%EF%BC%8C-neng-zhi-jie-yong-ma-%EF%BC%9F-wo-shi-ce-le-20-ge-chang-jing.html">用AI写Playwright脚本，能直接用吗？我实测了20个场景</a></h2><p class="entry-desc">上个月跟团队里一个测试同学聊天，他说他现在写Playwright脚本，第一步一定是先让AI生成一版，然后“改改就能用”。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6650 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:61">
+    <span class="date">2026-11-19</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/20-sui-xiao-huo-yong-250-ge-AI%20-ba-zheng-ge-di-qiu-ban-jin-%E3%80%8A-wo-de-shi-jie-%E3%80%8B%EF%BC%8C-bi-%E3%80%8AGTA%206%E3%80%8B-huan-hao-guang-%EF%BC%9F.html">20岁小伙用250个AI 把整个地球搬进《我的世界》，比《GTA 6》还好逛？</a></h2><p class="entry-desc">20 岁的开发者 Thijs Simonian 在 X 上发了一段视频，他声称，自己在《我的世界》（Minecraft）里以 1:1 重建了整个地球，包括你家的房子。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6459 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:62">
+    <span class="date">2026-11-18</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-%20DeepSeek%20Harness%20%2B%20REA%20-fu-ke-yi-qie-%20AI%20-chan-pin-%EF%BC%81%EF%BC%81.html">用 DeepSeek Harness + REA 复刻一切 AI 产品！！</a></h2><p class="entry-desc">最近国内外的短剧越来越火了，想入局的人很多我有个朋友啊真的是朋友🌚花了大半年筹备一个 AI短剧产品，但因为没有设计师，界面 UI 交互各方面都很 low</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7164 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:63">
+    <span class="date">2026-11-14</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/%E3%80%90Muse%20-shi-zhan-xi-lie-er-%E3%80%91Muse%20-de-wang-zha-wan-fa-%EF%BC%9A-yuan-cheng-%20SSH%20%2B%20AI%20API%EF%BC%8C-rang-zhu-liu-bian-cheng-%20Harness%20-du-neng-yong-shang-%20Muse%EF%BC%81.html">【Muse 实战系列二】Muse 的王炸玩法：远程 SSH + AI API，让主流编程 Harness 都能用上 Muse！</a></h2><p class="entry-desc">这是《Muse 深度实测与硬核玩法》系列的第二篇。在上一篇里，我们聊透了为什么“Muse是什么，怎么用”。今天，我们直接上真格的——当你用工程巧劲把 Muse 从内部打开，同时打通 SSH 和 API Bridge 之后，这台原本被锁在网页里的虚拟机，究竟能爆发出多恐怖的生产力？</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>16023 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:64">
+    <span class="date">2026-11-14</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/%E3%80%90Muse%20AI%20-quan-tong-guan-zhi-nan-%E3%80%91-cong-ling-jie-suo-%20300%20-yi-%20Token%20-dao-da-zao-yun-duan-shuang-%20AI%20-gong-zuo-zhan-%EF%BC%885%20-pian-ying-he-shi-zhan-he-ji-%EF%BC%89.html">【Muse AI 全通关指南】从零解锁 300 亿 Token 到打造云端双 AI 工作站（5 篇硬核实战合集）</a></h2><p class="entry-desc">很多朋友刚接触 Meta 的 Muse AI 时，往往只把它当成一个普通的网页版聊天工具。但实际上，每个 Muse 账号背后都配备了一台 24 小时在线的云端 Linux 虚拟机（VM），不仅自带每周自动刷新的 1 亿 Token 免费算力，还能通过邀请机制叠加最高 300 亿 Token 的永久额度。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3769 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:65">
+    <span class="date">2026-11-13</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ba-gao-pin-ri-chang-xie-cheng-%20SOP%EF%BC%8C-zhen-de-fei-chang-shuang.html">把高频日常写成 SOP，真的非常爽</a></h2><p class="entry-desc">© cybernetics Photos在我手机里，有一份最常用的文档，名字简单又直接，就叫《出差需要带的东西》。文档里有这么几个分类：重要、随身物品、电子设备、办公用品、洗漱用品、换洗衣物和其他。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5514 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:66">
+    <span class="date">2026-11-10</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ZCode%C3%97Godot%C3%97Blender%EF%BC%9A4-xiao-shi-bao-gai-3D-du-li-you-xi.html">ZCode×Godot×Blender：4小时爆改3D独立游戏</a></h2><p class="entry-desc">ZCode 插件市场现已上线 Godot 和 Blender 官方插件。通过 ZCode 对话框输入指令，就能直接调用本机 Blender 批量生成 3D 模型，再让 Godot 搭建场景、编写脚本并自动测试。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6424 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:67">
+    <span class="date">2026-11-10</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/WorkBuddy-cao-zuo-liu-lan-qi-Browser%20Use%EF%BC%8C-de-que-hen-xiang-%EF%BC%81.html">WorkBuddy操作浏览器Browser Use，的确很香！</a></h2><p class="entry-desc">最近半年 AI 圈最出圈的一类能力，是让 AI 自动操作软件，代表有两个：• 一个是 browser use，AI 自己操控浏览器，开网页、点按钮、填表单；</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7391 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:68">
+    <span class="date">2026-11-09</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-zuo-le-yi-ge-jian-kong-quan-wang-mian-fei-Token-de-wang-zhan-%EF%BC%8C-jin-tian-xiang-suo-you-ren-mian-fei-kai-fang-%E3%80%82.html">我做了一个监控全网免费Token的网站，今天向所有人免费开放。</a></h2><p class="entry-desc">最近，其实大家都能感觉到，Token好像越来越贵了，各家的额度也越来越不经用了。于是，怎么能省钱用更多的Token，就成了一个大家经常会讨论的话题。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7707 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:69">
+    <span class="date">2026-11-06</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/li-pu-%EF%BC%8111-wan-xing-de-xiang-mu-%EF%BC%8C-rang-WorkBuddy-ba-ren-he-app--wang-zhan-du-neng-li-ma-fu-ke-%EF%BC%81.html">离谱！11万星的项目，让WorkBuddy把任何app/网站都能立马复刻！</a></h2><p class="entry-desc">你好呀，我是五竹。刷到别人的App里一个功能特别好用，想在自己的产品里也做一个——以前怎么办？要么靠猜，要么找懂逆向的人帮你拆。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>2252 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:70">
+    <span class="date">2026-11-04</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ge-ren-kai-fa-zhe-%EF%BC%8C-ye-neng-kai-xu-ni-zhi-fu-%EF%BC%8C-zai-xiao-cheng-xu-shou-kuan-le.html">个人开发者，也能开虚拟支付，在小程序收款了</a></h2><p class="entry-desc">刚刚微信小程序带来了一波极大的更新个人开发者可以小程序里卖解锁功能、付费功能这类虚拟商品，然后走虚拟支付，直接收款个人主体，服务类目含「工具」，已完成认证和备案，审核一般 5 分钟内</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>1456 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:71">
+    <span class="date">2026-11-04</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/kai-yuan-wo-zhe-zhe-teng-le-1-nian-de-%E3%80%8CAgent-zi-dong-hua-xi-tong-%E3%80%8D%EF%BC%8C-yuan-suo-you-ren-du-neng-gan-shou-Agent-de-mei-li-%E3%80%82.html">开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。</a></h2><p class="entry-desc">周一发了一篇我的Agent自动化系统：折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统。发之前真的战战兢兢，因为这其实就是我自己这段时间的探索，我自己用的确实很爽，但是我不确定，它对大家真的有用，同时也确实怕被人说，这么低级像玩具的玩意，你也好意思发出来。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>8934 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:72">
+    <span class="date">2026-11-02</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-%20Agent%20-zuo-ce-shi-%20%E2%91%A6%EF%BC%9A-da-yi-ge-zi-ji-de-ce-shi-%20Agent%20-zhu-shou-%E2%80%94%E2%80%94-gong-ju-zhu-ce-%20%2B%20-ji-yi-%20%2B%20-liu-cheng.html">用 Agent 做测试 ⑦：搭一个自己的测试 Agent 助手——工具注册 + 记忆 + 流程</a></h2><p class="entry-desc">🏷️ #Agent #AI测试 #测试开发 #工具注册 #Agent助手 #工作流前面六篇，我们一直在用「通用 Agent 干零活」：拆需求补用例、按约束造数据、写自动化脚本、判读失败日志、做探索式测试。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>14919 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:73">
+    <span class="date">2026-11-02</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhe-teng-le-zheng-zheng-1-nian-%EF%BC%8C-hao-wu-bao-liu-di-fen-xiang-yi-xia-wo-zhe-tao-Agent-zi-dong-hua-xi-tong-%E3%80%82.html">折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统。</a></h2><p class="entry-desc">上周六的时候，DeepSeek发了他们一篇很长的技术文章，叫《Super-agent设计探索：迈向更自主的Agent系统》，细细读完了，非常棒的架构，对很多开发者来说，都非常非常值得学习。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>12516 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:74">
+    <span class="date">2026-10-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/di-di-zheng-shi-kai-yuan-AI%20Coding-gong-cheng-hua-kuang-jia-HelixHarness%EF%BC%8C-mian-xiang-tuan-dui-gui-mo-hua-yan-fa-chang-jing.html">滴滴正式开源AI Coding工程化框架HelixHarness，面向团队规模化研发场景</a></h2><p class="entry-desc">整理编辑｜TesterHome社区2026年10月29日，滴滴金融技术团队正式宣布开源面向团队的AI Coding工程化框架——HelixHarness。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4992 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:75">
+    <span class="date">2026-10-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/qing-song-xue-hui-yong-WorkBuddy-zi-dong-kong-zhi-liu-lan-qi.html">轻松学会用WorkBuddy自动控制浏览器</a></h2><p class="entry-desc">没记错的话，WorkBuddy算是在5.8.2版本的时候，上线了浏览器自动化的功能，之前还是通过安装Broswer Skill来实现控制浏览器对网页进行一些操作的。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4711 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:76">
+    <span class="date">2026-10-28</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhu-ce-jiu-bai-song-tai-%202-he-4G-ke-root-de-VPS%EF%BC%81-a-li-yun-%20QwenPaw%2010%20-fen-zhong-lian-shang-SSH%EF%BC%81.html">注册就白送台 2核4G可root的VPS！阿里云 QwenPaw 10 分钟连上SSH！</a></h2><p class="entry-desc">不用买服务器、不用公网 IP、不用会运维——阿里云 QwenPaw 注册就送 2C4G root VPS，怎么连 SSH，这篇一次说清。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5341 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:77">
+    <span class="date">2026-10-28</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/a-li-zai-song-%202%20-he-%204G%20-de-yun-duan-ji-qi-%EF%BC%9A-bang-ge-%20GitHub%20-jiu-neng-ling-%EF%BC%8C-guan-ji-le-ren-wu-zhao-yang-pao.html">阿里在送 2 核 4G 的云端机器：绑个 GitHub 就能领，关机了任务照样跑</a></h2><p class="entry-desc">一台 2 核 4G、30G 系统盘、带 root 和 SSH 的云端 Linux，公测期免费这事儿我一开始也不信。阿里云白送服务器？</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3642 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:78">
+    <span class="date">2026-10-18</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Codex-ke-yi-zhi-jie-xie-jin-cao-gao-xiang-la-%EF%BC%8C-gong-zhong-hao-zheng-qian-yue-lai-yue-jian-dan.html">Codex可以直接写进草稿箱啦，公众号挣钱越来越简单</a></h2><p class="entry-desc">文章已经在Codex里改好了，接下来呢？打开公众号后台，复制正文，调整排版，上传图片，再选一次封面。功能很简单：接通的是保存草稿，不是自动发表。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>2548 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:79">
+    <span class="date">2026-10-18</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-%20GPT-6%20-mo-gai-%20Kindle%EF%BC%8C-wo-you-zhao-dao-le-yue-yu-de-le-qu.html">用 GPT-6 魔改 Kindle，我又找到了越狱的乐趣</a></h2><p class="entry-desc">谁能想到，在书架上吃灰多年的 Kindle ，被解放了！最近，开发者 Niraj Rajgor 把一台第十代 Kindle Basic 交给了 GPT-6 去研究如何越狱、写代码、查 BUG ，最终通过 Wi-Fi 成功解锁设备，还顺手把 Kindle 改造成了一台可以循环播放照片的电子相框。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5071 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:80">
+    <span class="date">2026-10-17</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-Playwright%20MCP%20%2B%20GitHub%20Copilot-shi-xian-zi-dong-hua-jiao-ben-zi-dong-sheng-cheng.html">用Playwright MCP + GitHub Copilot实现自动化脚本自动生成</a></h2><p class="entry-desc">我在3个迭代里，把27条E2E脚本的编写时间从28小时压到了90分钟上个月产品扔过来一个需求：新上线的B端商户后台，要补全核心流程的E2E自动化回归集，一共27条用例，要求两周内交付完。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5032 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:81">
+    <span class="date">2026-10-17</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/REA%20%2B%20Reverse-skill%20%2B%20PentAGI-fu-ke-ren-he-ruan-jian.html">REA + Reverse-skill + PentAGI复刻任何软件</a></h2><p class="entry-desc">最近 REA 在 X 刷屏了。很多人只盯着 REA，拿它去逆向软件，但是逆向 ≠ 复刻但是 REA + Reverse-skill + PentAGI 能接成一条完整的流水线。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>7346 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:82">
+    <span class="date">2026-10-16</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-xie-dai-ma-yue-lai-yue-kuai-%EF%BC%8C-ce-shi-que-gen-bu-shang-le-%EF%BC%9F-zhe-ge-kai-yuan-kuang-jia-xiang-huan-yi-zhong-huo-fa-%20-%20e2e.html">AI写代码越来越快，测试却跟不上了？这个开源框架想换一种活法 | e2e</a></h2><p class="entry-desc">事情是这样的。最近有个事儿让我挺感慨。一个做电商的朋友跟我吐槽，说他们团队上了AI编程工具之后，代码产出速度翻了三倍，但上线事故也翻了一倍。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5627 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:83">
+    <span class="date">2026-10-16</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Playwright%20MCP%20vs%20CLI%20%2B%20Skills%EF%BC%9AAI%20-liu-lan-qi-zi-dong-hua-ce-shi-jia-gou-yu-zhi-xing-xiao-lv-dui-bi.html">Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比</a></h2><p class="entry-desc">Playwright 官方同时提供 MCP 和 CLI + Skills 两种浏览器自动化方案。两者都能让 AI Agent 操作页面、生成测试代码、检查运行结果，但在工具调用、上下文管理和工程集成上存在差异。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>10938 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:84">
+    <span class="date">2026-10-16</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/REA%20-ni-xiang-gong-cheng-shi-zhan-%20-di-2-qi-%EF%BC%9A10%20-fen-zhong-zhuang-hao-%E2%80%94%E2%80%94-ba-%20REA%20-jie-jin-ni-de-%20AI%20-zhu-shou.html">REA 逆向工程实战 第2期：10 分钟装好——把 REA 接进你的 AI 助手</a></h2><p class="entry-desc">适合人群：看完了第 1 期，准备动手的开发者阅读时间：约 8 分钟往期回顾：\第1期：认识 REA——让 AI 当你的&#39;软件解剖师&#39;\</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6230 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:85">
+    <span class="date">2026-10-16</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/REA%20-ni-xiang-gong-cheng-shi-zhan-%20-di-1-qi-%EF%BC%9A-ren-shi-%20REA%E2%80%94%E2%80%94-rang-%20AI%20-dang-ni-de-ruan-jian-jie-pou-shi.html">REA 逆向工程实战 第1期：认识 REA——让 AI 当你的软件解剖师</a></h2><p class="entry-desc">适合人群：会写代码、但从没做过逆向工程的开发者阅读时间：约 8 分钟系列进度：第 1 期 / 共 6 期你有没有想过，别人软件里那个很顺手的功能，到底是怎么写出来的？</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6599 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:86">
+    <span class="date">2026-10-16</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/hen-ren-%EF%BC%81-lao-ge-zhi-jie-yong-%20AI%20-zuo-le-ge-%20Photoshop%EF%BC%8C-huan-kai-yuan-le-%EF%BC%81.html">狠人！老哥直接用 AI 做了个 Photoshop，还开源了！</a></h2><p class="entry-desc">前几天跟大家介绍了逆向工具 REA，那会它才 8 万多 Star，现在已经涨到 27 万了。今天在 Hacker News 上看到一条爆火的帖子，标题「用 Rust 把 Adobe 全家桶重做一遍」。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3931 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:87">
+    <span class="date">2026-10-16</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zha-le-%EF%BC%81Codex%2BPlaywright%20MCP-zuo-UI-zi-dong-hua-%EF%BC%8C-ce-shi-xiao-lv-zhi-jie-la-man-300-bei-%EF%BC%81.html">炸了！Codex+Playwright MCP做UI自动化，测试效率直接拉满300倍！</a></h2><p class="entry-desc">我做测试第八年了。前面好几年，最熟的动作不是写用例，是半夜被人从群里点名。接口同学说链路没问题，产品说刚才演示还好好的，最后镜头对准你，你昨晚不是回归过吗。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5846 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:88">
+    <span class="date">2026-10-13</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20Native-ce-shi-gong-cheng-shi-jian-%EF%BC%9A-yong-zhi-shi-tu-pu-yu-da-mo-xing-zhong-gou-cang-chu-ji-qi-ren-diao-du-xi-tong-de-duan-dao-duan-ce-shi-gong-zuo-liu.html">AI Native测试工程实践：用知识图谱与大模型重构仓储机器人调度系统的端到端测试工作流</a></h2><p class="entry-desc">整理编辑｜TesterHome社区2026年8月，在深圳举办的MTSC2026第十五届中国互联网测试开发大会上，北京极智嘉科技系统部测试开发Leader汪磊磊带来了《AI Native 测试工程实践：用知识图谱与大模型重构仓储机器人调度系统(RMS)的端到端测试工作流》的深度分享。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>11698 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:89">
+    <span class="date">2026-10-13</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bao-huo-%EF%BC%81-xin-yi-dai-e2e%20AI-ce-shi-kuang-jia-%EF%BC%8C-dan-ri-kuang-lan-1500%20star%EF%BC%81.html">爆火！新一代e2e AI测试框架，单日狂揽1500 star！</a></h2><p class="entry-desc">最近我在 GitHub 上翻到一个项目：e2e，挺实用的，分享给大家。这项目今年 7 月 22 号才建仓，到我写稿这天刚满两个半月，star 已经冲过 9000。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>9319 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:90">
+    <span class="date">2026-10-13</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Agent%20Skills%20%2B%20Playwright%EF%BC%9A-da-zao-hui-zi-ji-xie-%20UI%20-zi-dong-hua-jiao-ben-de-zhi-neng-ti.html">Agent Skills + Playwright：打造会自己写 UI 自动化脚本的智能体</a></h2><p class="entry-desc">上个月，团队里一个做了4年UI自动化的同事找我吐槽。他维护着800多条Playwright用例，那天早上打开报告一看——237条失败了。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5874 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:91">
+    <span class="date">2026-10-12</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ni-guang-yun-suan.html">逆光运算</a></h2><p class="entry-desc">现在很多 Harness 都提供了显示 TPS 的能力，最详细的比如 dshMiniMax Code 也有tui 的那些要么本来就内置，要么手搓也非常方便，比如 omp 和 pi 这些。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>882 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:92">
+    <span class="date">2026-10-10</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/rang-%20Agent%20-zhi-jie-cao-kong-shou-ji-de-shen-qi-%EF%BC%8C-kai-yuan-le-%EF%BC%81.html">让 Agent 直接操控手机的神器，开源了！</a></h2><p class="entry-desc">今天 OpenAI 对 dots 进行一波大更新，现在打开 iOS 或安卓版的 ChatGPT，就能直接在手机上创建自己的 dot。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3546 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:93">
+    <span class="date">2026-10-07</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/di-yi-pi-yong-shang-huashu-art-motion-de-ren-%EF%BC%8C-yi-jing-kai-shi-na-dao-jie-guo-le-%EF%BC%81.html">第一批用上huashu-art-motion的人，已经开始拿到结果了！</a></h2><p class="entry-desc">比如我自己，昨天用这个skill做的一条科普视频，发到抖音，5个小时就有了10万+播放。我之前费劲吧啦做各种教程视频，这条为了测试skill能力做出来的短片，播放量居然远超了平时的均值。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4042 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:94">
+    <span class="date">2026-10-05</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/259-yuan-%EF%BC%8C-kai-fang-gu-jian-mo-shui-ping-%20AI%20-bian-li-tie-%EF%BC%8C-nei-zhi-Qwen-da-mo-xing-%EF%BC%8C-yu-yin-chuang-jian-dai-ban-shi-xiang-%EF%BC%8C-shi-pei-Codex%E3%80%81WorkBuddy%EF%BC%8C-xian-shi-tian-qi-%E3%80%81-shi-jian-he-ri-qi-%EF%BC%8C-chao-chang-dai-ji-3-ge-yue.html">259元，开放固件墨水屏 AI 便利贴，内置Qwen大模型，语音创建待办事项，适配Codex、WorkBuddy，显示天气、时间和日期，超长待机3个月</a></h2><p class="entry-desc">ESP32主控，内置Qwen大模型、语音交互极趣 Note 4 墨水屏 AI 便利贴基于乐鑫ESP32主控采用4.2英寸黑白色墨水屏，分辨率为400×300像素，机身 97mm 见方，厚 8.75mm，集成了可充电电池、麦克风、扬声器、RTC、NFC、三个用户按键和 USB Type-C 接口。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5982 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:95">
+    <span class="date">2026-10-05</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-ba-chi-hui-de-%20Kindle%20-gai-zao-cheng-le-%20Workbuddy-de-mo-shui-ping-kan-ban.html">我把吃灰的 Kindle 改造成了 Workbuddy的墨水屏看板</a></h2><p class="entry-desc">一个 KOReader 插件 + 一个纯标准库 Python 桥，让 Kindle 常驻显示 WorkBuddy 的积分与任务进度。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>1701 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:96">
+    <span class="date">2026-09-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-ba-zi-ji-de-shi-pin-liu-shui-xian-zuo-cheng-le-yi-fen-%20Skill%EF%BC%8C-fen-xiang-gei-ni.html">我把自己的视频流水线做成了一份 Skill，分享给你</a></h2><p class="entry-desc">AI 时代，会不会技术，已经不再是能不能做好专业事的门槛；门槛变成了——你能不能把一件事拆清楚、讲清楚。今天我把自己刚刚搭建的 AI 视频制作流水线的整个过程和大家做一个分享，希望对大家有所启发。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3423 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:97">
+    <span class="date">2026-09-30</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/shen-du-ce-shi-wan-Muse%EF%BC%8C-wo-geng-xiang-yong-you-yi-ge-zi-ji-de-%20AI%20-guan-jia-le.html">深度测试完Muse，我更想拥有一个自己的 AI 管家了</a></h2><p class="entry-desc">Meta 最近出了个 AI 智能体管家，叫 Muse。每个用户都有一台专属的云电脑，Muse 在上面替你写代码、跑脚本、做视频、管文件。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>5954 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:98">
+    <span class="date">2026-09-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhu-ce-le-Meta%20Muse-bu-zhi-dao-zen-me-wan-%EF%BC%9F-zhe-1081-ge-zhen-shi-yong-li-zhi-jie-chao-zuo-ye-%EF%BC%81.html">注册了Meta Muse不知道怎么玩？这1081个真实用例直接抄作业！</a></h2><p class="entry-desc">💡 极客导读 · 进阶实操上一期我们手把手教大家搞定了 Meta Muse 的海外环境、突破了年龄认证，并领到了 300 亿基础额度 + 10 亿专属邀请码。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>4251 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:99">
+    <span class="date">2026-09-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/kai-yuan-bai-wan-yue-huo-ji-chan-pin-AIHOT%EF%BC%8C-yuan-mei-ge-xing-ye-ye-du-you-zi-ji-de-%E3%80%8CAIHOT%E3%80%8D%E3%80%82.html">开源百万月活级产品AIHOT，愿每个行业也都有自己的「AIHOT」。</a></h2><p class="entry-desc">今天，我做了一个决定，把我那个月活百万的AI热点资讯网站。AIHOT，正式开源。就是这个小东西，网址在此（前段时间刚买下的新域名，是不是很好记哈哈哈）：</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6472 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:100">
+    <span class="date">2026-09-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-wan-le-ji-tian-%20Muse%EF%BC%9A-zhe-ke-neng-shi-di-yi-ge---chang-de-dui---de-AI%20Agent.html">我玩了几天 Muse：这可能是第一个&#34;长得对&#34;的AI Agent</a></h2><p class="entry-desc">▲ 图：Muse Charm这一切都来源于 Muse，它是 Meta（Facebook 的母公司）出品的个人 AI Agent。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>14497 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:101">
+    <span class="date">2026-09-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ji-yu-%20JEV%20-de-%20UI%20-zi-dong-hua-gai-zao-shi-jian-%EF%BC%9A-cong-ye-mian-tan-suo-dao-shi-bai-xiu-fu.html">基于 JEV 的 UI 自动化改造实践：从页面探索到失败修复</a></h2><p class="entry-desc">最近讨论度很高的 AI 模型：JEV。它和常见的大模型不太一样。ChatGPT、Claude 这类模型更擅长对话、生成文本、写代码、解释问题；JEV 的定位更窄一些，主要用来做判断。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6632 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:102">
+    <span class="date">2026-09-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/kai-yuan-100-wan-yue-huo-ji-chan-pin-AIHOT%EF%BC%8C-yuan-mei-ge-xing-ye-ye-du-you-zi-ji-de-%E3%80%8CAIHOT%E3%80%8D%E3%80%82.html">开源100万月活级产品AIHOT，愿每个行业也都有自己的「AIHOT」。</a></h2><p class="entry-desc">今天，我做了一个决定，把我那个月活百万的AI热点资讯网站。AIHOT，正式开源。就是这个小东西，网址在此（前段时间刚买下的新域名，是不是很好记哈哈哈）：</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>6472 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:103">
+    <span class="date">2026-09-29</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Muse%20-zhang-hao-chao-jian-dan-zhu-ce-jiao-cheng-%EF%BC%883-5-fen-zhong-gao-ding-%EF%BC%89.html">Muse 账号超简单注册教程（3-5分钟搞定）</a></h2><p class="entry-desc">一键登录账号发送提示词“访问  ，使用 xx 邮箱注册”成功率几乎 100%Ps： 验证年龄的方式有以下两种</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>578 字</span></p>
+    </div>
+</div>
+<div class="entry" style="--i:104">
+    <span class="date">2026-09-28</span>
+    <div class="e-body">
+        <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yi-ge-shou-ji-jiu-neng-yuan-cheng-cao-kong-suo-you-%20AI%20Agent%EF%BC%8C-zhe-ye-tai-fang-bian-le-%EF%BC%81.html">一个手机就能远程操控所有 AI Agent，这也太方便了！</a></h2><p class="entry-desc">电脑上同时装了 Claude Code 和 Codex，哪个额度用完就换哪个来用。有时候也会忙起来，打开四五个终端窗口，每个窗口都安排一个 Agent 在干活。</p>
+        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a><span>3715 字</span></p>
     </div>
 </div>
 </nav>
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
-<div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <div id="footer"><div id="footer1" class="foot-line">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2" class="foot-meta"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
     <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>
 
@@ -1178,14 +983,18 @@ var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 
 var utterancesLoad=0;
 
 let themeSettings={
-    "dark": ["dark","moon","#00f0ff","dark-blue"],
-    "light": ["light","sun","#ff5000","github-light"],
+    "dark": ["dark","moon","","dark-blue"],
+    "light": ["light","sun","","github-light"],
     "auto": ["auto","sync","","preferred-color-scheme"]
 };
+function themeScheme(mode){
+    return mode==="dark" ? "dark" : mode==="light" ? "light" : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
 function changeTheme(mode, icon, color, utheme){
     document.documentElement.setAttribute("data-color-mode",mode);
+    document.documentElement.setAttribute("data-scheme",themeScheme(mode));
     document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
-    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(color){document.getElementById("themeSwitch").parentNode.style.color=color;}
     if(utterancesLoad==1){utterancesTheme(utheme);}
 }
 function modeSwitch(){
@@ -1202,21 +1011,19 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+try{
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){
+        if(document.documentElement.getAttribute("data-color-mode")=="auto"){
+            document.documentElement.setAttribute("data-scheme",themeScheme("auto"));
+        }
+    });
+}catch(e){}
 console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>
 document.getElementById("pathSearch").setAttribute("d",IconList["search"]);
 document.getElementById("pathRSS").setAttribute("d",IconList["rss"]);
-iconTOP=document.getElementsByClassName("svgTop1");
-iconPost=document.getElementsByClassName("svgTop0");
-for(var i=0;i<iconTOP.length;i++){
-    iconTOP[i].setAttribute("d",IconList["upload"]);
-    iconTOP[i].parentNode.style.color="red";
-}
-for(var i=0;i<iconPost.length;i++){
-    iconPost[i].setAttribute("d",IconList["post"]);
-}
 
 
 document.getElementById("github").setAttribute("d",value=IconList["github"]);
