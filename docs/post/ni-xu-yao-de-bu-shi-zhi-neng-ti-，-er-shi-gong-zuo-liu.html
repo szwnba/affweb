@@ -4,26 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/ni-xu-yao-de-bu-shi-zhi-neng-ti-%EF%BC%8C-er-shi-gong-zuo-liu.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="大聪明：
-
-本篇内容由「宝玉」创作（欢迎文末打赏），非常有见地的洞察，适合每一个 AI 从业者来学习。">
+<meta name="description" content="本篇内容由「宝玉」创作（欢迎文末打赏），非常有见地的洞察，适合每一个 AI 从业者来学习。在落地产品的时候，核心是解决你的问题：至于是不是智能体，是不是大语言模型，是不是 AI 帮你决策，都不是最重要的。">
 <meta property="og:title" content="你需要的不是智能体，而是工作流">
-<meta property="og:description" content="大聪明：
-
-本篇内容由「宝玉」创作（欢迎文末打赏），非常有见地的洞察，适合每一个 AI 从业者来学习。">
+<meta property="og:description" content="本篇内容由「宝玉」创作（欢迎文末打赏），非常有见地的洞察，适合每一个 AI 从业者来学习。在落地产品的时候，核心是解决你的问题：至于是不是智能体，是不是大语言模型，是不是 AI 帮你决策，都不是最重要的。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/ni-xu-yao-de-bu-shi-zhi-neng-ti-%EF%BC%8C-er-shi-gong-zuo-liu.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_jpg/2icSMc1VBIYqE8iaR7N2WdqdNP4k9HnLCfhTFLSBLXqUHGufPxzHuRDEppcQSlV7l5r10FB4onZxcAz75SF6OtEA/640?wx_fmt=jpeg&amp;from=appmsg">
+
+<meta property="article:published_time" content="2024-08-19T09:34:58+08:00">
+<meta property="article:modified_time" content="2024-08-19T09:34:58+08:00">
+
 <title>你需要的不是智能体，而是工作流</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/ni-xu-yao-de-bu-shi-zhi-neng-ti-%EF%BC%8C-er-shi-gong-zuo-liu.html"},"headline":"你需要的不是智能体，而是工作流","description":"本篇内容由「宝玉」创作（欢迎文末打赏），非常有见地的洞察，适合每一个 AI 从业者来学习。在落地产品的时候，核心是解决你的问题：至于是不是智能体，是不是大语言模型，是不是 AI 帮你决策，都不是最重要的。","image":["https://mmbiz.qpic.cn/mmbiz_jpg/2icSMc1VBIYqE8iaR7N2WdqdNP4k9HnLCfhTFLSBLXqUHGufPxzHuRDEppcQSlV7l5r10FB4onZxcAz75SF6OtEA/640?wx_fmt=jpeg&amp;from=appmsg"],"datePublished":"2024-08-19T09:34:58+08:00","dateModified":"2024-08-19T09:34:58+08:00","keywords":"OpenAI","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"OpenAI","item":"https://126.plus/tag/OpenAI.html"},{"@type":"ListItem","position":3,"name":"你需要的不是智能体，而是工作流","item":"https://126.plus/post/ni-xu-yao-de-bu-shi-zhi-neng-ti-%EF%BC%8C-er-shi-gong-zuo-liu.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -41,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -77,6 +89,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2024-08-19">2024-08-19</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>大聪明：</p>
 <p>本篇内容由「宝玉」创作（欢迎文末打赏），非常有见地的洞察，适合每一个 AI 从业者来学习。在落地产品的时候，<strong>核心是解决你的问题：至于是不是智能体，是不是大语言模型，是不是 AI 帮你决策，都不是最重要的。</strong></p>
 <p>现在 AI 智能体（AI Agent）的概念很火，似乎智能体是用 AI 解决问题的银弹，有了智能体就可以解决很多问题。但也有很多人有不同意见，认为智能体不过是噱头，并没有看到靠谱的应用场景。</p>
@@ -153,13 +170,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>有一个开源项目 comic-translate，就做的很好，它也是设计了一个适合漫画翻译的工作流：</p>
 <ol>
 <li>
-<p>用一个专业模型做气泡检测，找出文字气泡的位置<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7569ca4d1669bc45863ea2baf4671653bc1ee321abdc72946c2b0291e17fbf69/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326963534d633156424959714538696152374e32576471644e50346b39486e4c43666854464c53424c5871554847756650787a487552444570706351536c56376c357231304642346f6e5a7863417a37355346364f7445412f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/7569ca4d1669bc45863ea2baf4671653bc1ee321abdc72946c2b0291e17fbf69/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326963534d633156424959714538696152374e32576471644e50346b39486e4c43666854464c53424c5871554847756650787a487552444570706351536c56376c357231304642346f6e5a7863417a37355346364f7445412f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/2icSMc1VBIYqE8iaR7N2WdqdNP4k9HnLCfhTFLSBLXqUHGufPxzHuRDEppcQSlV7l5r10FB4onZxcAz75SF6OtEA/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p>用一个专业模型做气泡检测，找出文字气泡的位置<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7569ca4d1669bc45863ea2baf4671653bc1ee321abdc72946c2b0291e17fbf69/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326963534d633156424959714538696152374e32576471644e50346b39486e4c43666854464c53424c5871554847756650787a487552444570706351536c56376c357231304642346f6e5a7863417a37355346364f7445412f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/7569ca4d1669bc45863ea2baf4671653bc1ee321abdc72946c2b0291e17fbf69/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326963534d633156424959714538696152374e32576471644e50346b39486e4c43666854464c53424c5871554847756650787a487552444570706351536c56376c357231304642346f6e5a7863417a37355346364f7445412f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="你需要的不是智能体，而是工作流" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/2icSMc1VBIYqE8iaR7N2WdqdNP4k9HnLCfhTFLSBLXqUHGufPxzHuRDEppcQSlV7l5r10FB4onZxcAz75SF6OtEA/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
 </li>
 <li>
 <p>用 OCR 做气泡内文字的提取</p>
 </li>
 <li>
-<p>用一个专业模型移除气泡内的文字<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/30bca266224460eedc0527ebd08939879e01445d9847f618c415f72417252e1d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326963534d633156424959714538696152374e32576471644e50346b39486e4c43664e546673736663635765624f586f597834556c3646646c38356d73334c76414f736962556b4561766f3651347566703970743169614254772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/30bca266224460eedc0527ebd08939879e01445d9847f618c415f72417252e1d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326963534d633156424959714538696152374e32576471644e50346b39486e4c43664e546673736663635765624f586f597834556c3646646c38356d73334c76414f736962556b4561766f3651347566703970743169614254772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/2icSMc1VBIYqE8iaR7N2WdqdNP4k9HnLCfNTfssfccWebOXoYx4Ul6Fdl85ms3LvAOsibUkEavo6Q4ufp9pt1iaBTw/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p>用一个专业模型移除气泡内的文字<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/30bca266224460eedc0527ebd08939879e01445d9847f618c415f72417252e1d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326963534d633156424959714538696152374e32576471644e50346b39486e4c43664e546673736663635765624f586f597834556c3646646c38356d73334c76414f736962556b4561766f3651347566703970743169614254772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/30bca266224460eedc0527ebd08939879e01445d9847f618c415f72417252e1d/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326963534d633156424959714538696152374e32576471644e50346b39486e4c43664e546673736663635765624f586f597834556c3646646c38356d73334c76414f736962556b4561766f3651347566703970743169614254772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="你需要的不是智能体，而是工作流" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/2icSMc1VBIYqE8iaR7N2WdqdNP4k9HnLCfNTfssfccWebOXoYx4Ul6Fdl85ms3LvAOsibUkEavo6Q4ufp9pt1iaBTw/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
 </li>
 <li>
 <p>借助 GPT-4o 的视觉能力，根据漫画内容，翻译气泡内的文字</p>
@@ -171,6 +188,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>如果不考虑翻译质量的话，这几乎是一个全自动的工作流，效率相当高，成本也很低，最贵的部分是 GPT-4o 的 API，一页也才 $0.02 左右。就算加上人工审核对翻译结果和图片生成结果的处理，也是能比以前的人工翻译效率高很多。</p>
 <p>从上面的例子可以看出，真正要用好 AI，<strong>让 AI 发挥最大效能，核心是还是要基于你要解决的问题，重新设计一个适合 AI 的工作流，让 AI 在工作流中完成它最擅长的工作</strong>，至于是不是智能体，是不是大语言模型，是不是 AI 帮你决策，都不是最重要的。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="relatedDate">2026-09-26</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -222,7 +252,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

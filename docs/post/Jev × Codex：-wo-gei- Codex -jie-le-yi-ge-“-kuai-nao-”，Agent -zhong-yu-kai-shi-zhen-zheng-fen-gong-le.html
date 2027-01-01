@@ -4,46 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="本文脉络
-
-01Jev × Codex
-
-02先说结论
-
-03Jev 到底是什么？
-
-最近我折腾 **Codex Desktop** 的时候，突然意识到一个问题：
-
-我们是不是**把“大模型”用得太重了**？
-
-有些事情，明明只需要做一个很简单的判断。">
+<meta name="description" content="01Jev × Codex02先说结论03Jev 到底是什么？最近我折腾 Codex Desktop 的时候，突然意识到一个问题：">
 <meta property="og:title" content="Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了">
-<meta property="og:description" content="本文脉络
-
-01Jev × Codex
-
-02先说结论
-
-03Jev 到底是什么？
-
-最近我折腾 **Codex Desktop** 的时候，突然意识到一个问题：
-
-我们是不是**把“大模型”用得太重了**？
-
-有些事情，明明只需要做一个很简单的判断。">
+<meta property="og:description" content="01Jev × Codex02先说结论03Jev 到底是什么？最近我折腾 Codex Desktop 的时候，突然意识到一个问题：">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/sz_mmbiz_png/tqczE5LXAUdaibJzOAZibgZDT5GfWyhj4StXGbbfxZkYic5tf8yLhL2ib3md0swFHaUTSD6sYrqqLLYIYlMk9pBcvW2JicZicseDQO3y8TbUrDzLM/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2026-09-26T16:11:55+08:00">
+<meta property="article:modified_time" content="2026-09-26T16:11:55+08:00">
+
 <title>Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html"},"headline":"Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了","description":"01Jev × Codex02先说结论03Jev 到底是什么？最近我折腾 Codex Desktop 的时候，突然意识到一个问题：","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/tqczE5LXAUdaibJzOAZibgZDT5GfWyhj4StXGbbfxZkYic5tf8yLhL2ib3md0swFHaUTSD6sYrqqLLYIYlMk9pBcvW2JicZicseDQO3y8TbUrDzLM/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2026-09-26T16:11:55+08:00","dateModified":"2026-09-26T16:11:55+08:00","keywords":"OpenAI","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"OpenAI","item":"https://126.plus/tag/OpenAI.html"},{"@type":"ListItem","position":3,"name":"Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了","item":"https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -61,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -97,6 +89,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2026-09-26">2026-09-26</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>本文脉络</p>
 <p>01Jev × Codex</p>
 <p>02先说结论</p>
@@ -270,7 +267,7 @@ Debug<br>
 <p>“这个项目为什么上线以后留存下降？”</p>
 <p>你才会真正进入深度分析。</p>
 <p>Agent 也应该如此。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3294e5f5f830415e40e573cb8e89aff56a0f41df9b10d2baf2f4bbd7e5502d77/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7471637a45354c584155646169624a7a4f415a6962675a44543547665779686a3453745847626266785a6b59696335746638794c684c326962336d64307377464861555453443673597271714c4c5949596c4d6b397042637657324a69635a6963736544514f33793854625572447a4c4d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/3294e5f5f830415e40e573cb8e89aff56a0f41df9b10d2baf2f4bbd7e5502d77/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7471637a45354c584155646169624a7a4f415a6962675a44543547665779686a3453745847626266785a6b59696335746638794c684c326962336d64307377464861555453443673597271714c4c5949596c4d6b397042637657324a69635a6963736544514f33793854625572447a4c4d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/tqczE5LXAUdaibJzOAZibgZDT5GfWyhj4StXGbbfxZkYic5tf8yLhL2ib3md0swFHaUTSD6sYrqqLLYIYlMk9pBcvW2JicZicseDQO3y8TbUrDzLM/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3294e5f5f830415e40e573cb8e89aff56a0f41df9b10d2baf2f4bbd7e5502d77/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7471637a45354c584155646169624a7a4f415a6962675a44543547665779686a3453745847626266785a6b59696335746638794c684c326962336d64307377464861555453443673597271714c4c5949596c4d6b397042637657324a69635a6963736544514f33793854625572447a4c4d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/3294e5f5f830415e40e573cb8e89aff56a0f41df9b10d2baf2f4bbd7e5502d77/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7471637a45354c584155646169624a7a4f415a6962675a44543547665779686a3453745847626266785a6b59696335746638794c684c326962336d64307377464861555453443673597271714c4c5949596c4d6b397042637657324a69635a6963736544514f33793854625572447a4c4d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/tqczE5LXAUdaibJzOAZibgZDT5GfWyhj4StXGbbfxZkYic5tf8yLhL2ib3md0swFHaUTSD6sYrqqLLYIYlMk9pBcvW2JicZicseDQO3y8TbUrDzLM/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>代码块：粘贴后请核对换行；过长建议改用截图。</p>
 <p>用户任务<br>
                  ↓<br>
@@ -527,7 +524,7 @@ continue the task using Codex reasoning.</p>
 <p>而是：</p>
 <h3>21知道什么时候应该调用 Jev</h3>
 <p>这两个层次完全不同。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e71abe81a9d711e5866fd930ece9285c806a47c2c3c1f3e94dcf7f030ac28649/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7471637a45354c5841556469626b4f784d66453453624a3559324441704b6e47717357507144346c6a71456b6a6f3148676d4b72474b4c4a377949733669626962774a69626963676466346631384a7a367a76466c69634f3865484b344c5162326c4b54494f566853306769633963726961412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/e71abe81a9d711e5866fd930ece9285c806a47c2c3c1f3e94dcf7f030ac28649/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7471637a45354c5841556469626b4f784d66453453624a3559324441704b6e47717357507144346c6a71456b6a6f3148676d4b72474b4c4a377949733669626962774a69626963676466346631384a7a367a76466c69634f3865484b344c5162326c4b54494f566853306769633963726961412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/tqczE5LXAUdibkOxMfE4SbJ5Y2DApKnGqsWPqD4ljqEkjo1HgmKrGKLJ7yIs6ibibwJibicgdf4f18Jz6zvFlicO8eHK4LQb2lKTIOVhS0gic9criaA/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e71abe81a9d711e5866fd930ece9285c806a47c2c3c1f3e94dcf7f030ac28649/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7471637a45354c5841556469626b4f784d66453453624a3559324441704b6e47717357507144346c6a71456b6a6f3148676d4b72474b4c4a377949733669626962774a69626963676466346631384a7a367a76466c69634f3865484b344c5162326c4b54494f566853306769633963726961412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/e71abe81a9d711e5866fd930ece9285c806a47c2c3c1f3e94dcf7f030ac28649/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7471637a45354c5841556469626b4f784d66453453624a3559324441704b6e47717357507144346c6a71456b6a6f3148676d4b72474b4c4a377949733669626962774a69626963676466346631384a7a367a76466c69634f3865484b344c5162326c4b54494f566853306769633963726961412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/tqczE5LXAUdibkOxMfE4SbJ5Y2DApKnGqsWPqD4ljqEkjo1HgmKrGKLJ7yIs6ibibwJibicgdf4f18Jz6zvFlicO8eHK4LQb2lKTIOVhS0gic9criaA/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
 <p>代码块：粘贴后请核对换行；过长建议改用截图。</p>
 <p>当前任务<br>
                   ↓<br>
@@ -601,11 +598,24 @@ Evaluator</p>
 <p>代码块：粘贴后请核对换行；过长建议改用截图。</p>
 <p>Context Engineering</p>
 <p>但当 Agent 真正开始调用工具、跑代码、操作电脑以后，问题已经不只是 Prompt 了。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/adf2d1f404dc947ea5490667a86c9c990c09110b3f2aa4d0b07b11f48fef3dca/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7471637a45354c584155656643385242633356306b6751527467613779484f623938534d766c5239457858556361794469627341654e69624c72704963715854426569616375496d39763154595747715869637933505567644d507958374847725a4761726f4738637077623867672f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/adf2d1f404dc947ea5490667a86c9c990c09110b3f2aa4d0b07b11f48fef3dca/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7471637a45354c584155656643385242633356306b6751527467613779484f623938534d766c5239457858556361794469627341654e69624c72704963715854426569616375496d39763154595747715869637933505567644d507958374847725a4761726f4738637077623867672f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/tqczE5LXAUefC8RBc3V0kgQRtga7yHOb98SMvlR9ExXUcayDibsAeNibLrpIcqXTBeiacuIm9v1TYWGqXicy3PUgdMPyX7HGrZGaroG8cpwb8gg/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/adf2d1f404dc947ea5490667a86c9c990c09110b3f2aa4d0b07b11f48fef3dca/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7471637a45354c584155656643385242633356306b6751527467613779484f623938534d766c5239457858556361794469627341654e69624c72704963715854426569616375496d39763154595747715869637933505567644d507958374847725a4761726f4738637077623867672f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/adf2d1f404dc947ea5490667a86c9c990c09110b3f2aa4d0b07b11f48fef3dca/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7471637a45354c584155656643385242633356306b6751527467613779484f623938534d766c5239457858556361794469627341654e69624c72704963715854426569616375496d39763154595747715869637933505567644d507958374847725a4761726f4738637077623867672f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/tqczE5LXAUefC8RBc3V0kgQRtga7yHOb98SMvlR9ExXUcayDibsAeNibLrpIcqXTBeiacuIm9v1TYWGqXicy3PUgdMPyX7HGrZGaroG8cpwb8gg/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
 <p>这时候更重要的是：</p>
 <p>代码块：粘贴后请核对换行；过长建议改用截图。</p>
 <p>Harness Engineering</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+        <li><a href="https://126.plus/post/zhong-bang-%EF%BC%81-kai-yuan-ban-Jev-ben-di-bu-shu-jiao-cheng-lai-le-%EF%BC%81.html">重磅！开源版Jev本地部署教程来了！</a><span class="relatedDate">2026-09-23</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -657,7 +667,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

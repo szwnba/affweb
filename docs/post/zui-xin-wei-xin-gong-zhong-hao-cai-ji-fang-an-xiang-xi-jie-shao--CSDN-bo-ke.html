@@ -4,704 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/zui-xin-wei-xin-gong-zhong-hao-cai-ji-fang-an-xiang-xi-jie-shao--CSDN-bo-ke.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="**目前比较有效的几种微信公众号的采集方式:**  
-1、通过web端素材管理接口的方式  
-2、通过appium从手机端  
-3、通过逆向工程暴力获取  
-4、通过第三方服务接口  
-5、搜狗微信公众号接口(已凉)  
-**个人及小团体对公众号内容获取数量不多的情况下一般都会采用前两种相对简单便捷成本低的方式去获取内容,不差钱的团队肯定就买第三方服务了,靠提供微信公众号采集接口的服务盈利的肯定就是逆向工程了.我介绍第一种比较简单适合小规模采集的方案**
-
-1、首先我们需要注册个属于自己的公众号平台[微信公众号注册地址](https://mp.weixin.qq.com/cgi-bin/readtemplate?t=register/step1_tmpl&lang=zh_CN&token=)  
-2、注册成功后进入点击如图所示的素材管理![](https://img-blog.csdnimg.cn/20200716151301247.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70)
-  
-3、点击素材管理后点击如图所示的新建图文消息![](https://img-blog.csdnimg.cn/20200716151350391.png)
-  
-4、点击新建图文消息后点击如图所示的超链接![](https://img-blog.csdnimg.cn/20200716151428132.png)
-  
-5、点解超链接后点击如图所示的选择其他公众号![](https://img-blog.csdnimg.cn/20200716151511326.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70)
-  
-6、这时候就可以输入我们想要获取公众号内容的名字去搜索查询  
-![](https://img-blog.csdnimg.cn/20200716151604578.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70)
-  
-7、我们通过抓包查看分析下  
-![](https://img-blog.csdnimg.cn/20200716151816598.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70)
-![](https://img-blog.csdnimg.cn/20200716151743552.png)
-  
-**通过抓包也不难分析出请求参数的话就是我截图那样,稍后代码中将会呈现出来,然后通过请求response返回的内容也可以看到例如title、link、概要、更新时间等等的内容这里我们主要取title和url,我要说明一下我们通过这种方式获取的link是临时链接并不是手机端打开那样的永久链接但是也无妨我们只要通过访问临时链接把内容下载下来就可以了这个临时链接的有效时长其实也是很长时间的,如果我们想转换成永久链接我们可以通过手机端打开得到的就是永久链接地址了**
-
-**大体概述下代码流程**  
-1、调用登录函数login_wechat通过webdrive扫码登录微信公众号,这里不采用自动输入账号密码的方式登录是因为即便输入账号密码还是需要扫码确认  
-2、登录成功获取cookie信息保存本地cookie.txt文件  
-3、调用采集函数get_content获取cookie.txt的cookie值并提取token  
-4、拼接好我们需要的请求参数后请求素材管理中接口中我们待采集公众号信息  
-5、通过请求接口获取文章的title、link并实现翻页功能  
-6、拿到我们待采集文章的link后请求link地址下载文章内容  
-7、将title、link、内容对应保存csv文件
-
-```
- `import re
-import csv
-import json
-import time
-import random
-import requests
-from selenium import webdriver
-
-def login_wechat():
-    browser = webdriver.Chrome()
-    browser.get('https://mp.weixin.qq.com/')
-    time.sleep(2)
-    print('请拿手机扫码二维码登录公众号')
-    time.sleep(30)
-    print('登录成功')
-    
-    cookie_items = browser.get_cookies()
-    post = {}
-    
-    for cookie_item in cookie_items:
-        post[cookie_item['name']] = cookie_item['value']
-    cookie_str = json.dumps(post)
-    with open('cookie.txt', 'w+', encoding='utf-8') as f:
-        f.write(cookie_str)
-    print('cookies信息已保存到本地')
-    browser.quit()
-
-def get_content(ky):
-    
-    url = 'https://mp.weixin.qq.com' 
-    header = {
-        'HOST': 'mp.weixin.qq.com',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/63.0.3239.132 Safari/537.36'
-    }
-    
-    with open('cookie.txt', 'r', encoding='utf-8') as f:
-        cookie = f.read()
-    cookies = json.loads(cookie)
-    
-    session = requests.Session()
-    session.keep_alive = False
-    
-    session.adapters.DEFAULT_RETRIES = 10
-    time.sleep(5)
-    
-    response = session.get(url=url, cookies=cookies)
-    token = re.findall(r'token=(\d+)', str(response.url))[0]
-    time.sleep(2)
-    
-    search_url = 'https://mp.weixin.qq.com/cgi-bin/searchbiz?'
-    
-    query_id = {
-        'action': 'search_biz',
-        'token': token,
-        'lang': 'zh_CN',
-        'f': 'json',
-        'ajax': '1',
-        'random': random.random(),
-        'query': ky,
-        'begin': '0',
-        'count': '5'
-    }
-    
-    search_response = session.get(search_url,cookies=cookies,headers=header,params=query_id)
-    
-    lists = search_response.json().get('list')[0]
-    print(lists)
-    
-    fakeid = lists.get('fakeid')
-
-    
-    appmsg_url = 'https://mp.weixin.qq.com/cgi-bin/appmsg?'
-    
-    query_id_data = {
-        'token': token,
-        'lang': 'zh_CN',
-        'f': 'json',
-        'ajax': '1',
-        'random': random.random(),
-        'action': 'list_ex',
-        'begin': '0',  
-        'count': '5',
-        'query': '',
-        'fakeid': fakeid,
-        'type': '9'
-    }
-    
-    appmsg_response = session.get(appmsg_url,cookies=cookies,headers=header,params=query_id_data)
-    
-    max_num = appmsg_response.json().get('app_msg_cnt')
-    
-    num = int(int(max_num) / 5)
-    print(num)
-    
-    begin = 0
-    seq = 0
-    while num + 1 > 0:
-        query_id_data = {
-            'token': token,
-            'lang': 'zh_CN',
-            'f': 'json',
-            'ajax': '1',
-            'random': random.random(),
-            'action': 'list_ex',
-            'begin': '{}'.format(str(begin)),
-            'count': '5',
-            'query': '',
-            'fakeid': fakeid,
-            'type': '9'
-        }
-        print('正在翻页：--------------', begin/5)
-        time.sleep(8)
-
-        
-        query_fakeid_response = session.get(appmsg_url,cookies=cookies,headers=header,params=query_id_data)
-        fakeid_list = query_fakeid_response.json().get('app_msg_list')
-        if fakeid_list:
-            for item in fakeid_list:
-                content_link = item.get('link')
-                content_title = item.get('title')
-                fileName = ky + '.txt'
-                seq += 1
-                content_body = session.get(content_link).text
-                info = [content_title, content_link, content_body]
-                save(ky,info)
-        begin = int(begin)
-        begin += 5
-
-def csv_head(ky):
-    ky = ky
-    head = ['content_title', 'content_link', 'content_body',]
-    csvFile = open(fr'{ky}.csv', 'w', newline='', encoding='utf-8-sig')  
-    writer = csv.writer(csvFile)
-    writer.writerow(head)
-    csvFile.close()
-
-def save(ky,info):
-    ky = ky
-    csvFile = open(fr'{ky}.csv', 'a+', newline='', encoding='utf-8-sig')  
-    writer = csv.writer(csvFile)
-    writer.writerow(info)
-    csvFile.close()
-
-if __name__ == '__main__':
-    ky = '肯德基'
-    login_wechat()
-    csv_head(ky)
-    get_content(ky)` 
-
-*   1
-*   2
-*   3
-*   4
-*   5
-*   6
-*   7
-*   8
-*   9
-*   10
-*   11
-*   12
-*   13
-*   14
-*   15
-*   16
-*   17
-*   18
-*   19
-*   20
-*   21
-*   22
-*   23
-*   24
-*   25
-*   26
-*   27
-*   28
-*   29
-*   30
-*   31
-*   32
-*   33
-*   34
-*   35
-*   36
-*   37
-*   38
-*   39
-*   40
-*   41
-*   42
-*   43
-*   44
-*   45
-*   46
-*   47
-*   48
-*   49
-*   50
-*   51
-*   52
-*   53
-*   54
-*   55
-*   56
-*   57
-*   58
-*   59
-*   60
-*   61
-*   62
-*   63
-*   64
-*   65
-*   66
-*   67
-*   68
-*   69
-*   70
-*   71
-*   72
-*   73
-*   74
-*   75
-*   76
-*   77
-*   78
-*   79
-*   80
-*   81
-*   82
-*   83
-*   84
-*   85
-*   86
-*   87
-*   88
-*   89
-*   90
-*   91
-*   92
-*   93
-*   94
-*   95
-*   96
-*   97
-*   98
-*   99
-*   100
-*   101
-*   102
-*   103
-*   104
-*   105
-*   106
-*   107
-*   108
-*   109
-*   110
-*   111
-*   112
-*   113
-*   114
-*   115
-*   116
-*   117
-*   118
-*   119
-*   120
-*   121
-*   122
-*   123
-*   124
-*   125
-*   126
-*   127
-*   128
-*   129
-*   130
-*   131
-*   132
-*   133
-*   134
-*   135
-*   136
-*   137
-*   138
-*   139
-*   140
-*   141
-*   142
-*   143
-*   144
-*   145
-*   146
-*   147
-*   148
-*   149
-*   150
-*   151
-*   152
-*   153
-*   154
-
-
-```。">
+<meta name="description" content="目前比较有效的几种微信公众号的采集方式: 1、通过web端素材管理接口的方式 2、通过appium从手机端 3、通过逆向工程暴力获取 4、通过第三方服务接口 5、搜狗微信公众号接口(已凉) 个人及小团体对公众号内容获取数量不多的情况下一般都会采用前两种相对简单便捷成本低的方式去获取内容,不差钱的团队肯定就买…">
 <meta property="og:title" content="最新微信公众号采集方案详细介绍-CSDN博客">
-<meta property="og:description" content="**目前比较有效的几种微信公众号的采集方式:**  
-1、通过web端素材管理接口的方式  
-2、通过appium从手机端  
-3、通过逆向工程暴力获取  
-4、通过第三方服务接口  
-5、搜狗微信公众号接口(已凉)  
-**个人及小团体对公众号内容获取数量不多的情况下一般都会采用前两种相对简单便捷成本低的方式去获取内容,不差钱的团队肯定就买第三方服务了,靠提供微信公众号采集接口的服务盈利的肯定就是逆向工程了.我介绍第一种比较简单适合小规模采集的方案**
-
-1、首先我们需要注册个属于自己的公众号平台[微信公众号注册地址](https://mp.weixin.qq.com/cgi-bin/readtemplate?t=register/step1_tmpl&lang=zh_CN&token=)  
-2、注册成功后进入点击如图所示的素材管理![](https://img-blog.csdnimg.cn/20200716151301247.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70)
-  
-3、点击素材管理后点击如图所示的新建图文消息![](https://img-blog.csdnimg.cn/20200716151350391.png)
-  
-4、点击新建图文消息后点击如图所示的超链接![](https://img-blog.csdnimg.cn/20200716151428132.png)
-  
-5、点解超链接后点击如图所示的选择其他公众号![](https://img-blog.csdnimg.cn/20200716151511326.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70)
-  
-6、这时候就可以输入我们想要获取公众号内容的名字去搜索查询  
-![](https://img-blog.csdnimg.cn/20200716151604578.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70)
-  
-7、我们通过抓包查看分析下  
-![](https://img-blog.csdnimg.cn/20200716151816598.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70)
-![](https://img-blog.csdnimg.cn/20200716151743552.png)
-  
-**通过抓包也不难分析出请求参数的话就是我截图那样,稍后代码中将会呈现出来,然后通过请求response返回的内容也可以看到例如title、link、概要、更新时间等等的内容这里我们主要取title和url,我要说明一下我们通过这种方式获取的link是临时链接并不是手机端打开那样的永久链接但是也无妨我们只要通过访问临时链接把内容下载下来就可以了这个临时链接的有效时长其实也是很长时间的,如果我们想转换成永久链接我们可以通过手机端打开得到的就是永久链接地址了**
-
-**大体概述下代码流程**  
-1、调用登录函数login_wechat通过webdrive扫码登录微信公众号,这里不采用自动输入账号密码的方式登录是因为即便输入账号密码还是需要扫码确认  
-2、登录成功获取cookie信息保存本地cookie.txt文件  
-3、调用采集函数get_content获取cookie.txt的cookie值并提取token  
-4、拼接好我们需要的请求参数后请求素材管理中接口中我们待采集公众号信息  
-5、通过请求接口获取文章的title、link并实现翻页功能  
-6、拿到我们待采集文章的link后请求link地址下载文章内容  
-7、将title、link、内容对应保存csv文件
-
-```
- `import re
-import csv
-import json
-import time
-import random
-import requests
-from selenium import webdriver
-
-def login_wechat():
-    browser = webdriver.Chrome()
-    browser.get('https://mp.weixin.qq.com/')
-    time.sleep(2)
-    print('请拿手机扫码二维码登录公众号')
-    time.sleep(30)
-    print('登录成功')
-    
-    cookie_items = browser.get_cookies()
-    post = {}
-    
-    for cookie_item in cookie_items:
-        post[cookie_item['name']] = cookie_item['value']
-    cookie_str = json.dumps(post)
-    with open('cookie.txt', 'w+', encoding='utf-8') as f:
-        f.write(cookie_str)
-    print('cookies信息已保存到本地')
-    browser.quit()
-
-def get_content(ky):
-    
-    url = 'https://mp.weixin.qq.com' 
-    header = {
-        'HOST': 'mp.weixin.qq.com',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/63.0.3239.132 Safari/537.36'
-    }
-    
-    with open('cookie.txt', 'r', encoding='utf-8') as f:
-        cookie = f.read()
-    cookies = json.loads(cookie)
-    
-    session = requests.Session()
-    session.keep_alive = False
-    
-    session.adapters.DEFAULT_RETRIES = 10
-    time.sleep(5)
-    
-    response = session.get(url=url, cookies=cookies)
-    token = re.findall(r'token=(\d+)', str(response.url))[0]
-    time.sleep(2)
-    
-    search_url = 'https://mp.weixin.qq.com/cgi-bin/searchbiz?'
-    
-    query_id = {
-        'action': 'search_biz',
-        'token': token,
-        'lang': 'zh_CN',
-        'f': 'json',
-        'ajax': '1',
-        'random': random.random(),
-        'query': ky,
-        'begin': '0',
-        'count': '5'
-    }
-    
-    search_response = session.get(search_url,cookies=cookies,headers=header,params=query_id)
-    
-    lists = search_response.json().get('list')[0]
-    print(lists)
-    
-    fakeid = lists.get('fakeid')
-
-    
-    appmsg_url = 'https://mp.weixin.qq.com/cgi-bin/appmsg?'
-    
-    query_id_data = {
-        'token': token,
-        'lang': 'zh_CN',
-        'f': 'json',
-        'ajax': '1',
-        'random': random.random(),
-        'action': 'list_ex',
-        'begin': '0',  
-        'count': '5',
-        'query': '',
-        'fakeid': fakeid,
-        'type': '9'
-    }
-    
-    appmsg_response = session.get(appmsg_url,cookies=cookies,headers=header,params=query_id_data)
-    
-    max_num = appmsg_response.json().get('app_msg_cnt')
-    
-    num = int(int(max_num) / 5)
-    print(num)
-    
-    begin = 0
-    seq = 0
-    while num + 1 > 0:
-        query_id_data = {
-            'token': token,
-            'lang': 'zh_CN',
-            'f': 'json',
-            'ajax': '1',
-            'random': random.random(),
-            'action': 'list_ex',
-            'begin': '{}'.format(str(begin)),
-            'count': '5',
-            'query': '',
-            'fakeid': fakeid,
-            'type': '9'
-        }
-        print('正在翻页：--------------', begin/5)
-        time.sleep(8)
-
-        
-        query_fakeid_response = session.get(appmsg_url,cookies=cookies,headers=header,params=query_id_data)
-        fakeid_list = query_fakeid_response.json().get('app_msg_list')
-        if fakeid_list:
-            for item in fakeid_list:
-                content_link = item.get('link')
-                content_title = item.get('title')
-                fileName = ky + '.txt'
-                seq += 1
-                content_body = session.get(content_link).text
-                info = [content_title, content_link, content_body]
-                save(ky,info)
-        begin = int(begin)
-        begin += 5
-
-def csv_head(ky):
-    ky = ky
-    head = ['content_title', 'content_link', 'content_body',]
-    csvFile = open(fr'{ky}.csv', 'w', newline='', encoding='utf-8-sig')  
-    writer = csv.writer(csvFile)
-    writer.writerow(head)
-    csvFile.close()
-
-def save(ky,info):
-    ky = ky
-    csvFile = open(fr'{ky}.csv', 'a+', newline='', encoding='utf-8-sig')  
-    writer = csv.writer(csvFile)
-    writer.writerow(info)
-    csvFile.close()
-
-if __name__ == '__main__':
-    ky = '肯德基'
-    login_wechat()
-    csv_head(ky)
-    get_content(ky)` 
-
-*   1
-*   2
-*   3
-*   4
-*   5
-*   6
-*   7
-*   8
-*   9
-*   10
-*   11
-*   12
-*   13
-*   14
-*   15
-*   16
-*   17
-*   18
-*   19
-*   20
-*   21
-*   22
-*   23
-*   24
-*   25
-*   26
-*   27
-*   28
-*   29
-*   30
-*   31
-*   32
-*   33
-*   34
-*   35
-*   36
-*   37
-*   38
-*   39
-*   40
-*   41
-*   42
-*   43
-*   44
-*   45
-*   46
-*   47
-*   48
-*   49
-*   50
-*   51
-*   52
-*   53
-*   54
-*   55
-*   56
-*   57
-*   58
-*   59
-*   60
-*   61
-*   62
-*   63
-*   64
-*   65
-*   66
-*   67
-*   68
-*   69
-*   70
-*   71
-*   72
-*   73
-*   74
-*   75
-*   76
-*   77
-*   78
-*   79
-*   80
-*   81
-*   82
-*   83
-*   84
-*   85
-*   86
-*   87
-*   88
-*   89
-*   90
-*   91
-*   92
-*   93
-*   94
-*   95
-*   96
-*   97
-*   98
-*   99
-*   100
-*   101
-*   102
-*   103
-*   104
-*   105
-*   106
-*   107
-*   108
-*   109
-*   110
-*   111
-*   112
-*   113
-*   114
-*   115
-*   116
-*   117
-*   118
-*   119
-*   120
-*   121
-*   122
-*   123
-*   124
-*   125
-*   126
-*   127
-*   128
-*   129
-*   130
-*   131
-*   132
-*   133
-*   134
-*   135
-*   136
-*   137
-*   138
-*   139
-*   140
-*   141
-*   142
-*   143
-*   144
-*   145
-*   146
-*   147
-*   148
-*   149
-*   150
-*   151
-*   152
-*   153
-*   154
-
-
-```。">
+<meta property="og:description" content="目前比较有效的几种微信公众号的采集方式: 1、通过web端素材管理接口的方式 2、通过appium从手机端 3、通过逆向工程暴力获取 4、通过第三方服务接口 5、搜狗微信公众号接口(已凉) 个人及小团体对公众号内容获取数量不多的情况下一般都会采用前两种相对简单便捷成本低的方式去获取内容,不差钱的团队肯定就买…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/zui-xin-wei-xin-gong-zhong-hao-cai-ji-fang-an-xiang-xi-jie-shao--CSDN-bo-ke.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://img-blog.csdnimg.cn/20200716151301247.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70">
+
+<meta property="article:published_time" content="2024-05-25T09:40:07+08:00">
+<meta property="article:modified_time" content="2024-05-25T09:40:07+08:00">
+
 <title>最新微信公众号采集方案详细介绍-CSDN博客</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/zui-xin-wei-xin-gong-zhong-hao-cai-ji-fang-an-xiang-xi-jie-shao--CSDN-bo-ke.html"},"headline":"最新微信公众号采集方案详细介绍-CSDN博客","description":"目前比较有效的几种微信公众号的采集方式: 1、通过web端素材管理接口的方式 2、通过appium从手机端 3、通过逆向工程暴力获取 4、通过第三方服务接口 5、搜狗微信公众号接口(已凉) 个人及小团体对公众号内容获取数量不多的情况下一般都会采用前两种相对简单便捷成本低的方式去获取内容,不差钱的团队肯定就买…","image":["https://img-blog.csdnimg.cn/20200716151301247.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70"],"datePublished":"2024-05-25T09:40:07+08:00","dateModified":"2024-05-25T09:40:07+08:00","keywords":"Devops","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"Devops","item":"https://126.plus/tag/Devops.html"},{"@type":"ListItem","position":3,"name":"最新微信公众号采集方案详细介绍-CSDN博客","item":"https://126.plus/post/zui-xin-wei-xin-gong-zhong-hao-cai-ji-fang-an-xiang-xi-jie-shao--CSDN-bo-ke.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -719,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -765,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/Devops.html" rel="tag">Devops</a> · <time datetime="2024-05-25">2024-05-25</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p><strong>目前比较有效的几种微信公众号的采集方式:</strong><br>
 1、通过web端素材管理接口的方式<br>
 2、通过appium从手机端<br>
@@ -773,15 +112,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 5、搜狗微信公众号接口(已凉)<br>
 <strong>个人及小团体对公众号内容获取数量不多的情况下一般都会采用前两种相对简单便捷成本低的方式去获取内容,不差钱的团队肯定就买第三方服务了,靠提供微信公众号采集接口的服务盈利的肯定就是逆向工程了.我介绍第一种比较简单适合小规模采集的方案</strong></p>
 <p>1、首先我们需要注册个属于自己的公众号平台<a href="https://mp.weixin.qq.com/cgi-bin/readtemplate?t=register/step1_tmpl&amp;lang=zh_CN&amp;token=" rel="nofollow">微信公众号注册地址</a><br>
-2、注册成功后进入点击如图所示的素材管理<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2ecdc0958a6b53bdadd304b660273758af5f909f50e4c6fe31a14457320a207b/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313330313234372e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730"><img src="https://camo.githubusercontent.com/2ecdc0958a6b53bdadd304b660273758af5f909f50e4c6fe31a14457320a207b/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313330313234372e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730" alt="" data-canonical-src="https://img-blog.csdnimg.cn/20200716151301247.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70" style="max-width: 100%;"></a></p>
-<p>3、点击素材管理后点击如图所示的新建图文消息<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f0ba02d5e8cefbc4c63b096422bc981abdb50c451a20c48bac04fb7b409487a0/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313335303339312e706e67"><img src="https://camo.githubusercontent.com/f0ba02d5e8cefbc4c63b096422bc981abdb50c451a20c48bac04fb7b409487a0/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313335303339312e706e67" alt="" data-canonical-src="https://img-blog.csdnimg.cn/20200716151350391.png" style="max-width: 100%;"></a></p>
-<p>4、点击新建图文消息后点击如图所示的超链接<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a16cf3b4d57770d344be2aca3532bf3df9741afdbe054d7712367e2d10dd181a/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313432383133322e706e67"><img src="https://camo.githubusercontent.com/a16cf3b4d57770d344be2aca3532bf3df9741afdbe054d7712367e2d10dd181a/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313432383133322e706e67" alt="" data-canonical-src="https://img-blog.csdnimg.cn/20200716151428132.png" style="max-width: 100%;"></a></p>
-<p>5、点解超链接后点击如图所示的选择其他公众号<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d34d9b9811bb0a457aaf899ab5e8f87fad7f1a666c5202ba680e4c82d4eda76c/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313531313332362e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730"><img src="https://camo.githubusercontent.com/d34d9b9811bb0a457aaf899ab5e8f87fad7f1a666c5202ba680e4c82d4eda76c/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313531313332362e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730" alt="" data-canonical-src="https://img-blog.csdnimg.cn/20200716151511326.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70" style="max-width: 100%;"></a></p>
+2、注册成功后进入点击如图所示的素材管理<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2ecdc0958a6b53bdadd304b660273758af5f909f50e4c6fe31a14457320a207b/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313330313234372e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730"><img src="https://camo.githubusercontent.com/2ecdc0958a6b53bdadd304b660273758af5f909f50e4c6fe31a14457320a207b/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313330313234372e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730" alt="最新微信公众号采集方案详细介绍-CSDN博客" data-canonical-src="https://img-blog.csdnimg.cn/20200716151301247.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70" style="max-width: 100%;"></a></p>
+<p>3、点击素材管理后点击如图所示的新建图文消息<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f0ba02d5e8cefbc4c63b096422bc981abdb50c451a20c48bac04fb7b409487a0/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313335303339312e706e67"><img src="https://camo.githubusercontent.com/f0ba02d5e8cefbc4c63b096422bc981abdb50c451a20c48bac04fb7b409487a0/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313335303339312e706e67" alt="最新微信公众号采集方案详细介绍-CSDN博客" data-canonical-src="https://img-blog.csdnimg.cn/20200716151350391.png" style="max-width: 100%;"></a></p>
+<p>4、点击新建图文消息后点击如图所示的超链接<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a16cf3b4d57770d344be2aca3532bf3df9741afdbe054d7712367e2d10dd181a/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313432383133322e706e67"><img src="https://camo.githubusercontent.com/a16cf3b4d57770d344be2aca3532bf3df9741afdbe054d7712367e2d10dd181a/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313432383133322e706e67" alt="最新微信公众号采集方案详细介绍-CSDN博客" data-canonical-src="https://img-blog.csdnimg.cn/20200716151428132.png" style="max-width: 100%;"></a></p>
+<p>5、点解超链接后点击如图所示的选择其他公众号<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d34d9b9811bb0a457aaf899ab5e8f87fad7f1a666c5202ba680e4c82d4eda76c/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313531313332362e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730"><img src="https://camo.githubusercontent.com/d34d9b9811bb0a457aaf899ab5e8f87fad7f1a666c5202ba680e4c82d4eda76c/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313531313332362e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730" alt="最新微信公众号采集方案详细介绍-CSDN博客" data-canonical-src="https://img-blog.csdnimg.cn/20200716151511326.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70" style="max-width: 100%;"></a></p>
 <p>6、这时候就可以输入我们想要获取公众号内容的名字去搜索查询<br>
-<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/462e3690077ed2aea2aa78ae841431dda3a96b0283cdd9dbb9114dd997fd03ee/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313630343537382e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730"><img src="https://camo.githubusercontent.com/462e3690077ed2aea2aa78ae841431dda3a96b0283cdd9dbb9114dd997fd03ee/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313630343537382e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730" alt="" data-canonical-src="https://img-blog.csdnimg.cn/20200716151604578.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70" style="max-width: 100%;"></a></p>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/462e3690077ed2aea2aa78ae841431dda3a96b0283cdd9dbb9114dd997fd03ee/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313630343537382e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730"><img src="https://camo.githubusercontent.com/462e3690077ed2aea2aa78ae841431dda3a96b0283cdd9dbb9114dd997fd03ee/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313630343537382e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730" alt="最新微信公众号采集方案详细介绍-CSDN博客" data-canonical-src="https://img-blog.csdnimg.cn/20200716151604578.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70" style="max-width: 100%;"></a></p>
 <p>7、我们通过抓包查看分析下<br>
-<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/319197ad5aefc3172de7ebacceb5442f522325471626775298363ebb499f7ad4/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313831363539382e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730"><img src="https://camo.githubusercontent.com/319197ad5aefc3172de7ebacceb5442f522325471626775298363ebb499f7ad4/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313831363539382e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730" alt="" data-canonical-src="https://img-blog.csdnimg.cn/20200716151816598.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70" style="max-width: 100%;"></a><br>
-<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0b717b8869b883e3a1863de09dd67fd7e2dfcb8b0bf28b6163c45931ca1d8957/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313734333535322e706e67"><img src="https://camo.githubusercontent.com/0b717b8869b883e3a1863de09dd67fd7e2dfcb8b0bf28b6163c45931ca1d8957/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313734333535322e706e67" alt="" data-canonical-src="https://img-blog.csdnimg.cn/20200716151743552.png" style="max-width: 100%;"></a></p>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/319197ad5aefc3172de7ebacceb5442f522325471626775298363ebb499f7ad4/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313831363539382e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730"><img src="https://camo.githubusercontent.com/319197ad5aefc3172de7ebacceb5442f522325471626775298363ebb499f7ad4/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313831363539382e706e673f782d6f73732d70726f636573733d696d6167652f77617465726d61726b2c747970655f5a6d46755a33706f5a57356e6147567064476b2c736861646f775f31302c746578745f6148523063484d364c7939696247396e4c6d4e7a5a473475626d56304c33646c61586870626c38304d6a59774d7a63344e413d3d2c73697a655f31362c636f6c6f725f4646464646462c745f3730" alt="最新微信公众号采集方案详细介绍-CSDN博客" data-canonical-src="https://img-blog.csdnimg.cn/20200716151816598.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MjYwMzc4NA==,size_16,color_FFFFFF,t_70" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0b717b8869b883e3a1863de09dd67fd7e2dfcb8b0bf28b6163c45931ca1d8957/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313734333535322e706e67"><img src="https://camo.githubusercontent.com/0b717b8869b883e3a1863de09dd67fd7e2dfcb8b0bf28b6163c45931ca1d8957/68747470733a2f2f696d672d626c6f672e6373646e696d672e636e2f32303230303731363135313734333535322e706e67" alt="最新微信公众号采集方案详细介绍-CSDN博客" data-canonical-src="https://img-blog.csdnimg.cn/20200716151743552.png" style="max-width: 100%;"></a></p>
 <p><strong>通过抓包也不难分析出请求参数的话就是我截图那样,稍后代码中将会呈现出来,然后通过请求response返回的内容也可以看到例如title、link、概要、更新时间等等的内容这里我们主要取title和url,我要说明一下我们通过这种方式获取的link是临时链接并不是手机端打开那样的永久链接但是也无妨我们只要通过访问临时链接把内容下载下来就可以了这个临时链接的有效时长其实也是很长时间的,如果我们想转换成永久链接我们可以通过手机端打开得到的就是永久链接地址了</strong></p>
 <p><strong>大体概述下代码流程</strong><br>
 1、调用登录函数login_wechat通过webdrive扫码登录微信公众号,这里不采用自动输入账号密码的方式登录是因为即便输入账号密码还是需要扫码确认<br>
@@ -1099,6 +438,19 @@ if __name__ == '__main__':
 </code></pre></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
 
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/bie-zhi-ding-zhao-%20Codex%EF%BC%8C-fen-xiang-yi-kuan-mian-fei-qie-zhi-chi-sui-shi-sui-di-yuan-cheng-kong-zhi-gong-ju-UU%EF%BC%8C%20-wo-ye-zai-yong-....html">别只盯着 Codex，分享一款免费且支持随时随地远程控制工具UU， 我也在用...</a><span class="relatedDate">2026-09-24</span></li>
+        <li><a href="https://126.plus/post/yong-jiu-you-xiao-de-mian-fei-yu-ming-lai-le-%EF%BC%814-ge-hou-zhui-ke-xuan-%EF%BC%8C-bai-piao-dang-bie-cuo-guo.html">永久有效的免费域名来了！4个后缀可选，白嫖党别错过</a><span class="relatedDate">2026-09-11</span></li>
+        <li><a href="https://126.plus/post/ling-cheng-ben-da-jian-si-ren-dao-hang-zhan-%EF%BD%9CCloudflare%20Workers-bu-shu-jiao-cheng-%EF%BC%8C-mi-ma-deng-lu-%2B-quan-qiu-CDN-jia-su.html">零成本搭建私人导航站｜Cloudflare Workers部署教程，密码登录+全球CDN加速</a><span class="relatedDate">2026-09-08</span></li>
+        <li><a href="https://126.plus/post/Cloudflare%20Workers%20-mian-fei-ban-sheng-dao-%2064MB%EF%BC%8C-wo-zhao-le-%2010%20-ge-zhi-de-bu-shu-de-kai-yuan-xiang-mu.html">Cloudflare Workers 免费版升到 64MB，我找了 10 个值得部署的开源项目</a><span class="relatedDate">2026-09-07</span></li>
+        <li><a href="https://126.plus/post/UU-yuan-cheng-shi-shi-ji-sheng-ji-%EF%BC%8C-zhe-jiu-shi-ru-jin-yuan-cheng-Vibe%20Coding-de-di-yi-shen-qi-%E3%80%82.html">UU远程史诗级升级，这就是如今远程Vibe Coding的第一神器。</a><span class="relatedDate">2026-09-02</span></li>
+        <li><a href="https://126.plus/post/teng-xun-yun-guo-ji-zhan-ti-gong-EdgeOne%20Pages-fu-wu-%EF%BC%8C-mian-fei-bu-shu-wang-zhan.html">腾讯云国际站提供EdgeOne Pages服务，免费部署网站</a><span class="relatedDate">2024-10-28</span></li>
+    </ul>
+</nav>
+
+
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
 
@@ -1149,7 +501,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

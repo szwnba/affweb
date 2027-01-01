@@ -4,9 +4,11 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/wo-ba-chi-hui-de-%20Kindle%20-gai-zao-cheng-le-%20Workbuddy-de-mo-shui-ping-kan-ban.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
@@ -15,11 +17,16 @@
 <meta property="og:description" content="一个 KOReader 插件 + 一个纯标准库 Python 桥，让 Kindle 常驻显示 WorkBuddy 的积分与任务进度。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/wo-ba-chi-hui-de-%20Kindle%20-gai-zao-cheng-le-%20Workbuddy-de-mo-shui-ping-kan-ban.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/sz_mmbiz_png/frics6FgXO5es9qCyI15umeRuvgaTNgnEb5hbiasiaJ5icORCTib3Sbz4klWATYKnee1MH1y0sjnGicicTZ7boVfKYkDSI4k5vGhicR7KLjXIYS6BLc/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2026-10-05T16:37:01+08:00">
+<meta property="article:modified_time" content="2026-10-05T16:37:01+08:00">
+
 <title>我把吃灰的 Kindle 改造成了 Workbuddy的墨水屏看板</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/wo-ba-chi-hui-de-%20Kindle%20-gai-zao-cheng-le-%20Workbuddy-de-mo-shui-ping-kan-ban.html"},"headline":"我把吃灰的 Kindle 改造成了 Workbuddy的墨水屏看板","description":"一个 KOReader 插件 + 一个纯标准库 Python 桥，让 Kindle 常驻显示 WorkBuddy 的积分与任务进度。","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/frics6FgXO5es9qCyI15umeRuvgaTNgnEb5hbiasiaJ5icORCTib3Sbz4klWATYKnee1MH1y0sjnGicicTZ7boVfKYkDSI4k5vGhicR7KLjXIYS6BLc/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2026-10-05T16:37:01+08:00","dateModified":"2026-10-05T16:37:01+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"我把吃灰的 Kindle 改造成了 Workbuddy的墨水屏看板","item":"https://126.plus/post/wo-ba-chi-hui-de-%20Kindle%20-gai-zao-cheng-le-%20Workbuddy-de-mo-shui-ping-kan-ban.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,11 +89,16 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-10-05">2026-10-05</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>一个 KOReader 插件 + 一个纯标准库 Python 桥，让 Kindle 常驻显示 WorkBuddy 的积分与任务进度。附完整开源地址与部署步骤。</p>
 <hr>
 <p>家里的 Kindle 是不是吃灰很久了？</p>
 <p>我把它改成了WorkBuddy 的墨水屏常驻看板：积分还剩多少、哪些任务在跑、哪笔积分快到期，抬眼一看就知道——不点亮手机、不打开电脑。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/437df4c21f41a11aa9edb103da211fbb6c5752ebf53376e35b35c1996624c495/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6672696373364667584f35657339714379493135756d655275766761544e676e456235686269617369614a3569634f52435469623353627a346b6c574154594b6e6565314d48317930736a6e4769636963545a37626f56664b596b445349346b35764768696352374b4c6a5849595336424c632f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/437df4c21f41a11aa9edb103da211fbb6c5752ebf53376e35b35c1996624c495/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6672696373364667584f35657339714379493135756d655275766761544e676e456235686269617369614a3569634f52435469623353627a346b6c574154594b6e6565314d48317930736a6e4769636963545a37626f56664b596b445349346b35764768696352374b4c6a5849595336424c632f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/frics6FgXO5es9qCyI15umeRuvgaTNgnEb5hbiasiaJ5icORCTib3Sbz4klWATYKnee1MH1y0sjnGicicTZ7boVfKYkDSI4k5vGhicR7KLjXIYS6BLc/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/437df4c21f41a11aa9edb103da211fbb6c5752ebf53376e35b35c1996624c495/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6672696373364667584f35657339714379493135756d655275766761544e676e456235686269617369614a3569634f52435469623353627a346b6c574154594b6e6565314d48317930736a6e4769636963545a37626f56664b596b445349346b35764768696352374b4c6a5849595336424c632f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/437df4c21f41a11aa9edb103da211fbb6c5752ebf53376e35b35c1996624c495/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6672696373364667584f35657339714379493135756d655275766761544e676e456235686269617369614a3569634f52435469623353627a346b6c574154594b6e6565314d48317930736a6e4769636963545a37626f56664b596b445349346b35764768696352374b4c6a5849595336424c632f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="我把吃灰的 Kindle 改造成了 Workbuddy的墨水屏看板" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/frics6FgXO5es9qCyI15umeRuvgaTNgnEb5hbiasiaJ5icORCTib3Sbz4klWATYKnee1MH1y0sjnGicicTZ7boVfKYkDSI4k5vGhicR7KLjXIYS6BLc/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>整条链路只有两个角色：</p>
 <h2>电脑端桥</h2>
 <p>（wb-bridge.py）：只用 Python 标准库的 HTTP 服务，监听 0.0.0.0:8765。它聚合 WorkBuddy 的积分与任务数据，用 Pillow 渲染成一张 8 位灰度 PNG（对墨水屏友好）。</p>
@@ -87,7 +108,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>不锁屏、常显最新状态，每 3 分钟自动刷新，时间戳同步更新。</p>
 <h2>双配色</h2>
 <p>黑底白字 / 白底黑字两套，均为墨水屏安全灰度。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/51920f5963e20e63910ac9a9db25e861621207c1aebb46d57dd4ca307fd23bc3/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6672696373364667584f35646e655a7241304a69634e54625469626b69634b6963776a674b586b67366a763737756b5a3449336869627a51416961464539415969637254644c78464e576678577169625669614635594b69616962653771664d3435746777515674394933656962685366583158453874592f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/51920f5963e20e63910ac9a9db25e861621207c1aebb46d57dd4ca307fd23bc3/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6672696373364667584f35646e655a7241304a69634e54625469626b69634b6963776a674b586b67366a763737756b5a3449336869627a51416961464539415969637254644c78464e576678577169625669614635594b69616962653771664d3435746777515674394933656962685366583158453874592f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/frics6FgXO5dneZrA0JicNTbTibkicKicwjgKXkg6jv77ukZ4I3hibzQAiaFE9AYicrTdLxFNWfxWqibViaF5YKiaibe7qfM45tgwQVt9I3eibhSfX1XE8tY/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/51920f5963e20e63910ac9a9db25e861621207c1aebb46d57dd4ca307fd23bc3/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6672696373364667584f35646e655a7241304a69634e54625469626b69634b6963776a674b586b67366a763737756b5a3449336869627a51416961464539415969637254644c78464e576678577169625669614635594b69616962653771664d3435746777515674394933656962685366583158453874592f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/51920f5963e20e63910ac9a9db25e861621207c1aebb46d57dd4ca307fd23bc3/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6672696373364667584f35646e655a7241304a69634e54625469626b69634b6963776a674b586b67366a763737756b5a3449336869627a51416961464539415969637254644c78464e576678577169625669614635594b69616962653771664d3435746777515674394933656962685366583158453874592f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="我把吃灰的 Kindle 改造成了 Workbuddy的墨水屏看板" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/frics6FgXO5dneZrA0JicNTbTibkicKicwjgKXkg6jv77ukZ4I3hibzQAiaFE9AYicrTdLxFNWfxWqibViaF5YKiaibe7qfM45tgwQVt9I3eibhSfX1XE8tY/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
 <h2>三个可绑手势</h2>
 <p>开看板 / 设锁屏壁纸 / 退出，在 KOReader 手势里自由绑定。</p>
 <h2>锁屏封面</h2>
@@ -112,6 +133,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>如果你也有一台吃灰的 Kindle，欢迎试着把它利用起来。</p>
 <p>点击左下角阅读原文，有问题欢迎留言交流。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -163,7 +197,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

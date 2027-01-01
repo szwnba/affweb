@@ -4,30 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/ni-guang-yun-suan.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="现在很多 Harness 都提供了显示 TPS 的能力，最详细的比如 dsh
-
-MiniMax Code 也有
-
-tui 的那些要么本来就内置，要么手搓也非常方便，比如 omp 和 pi 这些。">
+<meta name="description" content="现在很多 Harness 都提供了显示 TPS 的能力，最详细的比如 dshMiniMax Code 也有tui 的那些要么本来就内置，要么手搓也非常方便，比如 omp 和 pi 这些。">
 <meta property="og:title" content="逆光运算">
-<meta property="og:description" content="现在很多 Harness 都提供了显示 TPS 的能力，最详细的比如 dsh
-
-MiniMax Code 也有
-
-tui 的那些要么本来就内置，要么手搓也非常方便，比如 omp 和 pi 这些。">
+<meta property="og:description" content="现在很多 Harness 都提供了显示 TPS 的能力，最详细的比如 dshMiniMax Code 也有tui 的那些要么本来就内置，要么手搓也非常方便，比如 omp 和 pi 这些。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/ni-guang-yun-suan.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://res.wx.qq.com/mmbizappmsg/zh_CN/images/pic/pic_blank.gif">
+
+<meta property="article:published_time" content="2026-10-12T22:47:00+08:00">
+<meta property="article:modified_time" content="2026-10-12T22:47:00+08:00">
+
 <title>逆光运算</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/ni-guang-yun-suan.html"},"headline":"逆光运算","description":"现在很多 Harness 都提供了显示 TPS 的能力，最详细的比如 dshMiniMax Code 也有tui 的那些要么本来就内置，要么手搓也非常方便，比如 omp 和 pi 这些。","image":["https://res.wx.qq.com/mmbizappmsg/zh_CN/images/pic/pic_blank.gif"],"datePublished":"2026-10-12T22:47:00+08:00","dateModified":"2026-10-12T22:47:00+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"逆光运算","item":"https://126.plus/post/ni-guang-yun-suan.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -45,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -81,6 +89,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-10-12">2026-10-12</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>现在很多 Harness 都提供了显示 TPS 的能力，最详细的比如 dsh</p>
 <p>MiniMax Code 也有</p>
 <p>tui 的那些要么本来就内置，要么手搓也非常方便，比如 omp 和 pi 这些。</p>
@@ -88,8 +101,8 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>但是 ZCode 之前一直没有提供类似的功能也没提供扩展接口，作为国内使用体验最好的 harness，在我这里使用频率还是很高的。</p>
 <p>在它代码开源之后，终于可以比较方便窥探它内部的很多实现。</p>
 <p>今天扒了一下它的代码，意外发现它现在也有 TPS Debug 功能了，开启之后可以在侧面板显示 tps 统计信息。</p>
-<p>可能有人会问看到这个 tps 有什么用呢？嗯，只能说有哪个老司机不喜欢码表呢？😃<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9d7c7dd2081373dbc433a26bd22d36abecf8db31df0b1c476aaf82291ee18489/68747470733a2f2f7265732e77782e71712e636f6d2f6d6d62697a6170706d73672f7a685f434e2f696d616765732f7069632f7069635f626c616e6b2e676966"><img src="https://camo.githubusercontent.com/9d7c7dd2081373dbc433a26bd22d36abecf8db31df0b1c476aaf82291ee18489/68747470733a2f2f7265732e77782e71712e636f6d2f6d6d62697a6170706d73672f7a685f434e2f696d616765732f7069632f7069635f626c616e6b2e676966" alt="" data-canonical-src="https://res.wx.qq.com/mmbizappmsg/zh_CN/images/pic/pic_blank.gif" style="max-width: 100%;"></a><br>
-<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9d7c7dd2081373dbc433a26bd22d36abecf8db31df0b1c476aaf82291ee18489/68747470733a2f2f7265732e77782e71712e636f6d2f6d6d62697a6170706d73672f7a685f434e2f696d616765732f7069632f7069635f626c616e6b2e676966"><img src="https://camo.githubusercontent.com/9d7c7dd2081373dbc433a26bd22d36abecf8db31df0b1c476aaf82291ee18489/68747470733a2f2f7265732e77782e71712e636f6d2f6d6d62697a6170706d73672f7a685f434e2f696d616765732f7069632f7069635f626c616e6b2e676966" alt="" data-canonical-src="https://res.wx.qq.com/mmbizappmsg/zh_CN/images/pic/pic_blank.gif" style="max-width: 100%;"></a></p>
+<p>可能有人会问看到这个 tps 有什么用呢？嗯，只能说有哪个老司机不喜欢码表呢？😃<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9d7c7dd2081373dbc433a26bd22d36abecf8db31df0b1c476aaf82291ee18489/68747470733a2f2f7265732e77782e71712e636f6d2f6d6d62697a6170706d73672f7a685f434e2f696d616765732f7069632f7069635f626c616e6b2e676966"><img src="https://camo.githubusercontent.com/9d7c7dd2081373dbc433a26bd22d36abecf8db31df0b1c476aaf82291ee18489/68747470733a2f2f7265732e77782e71712e636f6d2f6d6d62697a6170706d73672f7a685f434e2f696d616765732f7069632f7069635f626c616e6b2e676966" alt="逆光运算" data-canonical-src="https://res.wx.qq.com/mmbizappmsg/zh_CN/images/pic/pic_blank.gif" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9d7c7dd2081373dbc433a26bd22d36abecf8db31df0b1c476aaf82291ee18489/68747470733a2f2f7265732e77782e71712e636f6d2f6d6d62697a6170706d73672f7a685f434e2f696d616765732f7069632f7069635f626c616e6b2e676966"><img src="https://camo.githubusercontent.com/9d7c7dd2081373dbc433a26bd22d36abecf8db31df0b1c476aaf82291ee18489/68747470733a2f2f7265732e77782e71712e636f6d2f6d6d62697a6170706d73672f7a685f434e2f696d616765732f7069632f7069635f626c616e6b2e676966" alt="逆光运算" data-canonical-src="https://res.wx.qq.com/mmbizappmsg/zh_CN/images/pic/pic_blank.gif" style="max-width: 100%;"></a></p>
 <p>这是今天早上随便测试的一个数据，休息日早上tps 还是可以的。</p>
 <p>开启方法</p>
 <p>先打开开发者工具</p>
@@ -105,6 +118,19 @@ localStorage.setItem("zcode:developer-tools:enabled", "1")<br>
 <p>反正不管怎么说，我还是经常用的。</p>
 <p>如果你也希望可以在 ZCode 里看到 tps，可以自己试一试。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -156,7 +182,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

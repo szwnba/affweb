@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/kai-yuan-wo-zhe-zhe-teng-le-1-nian-de-%E3%80%8CAgent-zi-dong-hua-xi-tong-%E3%80%8D%EF%BC%8C-yuan-suo-you-ren-du-neng-gan-shou-Agent-de-mei-li-%E3%80%82.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="周一发了一篇我的Agent自动化系统：[折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统。">
+<meta name="description" content="周一发了一篇我的Agent自动化系统：折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统。发之前真的战战兢兢，因为这其实就是我自己这段时间的探索，我自己用的确实很爽，但是我不确定，它对大家真的有用，同时也确实怕被人说，这么低级像玩具的玩意，你也好意思发出来。">
 <meta property="og:title" content="开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。">
-<meta property="og:description" content="周一发了一篇我的Agent自动化系统：[折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统。">
+<meta property="og:description" content="周一发了一篇我的Agent自动化系统：折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统。发之前真的战战兢兢，因为这其实就是我自己这段时间的探索，我自己用的确实很爽，但是我不确定，它对大家真的有用，同时也确实怕被人说，这么低级像玩具的玩意，你也好意思发出来。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/kai-yuan-wo-zhe-zhe-teng-le-1-nian-de-%E3%80%8CAgent-zi-dong-hua-xi-tong-%E3%80%8D%EF%BC%8C-yuan-suo-you-ren-du-neng-gan-shou-Agent-de-mei-li-%E3%80%82.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_jpg/2jjfQoZLoqWceRdzNwbBRBn3VLCiccp5RGdHcyKCkjp7JsYJia99nczvnIpc9BvH7GaLIL9RgG4FF4g28qMLS78dHOGMewoGrJNFKMAH96Uzk/640?wx_fmt=jpeg#imgIndex=0">
+
+<meta property="article:published_time" content="2026-11-04T08:49:21+08:00">
+<meta property="article:modified_time" content="2026-11-04T08:49:21+08:00">
+
 <title>开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。</title>
 <link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/kai-yuan-wo-zhe-zhe-teng-le-1-nian-de-%E3%80%8CAgent-zi-dong-hua-xi-tong-%E3%80%8D%EF%BC%8C-yuan-suo-you-ren-du-neng-gan-shou-Agent-de-mei-li-%E3%80%82.html"},"headline":"开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。","description":"周一发了一篇我的Agent自动化系统：折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统。发之前真的战战兢兢，因为这其实就是我自己这段时间的探索，我自己用的确实很爽，但是我不确定，它对大家真的有用，同时也确实怕被人说，这么低级像玩具的玩意，你也好意思发出来。","image":["https://mmbiz.qpic.cn/mmbiz_jpg/2jjfQoZLoqWceRdzNwbBRBn3VLCiccp5RGdHcyKCkjp7JsYJia99nczvnIpc9BvH7GaLIL9RgG4FF4g28qMLS78dHOGMewoGrJNFKMAH96Uzk/640?wx_fmt=jpeg#imgIndex=0"],"datePublished":"2026-11-04T08:49:21+08:00","dateModified":"2026-11-04T08:49:21+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。","item":"https://126.plus/post/kai-yuan-wo-zhe-zhe-teng-le-1-nian-de-%E3%80%8CAgent-zi-dong-hua-xi-tong-%E3%80%8D%EF%BC%8C-yuan-suo-you-ren-du-neng-gan-shou-Agent-de-mei-li-%E3%80%82.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -83,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-11-04">2026-11-04</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>周一发了一篇我的Agent自动化系统：<a href="https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA==&amp;mid=2647688060&amp;idx=1&amp;sn=e00d7e57b6f0e3670f0e267e677047df&amp;scene=21#wechat_redirect" rel="nofollow">折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统。</a></p>
 <p>发之前真的战战兢兢，因为这其实就是我自己这段时间的探索，我自己用的确实很爽，但是我不确定，它对大家真的有用，同时也确实怕被人说，这么低级像玩具的玩意，你也好意思发出来。</p>
 <p>但是没想到，发出去以后，无论是微信、还是X、还是其他的一些平台，反响极大，收到了很多行业巨佬的认可，并且很多用户也跟我说，有很大的启发，这确实是超出我意料的。</p>
@@ -93,7 +114,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>同时，也为了适配更多的用户，我也借鉴了Pi极简内核与Extensions的设计，以及DeepSeek Harness「一切皆插件」的架构理念，对我的这套 Agent自动化系统进行了大幅的抽象和解耦。重新设计了最核心的内核中台，其他的无论事件、通道、Agent执行等等，全部抽离成了插件，甚至后续的CI体系，大家也可以做成自己的插件，这样，方便兼容更多人，有更好的魔改的可玩性，也能更方便的热插拔。</p>
 <p>花了两天时间重写后，终于到了我觉得可以开源的地步了，所以，也非常开心的来跟大家分享一下我这个优化后的小项目。</p>
 <p>我也真心希望所有人，感受Agent的魅力，感受自动化的魅力，用AI、用Agent来改善自己的生活，就像我之前在公司群里跟所有小伙伴说的那样。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0850f27b8a915e0f7947cebc6b663681faf170c8e4fc20194a873b5ce59af8c5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326a6a66516f5a4c6f7157636552647a4e77624252426e33564c4369636370355247644863794b436b6a70374a73594a696139396e637a766e497063394276483747614c494c3952674734464634673238714d4c53373864484f474d65776f47724a4e464b4d41483936557a6b2f3634303f77785f666d743d6a70656723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/0850f27b8a915e0f7947cebc6b663681faf170c8e4fc20194a873b5ce59af8c5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326a6a66516f5a4c6f7157636552647a4e77624252426e33564c4369636370355247644863794b436b6a70374a73594a696139396e637a766e497063394276483747614c494c3952674734464634673238714d4c53373864484f474d65776f47724a4e464b4d41483936557a6b2f3634303f77785f666d743d6a70656723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/2jjfQoZLoqWceRdzNwbBRBn3VLCiccp5RGdHcyKCkjp7JsYJia99nczvnIpc9BvH7GaLIL9RgG4FF4g28qMLS78dHOGMewoGrJNFKMAH96Uzk/640?wx_fmt=jpeg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0850f27b8a915e0f7947cebc6b663681faf170c8e4fc20194a873b5ce59af8c5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326a6a66516f5a4c6f7157636552647a4e77624252426e33564c4369636370355247644863794b436b6a70374a73594a696139396e637a766e497063394276483747614c494c3952674734464634673238714d4c53373864484f474d65776f47724a4e464b4d41483936557a6b2f3634303f77785f666d743d6a70656723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/0850f27b8a915e0f7947cebc6b663681faf170c8e4fc20194a873b5ce59af8c5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326a6a66516f5a4c6f7157636552647a4e77624252426e33564c4369636370355247644863794b436b6a70374a73594a696139396e637a766e497063394276483747614c494c3952674734464634673238714d4c53373864484f474d65776f47724a4e464b4d41483936557a6b2f3634303f77785f666d743d6a70656723696d67496e6465783d30" alt="开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/2jjfQoZLoqWceRdzNwbBRBn3VLCiccp5RGdHcyKCkjp7JsYJia99nczvnIpc9BvH7GaLIL9RgG4FF4g28qMLS78dHOGMewoGrJNFKMAH96Uzk/640?wx_fmt=jpeg#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>工作的意义，从来都是更好的生活。</p>
 <p>AI的本质，也从来都是以人为本。</p>
 <p>人的注意力，永远都是最宝贵的资产。</p>
@@ -102,7 +123,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>我给这个项目取名为：Agent-Autoloop。</p>
 <p>就是这么简单、直白、不绕弯子。</p>
 <p>目前，这个项目的架构是这样的，我做了很多优化，为了更方便大家适配和魔改，所以除了内核，全都是插件，你想怎么改，就怎么改，甚至你想跟你家的智能硬件结合，比如拉完屎马桶自动冲水了，就启动Codex分析一下健康啥的，也完全没有任何问题：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1ec8edb378cd1e619b6bb6f858ec15f447d760a101510f1bdc8fc57abc659094/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f71587468416c41734c306c73376a6961557a6a4f7164307568536e573077517a4b4b364b44546a7669616e326a425676366a6838764e4359744f4b4f6962416879796270634e7330696251584a6a4e367469627850373679444c4b46416962696333713366396468592f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/1ec8edb378cd1e619b6bb6f858ec15f447d760a101510f1bdc8fc57abc659094/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f71587468416c41734c306c73376a6961557a6a4f7164307568536e573077517a4b4b364b44546a7669616e326a425676366a6838764e4359744f4b4f6962416879796270634e7330696251584a6a4e367469627850373679444c4b46416962696333713366396468592f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/2jjfQoZLoqXthAlAsL0ls7jiaUzjOqd0uhSnW0wQzKK6KDTjvian2jBVv6jh8vNCYtOKOibAhyybpcNs0ibQXJjN6tibxP76yDLKFAibic3q3f9dhY/640?wx_fmt=png&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1ec8edb378cd1e619b6bb6f858ec15f447d760a101510f1bdc8fc57abc659094/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f71587468416c41734c306c73376a6961557a6a4f7164307568536e573077517a4b4b364b44546a7669616e326a425676366a6838764e4359744f4b4f6962416879796270634e7330696251584a6a4e367469627850373679444c4b46416962696333713366396468592f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/1ec8edb378cd1e619b6bb6f858ec15f447d760a101510f1bdc8fc57abc659094/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f71587468416c41734c306c73376a6961557a6a4f7164307568536e573077517a4b4b364b44546a7669616e326a425676366a6838764e4359744f4b4f6962416879796270634e7330696251584a6a4e367469627850373679444c4b46416962696333713366396468592f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31" alt="开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/2jjfQoZLoqXthAlAsL0ls7jiaUzjOqd0uhSnW0wQzKK6KDTjvian2jBVv6jh8vNCYtOKOibAhyybpcNs0ibQXJjN6tibxP76yDLKFAibic3q3f9dhY/640?wx_fmt=png&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
 <p>架构其实非常的简单，中间那块是中台内核，我叫它Autoloop。</p>
 <p>外面一圈，不管是事件、Agent、通知通道，还是代码上线的流水线，都直接拆成了插件。</p>
 <p>整个Agent自动化流程大概就这么几步。</p>
@@ -223,21 +244,21 @@ Issue 内容在 issue-42.md 里，
 <p>它就会自己去读文档、自己装、自己试跑。试跑的时候，它会转给你一个问题，让你选个颜色，你选完，它就接着把活干完，告诉你通了。</p>
 <p>仓库里那份INSTALL.md，本来就是写给Agent看的，所以基本不用你操心。</p>
 <p>装好以后，就是真正好玩的了，大家究竟怎么让Agent去做自动化的任务，我也给大家做了一些内置的插件和模板，大家可以看看。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/01f7973dbf9e5652aff4fe5c4eb91c933f485374a4849531a512629392bcca0b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f7155554b4d5249475a4669616a6535306a4259465a7556723372714f3979613233544b314e746961516f4c7a577265566b4334705849787730374b4d345858364f6a337a664773657573456533476d6b34437577553549674258706a4d674969634a6c33492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/01f7973dbf9e5652aff4fe5c4eb91c933f485374a4849531a512629392bcca0b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f7155554b4d5249475a4669616a6535306a4259465a7556723372714f3979613233544b314e746961516f4c7a577265566b4334705849787730374b4d345858364f6a337a664773657573456533476d6b34437577553549674258706a4d674969634a6c33492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/2jjfQoZLoqUUKMRIGZFiaje50jBYFZuVr3rqO9ya23TK1NtiaQoLzWreVkC4pXIxw07KM4XX6Oj3zfGseusEe3Gmk4CuwU5IgBXpjMgIicJl3I/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/01f7973dbf9e5652aff4fe5c4eb91c933f485374a4849531a512629392bcca0b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f7155554b4d5249475a4669616a6535306a4259465a7556723372714f3979613233544b314e746961516f4c7a577265566b4334705849787730374b4d345858364f6a337a664773657573456533476d6b34437577553549674258706a4d674969634a6c33492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/01f7973dbf9e5652aff4fe5c4eb91c933f485374a4849531a512629392bcca0b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f7155554b4d5249475a4669616a6535306a4259465a7556723372714f3979613233544b314e746961516f4c7a577265566b4334705849787730374b4d345858364f6a337a664773657573456533476d6b34437577553549674258706a4d674969634a6c33492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/2jjfQoZLoqUUKMRIGZFiaje50jBYFZuVr3rqO9ya23TK1NtiaQoLzWreVkC4pXIxw07KM4XX6Oj3zfGseusEe3Gmk4CuwU5IgBXpjMgIicJl3I/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
 <p>然后我再挑几个我自己每天都在跑的，给大家参考一下，换到Autoloop上，基本也就是一条规则，加一个Skill的事。</p>
 <p>第一个，每天下午，让Codex去全网看看大家是怎么聊AIHOT的，微信群的聊天记录、X、小红书、抖音，搜一圈，汇总成一份报告给我，再给我一些要不要优化的建议。</p>
 <p>第二个，每周让Codex操控我的浏览器，去豆包、DeepSeek、千问、元宝、ChatGPT、Gemini这些AI里，挨个问一遍跟AIHOT相关的问题，看看大家问AI的时候，AI会不会推荐AIHOT，也就是现在常说的GEO。</p>
 <p>第三个，每天晚上10点，让Codex去巡一遍AIHOT上监控的所有厂商的信源，看看那些已经收集的Token羊毛，已经上架的免费额度还在不在、规则变没变，有没有新的羊毛可以薅，该上架的上架，该下架的下架。</p>
 <p>（PS：这也是AIHOT即将上线的我觉得一个还算有趣的小功能，应该就这两天会上了，主要在跑一些现实世界的自动化监控的测试，让羊毛信息尽可能的准确）</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/778bd573e9d7836c1a9d998403d63c4194924200649fd65442b56d5ab204d07b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f7158704a49495569633271646963744163774145383342776665614152707949546b6d344b4f6b6d48664f6c5859304f41594f424566384653654d45717577506a6f3670574b5961666f3058717758356f674469634571796763696370535053724b6c576961382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/778bd573e9d7836c1a9d998403d63c4194924200649fd65442b56d5ab204d07b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f7158704a49495569633271646963744163774145383342776665614152707949546b6d344b4f6b6d48664f6c5859304f41594f424566384653654d45717577506a6f3670574b5961666f3058717758356f674469634571796763696370535053724b6c576961382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/2jjfQoZLoqXpJIIUic2qdictAcwAE83BwfeaARpyITkm4KOkmHfOlXY0OAYOBEf8FSeMEquwPjo6pWKYafo0XqwX5ogDicEqygcicpSPSrKlWia8/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/778bd573e9d7836c1a9d998403d63c4194924200649fd65442b56d5ab204d07b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f7158704a49495569633271646963744163774145383342776665614152707949546b6d344b4f6b6d48664f6c5859304f41594f424566384653654d45717577506a6f3670574b5961666f3058717758356f674469634571796763696370535053724b6c576961382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/778bd573e9d7836c1a9d998403d63c4194924200649fd65442b56d5ab204d07b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f7158704a49495569633271646963744163774145383342776665614152707949546b6d344b4f6b6d48664f6c5859304f41594f424566384653654d45717577506a6f3670574b5961666f3058717758356f674469634571796763696370535053724b6c576961382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/2jjfQoZLoqXpJIIUic2qdictAcwAE83BwfeaARpyITkm4KOkmHfOlXY0OAYOBEf8FSeMEquwPjo6pWKYafo0XqwX5ogDicEqygcicpSPSrKlWia8/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
 <p>第四个，每天早上10点，让Codex把AIHOT模型榜上的价格，挨个跟各家官网对一遍，缺的补上，错的改掉。</p>
 <p>第五个，每5分钟从外面看一眼AIHOT还能不能打开，能打开就什么都不干，一分钱不花，真打不开了，才叫醒Codex去查。</p>
 <p>第六个，每周日早上来一次大扫除，让Agent把这一周合进来的屎山找出来，同一件事写了两遍的、为个案打的补丁、停用了却没拆干净的，能删的直接删掉，再上线。</p>
 <p>还有一个我觉得最好玩的，是我们公司的虚实中台，我国庆节的时候给公司搓了一个公司的工作台，解决了大家在服务器和应用部署上遇到的各种问题，大家可以随意的去做自己的应用，然后部署到公司服务器上，整个工作台也跟公司飞书所有的数据和权限完全打通，这些应用全部是我们公司各个岗位的同事，在这最近半个月里面自己搓的。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4707dcb275661e923a6fe70361de8fa3310c04f046d3aed21d30a062b06d6b34/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f715631756f3242466a744d647476565675656c6c3533395845555578486c493837696375756b515969627034506f34704959483753616e4a5535653669614b6f746c30324838494f6b485564414b44347877563366465355416f6f774b51424c3169636837732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35"><img src="https://camo.githubusercontent.com/4707dcb275661e923a6fe70361de8fa3310c04f046d3aed21d30a062b06d6b34/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f715631756f3242466a744d647476565675656c6c3533395845555578486c493837696375756b515969627034506f34704959483753616e4a5535653669614b6f746c30324838494f6b485564414b44347877563366465355416f6f774b51424c3169636837732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/2jjfQoZLoqV1uo2BFjtMdtvVVuell539XEUUxHlI87icuukQYibp4Po4pIYH7SanJU5e6iaKotl02H8IOkHUdAKD4xwV3fFSUAoowKQBL1ich7s/640?wx_fmt=png&amp;from=appmsg#imgIndex=5" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4707dcb275661e923a6fe70361de8fa3310c04f046d3aed21d30a062b06d6b34/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f715631756f3242466a744d647476565675656c6c3533395845555578486c493837696375756b515969627034506f34704959483753616e4a5535653669614b6f746c30324838494f6b485564414b44347877563366465355416f6f774b51424c3169636837732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35"><img src="https://camo.githubusercontent.com/4707dcb275661e923a6fe70361de8fa3310c04f046d3aed21d30a062b06d6b34/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f715631756f3242466a744d647476565675656c6c3533395845555578486c493837696375756b515969627034506f34704959483753616e4a5535653669614b6f746c30324838494f6b485564414b44347877563366465355416f6f774b51424c3169636837732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d35" alt="开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/2jjfQoZLoqV1uo2BFjtMdtvVVuell539XEUUxHlI87icuukQYibp4Po4pIYH7SanJU5e6iaKotl02H8IOkHUdAKD4xwV3fFSUAoowKQBL1ich7s/640?wx_fmt=png&amp;from=appmsg#imgIndex=5" style="max-width: 100%;"></a></p>
 <p>那这一些他们自己的应用，他们当然可以让自己的Agent去随便改。但是如果对于中台有一些意见和建议的话，他们肯定没有办法改了，因为权限都在我这。</p>
 <p>于是，这时候，同事对中台有什么想修改意见，直接在飞书里私聊中台的机器人，我的Claude就会被叫起来，自己去评估、去改、去上线，改完再私聊回复同事，如果有敏感信息，就会来找我拍板。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ecd76e3705f1b8a731e63cdcccf9e1f93bc9eab0d1416c69382c0f36dcb78719/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f7155626d5262427232796769617065413453623233734f5047394b466f646963655051624a654d524f56476e72474e787a5676353738625148574d79797a556f5a6f7973654958673349714f784d56647143625631636376754a51517a367344765143732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36"><img src="https://camo.githubusercontent.com/ecd76e3705f1b8a731e63cdcccf9e1f93bc9eab0d1416c69382c0f36dcb78719/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f7155626d5262427232796769617065413453623233734f5047394b466f646963655051624a654d524f56476e72474e787a5676353738625148574d79797a556f5a6f7973654958673349714f784d56647143625631636376754a51517a367344765143732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/2jjfQoZLoqUbmRbBr2ygiapeA4Sb23sOPG9KFodicePQbJeMROVGnrGNxzVv578bQHWMyyzUoZoyseIXg3IqOxMVdqCbV1ccvuJQQz6sDvQCs/640?wx_fmt=png&amp;from=appmsg#imgIndex=6" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ecd76e3705f1b8a731e63cdcccf9e1f93bc9eab0d1416c69382c0f36dcb78719/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f7155626d5262427232796769617065413453623233734f5047394b466f646963655051624a654d524f56476e72474e787a5676353738625148574d79797a556f5a6f7973654958673349714f784d56647143625631636376754a51517a367344765143732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36"><img src="https://camo.githubusercontent.com/ecd76e3705f1b8a731e63cdcccf9e1f93bc9eab0d1416c69382c0f36dcb78719/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f326a6a66516f5a4c6f7155626d5262427232796769617065413453623233734f5047394b466f646963655051624a654d524f56476e72474e787a5676353738625148574d79797a556f5a6f7973654958673349714f784d56647143625631636376754a51517a367344765143732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d36" alt="开源我这折腾了1年的「Agent自动化系统」，愿所有人都能感受Agent的魅力。" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/2jjfQoZLoqUbmRbBr2ygiapeA4Sb23sOPG9KFodicePQbJeMROVGnrGNxzVv578bQHWMyyzUoZoyseIXg3IqOxMVdqCbV1ccvuJQQz6sDvQCs/640?wx_fmt=png&amp;from=appmsg#imgIndex=6" style="max-width: 100%;"></a></p>
 <p>到现在，同事们已经提了八十多条意见，Claude自主修改了将近70条，我拍板了十几条，基本上公司同事只要提一个意见，对于能够自动处理的需求，系统能做到1个小时之内全部就能改完，并且同事收到反馈，然后上线。</p>
 <p>我们公司这个虚实中台，基本上就是被大家一条一条意见喂着长大的。</p>
 <p>这可能，也就是Agent自动化的魅力吧。</p>
@@ -256,6 +277,19 @@ Issue 内容在 issue-42.md 里，
 <p>&gt;/ 作者：卡兹克</p>
 <p>&gt;/ 投稿或爆料，请联系邮箱：<a href="mailto:agent@virxact.com">agent@virxact.com</a></p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -307,7 +341,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

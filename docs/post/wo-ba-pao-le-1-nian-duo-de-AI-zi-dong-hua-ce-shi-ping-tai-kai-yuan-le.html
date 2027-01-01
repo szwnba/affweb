@@ -4,132 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/wo-ba-pao-le-1-nian-duo-de-AI-zi-dong-hua-ce-shi-ping-tai-kai-yuan-le.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="  
-OPEN SOURCE · AI TESTING2026.11
-
-脚本跑一次就报废？
-
-写人话，AI 跑真机
-
-成功即生成脚本
-
-Astra · 自然语言用例 · Android / iOS
-
-Astra 开源了
-
-AIAPPIUMPYTEST
-
-5 PARTS + CONCLUSION
-
-滑动查看
-
-PART 01
-
-写人话
-
-AI 执行
-
-PART 02
-
-留下脚本
-
-稳定回归
-
-PART 03
-
-完整平台
-
-管理闭环
-
-PART 04
-
-怎么用
-
-部署方式
-
-PART 05
-
-适合谁
-
-使用边界
-
-PART ///
-
-写在最后
-
-开源之后
-
-今天，我把 **Astra** 开源了。">
+<meta name="description" content="OPEN SOURCE · AI TESTING2026.11脚本跑一次就报废？写人话，AI 跑真机成功即生成脚本Astra · 自然语言用例 · Android / iOS">
 <meta property="og:title" content="我把跑了1年多的AI自动化测试平台开源了">
-<meta property="og:description" content="  
-OPEN SOURCE · AI TESTING2026.11
-
-脚本跑一次就报废？
-
-写人话，AI 跑真机
-
-成功即生成脚本
-
-Astra · 自然语言用例 · Android / iOS
-
-Astra 开源了
-
-AIAPPIUMPYTEST
-
-5 PARTS + CONCLUSION
-
-滑动查看
-
-PART 01
-
-写人话
-
-AI 执行
-
-PART 02
-
-留下脚本
-
-稳定回归
-
-PART 03
-
-完整平台
-
-管理闭环
-
-PART 04
-
-怎么用
-
-部署方式
-
-PART 05
-
-适合谁
-
-使用边界
-
-PART ///
-
-写在最后
-
-开源之后
-
-今天，我把 **Astra** 开源了。">
+<meta property="og:description" content="OPEN SOURCE · AI TESTING2026.11脚本跑一次就报废？写人话，AI 跑真机成功即生成脚本Astra · 自然语言用例 · Android / iOS">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/wo-ba-pao-le-1-nian-duo-de-AI-zi-dong-hua-ce-shi-ping-tai-kai-yuan-le.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_png/cg275Mw49pla0u70dIVeUg4oLlMibbHYKTqsUWiaO4pDibKfUiaGUfNrkXB3ialHowdfVCsKDTvTpmzUm09I5ibhhIS0yX6qBqvWzcjMrW5HWuC7I/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2026-12-06T00:20:19+08:00">
+<meta property="article:modified_time" content="2026-12-06T00:20:19+08:00">
+
 <title>我把跑了1年多的AI自动化测试平台开源了</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/wo-ba-pao-le-1-nian-duo-de-AI-zi-dong-hua-ce-shi-ping-tai-kai-yuan-le.html"},"headline":"我把跑了1年多的AI自动化测试平台开源了","description":"OPEN SOURCE · AI TESTING2026.11脚本跑一次就报废？写人话，AI 跑真机成功即生成脚本Astra · 自然语言用例 · Android / iOS","image":["https://mmbiz.qpic.cn/mmbiz_png/cg275Mw49pla0u70dIVeUg4oLlMibbHYKTqsUWiaO4pDibKfUiaGUfNrkXB3ialHowdfVCsKDTvTpmzUm09I5ibhhIS0yX6qBqvWzcjMrW5HWuC7I/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2026-12-06T00:20:19+08:00","dateModified":"2026-12-06T00:20:19+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"我把跑了1年多的AI自动化测试平台开源了","item":"https://126.plus/post/wo-ba-pao-le-1-nian-duo-de-AI-zi-dong-hua-ce-shi-ping-tai-kai-yuan-le.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -147,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -183,6 +89,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-12-06">2026-12-06</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>OPEN SOURCE · AI TESTING2026.11</p>
 <p>脚本跑一次就报废？</p>
 <p>写人话，AI 跑真机</p>
@@ -223,12 +134,12 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>Astra 的做法很直接，测试人员写人话，AI 去看页面、找元素、点按钮。</p>
 <p>你不需要先把每个控件的 XPath 写出来，也不需要为了一次验证去维护一整套脚本。</p>
 <p>前置条件、操作步骤、断言，都可以用自然语言描述。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7a4f8f6fc45a3f9f54386acd11c998ad8ee38492268c92d6bc58d7a9b40c6823/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706c6130753730644956655567346f4c6c4d69626248594b547173555769614f34704469624b665569614755664e726b58423369616c486f7764665643734b44547654706d7a556d303949356962686849533079583671427176577a636a4d7257354857754337492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/7a4f8f6fc45a3f9f54386acd11c998ad8ee38492268c92d6bc58d7a9b40c6823/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706c6130753730644956655567346f4c6c4d69626248594b547173555769614f34704469624b665569614755664e726b58423369616c486f7764665643734b44547654706d7a556d303949356962686849533079583671427176577a636a4d7257354857754337492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cg275Mw49pla0u70dIVeUg4oLlMibbHYKTqsUWiaO4pDibKfUiaGUfNrkXB3ialHowdfVCsKDTvTpmzUm09I5ibhhIS0yX6qBqvWzcjMrW5HWuC7I/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7a4f8f6fc45a3f9f54386acd11c998ad8ee38492268c92d6bc58d7a9b40c6823/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706c6130753730644956655567346f4c6c4d69626248594b547173555769614f34704469624b665569614755664e726b58423369616c486f7764665643734b44547654706d7a556d303949356962686849533079583671427176577a636a4d7257354857754337492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/7a4f8f6fc45a3f9f54386acd11c998ad8ee38492268c92d6bc58d7a9b40c6823/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706c6130753730644956655567346f4c6c4d69626248594b547173555769614f34704469624b665569614755664e726b58423369616c486f7764665643734b44547654706d7a556d303949356962686849533079583671427176577a636a4d7257354857754337492f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="我把跑了1年多的AI自动化测试平台开源了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cg275Mw49pla0u70dIVeUg4oLlMibbHYKTqsUWiaO4pDibKfUiaGUfNrkXB3ialHowdfVCsKDTvTpmzUm09I5ibhhIS0yX6qBqvWzcjMrW5HWuC7I/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>图 1：用例列表，右侧是平台和语言的脚本覆盖矩阵</p>
 <p>平台会把页面树和截图一起交给多模态模型，让模型判断当前在哪个页面，下一步该点哪里。</p>
 <p>比如一条登录用例，你可以直接写，打开 Demo Shop，输入用户名和密码，点击登录，确认首页出现。</p>
 <p>Astra 会把这句话拆成步骤，让 AI 在页面上找对应控件。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a9e62754b789667d89a546f2524384736ca0cca539aeca21f1ed279b00c72134/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706b49774e4e59416963335774675431735a776f434c713433576c796e394f546f4473414f6b6963354f5053396a746e565075344e3643417143566875576961726a347245696145514965526d70494c3636314135574279385835506d3538705a6d6e5450342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/a9e62754b789667d89a546f2524384736ca0cca539aeca21f1ed279b00c72134/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706b49774e4e59416963335774675431735a776f434c713433576c796e394f546f4473414f6b6963354f5053396a746e565075344e3643417143566875576961726a347245696145514965526d70494c3636314135574279385835506d3538705a6d6e5450342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/cg275Mw49pkIwNNYAic3WtgT1sZwoCLq43Wlyn9OToDsAOkic5OPS9jtnVPu4N6CAqCVhuWiarj4rEiaEQIeRmpIL661A5WBy8X5Pm58pZmnTP4/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a9e62754b789667d89a546f2524384736ca0cca539aeca21f1ed279b00c72134/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706b49774e4e59416963335774675431735a776f434c713433576c796e394f546f4473414f6b6963354f5053396a746e565075344e3643417143566875576961726a347245696145514965526d70494c3636314135574279385835506d3538705a6d6e5450342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/a9e62754b789667d89a546f2524384736ca0cca539aeca21f1ed279b00c72134/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706b49774e4e59416963335774675431735a776f434c713433576c796e394f546f4473414f6b6963354f5053396a746e565075344e3643417143566875576961726a347245696145514965526d70494c3636314135574279385835506d3538705a6d6e5450342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="我把跑了1年多的AI自动化测试平台开源了" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/cg275Mw49pkIwNNYAic3WtgT1sZwoCLq43Wlyn9OToDsAOkic5OPS9jtnVPu4N6CAqCVhuWiarj4rEiaEQIeRmpIL661A5WBy8X5Pm58pZmnTP4/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
 <p>图 2：新建用例，前置、步骤、断言都用自然语言写</p>
 <p>第一次跑的时候，AI 可能会犹豫，会重试，也会处理系统弹窗和权限页。</p>
 <p>02</p>
@@ -251,17 +162,17 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>FULL TEST PLATFORM</p>
 <p>Astra 有设备管理、Appium 节点管理、应用版本、业务模块、测试用例、测试套件、测试计划和执行报告。</p>
 <p>支持多设备、多 Appium 节点，支持按平台、分组、标签调度。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2619bb13995e706dd314ec7ac0db1999bca4a99ec9bcf4ea5139321146e829a4/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706c474857456c473669625865386371364a43313948577542746769634f4b5a634770726d4a47385578634369614869614c3873586b4c705479696369617369615434596961674c32426637707861456a794f54675641326746646a4270456257773364634143645a4d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/2619bb13995e706dd314ec7ac0db1999bca4a99ec9bcf4ea5139321146e829a4/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706c474857456c473669625865386371364a43313948577542746769634f4b5a634770726d4a47385578634369614869614c3873586b4c705479696369617369615434596961674c32426637707861456a794f54675641326746646a4270456257773364634143645a4d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cg275Mw49plGHWElG6ibXe8cq6JC19HWuBtgicOKZcGprmJG8UxcCiaHiaL8sXkLpTyiciasiaT4YiagL2Bf7pxaEjyOTgVA2gFdjBpEbWw3dcACdZM/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2619bb13995e706dd314ec7ac0db1999bca4a99ec9bcf4ea5139321146e829a4/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706c474857456c473669625865386371364a43313948577542746769634f4b5a634770726d4a47385578634369614869614c3873586b4c705479696369617369615434596961674c32426637707861456a794f54675641326746646a4270456257773364634143645a4d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/2619bb13995e706dd314ec7ac0db1999bca4a99ec9bcf4ea5139321146e829a4/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706c474857456c473669625865386371364a43313948577542746769634f4b5a634770726d4a47385578634369614869614c3873586b4c705479696369617369615434596961674c32426637707861456a794f54675641326746646a4270456257773364634143645a4d2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="我把跑了1年多的AI自动化测试平台开源了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cg275Mw49plGHWElG6ibXe8cq6JC19HWuBtgicOKZcGprmJG8UxcCiaHiaL8sXkLpTyiciasiaT4YiagL2Bf7pxaEjyOTgVA2gFdjBpEbWw3dcACdZM/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
 <p>图 3：设备和 Appium 节点统一管理</p>
 <p>支持失败重试、步骤截图、断言、飞书通知、Worker 监控和操作日志。</p>
 <p>报告里能看到每一步的截图、耗时、断言和失败原因，失败的设备可以原地重试。</p>
 <p>测试计划可以按 Cron 定时跑，也可以手动触发，执行方式可以选 AI 或脚本。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9bd492526e91518596cf32a3f962e84e12f183b78d3fde02d7565507a0a3339b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706e6e58764938354b67356962585a45327641644e4f46375455556c733365574249546c73764e4d507769616f35305075745049446b77716e6c6d5a654b775475465a7946686c69626a58576b714e78383745777071314d324d68465176324b65626d7a452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/9bd492526e91518596cf32a3f962e84e12f183b78d3fde02d7565507a0a3339b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706e6e58764938354b67356962585a45327641644e4f46375455556c733365574249546c73764e4d507769616f35305075745049446b77716e6c6d5a654b775475465a7946686c69626a58576b714e78383745777071314d324d68465176324b65626d7a452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/cg275Mw49pnnXvI85Kg5ibXZE2vAdNOF7TUUls3eWBITlsvNMPwiao50PutPIDkwqnlmZeKwTuFZyFhlibjXWkqNx87Ewpq1M2MhFQv2KebmzE/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9bd492526e91518596cf32a3f962e84e12f183b78d3fde02d7565507a0a3339b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706e6e58764938354b67356962585a45327641644e4f46375455556c733365574249546c73764e4d507769616f35305075745049446b77716e6c6d5a654b775475465a7946686c69626a58576b714e78383745777071314d324d68465176324b65626d7a452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/9bd492526e91518596cf32a3f962e84e12f183b78d3fde02d7565507a0a3339b/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706e6e58764938354b67356962585a45327641644e4f46375455556c733365574249546c73764e4d507769616f35305075745049446b77716e6c6d5a654b775475465a7946686c69626a58576b714e78383745777071314d324d68465176324b65626d7a452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="我把跑了1年多的AI自动化测试平台开源了" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/cg275Mw49pnnXvI85Kg5ibXZE2vAdNOF7TUUls3eWBITlsvNMPwiao50PutPIDkwqnlmZeKwTuFZyFhlibjXWkqNx87Ewpq1M2MhFQv2KebmzE/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
 <p>图 4：测试计划把应用版本、套件、设备和执行方式组合起来</p>
 <p>iOS 那边做了按宿主机配置 Xcode 签名和 Keychain 的处理，多台 Mac 可以各自构建 WDA。</p>
 <p>管理界面支持中英文，脚本按平台和目标语言分开保存。</p>
 <p>如果你的团队已经在用 Echobench，Astra 可以直接导入它的 AI 用例 CSV 和 app-steps.py，不用从零重写用例。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/dfdd0dc61f0ca8dbc93807c81d2a2d51d75704cf23e6ba6e56ca99ba1beb6c5b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706b33304a76475369616e757042464f75353835456262635262457154476b643048634e48424336387372655a4e754151723876436d784a5070444e4e50376a37444f43767a357a45554834666f4f4c48696172534c4c7934446559704431437835576f2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/dfdd0dc61f0ca8dbc93807c81d2a2d51d75704cf23e6ba6e56ca99ba1beb6c5b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706b33304a76475369616e757042464f75353835456262635262457154476b643048634e48424336387372655a4e754151723876436d784a5070444e4e50376a37444f43767a357a45554834666f4f4c48696172534c4c7934446559704431437835576f2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cg275Mw49pk30JvGSianupBFOu585EbbcRbEqTGkd0HcNHBC68sreZNuAQr8vCmxJPpDNNP7j7DOCvz5zEUH4foOLHiarSLLy4DeYpD1Cx5Wo/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/dfdd0dc61f0ca8dbc93807c81d2a2d51d75704cf23e6ba6e56ca99ba1beb6c5b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706b33304a76475369616e757042464f75353835456262635262457154476b643048634e48424336387372655a4e754151723876436d784a5070444e4e50376a37444f43767a357a45554834666f4f4c48696172534c4c7934446559704431437835576f2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/dfdd0dc61f0ca8dbc93807c81d2a2d51d75704cf23e6ba6e56ca99ba1beb6c5b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706b33304a76475369616e757042464f75353835456262635262457154476b643048634e48424336387372655a4e754151723876436d784a5070444e4e50376a37444f43767a357a45554834666f4f4c48696172534c4c7934446559704431437835576f2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="我把跑了1年多的AI自动化测试平台开源了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cg275Mw49pk30JvGSianupBFOu585EbbcRbEqTGkd0HcNHBC68sreZNuAQr8vCmxJPpDNNP7j7DOCvz5zEUH4foOLHiarSLLy4DeYpD1Cx5Wo/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
 <p>图 5：报告按设备和步骤展开执行结果</p>
 <p>04</p>
 <p>PART</p>
@@ -269,7 +180,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>DEPLOY · RUN</p>
 <p>部署给了 Docker Compose，也给了本地开发方式。</p>
 <p>设备宿主机需要单独跑 Appium 和设备代理，两个进程都在仓库根目录的 <strong>runtime/</strong> 里。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e8ca4d8b47169c12e4e73a3717143ee74d92a9fa149b99f77067b05d41006ae1/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706d4375523353744438396d69635466507a6349685875564b51634b4d3771696138344947696278317749456f656433536963704e76375041626c5a304c7068564769626832374c706963476735754971634c696146436369636963577a45506838655669624c374d3832732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35"><img src="https://camo.githubusercontent.com/e8ca4d8b47169c12e4e73a3717143ee74d92a9fa149b99f77067b05d41006ae1/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706d4375523353744438396d69635466507a6349685875564b51634b4d3771696138344947696278317749456f656433536963704e76375041626c5a304c7068564769626832374c706963476735754971634c696146436369636963577a45506838655669624c374d3832732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cg275Mw49pmCuR3StD89micTfPzcIhXuVKQcKM7qia84IGibx1wIEoed3SicpNv7PAblZ0LphVGibh27LpicGg5uIqcLiaFCcicicWzEPh8eVibL7M82s/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=5" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e8ca4d8b47169c12e4e73a3717143ee74d92a9fa149b99f77067b05d41006ae1/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706d4375523353744438396d69635466507a6349685875564b51634b4d3771696138344947696278317749456f656433536963704e76375041626c5a304c7068564769626832374c706963476735754971634c696146436369636963577a45506838655669624c374d3832732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35"><img src="https://camo.githubusercontent.com/e8ca4d8b47169c12e4e73a3717143ee74d92a9fa149b99f77067b05d41006ae1/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f63673237354d773439706d4375523353744438396d69635466507a6349685875564b51634b4d3771696138344947696278317749456f656433536963704e76375041626c5a304c7068564769626832374c706963476735754971634c696146436369636963577a45506838655669624c374d3832732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35" alt="我把跑了1年多的AI自动化测试平台开源了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/cg275Mw49pmCuR3StD89micTfPzcIhXuVKQcKM7qia84IGibx1wIEoed3SicpNv7PAblZ0LphVGibh27LpicGg5uIqcLiaFCcicicWzEPh8eVibL7M82s/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=5" style="max-width: 100%;"></a></p>
 <p>图 6：Appium 服务器和 iOS 签名配置</p>
 <p>后端是 FastAPI + SQLAlchemy + MySQL，任务队列用 Celery + Redis，前端是 Vue 2 + Element UI，移动自动化用 Appium 2 + UiAutomator2 / XCUITest，截图和安装包放阿里云 OSS。</p>
 <p>Docker Compose 只启动 Web、API、Worker 和 Beat，MySQL、Redis、Appium、OSS 都是外部依赖。</p>
@@ -277,7 +188,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>仓库地址：<strong><a href="https://github.com/Echoxiawan/Astra">https://github.com/Echoxiawan/Astra</a></strong></p>
 <p>用户手册：<strong>docs/user-guide.zh-CN.md</strong></p>
 <p>README 里有 Docker 启动方式、演示截图和完整配置说明。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/82af3c15c203256891c877f85b78935a2d198add13e0a90c9db45a3eaf1fcfcc/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706c6756376f54384f324d39756e6f66396b69624a6474764f6c4155755a6861506b67564d6c5065484c5a5964586f35416c51443636493678436469637174553537466d57585868615a444431736d353856564b71456762497547307769614b76393545552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36"><img src="https://camo.githubusercontent.com/82af3c15c203256891c877f85b78935a2d198add13e0a90c9db45a3eaf1fcfcc/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706c6756376f54384f324d39756e6f66396b69624a6474764f6c4155755a6861506b67564d6c5065484c5a5964586f35416c51443636493678436469637174553537466d57585868615a444431736d353856564b71456762497547307769614b76393545552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/cg275Mw49plgV7oT8O2M9unof9kibJdtvOlAUuZhaPkgVMlPeHLZYdXo5AlQD66I6xCdicqtU57FmWXXhaZDD1sm58VVKqEgbIuG0wiaKv95EU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=6" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/82af3c15c203256891c877f85b78935a2d198add13e0a90c9db45a3eaf1fcfcc/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706c6756376f54384f324d39756e6f66396b69624a6474764f6c4155755a6861506b67564d6c5065484c5a5964586f35416c51443636493678436469637174553537466d57585868615a444431736d353856564b71456762497547307769614b76393545552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36"><img src="https://camo.githubusercontent.com/82af3c15c203256891c877f85b78935a2d198add13e0a90c9db45a3eaf1fcfcc/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f63673237354d773439706c6756376f54384f324d39756e6f66396b69624a6474764f6c4155755a6861506b67564d6c5065484c5a5964586f35416c51443636493678436469637174553537466d57585868615a444431736d353856564b71456762497547307769614b76393545552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36" alt="我把跑了1年多的AI自动化测试平台开源了" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/cg275Mw49plgV7oT8O2M9unof9kibJdtvOlAUuZhaPkgVMlPeHLZYdXo5AlQD66I6xCdicqtU57FmWXXhaZDD1sm58VVKqEgbIuG0wiaKv95EU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=6" style="max-width: 100%;"></a></p>
 <p>图 7：Worker、队列和设备占用情况</p>
 <p>05</p>
 <p>PART</p>
@@ -303,6 +214,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>github.com/Echoxiawan/Astra</p>
 <p>THANKS FOR READING</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -354,7 +278,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

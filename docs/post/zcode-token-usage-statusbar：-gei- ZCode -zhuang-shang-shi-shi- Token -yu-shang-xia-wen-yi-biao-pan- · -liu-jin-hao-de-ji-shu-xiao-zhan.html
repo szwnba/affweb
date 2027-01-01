@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/zcode-token-usage-statusbar%EF%BC%9A-gei-%20ZCode%20-zhuang-shang-shi-shi-%20Token%20-yu-shang-xia-wen-yi-biao-pan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="先说结论：[zcode-token-usage-statusbar](https://github.com/ByteRax/zcode-token-usage-statusbar) 是 ZCode 桌面端的用量与上下文可观测插件（MIT 协议，纯 Python 标准库 + 原生 JS，零第三方依赖），把每回合生成速度、Token 消耗、缓存命中率、上下文容量占比、订阅额度和 Git 状态直接浮在输入框下方，同时提供 `/usage`、`/context` 命令和 `token_usage` MCP 工具。">
+<meta name="description" content="先说结论：zcode-token-usage-statusbar 是 ZCode 桌面端的用量与上下文可观测插件（MIT 协议，纯 Python 标准库 + 原生 JS，零第三方依赖），把每回合生成速度、Token 消耗、缓存命中率、上下文容量占比、订阅额度和 Git 状态直接浮在输入框下方，同时提供 /u…">
 <meta property="og:title" content="zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站">
-<meta property="og:description" content="先说结论：[zcode-token-usage-statusbar](https://github.com/ByteRax/zcode-token-usage-statusbar) 是 ZCode 桌面端的用量与上下文可观测插件（MIT 协议，纯 Python 标准库 + 原生 JS，零第三方依赖），把每回合生成速度、Token 消耗、缓存命中率、上下文容量占比、订阅额度和 Git 状态直接浮在输入框下方，同时提供 `/usage`、`/context` 命令和 `token_usage` MCP 工具。">
+<meta property="og:description" content="先说结论：zcode-token-usage-statusbar 是 ZCode 桌面端的用量与上下文可观测插件（MIT 协议，纯 Python 标准库 + 原生 JS，零第三方依赖），把每回合生成速度、Token 消耗、缓存命中率、上下文容量占比、订阅额度和 Git 状态直接浮在输入框下方，同时提供 /u…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/zcode-token-usage-statusbar%EF%BC%9A-gei-%20ZCode%20-zhuang-shang-shi-shi-%20Token%20-yu-shang-xia-wen-yi-biao-pan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://liujinhao.site/uploads/2026-12/26195d8087bc.jpg">
+
+<meta property="article:published_time" content="2026-12-17T01:05:04+08:00">
+<meta property="article:modified_time" content="2026-12-17T01:05:04+08:00">
+
 <title>zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/zcode-token-usage-statusbar%EF%BC%9A-gei-%20ZCode%20-zhuang-shang-shi-shi-%20Token%20-yu-shang-xia-wen-yi-biao-pan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html"},"headline":"zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站","description":"先说结论：zcode-token-usage-statusbar 是 ZCode 桌面端的用量与上下文可观测插件（MIT 协议，纯 Python 标准库 + 原生 JS，零第三方依赖），把每回合生成速度、Token 消耗、缓存命中率、上下文容量占比、订阅额度和 Git 状态直接浮在输入框下方，同时提供 /u…","image":["https://liujinhao.site/uploads/2026-12/26195d8087bc.jpg"],"datePublished":"2026-12-17T01:05:04+08:00","dateModified":"2026-12-17T01:05:04+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站","item":"https://126.plus/post/zcode-token-usage-statusbar%EF%BC%9A-gei-%20ZCode%20-zhuang-shang-shi-shi-%20Token%20-yu-shang-xia-wen-yi-biao-pan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -83,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-12-17">2026-12-17</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>先说结论：<a href="https://github.com/ByteRax/zcode-token-usage-statusbar">zcode-token-usage-statusbar</a> 是 ZCode 桌面端的用量与上下文可观测插件（MIT 协议，纯 Python 标准库 + 原生 JS，零第三方依赖），把每回合生成速度、Token 消耗、缓存命中率、上下文容量占比、订阅额度和 Git 状态直接浮在输入框下方，同时提供 <code class="notranslate">/usage</code>、<code class="notranslate">/context</code> 命令和 <code class="notranslate">token_usage</code> MCP 工具。如果你重度用 ZCode 写代码、关心上下文膨胀和订阅额度消耗，它是能把「盲飞」变成「带仪表盘飞行」的高性价比补件。</p>
 <h2>为什么需要它</h2>
 <p>用 Coding Agent 久了，有两个很现实的痛点：</p>
@@ -143,15 +164,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <ul>
 <li><strong>底部悬浮状态条与工具栏 Chip（本机实拍）</strong>：输入框工具栏里直接显示多仓 Git 改动统计、5 小时/7 天套餐剩余额度、上下文容量圆环；下方状态条依次列出思考耗时、本轮/本会话/今日/项目 Token 消耗、工具调用次数与子代理消耗，最右侧 <code class="notranslate">⚙</code> 进入设置面板。</li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0d590fe289617d18fac33d8bb2a2d499136a6acc4aaf8b871ffd5360c15069ce/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3236313935643830383762632e6a7067"><img src="https://camo.githubusercontent.com/0d590fe289617d18fac33d8bb2a2d499136a6acc4aaf8b871ffd5360c15069ce/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3236313935643830383762632e6a7067" alt="" data-canonical-src="https://liujinhao.site/uploads/2026-12/26195d8087bc.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0d590fe289617d18fac33d8bb2a2d499136a6acc4aaf8b871ffd5360c15069ce/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3236313935643830383762632e6a7067"><img src="https://camo.githubusercontent.com/0d590fe289617d18fac33d8bb2a2d499136a6acc4aaf8b871ffd5360c15069ce/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3236313935643830383762632e6a7067" alt="zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站" data-canonical-src="https://liujinhao.site/uploads/2026-12/26195d8087bc.jpg" style="max-width: 100%;"></a></p>
 <ul>
 <li><strong>顶栏系统资源监控胶囊（本机实拍）</strong>：切到系统监控视角可实时查看 CPU、内存、存储和网络吞吐。</li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9cbbafc4417e9b309b1b5658a1b1530dbf1df220355ad70863d696fd7ee40cc1/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3061623036333864353761302e6a7067"><img src="https://camo.githubusercontent.com/9cbbafc4417e9b309b1b5658a1b1530dbf1df220355ad70863d696fd7ee40cc1/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3061623036333864353761302e6a7067" alt="" data-canonical-src="https://liujinhao.site/uploads/2026-12/0ab0638d57a0.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9cbbafc4417e9b309b1b5658a1b1530dbf1df220355ad70863d696fd7ee40cc1/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3061623036333864353761302e6a7067"><img src="https://camo.githubusercontent.com/9cbbafc4417e9b309b1b5658a1b1530dbf1df220355ad70863d696fd7ee40cc1/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3061623036333864353761302e6a7067" alt="zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站" data-canonical-src="https://liujinhao.site/uploads/2026-12/0ab0638d57a0.jpg" style="max-width: 100%;"></a></p>
 <ul>
 <li><strong>回答末尾逐问速率行</strong>：每条回复结束后确定性追加一行，展示模型、本轮 tok/s、首字延迟（TTFT）、输出 Token、生成耗时、峰值速度与预估费用。</li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a73c900b71108045720ba58582d2b8cef5498983e8c793b4d92a2aff7e0e1a36/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f6136633933313861613065382e6a7067"><img src="https://camo.githubusercontent.com/a73c900b71108045720ba58582d2b8cef5498983e8c793b4d92a2aff7e0e1a36/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f6136633933313861613065382e6a7067" alt="" data-canonical-src="https://liujinhao.site/uploads/2026-12/a6c9318aa0e8.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a73c900b71108045720ba58582d2b8cef5498983e8c793b4d92a2aff7e0e1a36/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f6136633933313861613065382e6a7067"><img src="https://camo.githubusercontent.com/a73c900b71108045720ba58582d2b8cef5498983e8c793b4d92a2aff7e0e1a36/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f6136633933313861613065382e6a7067" alt="zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站" data-canonical-src="https://liujinhao.site/uploads/2026-12/a6c9318aa0e8.jpg" style="max-width: 100%;"></a></p>
 <h2>原理与安全边界</h2>
 <p>装这类桌面客户端插件，最该先看清的是「它改了什么」和「数据会不会外传」。翻完源码和文档，它的边界划得很干净：</p>
 <ul>
@@ -191,7 +212,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <pre class="notranslate"><code class="notranslate">{ "quota_enabled": true, "answer_rate_line": true, "insights_entry_enabled": true, "plugin_auto_update": true}
 </code></pre>
 <p>也可以直接点悬浮条最右侧的 <code class="notranslate">⚙</code> 图标在图形面板里切换<strong>默认 / 药丸 / 精简</strong>三种状态条样式、拖拽调整显示项顺序与折叠优先级、开关套餐额度或直接点击左下角「重启 ZCode」：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/649c20050b57b27a1605a13fd4366fbc7a475ecffe93ec1d18c543d9553fff1f/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3465313432643664363034302e6a7067"><img src="https://camo.githubusercontent.com/649c20050b57b27a1605a13fd4366fbc7a475ecffe93ec1d18c543d9553fff1f/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3465313432643664363034302e6a7067" alt="" data-canonical-src="https://liujinhao.site/uploads/2026-12/4e142d6d6040.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/649c20050b57b27a1605a13fd4366fbc7a475ecffe93ec1d18c543d9553fff1f/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3465313432643664363034302e6a7067"><img src="https://camo.githubusercontent.com/649c20050b57b27a1605a13fd4366fbc7a475ecffe93ec1d18c543d9553fff1f/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3465313432643664363034302e6a7067" alt="zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站" data-canonical-src="https://liujinhao.site/uploads/2026-12/4e142d6d6040.jpg" style="max-width: 100%;"></a></p>
 <h2>安装与排查踩坑实录（macOS / ZCode 4.1.2）</h2>
 <p>这次我在 macOS 15（arm64）+ ZCode 4.1.2 上重装这枚插件时，连踩了两个很有代表性的坑，排查过程本身比安装步骤更有参考价值。</p>
 <h3>坑一：旧版残留运行时引发的「镜像渠道死锁」</h3>
@@ -220,18 +241,31 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <li><strong>盯着上下文圆环定切会话时机</strong>：圆环接近预警线就果断收尾开新会话，把「方案评估 → 编码实现 → 联调验证」拆到不同会话里，只带结论不带冗长过程，既省 Token 又避免模型注意力漂移。</li>
 <li><strong>用「上下文明细」抓上下文黑洞</strong>：悬停右下角容量圆环或打开 Context 面板，就能按「消息 / 系统工具 / 技能 / 系统提示词」拆出占比，连同平均缓存命中率、自动压缩阈值和套餐窗口进度一起展示——如果是工具结果占比过高，通常说明直接整读了大文件或让长日志直接刷屏了，改成先定位行号再局部读、长输出落盘给路径，下一轮就能立竿见影地瘦身。</li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c1f84d3f313d79fc10fded0b3fef14fcc094b0c1e61b64ef654a5c1b7d5cc6f9/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3162333938616662303630372e6a7067"><img src="https://camo.githubusercontent.com/c1f84d3f313d79fc10fded0b3fef14fcc094b0c1e61b64ef654a5c1b7d5cc6f9/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3162333938616662303630372e6a7067" alt="" data-canonical-src="https://liujinhao.site/uploads/2026-12/1b398afb0607.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c1f84d3f313d79fc10fded0b3fef14fcc094b0c1e61b64ef654a5c1b7d5cc6f9/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3162333938616662303630372e6a7067"><img src="https://camo.githubusercontent.com/c1f84d3f313d79fc10fded0b3fef14fcc094b0c1e61b64ef654a5c1b7d5cc6f9/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3162333938616662303630372e6a7067" alt="zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站" data-canonical-src="https://liujinhao.site/uploads/2026-12/1b398afb0607.jpg" style="max-width: 100%;"></a></p>
 <ul>
 <li><strong>用「上下文洞察」与 <code class="notranslate">/usage</code> 复盘优化收益</strong>：点开左侧主导航的「上下文洞察」面板，可以按今天 / 近 7 天 / 近 30 天查看 Token 与费用趋势、缓存命中率、各模型均速与明细、限流重试率和压缩健康度；配合 <code class="notranslate">/usage sessions</code> 与 <code class="notranslate">/usage workspace</code>，改完全局指令、调整完子代理分工后降本到底有没有效，一眼见真章。</li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d629c0a582e04e0e82361411d6a16dbd8bcd0869a01f12040a5d7aa1b1782f7e/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3733663035386163613963392e6a7067"><img src="https://camo.githubusercontent.com/d629c0a582e04e0e82361411d6a16dbd8bcd0869a01f12040a5d7aa1b1782f7e/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3733663035386163613963392e6a7067" alt="" data-canonical-src="https://liujinhao.site/uploads/2026-12/73f058aca9c9.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d629c0a582e04e0e82361411d6a16dbd8bcd0869a01f12040a5d7aa1b1782f7e/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3733663035386163613963392e6a7067"><img src="https://camo.githubusercontent.com/d629c0a582e04e0e82361411d6a16dbd8bcd0869a01f12040a5d7aa1b1782f7e/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3733663035386163613963392e6a7067" alt="zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站" data-canonical-src="https://liujinhao.site/uploads/2026-12/73f058aca9c9.jpg" style="max-width: 100%;"></a></p>
 <h2>附带彩蛋：像素伙伴</h2>
 <p>v1.5.30 起还顺手带了一套像素宠物：在 <code class="notranslate">⚙ → 像素伙伴</code> 里选几只原生像素宠（GLM 小智、Claude 蟹、Gemini 猫、GPT 白龙等），它们会趴在输入卡顶缘随 AI 状态干活——思考、敲键盘、完成后撒花、空闲 60 秒打盹，还能轻戳、拖拽叠塔。v1.5.31 加了「我的宠物」素材库，可导入 Codex V1/V2 精灵图宠物。纯属陪玩性质，与用量统计无关，不想要点「全员休息」即可。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f476ad02bebb0b0ca910d11e659b47e5f569229627e02d2aea586005bd30b095/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3439616139316330323838372e6a7067"><img src="https://camo.githubusercontent.com/f476ad02bebb0b0ca910d11e659b47e5f569229627e02d2aea586005bd30b095/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3439616139316330323838372e6a7067" alt="" data-canonical-src="https://liujinhao.site/uploads/2026-12/49aa91c02887.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f476ad02bebb0b0ca910d11e659b47e5f569229627e02d2aea586005bd30b095/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3439616139316330323838372e6a7067"><img src="https://camo.githubusercontent.com/f476ad02bebb0b0ca910d11e659b47e5f569229627e02d2aea586005bd30b095/68747470733a2f2f6c69756a696e68616f2e736974652f75706c6f6164732f323032362d31322f3439616139316330323838372e6a7067" alt="zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站" data-canonical-src="https://liujinhao.site/uploads/2026-12/49aa91c02887.jpg" style="max-width: 100%;"></a></p>
 <hr>
 <p>项目地址：<a href="https://github.com/ByteRax/zcode-token-usage-statusbar">ByteRax/zcode-token-usage-statusbar</a>（GitHub） · <a href="https://gitcode.com/tanranran/zcode-token-usage-statusbar" rel="nofollow">tanranran/zcode-token-usage-statusbar</a>（GitCode 镜像）</p>
 <p>本文首发于 <a href="https://liujinhao.site/posts/zcode-token-usage-statusbar/" rel="nofollow">engineering-notes</a> · <a href="https://liujinhao.site/posts/zcode-token-usage-statusbar/" rel="nofollow">https://liujinhao.site/posts/zcode-token-usage-statusbar/</a> · 转载请保留链接</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -283,7 +317,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

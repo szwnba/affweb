@@ -4,26 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/AI-xie-dai-ma-yue-lai-yue-kuai-%EF%BC%8C-ce-shi-que-gen-bu-shang-le-%EF%BC%9F-zhe-ge-kai-yuan-kuang-jia-xiang-huan-yi-zhong-huo-fa-%20-%20e2e.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="![](https://mmbiz.qpic.cn/mmbiz_png/bibsWpXx0MPnfICSaQTV051ibXGJOCghTsEPVBPo9DohrSzaUeSfL3br5OPewqc5GVkibG2ZlUuSHSB176KviasK9xUewKQhuF6667ibicibyUZKcc/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=0)
-
-事情是这样的。">
+<meta name="description" content="事情是这样的。最近有个事儿让我挺感慨。一个做电商的朋友跟我吐槽，说他们团队上了AI编程工具之后，代码产出速度翻了三倍，但上线事故也翻了一倍。">
 <meta property="og:title" content="AI写代码越来越快，测试却跟不上了？这个开源框架想换一种活法 | e2e">
-<meta property="og:description" content="![](https://mmbiz.qpic.cn/mmbiz_png/bibsWpXx0MPnfICSaQTV051ibXGJOCghTsEPVBPo9DohrSzaUeSfL3br5OPewqc5GVkibG2ZlUuSHSB176KviasK9xUewKQhuF6667ibicibyUZKcc/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=0)
-
-事情是这样的。">
+<meta property="og:description" content="事情是这样的。最近有个事儿让我挺感慨。一个做电商的朋友跟我吐槽，说他们团队上了AI编程工具之后，代码产出速度翻了三倍，但上线事故也翻了一倍。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/AI-xie-dai-ma-yue-lai-yue-kuai-%EF%BC%8C-ce-shi-que-gen-bu-shang-le-%EF%BC%9F-zhe-ge-kai-yuan-kuang-jia-xiang-huan-yi-zhong-huo-fa-%20-%20e2e.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_png/bibsWpXx0MPnfICSaQTV051ibXGJOCghTsEPVBPo9DohrSzaUeSfL3br5OPewqc5GVkibG2ZlUuSHSB176KviasK9xUewKQhuF6667ibicibyUZKcc/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2026-10-16T23:08:37+08:00">
+<meta property="article:modified_time" content="2026-10-16T23:08:37+08:00">
+
 <title>AI写代码越来越快，测试却跟不上了？这个开源框架想换一种活法 | e2e</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/AI-xie-dai-ma-yue-lai-yue-kuai-%EF%BC%8C-ce-shi-que-gen-bu-shang-le-%EF%BC%9F-zhe-ge-kai-yuan-kuang-jia-xiang-huan-yi-zhong-huo-fa-%20-%20e2e.html"},"headline":"AI写代码越来越快，测试却跟不上了？这个开源框架想换一种活法 | e2e","description":"事情是这样的。最近有个事儿让我挺感慨。一个做电商的朋友跟我吐槽，说他们团队上了AI编程工具之后，代码产出速度翻了三倍，但上线事故也翻了一倍。","image":["https://mmbiz.qpic.cn/mmbiz_png/bibsWpXx0MPnfICSaQTV051ibXGJOCghTsEPVBPo9DohrSzaUeSfL3br5OPewqc5GVkibG2ZlUuSHSB176KviasK9xUewKQhuF6667ibicibyUZKcc/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2026-10-16T23:08:37+08:00","dateModified":"2026-10-16T23:08:37+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"AI写代码越来越快，测试却跟不上了？这个开源框架想换一种活法 | e2e","item":"https://126.plus/post/AI-xie-dai-ma-yue-lai-yue-kuai-%EF%BC%8C-ce-shi-que-gen-bu-shang-le-%EF%BC%9F-zhe-ge-kai-yuan-kuang-jia-xiang-huan-yi-zhong-huo-fa-%20-%20e2e.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -41,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -87,7 +99,12 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
-<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/29d2c5dc15333da7b40795405a79980fb399b065096c8af112af5fe9c0fcfb94/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6269627357705878304d506e6649435361515456303531696258474a4f436768547345505642506f39446f6872537a61556553664c336272354f50657771633547566b696247325a6c5575534853423137364b766961734b39785565774b516875463636363769626963696279555a4b63632f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/29d2c5dc15333da7b40795405a79980fb399b065096c8af112af5fe9c0fcfb94/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6269627357705878304d506e6649435361515456303531696258474a4f436768547345505642506f39446f6872537a61556553664c336272354f50657771633547566b696247325a6c5575534853423137364b766961734b39785565774b516875463636363769626963696279555a4b63632f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/bibsWpXx0MPnfICSaQTV051ibXGJOCghTsEPVBPo9DohrSzaUeSfL3br5OPewqc5GVkibG2ZlUuSHSB176KviasK9xUewKQhuF6667ibicibyUZKcc/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-10-16">2026-10-16</time>
+</nav>
+
+<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/29d2c5dc15333da7b40795405a79980fb399b065096c8af112af5fe9c0fcfb94/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6269627357705878304d506e6649435361515456303531696258474a4f436768547345505642506f39446f6872537a61556553664c336272354f50657771633547566b696247325a6c5575534853423137364b766961734b39785565774b516875463636363769626963696279555a4b63632f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/29d2c5dc15333da7b40795405a79980fb399b065096c8af112af5fe9c0fcfb94/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6269627357705878304d506e6649435361515456303531696258474a4f436768547345505642506f39446f6872537a61556553664c336272354f50657771633547566b696247325a6c5575534853423137364b766961734b39785565774b516875463636363769626963696279555a4b63632f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="AI写代码越来越快，测试却跟不上了？这个开源框架想换一种活法 | e2e" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/bibsWpXx0MPnfICSaQTV051ibXGJOCghTsEPVBPo9DohrSzaUeSfL3br5OPewqc5GVkibG2ZlUuSHSB176KviasK9xUewKQhuF6667ibicibyUZKcc/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>事情是这样的。</p>
 <p>最近有个事儿让我挺感慨。一个做电商的朋友跟我吐槽，说他们团队上了AI编程工具之后，代码产出速度翻了三倍，但上线事故也翻了一倍。</p>
 <p>我说你这不对啊，代码写得快不是好事吗？</p>
@@ -191,7 +208,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>当然，我说的这些都只是我看了代码和文档之后的判断。我自己还没在生产环境里跑过e2e。可能有些想法还不成熟，等我实际用一段时间之后再来更新。</p>
 <p>如果你的团队正在被E2E测试折磨，或者你正在评估AI测试方案，可以去看看这个项目。GitHub上搜<code class="notranslate">tester-army/e2e</code>，<code class="notranslate">npx e2e init</code>就能跑起来。</p>
 <p>试试看，也许会有不一样的体验。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1547c59fee21c2d25a3d980018b6938b54dad43047592af7bbcdfd53593b9218/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6269627357705878304d506c5a48557344754634504b356d567a7555716166434f4e6e7046696330545265344a655331574c4c52434867326961696164383075466e5a776962664d30515033756451396f555a617562497a746653484d5149763748447a78526d726d397876524c4d6b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/1547c59fee21c2d25a3d980018b6938b54dad43047592af7bbcdfd53593b9218/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6269627357705878304d506c5a48557344754634504b356d567a7555716166434f4e6e7046696330545265344a655331574c4c52434867326961696164383075466e5a776962664d30515033756451396f555a617562497a746653484d5149763748447a78526d726d397876524c4d6b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/bibsWpXx0MPlZHUsDuF4PK5mVzuUqafCONnpFic0TRe4JeS1WLLRCHg2iaiad80uFnZwibfM0QP3udQ9oUZaubIztfSHMQIv7HDzxRmrm9xvRLMk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1547c59fee21c2d25a3d980018b6938b54dad43047592af7bbcdfd53593b9218/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6269627357705878304d506c5a48557344754634504b356d567a7555716166434f4e6e7046696330545265344a655331574c4c52434867326961696164383075466e5a776962664d30515033756451396f555a617562497a746653484d5149763748447a78526d726d397876524c4d6b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/1547c59fee21c2d25a3d980018b6938b54dad43047592af7bbcdfd53593b9218/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6269627357705878304d506c5a48557344754634504b356d567a7555716166434f4e6e7046696330545265344a655331574c4c52434867326961696164383075466e5a776962664d30515033756451396f555a617562497a746653484d5149763748447a78526d726d397876524c4d6b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="AI写代码越来越快，测试却跟不上了？这个开源框架想换一种活法 | e2e" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/bibsWpXx0MPlZHUsDuF4PK5mVzuUqafCONnpFic0TRe4JeS1WLLRCHg2iaiad80uFnZwibfM0QP3udQ9oUZaubIztfSHMQIv7HDzxRmrm9xvRLMk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
 <p>以上，既然看到这里了，如果觉得不错，随手点个赞、在看、转发三连吧，如果想第一时间收到推送，也可以给我个星标⭐～</p>
 <p>谢谢你看我的文章，我们，下次再见。</p>
 <blockquote>
@@ -199,6 +216,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 / 投稿或爆料，请联系邮箱：<a href="mailto:406223802@qq.com">406223802@qq.com</a></p>
 </blockquote></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -250,7 +280,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

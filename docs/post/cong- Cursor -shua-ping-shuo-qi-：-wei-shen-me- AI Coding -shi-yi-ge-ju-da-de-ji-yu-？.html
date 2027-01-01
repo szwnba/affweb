@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/cong-%20Cursor%20-shua-ping-shuo-qi-%EF%BC%9A-wei-shen-me-%20AI%20Coding%20-shi-yi-ge-ju-da-de-ji-yu-%EF%BC%9F.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="💡 写在前面：最近 Cursor 刷屏，周日的早上，被 **@泛函** 激发，我用 Cursor 在 10 分钟写了一个「Emoji 的 AI 翻译器」，（10分钟还包括了注册硅基流动，用它的 API 调 Llama）。">
+<meta name="description" content="💡 写在前面：最近 Cursor 刷屏，周日的早上，被 @泛函 激发，我用 Cursor 在 10 分钟写了一个「Emoji 的 AI 翻译器」，（10分钟还包括了注册硅基流动，用它的 API 调 Llama）。">
 <meta property="og:title" content="从 Cursor 刷屏说起：为什么 AI Coding 是一个巨大的机遇？">
-<meta property="og:description" content="💡 写在前面：最近 Cursor 刷屏，周日的早上，被 **@泛函** 激发，我用 Cursor 在 10 分钟写了一个「Emoji 的 AI 翻译器」，（10分钟还包括了注册硅基流动，用它的 API 调 Llama）。">
+<meta property="og:description" content="💡 写在前面：最近 Cursor 刷屏，周日的早上，被 @泛函 激发，我用 Cursor 在 10 分钟写了一个「Emoji 的 AI 翻译器」，（10分钟还包括了注册硅基流动，用它的 API 调 Llama）。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/cong-%20Cursor%20-shua-ping-shuo-qi-%EF%BC%9A-wei-shen-me-%20AI%20Coding%20-shi-yi-ge-ju-da-de-ji-yu-%EF%BC%9F.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_jpg/FFcNSoQ3KicvmXCLvwFVibXfGkiaCPuqicxlsOVV1ibfXSKzbnSZLVFamhB2YAx2KdMNoADqPz55gMfQRwia0XoT9QUQ/640?wx_fmt=other&amp;from=appmsg">
+
+<meta property="article:published_time" content="2024-09-09T19:28:44+08:00">
+<meta property="article:modified_time" content="2024-09-09T19:28:44+08:00">
+
 <title>从 Cursor 刷屏说起：为什么 AI Coding 是一个巨大的机遇？</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/cong-%20Cursor%20-shua-ping-shuo-qi-%EF%BC%9A-wei-shen-me-%20AI%20Coding%20-shi-yi-ge-ju-da-de-ji-yu-%EF%BC%9F.html"},"headline":"从 Cursor 刷屏说起：为什么 AI Coding 是一个巨大的机遇？","description":"💡 写在前面：最近 Cursor 刷屏，周日的早上，被 @泛函 激发，我用 Cursor 在 10 分钟写了一个「Emoji 的 AI 翻译器」，（10分钟还包括了注册硅基流动，用它的 API 调 Llama）。","image":["https://mmbiz.qpic.cn/mmbiz_jpg/FFcNSoQ3KicvmXCLvwFVibXfGkiaCPuqicxlsOVV1ibfXSKzbnSZLVFamhB2YAx2KdMNoADqPz55gMfQRwia0XoT9QUQ/640?wx_fmt=other&amp;from=appmsg"],"datePublished":"2024-09-09T19:28:44+08:00","dateModified":"2024-09-09T19:28:44+08:00","keywords":"OpenAI","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"OpenAI","item":"https://126.plus/tag/OpenAI.html"},{"@type":"ListItem","position":3,"name":"从 Cursor 刷屏说起：为什么 AI Coding 是一个巨大的机遇？","item":"https://126.plus/post/cong-%20Cursor%20-shua-ping-shuo-qi-%EF%BC%9A-wei-shen-me-%20AI%20Coding%20-shi-yi-ge-ju-da-de-ji-yu-%EF%BC%9F.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,8 +89,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2024-09-09">2024-09-09</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>💡 写在前面：最近 Cursor 刷屏，周日的早上，被 <strong>@泛函</strong> 激发，我用 Cursor 在 10 分钟写了一个「Emoji 的 AI 翻译器」，（10分钟还包括了注册硅基流动，用它的 API 调 Llama）。无比感叹！</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f167d88822014436d028a228d67d2a33edca77eeac993a6d5716122cebb23e2f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c734f56563169626658534b7a626e535a4c5646616d684232594178324b644d4e6f414471507a3535674d66515277696130586f54395155512f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/f167d88822014436d028a228d67d2a33edca77eeac993a6d5716122cebb23e2f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c734f56563169626658534b7a626e535a4c5646616d684232594178324b644d4e6f414471507a3535674d66515277696130586f54395155512f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/FFcNSoQ3KicvmXCLvwFVibXfGkiaCPuqicxlsOVV1ibfXSKzbnSZLVFamhB2YAx2KdMNoADqPz55gMfQRwia0XoT9QUQ/640?wx_fmt=other&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f167d88822014436d028a228d67d2a33edca77eeac993a6d5716122cebb23e2f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c734f56563169626658534b7a626e535a4c5646616d684232594178324b644d4e6f414471507a3535674d66515277696130586f54395155512f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/f167d88822014436d028a228d67d2a33edca77eeac993a6d5716122cebb23e2f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c734f56563169626658534b7a626e535a4c5646616d684232594178324b644d4e6f414471507a3535674d66515277696130586f54395155512f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367" alt="从 Cursor 刷屏说起：为什么 AI Coding 是一个巨大的机遇？" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/FFcNSoQ3KicvmXCLvwFVibXfGkiaCPuqicxlsOVV1ibfXSKzbnSZLVFamhB2YAx2KdMNoADqPz55gMfQRwia0XoT9QUQ/640?wx_fmt=other&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>整个过程中，我能强烈感觉到 Cursor 是一个 Day 0 开始就思考如何成为 AI Native 的 IDE，思路和交互都很丝滑。</p>
 <p>接下来，要成为牛逼程序员，恐怕最重要的不再是「不断学习的能力」，而是「克服对代码恐惧的能力」。</p>
 <p>greylock 在5月写过一篇非常好的讲 AI Coding 的综述文章。感谢 @庄明浩 转发分享，「十字路口」编译分享给大家。</p>
@@ -123,7 +144,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </li>
 </ol>
 <p>即使在回答这些首要问题之前，我们相信上述每种方法都能在短期内带来有意义的影响。让我们仔细看看行业地图：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/81ee368a76bb59bdf35114ccf949a18c73a86acee7432d56a27cb5f995b97de9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c5a6446636e573143744d4a31554237574b4f42354e4f6279526235347043315462746559573932496f48343358644c523130567556412f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/81ee368a76bb59bdf35114ccf949a18c73a86acee7432d56a27cb5f995b97de9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c5a6446636e573143744d4a31554237574b4f42354e4f6279526235347043315462746559573932496f48343358644c523130567556412f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/FFcNSoQ3KicvmXCLvwFVibXfGkiaCPuqicxlZdFcnW1CtMJ1UB7WKOB5NObyRb54pC1TbteYW92IoH43XdLR10VuVA/640?wx_fmt=other&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/81ee368a76bb59bdf35114ccf949a18c73a86acee7432d56a27cb5f995b97de9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c5a6446636e573143744d4a31554237574b4f42354e4f6279526235347043315462746559573932496f48343358644c523130567556412f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/81ee368a76bb59bdf35114ccf949a18c73a86acee7432d56a27cb5f995b97de9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c5a6446636e573143744d4a31554237574b4f42354e4f6279526235347043315462746559573932496f48343358644c523130567556412f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367" alt="从 Cursor 刷屏说起：为什么 AI Coding 是一个巨大的机遇？" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/FFcNSoQ3KicvmXCLvwFVibXfGkiaCPuqicxlZdFcnW1CtMJ1UB7WKOB5NObyRb54pC1TbteYW92IoH43XdLR10VuVA/640?wx_fmt=other&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <blockquote>
 <p>如今，绝大多数 AI coding Startup 都采用IDE内的 copilot 或 chat 界面的形式来增强工程工作流程。</p>
 </blockquote>
@@ -154,7 +175,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>一些创始人认为，为了在代码应用层面建立长期的差异化，你需要拥有一个支持它的特定于代码的模型。</p>
 <p>这不是一个不合理的建议，但似乎有一些开放性问题使其他创业公司远离这种资本密集型方法 - 主要是不清楚特定于代码的模型是否会被基础模型层的改进所超越。我将在开放性问题部分进一步讨论这个话题。</p>
 <p>首先，让我们回顾一下，大多数基础LLM并不是专门在代码上训练的，许多现有的特定于代码的模型，如CodeLlama和AlphaCode，是通过取一个LLM基础模型，给它数百万个公开可用的代码点，然后针对编程需求进行微调而创建的。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4f4cf6fd57d366680882d7e5a7cabbf72e20cd42ef2791a12d4ba98d9323032b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c44506d6e4a73303234634f394f564630315542656245357146644b395974377a4a41724c4948477748567433466963554d514a6b4e44512f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/4f4cf6fd57d366680882d7e5a7cabbf72e20cd42ef2791a12d4ba98d9323032b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c44506d6e4a73303234634f394f564630315542656245357146644b395974377a4a41724c4948477748567433466963554d514a6b4e44512f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/FFcNSoQ3KicvmXCLvwFVibXfGkiaCPuqicxlDPmnJs024cO9OVF01UBebE5qFdK9Yt7zJArLIHGwHVt3FicUMQJkNDQ/640?wx_fmt=other&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4f4cf6fd57d366680882d7e5a7cabbf72e20cd42ef2791a12d4ba98d9323032b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c44506d6e4a73303234634f394f564630315542656245357146644b395974377a4a41724c4948477748567433466963554d514a6b4e44512f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/4f4cf6fd57d366680882d7e5a7cabbf72e20cd42ef2791a12d4ba98d9323032b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c44506d6e4a73303234634f394f564630315542656245357146644b395974377a4a41724c4948477748567433466963554d514a6b4e44512f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367" alt="从 Cursor 刷屏说起：为什么 AI Coding 是一个巨大的机遇？" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/FFcNSoQ3KicvmXCLvwFVibXfGkiaCPuqicxlDPmnJs024cO9OVF01UBebE5qFdK9Yt7zJArLIHGwHVt3FicUMQJkNDQ/640?wx_fmt=other&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>注：时间线仅显示部分特定于代码的模型和被广泛用于编码用例的LLM</p>
 <p>如今，像Magic、Poolside和Augment这样的创业公司正试图更进一步，通过生成自己的代码数据并使用人类对编码示例的反馈来训练自己的特定于代码的模型（Poolside称之为"<strong>基于代码执行反馈的强化学习[2]</strong>"）。这个理论是，这样做将导致更好的输出，减少对GPT-4或其他LLM的依赖，并最终创造最持久的护城河。</p>
 <p>这里的核心问题是一个新团队是否能超越前沿模型的改进速度。基础模型领域发展如此之快，如果你尝试深入研究特定于代码的模型，你就面临着在你的新模型完成训练之前，一个更好的基础模型出现并超越你的风险。考虑到模型训练的资本密集性，如果你在这个问题上判断错误，就会有大量的时间和金钱风险。</p>
@@ -171,7 +192,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>拥有模型和模型基础设施是否会导致长期的差异化产品？</p>
 </li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/feedd905b81f1ed53fd7b3974953ce2dfe49b8d61242ebf673a72cabd032acc0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c7a6338706f5942465935494b4238523375427a52623976575353514d64634d696270663461324731386f626735724e6169615a35614c4a412f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/feedd905b81f1ed53fd7b3974953ce2dfe49b8d61242ebf673a72cabd032acc0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c7a6338706f5942465935494b4238523375427a52623976575353514d64634d696270663461324731386f626735724e6169615a35614c4a412f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/FFcNSoQ3KicvmXCLvwFVibXfGkiaCPuqicxlzc8poYBFY5IKB8R3uBzRb9vWSSQMdcMibpf4a2G18obg5rNaiaZ5aLJA/640?wx_fmt=other&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/feedd905b81f1ed53fd7b3974953ce2dfe49b8d61242ebf673a72cabd032acc0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c7a6338706f5942465935494b4238523375427a52623976575353514d64634d696270663461324731386f626735724e6169615a35614c4a412f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/feedd905b81f1ed53fd7b3974953ce2dfe49b8d61242ebf673a72cabd032acc0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4646634e536f51334b6963766d58434c7677465669625866476b6961435075716963786c7a6338706f5942465935494b4238523375427a52623976575353514d64634d696270663461324731386f626735724e6169615a35614c4a412f3634303f77785f666d743d6f746865722666726f6d3d6170706d7367" alt="从 Cursor 刷屏说起：为什么 AI Coding 是一个巨大的机遇？" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/FFcNSoQ3KicvmXCLvwFVibXfGkiaCPuqicxlzc8poYBFY5IKB8R3uBzRb9vWSSQMdcMibpf4a2G18obg5rNaiaZ5aLJA/640?wx_fmt=other&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <h3>开放性问题1：我们如何创造更强大的上下文感知能力？</h3>
 <p>上下文问题的核心在于某些编码任务需要工程师正在工作的开放文件之外的信息和上下文，这些信息和上下文不能简单地通过增加上下文窗口大小来访问。</p>
 <p>从代码库的不同部分（甚至是外部）检索这些信息不仅具有挑战性，还可能增加延迟，这在即时自动完成的世界中是致命的。</p>
@@ -249,6 +270,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>greylock: <em><a href="https://greylock.com/greymatter/code-smarter-not-harder/" rel="nofollow">https://greylock.com/greymatter/code-smarter-not-harder/</a></em></p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
 
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="relatedDate">2026-09-26</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+    </ul>
+</nav>
+
+
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
 
@@ -299,7 +333,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

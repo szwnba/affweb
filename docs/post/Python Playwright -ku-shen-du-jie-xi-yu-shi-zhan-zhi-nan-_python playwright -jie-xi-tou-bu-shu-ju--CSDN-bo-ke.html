@@ -4,26 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/Python%20Playwright%20-ku-shen-du-jie-xi-yu-shi-zhan-zhi-nan-_python%20playwright%20-jie-xi-tou-bu-shu-ju--CSDN-bo-ke.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="### 1\. 引言：[Playwright](https://so.csdn.net/so/search?q=Playwright&spm=1001.2101.3001.7020) 的崛起
-
-Playwright 是一个由 Microsoft 开发并于 2020 年初次发布的开源自动化库，旨在为浏览器测试和[网页抓取](https://so.csdn.net/so/search?q=%E7%BD%91%E9%A1%B5%E6%8A%93%E5%8F%96&spm=1001.2101.3001.7020)提供强大支持 。">
+<meta name="description" content="1\. 引言：Playwright 的崛起Playwright 是一个由 Microsoft 开发并于 2020 年初次发布的开源自动化库，旨在为浏览器测试和网页抓取提供强大支持 。">
 <meta property="og:title" content="Python Playwright 库深度解析与实战指南_python playwright 解析头部数据-CSDN博客">
-<meta property="og:description" content="### 1\. 引言：[Playwright](https://so.csdn.net/so/search?q=Playwright&spm=1001.2101.3001.7020) 的崛起
-
-Playwright 是一个由 Microsoft 开发并于 2020 年初次发布的开源自动化库，旨在为浏览器测试和[网页抓取](https://so.csdn.net/so/search?q=%E7%BD%91%E9%A1%B5%E6%8A%93%E5%8F%96&spm=1001.2101.3001.7020)提供强大支持 。">
+<meta property="og:description" content="1\. 引言：Playwright 的崛起Playwright 是一个由 Microsoft 开发并于 2020 年初次发布的开源自动化库，旨在为浏览器测试和网页抓取提供强大支持 。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/Python%20Playwright%20-ku-shen-du-jie-xi-yu-shi-zhan-zhi-nan-_python%20playwright%20-jie-xi-tou-bu-shu-ju--CSDN-bo-ke.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/5e671b5ec3c8439f975b60bbb759ba42.png">
+
+<meta property="article:published_time" content="2025-07-07T20:14:20+08:00">
+<meta property="article:modified_time" content="2025-07-07T20:14:20+08:00">
+
 <title>Python Playwright 库深度解析与实战指南_python playwright 解析头部数据-CSDN博客</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/Python%20Playwright%20-ku-shen-du-jie-xi-yu-shi-zhan-zhi-nan-_python%20playwright%20-jie-xi-tou-bu-shu-ju--CSDN-bo-ke.html"},"headline":"Python Playwright 库深度解析与实战指南_python playwright 解析头部数据-CSDN博客","description":"1\\. 引言：Playwright 的崛起Playwright 是一个由 Microsoft 开发并于 2020 年初次发布的开源自动化库，旨在为浏览器测试和网页抓取提供强大支持 。","image":["https://i-blog.csdnimg.cn/direct/5e671b5ec3c8439f975b60bbb759ba42.png"],"datePublished":"2025-07-07T20:14:20+08:00","dateModified":"2025-07-07T20:14:20+08:00","keywords":"MVP","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"MVP","item":"https://126.plus/tag/MVP.html"},{"@type":"ListItem","position":3,"name":"Python Playwright 库深度解析与实战指南_python playwright 解析头部数据-CSDN博客","item":"https://126.plus/post/Python%20Playwright%20-ku-shen-du-jie-xi-yu-shi-zhan-zhi-nan-_python%20playwright%20-jie-xi-tou-bu-shu-ju--CSDN-bo-ke.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -41,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -87,10 +99,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/MVP.html" rel="tag">MVP</a> · <time datetime="2025-07-07">2025-07-07</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><h3>1. 引言：<a href="https://so.csdn.net/so/search?q=Playwright&amp;spm=1001.2101.3001.7020" rel="nofollow">Playwright</a> 的崛起</h3>
 <p>Playwright 是一个由 Microsoft 开发并于 2020 年初次发布的开源自动化库，旨在为浏览器测试和<a href="https://so.csdn.net/so/search?q=%E7%BD%91%E9%A1%B5%E6%8A%93%E5%8F%96&amp;spm=1001.2101.3001.7020" rel="nofollow">网页抓取</a>提供强大支持 。它凭借其统一的 API 实现了对 Chromium、Firefox 和 WebKit 三大主流浏览器引擎的自动化控制，确保了测试的常青性、功能性、可靠性和速度 。Playwright 的出现，旨在解决现有工具（如 Puppeteer 和 Selenium）在跨浏览器测试方面的一些局限性，并提供更现代化的 Web 测试解决方案 。该库支持包括 Python 在内的多种编程语言，如 JavaScript、Java 和 C# 。  </p>
 <p>本文旨在深入研究 Python Playwright 库，从其核心架构、基本概念到高级应用和最佳实践，为开发者和测试工程师提供一份详尽的技术指南。我们将探讨其安装配置、API 使用、测试策略、调试技巧，并将其与传统的 Selenium 工具进行对比，帮助读者全面掌握并高效利用 Playwright 进行 Web 自动化。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f311a7c42f58079b7547377f1dfe2c61ab4960da923b480fc64765d2ee65fff7/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f35653637316235656333633834333966393735623630626262373539626134322e706e67"><img src="https://camo.githubusercontent.com/f311a7c42f58079b7547377f1dfe2c61ab4960da923b480fc64765d2ee65fff7/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f35653637316235656333633834333966393735623630626262373539626134322e706e67" alt="" data-canonical-src="https://i-blog.csdnimg.cn/direct/5e671b5ec3c8439f975b60bbb759ba42.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f311a7c42f58079b7547377f1dfe2c61ab4960da923b480fc64765d2ee65fff7/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f35653637316235656333633834333966393735623630626262373539626134322e706e67"><img src="https://camo.githubusercontent.com/f311a7c42f58079b7547377f1dfe2c61ab4960da923b480fc64765d2ee65fff7/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f35653637316235656333633834333966393735623630626262373539626134322e706e67" alt="Python Playwright 库深度解析与实战指南_python playwright 解析头部数据-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/direct/5e671b5ec3c8439f975b60bbb759ba42.png" style="max-width: 100%;"></a></p>
 <h3>2. Playwright 核心架构与概念解析</h3>
 <p>Playwright 的强大功能和卓越性能源于其精心设计的核心架构和一系列创新概念。理解这些基础构件是高效运用 Playwright 的前提。</p>
 <h4>2.1 Playwright 的架构概览</h4>
@@ -1719,6 +1736,19 @@ if route.request.resource_type in ["image", "stylesheet"]:# page.route("<strong>
 </ul></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
 
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/20-fen-zhong-%EF%BC%8C-jiu-ke-yi-rang-GLM-5.3-Flash-bang-wo-xie-yi-ge-zhao-pian-diao-se-ruan-jian-%EF%BC%81.html">20分钟，就可以让GLM-5.3-Flash帮我写一个照片调色软件！</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/wo-yong-AI-gei-zi-ji-jia-wa-zuo-le-ge-%E3%80%8C3-9%20-nian-ji-quan-ke-xue-xi-fang-fa-tai-%E3%80%8D%EF%BC%8C-zhi-jiao-fang-fa-%EF%BC%8C-bu-gei-da-an.html">我用AI给自己家娃做了个「3-9 年级全科学习方法台」，只教方法，不给答案</a><span class="relatedDate">2026-09-24</span></li>
+        <li><a href="https://126.plus/post/zuo-yi-kuan-%20AI%20-sheng-tu-xiao-cheng-xu-%EF%BC%8C-dao-di-yao-zhun-bei-na-xie-dong-xi-%EF%BC%88-fu-wan-zheng-shi-xian-qing-dan-%EF%BC%89.html">做一款 AI 生图小程序，到底要准备哪些东西（附完整实现清单）</a><span class="relatedDate">2026-09-21</span></li>
+        <li><a href="https://126.plus/post/wo-yong-AI-kai-fa-le-yi-ge-xiao-cheng-xu-%EF%BC%8C-yi-jing-kai-shi-zheng-qian-le.html">我用AI开发了一个小程序，已经开始挣钱了</a><span class="relatedDate">2026-09-15</span></li>
+        <li><a href="https://126.plus/post/yong-%20AI%20-xie-wei-xin-xiao-cheng-xu-%EF%BC%8C-wo-zheng-li-le-yi-fen-ti-shi-ci-mo-ban-%EF%BC%88-ke-zhi-jie-chao-%EF%BC%89.html">用 AI 写微信小程序，我整理了一份提示词模板（可直接抄）</a><span class="relatedDate">2026-09-07</span></li>
+        <li><a href="https://126.plus/post/yong-%20Workbuddy%20-cong-%200%EF%BD%9E1%20-kai-fa-zi-ji-de-wei-xin-xiao-cheng-xu-%EF%BC%88-zhen-xiao-bai-jiao-cheng-%EF%BC%89.html">用 Workbuddy 从 0～1 开发自己的微信小程序（真小白教程）</a><span class="relatedDate">2026-08-27</span></li>
+    </ul>
+</nav>
+
+
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
 
@@ -1769,7 +1799,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

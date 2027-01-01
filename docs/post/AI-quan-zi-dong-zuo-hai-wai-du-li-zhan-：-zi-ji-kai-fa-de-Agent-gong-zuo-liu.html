@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/AI-quan-zi-dong-zuo-hai-wai-du-li-zhan-%EF%BC%9A-zi-ji-kai-fa-de-Agent-gong-zuo-liu.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="我做网站、做 SEO 很多年了。">
+<meta name="description" content="我做网站、做 SEO 很多年了。以前做一个英文独立站，真正麻烦的从来不是买域名、装 WordPress。麻烦的是后面那一整条链：建站、英文内容、SEO、更新、数据分析、内链、变现，任何一环掉了，前面的投入都可能白费。">
 <meta property="og:title" content="AI全自动做海外独立站：自己开发的Agent工作流">
-<meta property="og:description" content="我做网站、做 SEO 很多年了。">
+<meta property="og:description" content="我做网站、做 SEO 很多年了。以前做一个英文独立站，真正麻烦的从来不是买域名、装 WordPress。麻烦的是后面那一整条链：建站、英文内容、SEO、更新、数据分析、内链、变现，任何一环掉了，前面的投入都可能白费。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/AI-quan-zi-dong-zuo-hai-wai-du-li-zhan-%EF%BC%9A-zi-ji-kai-fa-de-Agent-gong-zuo-liu.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/sz_mmbiz_png/yEWmrfBHmM60kgsLd0HFPicWTvpmwzoImDx7BWzJSicBb7Q6PdlZaoPHZjg4lDcYXCHj6TxKZ4v9qfyC8P4w9fT5by5Lf7RflJtUjD6gUMI8A/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2026-09-25T21:56:15+08:00">
+<meta property="article:modified_time" content="2026-09-25T21:56:15+08:00">
+
 <title>AI全自动做海外独立站：自己开发的Agent工作流</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/AI-quan-zi-dong-zuo-hai-wai-du-li-zhan-%EF%BC%9A-zi-ji-kai-fa-de-Agent-gong-zuo-liu.html"},"headline":"AI全自动做海外独立站：自己开发的Agent工作流","description":"我做网站、做 SEO 很多年了。以前做一个英文独立站，真正麻烦的从来不是买域名、装 WordPress。麻烦的是后面那一整条链：建站、英文内容、SEO、更新、数据分析、内链、变现，任何一环掉了，前面的投入都可能白费。","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/yEWmrfBHmM60kgsLd0HFPicWTvpmwzoImDx7BWzJSicBb7Q6PdlZaoPHZjg4lDcYXCHj6TxKZ4v9qfyC8P4w9fT5by5Lf7RflJtUjD6gUMI8A/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2026-09-25T21:56:15+08:00","dateModified":"2026-09-25T21:56:15+08:00","keywords":"Affilate","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"Affilate","item":"https://126.plus/tag/Affilate.html"},{"@type":"ListItem","position":3,"name":"AI全自动做海外独立站：自己开发的Agent工作流","item":"https://126.plus/post/AI-quan-zi-dong-zuo-hai-wai-du-li-zhan-%EF%BC%9A-zi-ji-kai-fa-de-Agent-gong-zuo-liu.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,6 +89,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/Affilate.html" rel="tag">Affilate</a> · <time datetime="2026-09-25">2026-09-25</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>我做网站、做 SEO 很多年了。</p>
 <p>以前做一个英文独立站，真正麻烦的从来不是买域名、装 WordPress。麻烦的是后面那一整条链：建站、英文内容、SEO、更新、数据分析、内链、变现，任何一环掉了，前面的投入都可能白费。</p>
 <p>所以过去真正把一个站长期做起来，往往得几个人配合。网站开发、英文编辑、SEO、运营，这几块基本缺不了。</p>
@@ -105,7 +126,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>底层我还是用 WordPress，但我现在不用第三方主题，也尽量不用第三方插件。主题和需要的功能，直接让 Agent 从0开发。</p>
 <p>我把自己这些年做站积累下来的技术 SEO 标准、页面要求、on-page SEO 规则，全部写进 Agent 的开发标准里。这样以后做新站，不用每次重新想一遍。</p>
 <p>技术和 SEO 规则交给 Agent，审美我自己来决定。每个人喜欢的页面都不一样，这一块我会找自己觉得好看的页面和模块，让 AI 去学。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c69a94edd99de7bd3cc0314d2127c890a51665ac63d75494cf42d08c97010a8c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7945576d726642486d4d36306b67734c64304846506963575476706d777a6f496d44783742577a4a536963426237513650646c5a616f50485a6a67346c4463595843486a3654784b5a3476397166794338503477396654356279354c663752666c4a74556a443667554d4938412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/c69a94edd99de7bd3cc0314d2127c890a51665ac63d75494cf42d08c97010a8c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7945576d726642486d4d36306b67734c64304846506963575476706d777a6f496d44783742577a4a536963426237513650646c5a616f50485a6a67346c4463595843486a3654784b5a3476397166794338503477396654356279354c663752666c4a74556a443667554d4938412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/yEWmrfBHmM60kgsLd0HFPicWTvpmwzoImDx7BWzJSicBb7Q6PdlZaoPHZjg4lDcYXCHj6TxKZ4v9qfyC8P4w9fT5by5Lf7RflJtUjD6gUMI8A/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c69a94edd99de7bd3cc0314d2127c890a51665ac63d75494cf42d08c97010a8c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7945576d726642486d4d36306b67734c64304846506963575476706d777a6f496d44783742577a4a536963426237513650646c5a616f50485a6a67346c4463595843486a3654784b5a3476397166794338503477396654356279354c663752666c4a74556a443667554d4938412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/c69a94edd99de7bd3cc0314d2127c890a51665ac63d75494cf42d08c97010a8c/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7945576d726642486d4d36306b67734c64304846506963575476706d777a6f496d44783742577a4a536963426237513650646c5a616f50485a6a67346c4463595843486a3654784b5a3476397166794338503477396654356279354c663752666c4a74556a443667554d4938412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="AI全自动做海外独立站：自己开发的Agent工作流" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/yEWmrfBHmM60kgsLd0HFPicWTvpmwzoImDx7BWzJSicBb7Q6PdlZaoPHZjg4lDcYXCHj6TxKZ4v9qfyC8P4w9fT5by5Lf7RflJtUjD6gUMI8A/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>▲ 这是我做的中国文化英文站页面之一。页面技术框架和SEO规则交给Agent，具体视觉我自己定方向。</p>
 <p>第四件事：上线以后，Agent继续自己更新</p>
 <p>网站上线之前，我一般会先把首页、几个支柱页、隐私政策、联系我们、关于我们这些基础页面做好，再放十几篇初始内容。</p>
@@ -122,10 +143,10 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>有流量以后申请广告平台，放到网站上，访客进来就能产生广告收入。</p>
 <p>2. 联盟营销</p>
 <p>我只需要把联盟账号 ID 给 Agent，后面的商品查找、链接处理、插入页面，都可以继续往自动化走。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ef01ccf601d4415f5bcdfe54b89d34402f865542f48094fcbd72a2e02003c508/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7945576d726642486d4d3454793257634a3034515a74315a484b6172457a624d524b4534373567636574523362365a69634c546a6a65414472614967627844315837594f69627446546e575369624d4359744a48436234736747314855683744596b56655351724e33565479746b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/ef01ccf601d4415f5bcdfe54b89d34402f865542f48094fcbd72a2e02003c508/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7945576d726642486d4d3454793257634a3034515a74315a484b6172457a624d524b4534373567636574523362365a69634c546a6a65414472614967627844315837594f69627446546e575369624d4359744a48436234736747314855683744596b56655351724e33565479746b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/yEWmrfBHmM4Ty2WcJ04QZt1ZHKarEzbMRKE475gcetR3b6ZicLTjjeADraIgbxD1X7YOibtFTnWSibMCYtJHCb4sgG1HUh7DYkVeSQrN3VTytk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ef01ccf601d4415f5bcdfe54b89d34402f865542f48094fcbd72a2e02003c508/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7945576d726642486d4d3454793257634a3034515a74315a484b6172457a624d524b4534373567636574523362365a69634c546a6a65414472614967627844315837594f69627446546e575369624d4359744a48436234736747314855683744596b56655351724e33565479746b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/ef01ccf601d4415f5bcdfe54b89d34402f865542f48094fcbd72a2e02003c508/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7945576d726642486d4d3454793257634a3034515a74315a484b6172457a624d524b4534373567636574523362365a69634c546a6a65414472614967627844315837594f69627446546e575369624d4359744a48436234736747314855683744596b56655351724e33565479746b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="AI全自动做海外独立站：自己开发的Agent工作流" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/yEWmrfBHmM4Ty2WcJ04QZt1ZHKarEzbMRKE475gcetR3b6ZicLTjjeADraIgbxD1X7YOibtFTnWSibMCYtJHCb4sgG1HUh7DYkVeSQrN3VTytk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
 <p>▲ 我的茶叶站里接入的联盟商品模块，商品和推广链接可以交给Agent持续处理。</p>
 <p>我前段时间这个茶叶站，当天有4个用户点击亚马逊推广链接，出了2单。因为商品当时还没发货，所以佣金还没有最终计算。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c2020911b4a01a631972e84bfa9df6a053cb46f6ccf6fc9274142bfcd7e2aa78/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7945576d726642486d4d354f666a38557570326f544931574c4a6c5976584b4f4d616f645042525569617659503554565675494b4a566d306c554a6c49616f4b424f4364556542646854543869635a726a6c52706962484f35653565617153696164454263447a6b31546566616961382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/c2020911b4a01a631972e84bfa9df6a053cb46f6ccf6fc9274142bfcd7e2aa78/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7945576d726642486d4d354f666a38557570326f544931574c4a6c5976584b4f4d616f645042525569617659503554565675494b4a566d306c554a6c49616f4b424f4364556542646854543869635a726a6c52706962484f35653565617153696164454263447a6b31546566616961382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/yEWmrfBHmM5Ofj8Uup2oTI1WLJlYvXKOMaodPBRUiavYP5TVVuIKJVm0lUJlIaoKBOCdUeBdhTT8icZrjlRpibHO5e5eaqSiadEBcDzk1Tefaia8/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c2020911b4a01a631972e84bfa9df6a053cb46f6ccf6fc9274142bfcd7e2aa78/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7945576d726642486d4d354f666a38557570326f544931574c4a6c5976584b4f4d616f645042525569617659503554565675494b4a566d306c554a6c49616f4b424f4364556542646854543869635a726a6c52706962484f35653565617153696164454263447a6b31546566616961382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/c2020911b4a01a631972e84bfa9df6a053cb46f6ccf6fc9274142bfcd7e2aa78/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7945576d726642486d4d354f666a38557570326f544931574c4a6c5976584b4f4d616f645042525569617659503554565675494b4a566d306c554a6c49616f4b424f4364556542646854543869635a726a6c52706962484f35653565617153696164454263447a6b31546566616961382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="AI全自动做海外独立站：自己开发的Agent工作流" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/yEWmrfBHmM5Ofj8Uup2oTI1WLJlYvXKOMaodPBRUiavYP5TVVuIKJVm0lUJlIaoKBOCdUeBdhTT8icZrjlRpibHO5e5eaqSiadEBcDzk1Tefaia8/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
 <p>▲ 当时的联盟数据：4次点击、2笔订单，商品尚未发货，所以佣金暂时还没结算。</p>
 <p>3. 数字产品</p>
 <p>清单、电子书、课程、可打印产品，都可以直接放在网站里卖。我这块目前由团队里另外两个人负责开发。</p>
@@ -133,7 +154,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>前期我还是更愿意先导到联盟。等流量跑起来，再考虑自己卖实物。我通常只看低成本、小、轻的产品，太重、太贵、物流麻烦的货，我不会优先做。</p>
 <p>5. 品牌合作</p>
 <p>网站有流量以后，品牌方也会主动来找。赞助文章、测评文章、CPS 都可以谈。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b0023ac5336ffc710bbac86aabe08008f7ece08aadf52c2b08c864ef790d3fa0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7945576d726642486d4d354c4163667231465848556a30534b4d7937503569636a504f366962705370484457584a4434684d52674153634352454a49444b616a46654e616169625950396e4d5547725969636e4f5a49595856736c3967744c63727057337a58634856364375384c512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/b0023ac5336ffc710bbac86aabe08008f7ece08aadf52c2b08c864ef790d3fa0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7945576d726642486d4d354c4163667231465848556a30534b4d7937503569636a504f366962705370484457584a4434684d52674153634352454a49444b616a46654e616169625950396e4d5547725969636e4f5a49595856736c3967744c63727057337a58634856364375384c512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/yEWmrfBHmM5LAcfr1FXHUj0SKMy7P5icjPO6ibpSpHDWXJD4hMRgAScCREJIDKajFeNaaibYP9nMUGrYicnOZIYXVsl9gtLcrpW3zXcHV6Cu8LQ/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b0023ac5336ffc710bbac86aabe08008f7ece08aadf52c2b08c864ef790d3fa0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7945576d726642486d4d354c4163667231465848556a30534b4d7937503569636a504f366962705370484457584a4434684d52674153634352454a49444b616a46654e616169625950396e4d5547725969636e4f5a49595856736c3967744c63727057337a58634856364375384c512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/b0023ac5336ffc710bbac86aabe08008f7ece08aadf52c2b08c864ef790d3fa0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7945576d726642486d4d354c4163667231465848556a30534b4d7937503569636a504f366962705370484457584a4434684d52674153634352454a49444b616a46654e616169625950396e4d5547725969636e4f5a49595856736c3967744c63727057337a58634856364375384c512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="AI全自动做海外独立站：自己开发的Agent工作流" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/yEWmrfBHmM5LAcfr1FXHUj0SKMy7P5icjPO6ibpSpHDWXJD4hMRgAScCREJIDKajFeNaaibYP9nMUGrYicnOZIYXVsl9gtLcrpW3zXcHV6Cu8LQ/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
 <p>▲ 最近收到的合作咨询之一，对方直接来谈赞助文章、评测、推荐榜单和广告位。</p>
 <p>6. 邮件名单</p>
 <p>国外网站的“私域”主要就是邮箱。用一份用户正需要的资料换邮箱，后面就能不断把人叫回来。</p>
@@ -154,6 +175,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>所以我现在看 AI 独立站，已经不是“AI 会不会建站”这个层面了。真正让我觉得有意思的是：以前需要一个小团队长期维护的事情，现在能不能被压缩成一个人做判断、一套 Agent 负责执行。</p>
 <hr></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/mVAS-xian-zai-huan-neng-pao-ma-%EF%BC%9F-liao-liao-Mobipium-zui-jin-de-geng-xin.html">mVAS现在还能跑吗？聊聊Mobipium最近的更新</a><span class="relatedDate">2026-09-23</span></li>
+        <li><a href="https://126.plus/post/ProPush%20Constructor%20-quan-xin-shang-xian-%EF%BC%9A-ke-zi-ding-yi-mo-ban-%EF%BC%8C-jin-yi-bu-ti-sheng-liu-liang-shou-yi.html">ProPush Constructor 全新上线：可自定义模板，进一步提升流量收益</a><span class="relatedDate">2026-09-17</span></li>
+        <li><a href="https://126.plus/post/chang-jiu-mian-fei-zhi-wen-liu-lan-qi-tui-jian.html">长久免费指纹浏览器推荐</a><span class="relatedDate">2024-12-15</span></li>
+        <li><a href="https://126.plus/post/jiao-ni-ru-he-kuai-su-zhao-dao-neng-zhuan-qian-de-chan-pin.html">教你如何快速找到能赚钱的产品</a><span class="relatedDate">2024-10-22</span></li>
+        <li><a href="https://126.plus/post/jiao-ni-cong-ling-kai-shi-gou-jian-yi-ge-Affiliate-yong-jin-wang-zhan.html">教你从零开始构建一个Affiliate佣金网站</a><span class="relatedDate">2024-10-15</span></li>
+        <li><a href="https://126.plus/post/ru-he-jiang-AI-da-zao-cheng-lian-meng-ying-xiao-de-zhuan-qian-li-qi-%EF%BC%9F.html">如何将AI打造成联盟营销的赚钱利器？</a><span class="relatedDate">2024-05-23</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -205,7 +239,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

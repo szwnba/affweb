@@ -4,30 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/Playwright%20MCP%20vs%20CLI%20%2B%20Skills%EF%BC%9AAI%20-liu-lan-qi-zi-dong-hua-ce-shi-jia-gou-yu-zhi-xing-xiao-lv-dui-bi.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="> 关注 霍格沃兹软件测试开发 公众号，回复「**资料**」, 领取人工智能测试开发技术合集
-
-### 导读
-
-Playwright 官方同时提供 MCP 和 CLI + Skills 两种浏览器自动化方案。">
+<meta name="description" content="Playwright 官方同时提供 MCP 和 CLI + Skills 两种浏览器自动化方案。两者都能让 AI Agent 操作页面、生成测试代码、检查运行结果，但在工具调用、上下文管理和工程集成上存在差异。">
 <meta property="og:title" content="Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比">
-<meta property="og:description" content="> 关注 霍格沃兹软件测试开发 公众号，回复「**资料**」, 领取人工智能测试开发技术合集
-
-### 导读
-
-Playwright 官方同时提供 MCP 和 CLI + Skills 两种浏览器自动化方案。">
+<meta property="og:description" content="Playwright 官方同时提供 MCP 和 CLI + Skills 两种浏览器自动化方案。两者都能让 AI Agent 操作页面、生成测试代码、检查运行结果，但在工具调用、上下文管理和工程集成上存在差异。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/Playwright%20MCP%20vs%20CLI%20%2B%20Skills%EF%BC%9AAI%20-liu-lan-qi-zi-dong-hua-ce-shi-jia-gou-yu-zhi-xing-xiao-lv-dui-bi.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/sz_mmbiz_png/w8gMgicHp6efnjBqLuibPlo16uh8Bt9TDtALRgBj3xgoyVNV2ymXMQCIGlbdzKiaDSaLMhe9hEzZ8MUv4Mia08jccuEnX73iaEneenlwG7EVgVPs/640?wx_fmt=png&amp;from=appmsg#imgIndex=0">
+
+<meta property="article:published_time" content="2026-10-16T20:34:24+08:00">
+<meta property="article:modified_time" content="2026-10-16T20:34:24+08:00">
+
 <title>Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/Playwright%20MCP%20vs%20CLI%20%2B%20Skills%EF%BC%9AAI%20-liu-lan-qi-zi-dong-hua-ce-shi-jia-gou-yu-zhi-xing-xiao-lv-dui-bi.html"},"headline":"Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比","description":"Playwright 官方同时提供 MCP 和 CLI + Skills 两种浏览器自动化方案。两者都能让 AI Agent 操作页面、生成测试代码、检查运行结果，但在工具调用、上下文管理和工程集成上存在差异。","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/w8gMgicHp6efnjBqLuibPlo16uh8Bt9TDtALRgBj3xgoyVNV2ymXMQCIGlbdzKiaDSaLMhe9hEzZ8MUv4Mia08jccuEnX73iaEneenlwG7EVgVPs/640?wx_fmt=png&amp;from=appmsg#imgIndex=0"],"datePublished":"2026-10-16T20:34:24+08:00","dateModified":"2026-10-16T20:34:24+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比","item":"https://126.plus/post/Playwright%20MCP%20vs%20CLI%20%2B%20Skills%EF%BC%9AAI%20-liu-lan-qi-zi-dong-hua-ce-shi-jia-gou-yu-zhi-xing-xiao-lv-dui-bi.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -45,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -81,6 +89,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-10-16">2026-10-16</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><blockquote>
 <p>关注 霍格沃兹软件测试开发 公众号，回复「<strong>资料</strong>」, 领取人工智能测试开发技术合集</p>
 </blockquote>
@@ -103,7 +116,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <h2>二、架构对比：MCP 与 CLI + Skills 的调用链有什么区别？</h2>
 <p>两种方案都使用 Playwright 的浏览器自动化能力。</p>
 <p>区别主要出现在 Agent 和浏览器之间的工具接口，以及操作结果如何传递给模型。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/65da783a9e7c53ade57bd02653aabd4e4bbd120ae8b03066d5f93c09012078ca/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d67696348703665666e6a42714c756962506c6f3136756838427439544474414c5267426a3378676f79564e5632796d584d514349476c62647a4b69614453614c4d68653968457a5a384d5576344d696130386a636375456e5837336961456e65656e6c7747374556675650732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/65da783a9e7c53ade57bd02653aabd4e4bbd120ae8b03066d5f93c09012078ca/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d67696348703665666e6a42714c756962506c6f3136756838427439544474414c5267426a3378676f79564e5632796d584d514349476c62647a4b69614453614c4d68653968457a5a384d5576344d696130386a636375456e5837336961456e65656e6c7747374556675650732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/w8gMgicHp6efnjBqLuibPlo16uh8Bt9TDtALRgBj3xgoyVNV2ymXMQCIGlbdzKiaDSaLMhe9hEzZ8MUv4Mia08jccuEnX73iaEneenlwG7EVgVPs/640?wx_fmt=png&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/65da783a9e7c53ade57bd02653aabd4e4bbd120ae8b03066d5f93c09012078ca/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d67696348703665666e6a42714c756962506c6f3136756838427439544474414c5267426a3378676f79564e5632796d584d514349476c62647a4b69614453614c4d68653968457a5a384d5576344d696130386a636375456e5837336961456e65656e6c7747374556675650732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/65da783a9e7c53ade57bd02653aabd4e4bbd120ae8b03066d5f93c09012078ca/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d67696348703665666e6a42714c756962506c6f3136756838427439544474414c5267426a3378676f79564e5632796d584d514349476c62647a4b69614453614c4d68653968457a5a384d5576344d696130386a636375456e5837336961456e65656e6c7747374556675650732f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30" alt="Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/w8gMgicHp6efnjBqLuibPlo16uh8Bt9TDtALRgBj3xgoyVNV2ymXMQCIGlbdzKiaDSaLMhe9hEzZ8MUv4Mia08jccuEnX73iaEneenlwG7EVgVPs/640?wx_fmt=png&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>图 1：Playwright MCP 与 CLI + Skills 双路径架构</p>
 <h3>1. Playwright MCP：Agent 调用结构化浏览器工具</h3>
 <p>MCP 使用标准工具协议暴露浏览器操作能力。</p>
@@ -132,7 +145,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>真正有必要测试的是 Agent 完成整个任务需要多少轮交互、消耗多少上下文，以及最终是否正确完成测试。</p>
 <h2>Playwright mcp技术学习交流群</h2>
 <p>伙伴们，对AI测试、大模型评测、质量保障感兴趣吗？我们建了一个 <strong>「Playwright mcp技术学习交流群」</strong>，专门用来探讨相关技术、分享资料、互通有无。无论你是正在实践还是好奇探索，都欢迎扫码加入，一起抱团成长！期待与你交流！👇</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e15c3b47289b9cef6d84428c2d9ae343eaa878df7cc83511b1275e5b8af5b802/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f5339494e715437446139326f4d636139556779666468724b326356553576566f6961796a5073657665746870586a774834616e6a707563323679586d7359443375424d43764c386961424c544f42784e4a756e57746e41772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d30"><img src="https://camo.githubusercontent.com/e15c3b47289b9cef6d84428c2d9ae343eaa878df7cc83511b1275e5b8af5b802/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f5339494e715437446139326f4d636139556779666468724b326356553576566f6961796a5073657665746870586a774834616e6a707563323679586d7359443375424d43764c386961424c544f42784e4a756e57746e41772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/S9INqT7Da92oMca9UgyfdhrK2cVU5vVoiayjPsevethpXjwH4anjpuc26yXmsYD3uBMCvL8iaBLTOBxNJunWtnAw/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e15c3b47289b9cef6d84428c2d9ae343eaa878df7cc83511b1275e5b8af5b802/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f5339494e715437446139326f4d636139556779666468724b326356553576566f6961796a5073657665746870586a774834616e6a707563323679586d7359443375424d43764c386961424c544f42784e4a756e57746e41772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d30"><img src="https://camo.githubusercontent.com/e15c3b47289b9cef6d84428c2d9ae343eaa878df7cc83511b1275e5b8af5b802/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f5339494e715437446139326f4d636139556779666468724b326356553576566f6961796a5073657665746870586a774834616e6a707563323679586d7359443375424d43764c386961424c544f42784e4a756e57746e41772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d30" alt="Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/S9INqT7Da92oMca9UgyfdhrK2cVU5vVoiayjPsevethpXjwH4anjpuc26yXmsYD3uBMCvL8iaBLTOBxNJunWtnAw/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=0" style="max-width: 100%;"></a></p>
 <h2>三、Token 消耗：CLI 为什么曾经明显领先 MCP？</h2>
 <p>要理解两种方案的性能差异，先要弄明白 Token 消耗在哪里。</p>
 <p>以一个包含大量表单、表格和弹窗的后台管理页面为例。</p>
@@ -172,7 +185,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>较新的 Agent 客户端已经支持按需加载 MCP 工具定义，不必一次性将所有工具说明放进上下文。</p>
 <p>Playwright MCP 也支持将页面快照保存成文件，让 Agent 根据需要读取，避免反复把整棵页面语义树塞进模型上下文。</p>
 <p>也就是说，过去 CLI 通过文件管理页面状态的优势，如今 MCP 也可以部分获得。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f200890857acb406caed333c5c5c79a661180629b87ffeec4c6c8a57c083a3fb/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d67696348703665644469614976716b7768556364544d474167395a4d6a30644d6d31666568485a7a333053527669627850736963314b6869627864586962626b35654f73414d62574c384632767963654b6c69635878646f7674315463787a4930794d7a5a5247763169636c6254772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/f200890857acb406caed333c5c5c79a661180629b87ffeec4c6c8a57c083a3fb/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d67696348703665644469614976716b7768556364544d474167395a4d6a30644d6d31666568485a7a333053527669627850736963314b6869627864586962626b35654f73414d62574c384632767963654b6c69635878646f7674315463787a4930794d7a5a5247763169636c6254772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/w8gMgicHp6edDiaIvqkwhUcdTMGAg9ZMj0dMm1fehHZz30SRvibxPsic1KhibxdXibbk5eOsAMbWL8F2vyceKlicXxdovt1TcxzI0yMzZRGv1iclbTw/640?wx_fmt=png&amp;from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f200890857acb406caed333c5c5c79a661180629b87ffeec4c6c8a57c083a3fb/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d67696348703665644469614976716b7768556364544d474167395a4d6a30644d6d31666568485a7a333053527669627850736963314b6869627864586962626b35654f73414d62574c384632767963654b6c69635878646f7674315463787a4930794d7a5a5247763169636c6254772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/f200890857acb406caed333c5c5c79a661180629b87ffeec4c6c8a57c083a3fb/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d67696348703665644469614976716b7768556364544d474167395a4d6a30644d6d31666568485a7a333053527669627850736963314b6869627864586962626b35654f73414d62574c384632767963654b6c69635878646f7674315463787a4930794d7a5a5247763169636c6254772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32" alt="Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/w8gMgicHp6edDiaIvqkwhUcdTMGAg9ZMj0dMm1fehHZz30SRvibxPsic1KhibxdXibbk5eOsAMbWL8F2vyceKlicXxdovt1TcxzI0yMzZRGv1iclbTw/640?wx_fmt=png&amp;from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
 <p>图 2：MCP 与 CLI + Skills 的页面上下文传递</p>
 <p>从这张图可以看出，当前两种方案都支持按需获取页面信息。</p>
 <p>但最终的 Token 开销仍然取决于 Agent 是否合理使用这些能力。</p>
@@ -274,7 +287,7 @@ playwright-cli open <a href="https://demo.playwright.dev/todomvc/" rel="nofollow
 <p>但如果目标是把测试过程保存为项目中的 <code class="notranslate">.spec.ts</code> 文件，交给 CI 持续执行，CLI + Skills 与编程 Agent 的工作流配合会比较顺畅。</p>
 <h2>五、性能评测怎么做，才能避免跑出一组没有意义的数据？</h2>
 <p>这里建议把评测分成三个层次。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8a75793c8efbfc201dcab425997551d31a6f7e3748b51c2d330e3ac4e603e087/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d6769634870366565516963375a424461744538424d6a6a79756a424d48596b686f6c41666d616a6f30633736413067636961446962713077734845774b5878746a336c5976564f4b324471576b645856386869624b6961726235504e6f7079425069616449696235586d385a4e6c772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/8a75793c8efbfc201dcab425997551d31a6f7e3748b51c2d330e3ac4e603e087/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d6769634870366565516963375a424461744538424d6a6a79756a424d48596b686f6c41666d616a6f30633736413067636961446962713077734845774b5878746a336c5976564f4b324471576b645856386869624b6961726235504e6f7079425069616449696235586d385a4e6c772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/w8gMgicHp6eeQic7ZBDatE8BMjjyujBMHYkholAfmajo0c76A0gciaDibq0wsHEwKXxtj3lYvVOK2DqWkdXV8hibKiarb5PNopyBPiadIib5Xm8ZNlw/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8a75793c8efbfc201dcab425997551d31a6f7e3748b51c2d330e3ac4e603e087/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d6769634870366565516963375a424461744538424d6a6a79756a424d48596b686f6c41666d616a6f30633736413067636961446962713077734845774b5878746a336c5976564f4b324471576b645856386869624b6961726235504e6f7079425069616449696235586d385a4e6c772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/8a75793c8efbfc201dcab425997551d31a6f7e3748b51c2d330e3ac4e603e087/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f7738674d6769634870366565516963375a424461744538424d6a6a79756a424d48596b686f6c41666d616a6f30633736413067636961446962713077734845774b5878746a336c5976564f4b324471576b645856386869624b6961726235504e6f7079425069616449696235586d385a4e6c772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/w8gMgicHp6eeQic7ZBDatE8BMjjyujBMHYkholAfmajo0c76A0gciaDibq0wsHEwKXxtj3lYvVOK2DqWkdXV8hibKiarb5PNopyBPiadIib5Xm8ZNlw/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
 <p>图 3：AI 浏览器自动化测试性能评测体系</p>
 <h3>第一层：执行性能</h3>
 <p>需要测量从 Agent 接收到任务，到提交最终测试结果的整个过程。</p>
@@ -441,7 +454,7 @@ playwright-cli open <a href="https://demo.playwright.dev/todomvc/" rel="nofollow
 <p>不一定。</p>
 <p>如果团队中不同 Agent 承担不同任务，可以按职责分配工具。</p>
 <p>例如：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/86bae7cb6a18a2ef508d8d90ec4e5588dec8d998d0a604db4785725a25939da7/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7738674d67696348703665647a77664c5473746f38696358344f6859425a38306444716d344537446158477869613847703165784e33584d71445065397256594269616962494454756a585a736f4c42715257746b727a52497667696234473959307a5873746673674d6a556569624173772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/86bae7cb6a18a2ef508d8d90ec4e5588dec8d998d0a604db4785725a25939da7/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7738674d67696348703665647a77664c5473746f38696358344f6859425a38306444716d344537446158477869613847703165784e33584d71445065397256594269616962494454756a585a736f4c42715257746b727a52497667696234473959307a5873746673674d6a556569624173772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/w8gMgicHp6edzwfLTsto8icX4OhYBZ80dDqm4E7DaXGxia8Gp1exN3XMqDPe9rVYBiaibIDTujXZsoLBqRWtkrzRIvgib4G9Y0zXstfsgMjUeibAsw/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/86bae7cb6a18a2ef508d8d90ec4e5588dec8d998d0a604db4785725a25939da7/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7738674d67696348703665647a77664c5473746f38696358344f6859425a38306444716d344537446158477869613847703165784e33584d71445065397256594269616962494454756a585a736f4c42715257746b727a52497667696234473959307a5873746673674d6a556569624173772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/86bae7cb6a18a2ef508d8d90ec4e5588dec8d998d0a604db4785725a25939da7/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f7738674d67696348703665647a77664c5473746f38696358344f6859425a38306444716d344537446158477869613847703165784e33584d71445065397256594269616962494454756a585a736f4c42715257746b727a52497667696234473959307a5873746673674d6a556569624173772f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/w8gMgicHp6edzwfLTsto8icX4OhYBZ80dDqm4E7DaXGxia8Gp1exN3XMqDPe9rVYBiaibIDTujXZsoLBqRWtkrzRIvgib4G9Y0zXstfsgMjUeibAsw/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
 <p>图 4：面向测试开发团队的 AI 自动化测试工程架构</p>
 <p>这套架构中，Agent 承担测试生成、调试与维护工作，正式回归仍然交给 Playwright Test。</p>
 <p>原因也很实际。</p>
@@ -462,7 +475,7 @@ playwright-cli open <a href="https://demo.playwright.dev/todomvc/" rel="nofollow
 <p>选择哪种工具，应该服务于这个目标。</p>
 <h2>推荐学习</h2>
 <p>自动化智能体与测试用例生成课程，限时免费，机会难得。扫码报名，参与直播，希望您在这场课程中收获满满，开启智能自动化测试的新篇章！</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a6b72f6e8f20f6ebc1a97da44136334f54c7171b0d47867da3d3b439a496db67/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f657276544369627761756a45386962465850764965386961586b49344b3078714a496251507569614f45523868356c747038593137446162655768785166554f6164564c6772336159336e336c6c31796277696347493943316e772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d31"><img src="https://camo.githubusercontent.com/a6b72f6e8f20f6ebc1a97da44136334f54c7171b0d47867da3d3b439a496db67/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f657276544369627761756a45386962465850764965386961586b49344b3078714a496251507569614f45523868356c747038593137446162655768785166554f6164564c6772336159336e336c6c31796277696347493943316e772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ervTCibwaujE8ibFXPvIe8iaXkI4K0xqJIbQPuiaOER8h5ltp8Y17DabeWhxQfUOadVLgr3aY3n3ll1ybwicGI9C1nw/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a6b72f6e8f20f6ebc1a97da44136334f54c7171b0d47867da3d3b439a496db67/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f657276544369627761756a45386962465850764965386961586b49344b3078714a496251507569614f45523868356c747038593137446162655768785166554f6164564c6772336159336e336c6c31796277696347493943316e772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d31"><img src="https://camo.githubusercontent.com/a6b72f6e8f20f6ebc1a97da44136334f54c7171b0d47867da3d3b439a496db67/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f657276544369627761756a45386962465850764965386961586b49344b3078714a496251507569614f45523868356c747038593137446162655768785166554f6164564c6772336159336e336c6c31796277696347493943316e772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d31" alt="Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ervTCibwaujE8ibFXPvIe8iaXkI4K0xqJIbQPuiaOER8h5ltp8Y17DabeWhxQfUOadVLgr3aY3n3ll1ybwicGI9C1nw/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=1" style="max-width: 100%;"></a></p>
 <h3>关于我们</h3>
 <p>霍格沃兹测试开发学社，隶属于 <strong>测吧（北京）科技有限公司</strong>，是一个面向软件测试爱好者的技术交流社区。</p>
 <p>学社围绕现代软件测试工程体系展开，内容涵盖软件测试入门、自动化测试、性能测试、接口测试、测试开发、全栈测试，以及<strong>人工智能测试与 AI 在测试工程中的应用实践</strong>。</p>
@@ -470,6 +483,19 @@ playwright-cli open <a href="https://demo.playwright.dev/todomvc/" rel="nofollow
 <p>在技术社区与工程实践之外，学社还参与测试工程人才培养体系建设，面向高校提供<strong>测试实训平台</strong>与实践支持，组织开展 <strong>“火焰杯” 软件测试相关技术赛事</strong>，并探索以能力为导向的人才培养模式，包括高校学员<strong>先学习、就业后付款</strong>的实践路径。</p>
 <p>同时，学社结合真实行业需求，为在职测试工程师与高潜学员提供<strong>名企大厂 1v1 私教服务</strong>，用于个性化能力提升与工程实践指导。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -521,7 +547,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

@@ -4,26 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="![](https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&from=appmsg&watermark=1#imgIndex=0)
-
-前几天刷到一组行业数据，挺有意思的。">
+<meta name="description" content="前几天刷到一组行业数据，挺有意思的。有媒体统计了 10 家大厂 AI 测试的落地数据：• 让 AI 生成自动化测试脚本，准确率普遍能做到 82% 到 94%；">
 <meta property="og:title" content="AI 写的自动化测试，你敢用吗？">
-<meta property="og:description" content="![](https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&from=appmsg&watermark=1#imgIndex=0)
-
-前几天刷到一组行业数据，挺有意思的。">
+<meta property="og:description" content="前几天刷到一组行业数据，挺有意思的。有媒体统计了 10 家大厂 AI 测试的落地数据：• 让 AI 生成自动化测试脚本，准确率普遍能做到 82% 到 94%；">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&amp;from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2026-12-29T09:08:24+08:00">
+<meta property="article:modified_time" content="2026-12-29T09:08:24+08:00">
+
 <title>AI 写的自动化测试，你敢用吗？</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html"},"headline":"AI 写的自动化测试，你敢用吗？","description":"前几天刷到一组行业数据，挺有意思的。有媒体统计了 10 家大厂 AI 测试的落地数据：• 让 AI 生成自动化测试脚本，准确率普遍能做到 82% 到 94%；","image":["https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&amp;from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2026-12-29T09:08:24+08:00","dateModified":"2026-12-29T09:08:24+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"AI 写的自动化测试，你敢用吗？","item":"https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -41,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -77,7 +89,12 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
-<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7d1ab9dad2947327f96ba630d478b3ec53f21bd17f14bcdbebe45f0d8bbfd810/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e765169616962394f6f687767587170626d6c54537772594c456d79593078555a4b6d79554471776b4e346e543761456963487868544d5067657244696157324e5467466b6d574d486963416b557048394b31754246716a64714e514d69613434696131665a745365452f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/7d1ab9dad2947327f96ba630d478b3ec53f21bd17f14bcdbebe45f0d8bbfd810/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e765169616962394f6f687767587170626d6c54537772594c456d79593078555a4b6d79554471776b4e346e543761456963487868544d5067657244696157324e5467466b6d574d486963416b557048394b31754246716a64714e514d69613434696131665a745365452f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-12-29">2026-12-29</time>
+</nav>
+
+<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7d1ab9dad2947327f96ba630d478b3ec53f21bd17f14bcdbebe45f0d8bbfd810/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e765169616962394f6f687767587170626d6c54537772594c456d79593078555a4b6d79554471776b4e346e543761456963487868544d5067657244696157324e5467466b6d574d486963416b557048394b31754246716a64714e514d69613434696131665a745365452f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/7d1ab9dad2947327f96ba630d478b3ec53f21bd17f14bcdbebe45f0d8bbfd810/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f557a73435675774f6e765169616962394f6f687767587170626d6c54537772594c456d79593078555a4b6d79554471776b4e346e543761456963487868544d5067657244696157324e5467466b6d574d486963416b557048394b31754246716a64714e514d69613434696131665a745365452f3634303f77785f666d743d6f746865722666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="AI 写的自动化测试，你敢用吗？" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/UzsCVuwOnvQiaib9OohwgXqpbmlTSwrYLEmyY0xUZKmyUDqwkN4nT7aEicHxhTMPgerDiaW2NTgFkmWMHicAkUpH9K1uBFqjdqNQMia44ia1fZtSeE/640?wx_fmt=other&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>前几天刷到一组行业数据，挺有意思的。</p>
 <p>有媒体统计了 10 家大厂 AI 测试的落地数据：</p>
 <ul>
@@ -179,9 +196,22 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <hr>
 <p>我是狂师，公众号长期分享 AI 提效实战与测试开发技术干货。</p>
 <p>最近，我创建了一个「<strong><a href="https://mp.weixin.qq.com/s?__biz=MzA4NDUyNzA0Ng==&amp;mid=2247509941&amp;idx=1&amp;sn=6e45d0944df3cb50f8bf48a43a9bd2a7&amp;scene=21#wechat_redirect" rel="nofollow">AI测开进化圈</a></strong>」知识星球，聚焦 AI 测试方向，交付的是能直接用的AI提效工具包、Skill自研技能包、AI 面试刷题、路线带学和全年答疑，AI测试全套Skill。(全都是自研)</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/34539e4f302667033fd0e9f2b40720fd802e3ab89ca30da4296191f5b193bf34/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f557a73435675774f6e76517762696333426f7471416b346447364269615377325a55384b7535357a34716536366a6963657330696268484f504e637763314d71323071714f4e6432306e673468686a58787235543532545769615369637549764f30727461474e736b6961316962485a6776732f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130"><img src="https://camo.githubusercontent.com/34539e4f302667033fd0e9f2b40720fd802e3ab89ca30da4296191f5b193bf34/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f557a73435675774f6e76517762696333426f7471416b346447364269615377325a55384b7535357a34716536366a6963657330696268484f504e637763314d71323071714f4e6432306e673468686a58787235543532545769615369637549764f30727461474e736b6961316962485a6776732f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/UzsCVuwOnvQwbic3BotqAk4dG6BiaSw2ZU8Ku55z4qe66jices0ibhHOPNcwc1Mq20qqONd20ng4hhjXxr5T52TWiaSicuIvO0rtaGNskia1ibHZgvs/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=10" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/34539e4f302667033fd0e9f2b40720fd802e3ab89ca30da4296191f5b193bf34/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f557a73435675774f6e76517762696333426f7471416b346447364269615377325a55384b7535357a34716536366a6963657330696268484f504e637763314d71323071714f4e6432306e673468686a58787235543532545769615369637549764f30727461474e736b6961316962485a6776732f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130"><img src="https://camo.githubusercontent.com/34539e4f302667033fd0e9f2b40720fd802e3ab89ca30da4296191f5b193bf34/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f557a73435675774f6e76517762696333426f7471416b346447364269615377325a55384b7535357a34716536366a6963657330696268484f504e637763314d71323071714f4e6432306e673468686a58787235543532545769615369637549764f30727461474e736b6961316962485a6776732f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3126777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d3130" alt="AI 写的自动化测试，你敢用吗？" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/UzsCVuwOnvQwbic3BotqAk4dG6BiaSw2ZU8Ku55z4qe66jices0ibhHOPNcwc1Mq20qqONd20ng4hhjXxr5T52TWiaSicuIvO0rtaGNskia1ibHZgvs/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=10" style="max-width: 100%;"></a></p>
 <p>想踏实学 AI 测试、不靠东拼西凑浪费时间的话，相信我，直接冲。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -233,7 +263,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

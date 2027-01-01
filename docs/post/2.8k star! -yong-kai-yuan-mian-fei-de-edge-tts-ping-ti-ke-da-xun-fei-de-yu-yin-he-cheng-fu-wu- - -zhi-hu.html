@@ -4,9 +4,11 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/2.8k%20star%21%20-yong-kai-yuan-mian-fei-de-edge-tts-ping-ti-ke-da-xun-fei-de-yu-yin-he-cheng-fu-wu-%20-%20-zhi-hu.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
@@ -15,11 +17,16 @@
 <meta property="og:description" content="edge-tts是github上的一个开源项目，可以免费将文本转为语音，别看它只有2.8k star，替代科大讯飞的收费TTS服务完全没问题，因为这个项目实际是调用的微软edge的在线语音合成服务，支持40多种语言，300多种声音，效果毋容置疑。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/2.8k%20star%21%20-yong-kai-yuan-mian-fei-de-edge-tts-ping-ti-ke-da-xun-fei-de-yu-yin-he-cheng-fu-wu-%20-%20-zhi-hu.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://pic1.zhimg.com/v2-cfeb9d7f85521eb283f2548a92155ed4_b.jpg">
+
+<meta property="article:published_time" content="2024-05-16T07:40:06+08:00">
+<meta property="article:modified_time" content="2024-05-16T07:40:06+08:00">
+
 <title>2.8k star! 用开源免费的edge-tts平替科大讯飞的语音合成服务 - 知乎</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/2.8k%20star%21%20-yong-kai-yuan-mian-fei-de-edge-tts-ping-ti-ke-da-xun-fei-de-yu-yin-he-cheng-fu-wu-%20-%20-zhi-hu.html"},"headline":"2.8k star! 用开源免费的edge-tts平替科大讯飞的语音合成服务 - 知乎","description":"edge-tts是github上的一个开源项目，可以免费将文本转为语音，别看它只有2.8k star，替代科大讯飞的收费TTS服务完全没问题，因为这个项目实际是调用的微软edge的在线语音合成服务，支持40多种语言，300多种声音，效果毋容置疑。","image":["https://pic1.zhimg.com/v2-cfeb9d7f85521eb283f2548a92155ed4_b.jpg"],"datePublished":"2024-05-16T07:40:06+08:00","dateModified":"2024-05-16T07:40:06+08:00","keywords":"项目","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"项目","item":"https://126.plus/tag/xiang-mu.html"},{"@type":"ListItem","position":3,"name":"2.8k star! 用开源免费的edge-tts平替科大讯飞的语音合成服务 - 知乎","item":"https://126.plus/post/2.8k%20star%21%20-yong-kai-yuan-mian-fei-de-edge-tts-ping-ti-ke-da-xun-fei-de-yu-yin-he-cheng-fu-wu-%20-%20-zhi-hu.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,12 +89,17 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a> · <time datetime="2024-05-16">2024-05-16</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>edge-tts是github上的一个开源项目，可以免费将文本转为语音，别看它只有2.8k star，替代科大讯飞的收费TTS服务完全没问题，因为这个项目实际是调用的微软edge的在线语音合成服务，支持40多种语言，300多种声音，效果毋容置疑。</p>
 <p>下面开始实战。edge-tts项目地址：<a href="https://link.zhihu.com/?target=https%3A//github.com/rany2/edge-tts" rel="nofollow">https://github.com/rany2/edge-tts</a></p>
 <h2><strong>1.安装部署</strong></h2>
 <p>在cmd中运行以下命令安装edge-tts</p>
 <p>pip install edge-tts速度非常快，几秒钟就安装完成了。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9d4159821b88a6733ae1368fa2f16f51dbec6a5f1eb9c151ddc8ebdc7468ced9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d63666562396437663835353231656232383366323534386139323135356564345f622e6a7067"><img src="https://camo.githubusercontent.com/9d4159821b88a6733ae1368fa2f16f51dbec6a5f1eb9c151ddc8ebdc7468ced9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d63666562396437663835353231656232383366323534386139323135356564345f622e6a7067" alt="" data-canonical-src="https://pic1.zhimg.com/v2-cfeb9d7f85521eb283f2548a92155ed4_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9d4159821b88a6733ae1368fa2f16f51dbec6a5f1eb9c151ddc8ebdc7468ced9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d63666562396437663835353231656232383366323534386139323135356564345f622e6a7067"><img src="https://camo.githubusercontent.com/9d4159821b88a6733ae1368fa2f16f51dbec6a5f1eb9c151ddc8ebdc7468ced9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d63666562396437663835353231656232383366323534386139323135356564345f622e6a7067" alt="2.8k star! 用开源免费的edge-tts平替科大讯飞的语音合成服务 - 知乎" data-canonical-src="https://pic1.zhimg.com/v2-cfeb9d7f85521eb283f2548a92155ed4_b.jpg" style="max-width: 100%;"></a></p>
 <h2><strong>2.文本转语音</strong></h2>
 <p>输入以下命令，将一段英文转为音频。</p>
 <pre lang="text" class="notranslate"><code class="notranslate">edge-tts --text "Hello, welcome to subscribe my wechat official account: AI technology practice" --write-media hello.mp3
@@ -86,12 +107,12 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>--text 参数为要转换的文本。</p>
 <p>--write-media 参数为转换后要保存的音频文件名。</p>
 <p>如下图所示：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/19013393b7ff9875b3f1d1696cdb2dc4a45bccadfbe2551a1a55fbcf6a54d777/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d63373362616432653933326265306535346330623739376433373835353763355f622e6a7067"><img src="https://camo.githubusercontent.com/19013393b7ff9875b3f1d1696cdb2dc4a45bccadfbe2551a1a55fbcf6a54d777/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d63373362616432653933326265306535346330623739376433373835353763355f622e6a7067" alt="" data-canonical-src="https://pic2.zhimg.com/v2-c73bad2e932be0e54c0b797d378557c5_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/19013393b7ff9875b3f1d1696cdb2dc4a45bccadfbe2551a1a55fbcf6a54d777/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d63373362616432653933326265306535346330623739376433373835353763355f622e6a7067"><img src="https://camo.githubusercontent.com/19013393b7ff9875b3f1d1696cdb2dc4a45bccadfbe2551a1a55fbcf6a54d777/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d63373362616432653933326265306535346330623739376433373835353763355f622e6a7067" alt="2.8k star! 用开源免费的edge-tts平替科大讯飞的语音合成服务 - 知乎" data-canonical-src="https://pic2.zhimg.com/v2-c73bad2e932be0e54c0b797d378557c5_b.jpg" style="max-width: 100%;"></a></p>
 <p>转换完成后，在运行命令的目录中(上面例子中的运行目录为c:/Users/liliang)会多出一个hello.mp3，这个mp3就是转换后的音频。</p>
 <h2><strong>3.支持的语言和音色</strong></h2>
 <p>edge-tts支持英语、汉语、日语、韩语、法语等40多种语言，共300多种可选声音，执行以下命令查询：</p>
 <p>如下图所示：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/943f7cc463737986adffc4c7197d8e5c32869fec9d67509f592ab7854f37976d/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d61366635333538306235313431623936643636663237626134386130613764645f622e6a7067"><img src="https://camo.githubusercontent.com/943f7cc463737986adffc4c7197d8e5c32869fec9d67509f592ab7854f37976d/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d61366635333538306235313431623936643636663237626134386130613764645f622e6a7067" alt="" data-canonical-src="https://pic2.zhimg.com/v2-a6f53580b5141b96d66f27ba48a0a7dd_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/943f7cc463737986adffc4c7197d8e5c32869fec9d67509f592ab7854f37976d/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d61366635333538306235313431623936643636663237626134386130613764645f622e6a7067"><img src="https://camo.githubusercontent.com/943f7cc463737986adffc4c7197d8e5c32869fec9d67509f592ab7854f37976d/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d61366635333538306235313431623936643636663237626134386130613764645f622e6a7067" alt="2.8k star! 用开源免费的edge-tts平替科大讯飞的语音合成服务 - 知乎" data-canonical-src="https://pic2.zhimg.com/v2-a6f53580b5141b96d66f27ba48a0a7dd_b.jpg" style="max-width: 100%;"></a></p>
 <p>查询结果中的Gender为声音的性别，Name为声音的名字，如zh-CN-YunjianNeural，其中zh表示语言，CN表示国家或地区，可以根据需求选择不同的声音。</p>
 <p>使用--voice参数来指定声音名称，下面我使用zh-CN-YunyangNeural声音来合成一个中文音频。</p>
 <pre lang="text" class="notranslate"><code class="notranslate">edge-tts --voice zh-CN-YunyangNeural --text "大家好，欢迎关注我的微信公众号：AI技术实战，我会在这里分享各种AI技术、AI教程、AI开源项目。" --write-media hello_in_cn.mp3
@@ -162,14 +183,27 @@ if __name__ == "__main__":
         loop.close()
 </code></pre>
 <p>运行python tts.py，稍等即可在d盘生成合成后的音频test.mp3。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c1c3a9b6e83685bd5748f0ffe151519a9f3f442d2b98a983b43dbdef9e6112a7/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d31306165393331306534633365353732366636636162646131373361353335625f622e6a7067"><img src="https://camo.githubusercontent.com/c1c3a9b6e83685bd5748f0ffe151519a9f3f442d2b98a983b43dbdef9e6112a7/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d31306165393331306534633365353732366636636162646131373361353335625f622e6a7067" alt="" data-canonical-src="https://pic4.zhimg.com/v2-10ae9310e4c3e5726f6cabda173a535b_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c1c3a9b6e83685bd5748f0ffe151519a9f3f442d2b98a983b43dbdef9e6112a7/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d31306165393331306534633365353732366636636162646131373361353335625f622e6a7067"><img src="https://camo.githubusercontent.com/c1c3a9b6e83685bd5748f0ffe151519a9f3f442d2b98a983b43dbdef9e6112a7/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d31306165393331306534633365353732366636636162646131373361353335625f622e6a7067" alt="2.8k star! 用开源免费的edge-tts平替科大讯飞的语音合成服务 - 知乎" data-canonical-src="https://pic4.zhimg.com/v2-10ae9310e4c3e5726f6cabda173a535b_b.jpg" style="max-width: 100%;"></a></p>
 <h2><strong>6.实现原理</strong></h2>
 <p>原理非常简单，就是调用了微软的在线语音合成服务，看一下源码中的constants.py和communicate.py便可猜出大概，语音合成是用的websocket服务，获取声音列表是用的https接口，但是作者不知道这个TrustedClientToken是怎样得到的，也没有搜到官方的api文档，猜测是抓包edge浏览器中的朗读所选内容得到的，应该算是免费薅羊毛。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1b73a10aac7f21314a60207f5f7bf79a70a270de1a451d80067fe51fc8b242e9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d32633632616238643664323637643464333938646130616634376239646563385f622e6a7067"><img src="https://camo.githubusercontent.com/1b73a10aac7f21314a60207f5f7bf79a70a270de1a451d80067fe51fc8b242e9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d32633632616238643664323637643464333938646130616634376239646563385f622e6a7067" alt="" data-canonical-src="https://pic1.zhimg.com/v2-2c62ab8d6d267d4d398da0af47b9dec8_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1b73a10aac7f21314a60207f5f7bf79a70a270de1a451d80067fe51fc8b242e9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d32633632616238643664323637643464333938646130616634376239646563385f622e6a7067"><img src="https://camo.githubusercontent.com/1b73a10aac7f21314a60207f5f7bf79a70a270de1a451d80067fe51fc8b242e9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d32633632616238643664323637643464333938646130616634376239646563385f622e6a7067" alt="2.8k star! 用开源免费的edge-tts平替科大讯飞的语音合成服务 - 知乎" data-canonical-src="https://pic1.zhimg.com/v2-2c62ab8d6d267d4d398da0af47b9dec8_b.jpg" style="max-width: 100%;"></a></p>
 <p>communicate.py，建立websocket连接，收发数据。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/826743bb6a8ac5edb55c2f805b2ae0034ec31e81e9cd9bfc220dc6d10065392d/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d30336363393464326334356539323862306564353233343137336332653666345f622e6a7067"><img src="https://camo.githubusercontent.com/826743bb6a8ac5edb55c2f805b2ae0034ec31e81e9cd9bfc220dc6d10065392d/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d30336363393464326334356539323862306564353233343137336332653666345f622e6a7067" alt="" data-canonical-src="https://pic1.zhimg.com/v2-03cc94d2c45e928b0ed5234173c2e6f4_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/826743bb6a8ac5edb55c2f805b2ae0034ec31e81e9cd9bfc220dc6d10065392d/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d30336363393464326334356539323862306564353233343137336332653666345f622e6a7067"><img src="https://camo.githubusercontent.com/826743bb6a8ac5edb55c2f805b2ae0034ec31e81e9cd9bfc220dc6d10065392d/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d30336363393464326334356539323862306564353233343137336332653666345f622e6a7067" alt="2.8k star! 用开源免费的edge-tts平替科大讯飞的语音合成服务 - 知乎" data-canonical-src="https://pic1.zhimg.com/v2-03cc94d2c45e928b0ed5234173c2e6f4_b.jpg" style="max-width: 100%;"></a></p>
 <p>文章来源于AI技术实战，作者AI李良</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/tui-jian-%208%20-ge-zui-jin-huo-huo-huo-huo-de-kai-yuan-xiang-mu-%EF%BC%8C-deng-shang-%20GitHub%20-jin-ri-re-bang-%E3%80%82.html">推荐 8 个最近火火火火的开源项目，登上 GitHub 今日热榜。</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/GitHub%20465K%2B%20Star%EF%BC%81-quan-shi-jie-mian-fei-%20API%20-de-ji-he-ti-%EF%BC%81.html">GitHub 465K+ Star！全世界免费 API 的集合体！</a><span class="relatedDate">2026-09-05</span></li>
+        <li><a href="https://126.plus/post/AI%20-shi-dai-%20Markdown%20-you-huo-le-%EF%BC%8C7%20-kuan-%20GitHub%20-gao-zan-kai-yuan-bian-ji-qi-%E3%80%82.html">AI 时代 Markdown 又火了，7 款 GitHub 高赞开源编辑器。</a><span class="relatedDate">2026-08-27</span></li>
+        <li><a href="https://126.plus/post/bei-xia-zai-chao-%2087%20-wan-ci-%EF%BC%8C-you-yi-ge-shen-ji-%20Skill%20-kai-yuan-%EF%BC%81.html">被下载超 87 万次，又一个神级 Skill 开源！</a><span class="relatedDate">2026-08-17</span></li>
+        <li><a href="https://126.plus/post/zen-me-zai-kong-xian-shi-jian-yong-wang-luo-zhuan-qian-qie-shou-ru-bu-di-yu-50-%20-%20-bai-xiao-mo-%20-de-hui-da-%20-%20-zhi-hu.html">怎么在空闲时间用网络赚钱且收入不低于50? - 柏小陌 的回答 - 知乎</a><span class="relatedDate">2024-11-07</span></li>
+        <li><a href="https://126.plus/post/rang-ren-he-she-bei-miao-bian-dian-nao-di-er-ping-%EF%BC%8C-you-liu-lan-qi-jiu-xing-%EF%BC%81.html">让任何设备秒变电脑第二屏，有浏览器就行！</a><span class="relatedDate">2024-11-01</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -221,7 +255,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

@@ -4,28 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/langchain-xia-ru-he-jia-zai-embeding-mo-xing-_langchain%20embedding-CSDN-bo-ke.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="背景
---
-
-在学习本地构建RAG的过程中，embeding是不可避免的一步。">
+<meta name="description" content="在学习本地构建RAG的过程中，embeding是不可避免的一步。在官方的示例文档中，使用的是openAI的embeding模型，这意味着需要先获取openAI key，并且这个过程中会产生计费。">
 <meta property="og:title" content="langchain下如何加载embeding模型_langchain embedding-CSDN博客">
-<meta property="og:description" content="背景
---
-
-在学习本地构建RAG的过程中，embeding是不可避免的一步。">
+<meta property="og:description" content="在学习本地构建RAG的过程中，embeding是不可避免的一步。在官方的示例文档中，使用的是openAI的embeding模型，这意味着需要先获取openAI key，并且这个过程中会产生计费。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/langchain-xia-ru-he-jia-zai-embeding-mo-xing-_langchain%20embedding-CSDN-bo-ke.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/8d150c3e6f9042b3ac5cec1003cff3a9.jpeg">
+
+<meta property="article:published_time" content="2024-08-28T23:08:03+08:00">
+<meta property="article:modified_time" content="2024-08-28T23:08:03+08:00">
+
 <title>langchain下如何加载embeding模型_langchain embedding-CSDN博客</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/langchain-xia-ru-he-jia-zai-embeding-mo-xing-_langchain%20embedding-CSDN-bo-ke.html"},"headline":"langchain下如何加载embeding模型_langchain embedding-CSDN博客","description":"在学习本地构建RAG的过程中，embeding是不可避免的一步。在官方的示例文档中，使用的是openAI的embeding模型，这意味着需要先获取openAI key，并且这个过程中会产生计费。","image":["https://i-blog.csdnimg.cn/direct/8d150c3e6f9042b3ac5cec1003cff3a9.jpeg"],"datePublished":"2024-08-28T23:08:03+08:00","dateModified":"2024-08-28T23:08:03+08:00","keywords":"OpenAI","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"OpenAI","item":"https://126.plus/tag/OpenAI.html"},{"@type":"ListItem","position":3,"name":"langchain下如何加载embeding模型_langchain embedding-CSDN博客","item":"https://126.plus/post/langchain-xia-ru-he-jia-zai-embeding-mo-xing-_langchain%20embedding-CSDN-bo-ke.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -43,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -89,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2024-08-28">2024-08-28</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><h2>背景</h2>
 <p>在学习本地构建RAG的过程中，embeding是不可避免的一步。在官方的示例文档中，使用的是openAI的embeding模型，这意味着需要先获取openAI key，并且这个过程中会产生计费。对于我们学习研究来说不太友好。因此，考虑下载预训练的模型到本地，然后使用本地的模型来进行embeding，从而避免产生额外费用。</p>
 <p>本篇文章主要描述如何下载embeding模型并在langchain下使用embeding模型。</p>
@@ -102,8 +117,8 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <li><strong>Benchmark</strong>: C-MTEB</li>
 </ul>
 <p>现阶段，我们只需要用到其中的Embedding Model。现有的模型包括：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/099c8bcec29d8306cf1ea54542e48e2b34c32d795993e2844121b7acf31d0b12/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f38643135306333653666393034326233616335636563313030336366663361392e6a706567"><img src="https://camo.githubusercontent.com/099c8bcec29d8306cf1ea54542e48e2b34c32d795993e2844121b7acf31d0b12/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f38643135306333653666393034326233616335636563313030336366663361392e6a706567" alt="" data-canonical-src="https://i-blog.csdnimg.cn/direct/8d150c3e6f9042b3ac5cec1003cff3a9.jpeg" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7d875f147d242edb66d91498686b9d3d581650b3c8277ed62bd77824a6d07bf0/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f37663336306165363933343534353230613163343235303738353861323436612e6a706567"><img src="https://camo.githubusercontent.com/7d875f147d242edb66d91498686b9d3d581650b3c8277ed62bd77824a6d07bf0/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f37663336306165363933343534353230613163343235303738353861323436612e6a706567" alt="" data-canonical-src="https://i-blog.csdnimg.cn/direct/7f360ae693454520a1c42507858a246a.jpeg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/099c8bcec29d8306cf1ea54542e48e2b34c32d795993e2844121b7acf31d0b12/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f38643135306333653666393034326233616335636563313030336366663361392e6a706567"><img src="https://camo.githubusercontent.com/099c8bcec29d8306cf1ea54542e48e2b34c32d795993e2844121b7acf31d0b12/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f38643135306333653666393034326233616335636563313030336366663361392e6a706567" alt="langchain下如何加载embeding模型_langchain embedding-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/direct/8d150c3e6f9042b3ac5cec1003cff3a9.jpeg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7d875f147d242edb66d91498686b9d3d581650b3c8277ed62bd77824a6d07bf0/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f37663336306165363933343534353230613163343235303738353861323436612e6a706567"><img src="https://camo.githubusercontent.com/7d875f147d242edb66d91498686b9d3d581650b3c8277ed62bd77824a6d07bf0/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f37663336306165363933343534353230613163343235303738353861323436612e6a706567" alt="langchain下如何加载embeding模型_langchain embedding-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/direct/7f360ae693454520a1c42507858a246a.jpeg" style="max-width: 100%;"></a></p>
 <p>在这里我们选择bge-small-zh-v1.5为例，来进行后续的流程。</p>
 <h2>模型下载</h2>
 <p>这里介绍两种模型下载的方法。</p>
@@ -156,7 +171,7 @@ model = AutoModel.from_pretrained(model_name, cache_dir="/path/to/your/cache/dir
 <p>可能的问题：<strong>ConnectionError</strong>: (ProtocolError(‘Connection aborted.’, ConnectionResetError(10054, ‘远程主机强迫关闭了一个现有的连接。’。 这种情况一般是因为网络原因无法下载。只能尝试离线手动下载。</p>
 <h3>官网下载</h3>
 <p>官网下载的方式需要我们去huggingface的官网去进行下载，国内可以去hf-mirror.com 镜像网站去下载，以上述模型为例。搜索到相应模型后，切换到第二个tab，然后点击下载按钮进行下载。<br>
-<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d3084a4124f22ef1c7ff28b72d5e2b6befdd4e08205d06acbf555ccfafe748e9/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f66643230356464343332393034323563623866663635386334613836356261632e6a706567"><img src="https://camo.githubusercontent.com/d3084a4124f22ef1c7ff28b72d5e2b6befdd4e08205d06acbf555ccfafe748e9/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f66643230356464343332393034323563623866663635386334613836356261632e6a706567" alt="" data-canonical-src="https://i-blog.csdnimg.cn/direct/fd205dd43290425cb8ff658c4a865bac.jpeg" style="max-width: 100%;"></a></p>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d3084a4124f22ef1c7ff28b72d5e2b6befdd4e08205d06acbf555ccfafe748e9/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f66643230356464343332393034323563623866663635386334613836356261632e6a706567"><img src="https://camo.githubusercontent.com/d3084a4124f22ef1c7ff28b72d5e2b6befdd4e08205d06acbf555ccfafe748e9/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f6469726563742f66643230356464343332393034323563623866663635386334613836356261632e6a706567" alt="langchain下如何加载embeding模型_langchain embedding-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/direct/fd205dd43290425cb8ff658c4a865bac.jpeg" style="max-width: 100%;"></a></p>
 <p>下载完成后将相关文件放到同一个目录下。以我的电脑为例，将下载的文件放置到D:\model\embeding\bge-small-zh-v1.5目录下，之后在构建向量数据库的时候通过下面方式进行引用</p>
 <pre class="notranslate"><code class="notranslate">`ini
  代码解读
@@ -179,19 +194,19 @@ vectorstore = Chroma.from_documents(documents=splits, embedding=HuggingFaceEmbed
 <blockquote>
 <p>👉CSDN大礼包🎁：全网最全《LLM大模型入门+进阶学习资源包》免费分享**（安全链接，放心点击）**👈</p>
 </blockquote>
-<p>​<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2fe02b73498ffc5e7bd4cb38fb6155174739b4b1b038eddcf50a4b156caef94b/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f61633566353561343364363238656630623834353733323564346564663935362e6a706567"><img src="https://camo.githubusercontent.com/2fe02b73498ffc5e7bd4cb38fb6155174739b4b1b038eddcf50a4b156caef94b/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f61633566353561343364363238656630623834353733323564346564663935362e6a706567" alt="" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/ac5f55a43d628ef0b8457325d4edf956.jpeg" style="max-width: 100%;"></a></p>
+<p>​<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2fe02b73498ffc5e7bd4cb38fb6155174739b4b1b038eddcf50a4b156caef94b/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f61633566353561343364363238656630623834353733323564346564663935362e6a706567"><img src="https://camo.githubusercontent.com/2fe02b73498ffc5e7bd4cb38fb6155174739b4b1b038eddcf50a4b156caef94b/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f61633566353561343364363238656630623834353733323564346564663935362e6a706567" alt="langchain下如何加载embeding模型_langchain embedding-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/ac5f55a43d628ef0b8457325d4edf956.jpeg" style="max-width: 100%;"></a></p>
 <h3>一、全套AGI大模型学习路线</h3>
 <p><strong>AI大模型时代的学习之旅：从基础到前沿，掌握人工智能的核心技能！</strong></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/509537b1f55252d7f2b99a74e2bce04865ff21a27daa394b1828149300775f3f/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f38383336343734356132313635356266636433376630323763313830373966352e706e67"><img src="https://camo.githubusercontent.com/509537b1f55252d7f2b99a74e2bce04865ff21a27daa394b1828149300775f3f/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f38383336343734356132313635356266636433376630323763313830373966352e706e67" alt="" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/88364745a21655bfcd37f027c18079f5.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/509537b1f55252d7f2b99a74e2bce04865ff21a27daa394b1828149300775f3f/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f38383336343734356132313635356266636433376630323763313830373966352e706e67"><img src="https://camo.githubusercontent.com/509537b1f55252d7f2b99a74e2bce04865ff21a27daa394b1828149300775f3f/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f38383336343734356132313635356266636433376630323763313830373966352e706e67" alt="langchain下如何加载embeding模型_langchain embedding-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/88364745a21655bfcd37f027c18079f5.png" style="max-width: 100%;"></a></p>
 <h3>二、640套AI大模型报告合集</h3>
 <p>这套包含640份报告的合集，涵盖了AI大模型的理论研究、技术实现、行业应用等多个方面。无论您是科研人员、工程师，还是对AI大模型感兴趣的爱好者，这套报告合集都将为您提供宝贵的信息和启示。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2c521bdf210a9ec8c559e57c1e486b56ce44e619ee3a13df33a0cf76521dca25/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f36356238643461323435366437653837303931646433306464373762393530362e706e67"><img src="https://camo.githubusercontent.com/2c521bdf210a9ec8c559e57c1e486b56ce44e619ee3a13df33a0cf76521dca25/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f36356238643461323435366437653837303931646433306464373762393530362e706e67" alt="" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/65b8d4a2456d7e87091dd30dd77b9506.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2c521bdf210a9ec8c559e57c1e486b56ce44e619ee3a13df33a0cf76521dca25/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f36356238643461323435366437653837303931646433306464373762393530362e706e67"><img src="https://camo.githubusercontent.com/2c521bdf210a9ec8c559e57c1e486b56ce44e619ee3a13df33a0cf76521dca25/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f36356238643461323435366437653837303931646433306464373762393530362e706e67" alt="langchain下如何加载embeding模型_langchain embedding-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/65b8d4a2456d7e87091dd30dd77b9506.png" style="max-width: 100%;"></a></p>
 <h3>三、AI大模型经典PDF籍</h3>
 <p>随着人工智能技术的飞速发展，AI大模型已经成为了当今科技领域的一大热点。这些大型预训练模型，如GPT-3、BERT、XLNet等，以其强大的语言理解和生成能力，正在改变我们对人工智能的认识。 那以下这些PDF籍就是非常不错的学习资源。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/bf661316196864b3317e8a355b5e507a2fa3cca8feeb64fa0145b8a8720bf5a4/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f66323438333536343131323566643835313463613934373231336365623337362e706e67"><img src="https://camo.githubusercontent.com/bf661316196864b3317e8a355b5e507a2fa3cca8feeb64fa0145b8a8720bf5a4/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f66323438333536343131323566643835313463613934373231336365623337362e706e67" alt="" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/f24835641125fd8514ca947213ceb376.png" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/39f4ad332dc3999d603e59d45808cca313e785163e65fcbc87c1422a4355fd82/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f30376164363336333533656136376631623432356266346265636665343862332e6a706567"><img src="https://camo.githubusercontent.com/39f4ad332dc3999d603e59d45808cca313e785163e65fcbc87c1422a4355fd82/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f30376164363336333533656136376631623432356266346265636665343862332e6a706567" alt="" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/07ad636353ea67f1b425bf4becfe48b3.jpeg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/bf661316196864b3317e8a355b5e507a2fa3cca8feeb64fa0145b8a8720bf5a4/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f66323438333536343131323566643835313463613934373231336365623337362e706e67"><img src="https://camo.githubusercontent.com/bf661316196864b3317e8a355b5e507a2fa3cca8feeb64fa0145b8a8720bf5a4/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f66323438333536343131323566643835313463613934373231336365623337362e706e67" alt="langchain下如何加载embeding模型_langchain embedding-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/f24835641125fd8514ca947213ceb376.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/39f4ad332dc3999d603e59d45808cca313e785163e65fcbc87c1422a4355fd82/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f30376164363336333533656136376631623432356266346265636665343862332e6a706567"><img src="https://camo.githubusercontent.com/39f4ad332dc3999d603e59d45808cca313e785163e65fcbc87c1422a4355fd82/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f30376164363336333533656136376631623432356266346265636665343862332e6a706567" alt="langchain下如何加载embeding模型_langchain embedding-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/07ad636353ea67f1b425bf4becfe48b3.jpeg" style="max-width: 100%;"></a></p>
 <h4>四、AI大模型商业化落地方案</h4>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/20acd13950c6ad5f22a0a83e842dffd675bf862c4acad4e7b588577bb5e6fffd/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f66306633613664303664336630356330333761663535346139353530343165652e706e67"><img src="https://camo.githubusercontent.com/20acd13950c6ad5f22a0a83e842dffd675bf862c4acad4e7b588577bb5e6fffd/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f66306633613664303664336630356330333761663535346139353530343165652e706e67" alt="" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/f0f3a6d06d3f05c037af554a955041ee.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/20acd13950c6ad5f22a0a83e842dffd675bf862c4acad4e7b588577bb5e6fffd/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f66306633613664303664336630356330333761663535346139353530343165652e706e67"><img src="https://camo.githubusercontent.com/20acd13950c6ad5f22a0a83e842dffd675bf862c4acad4e7b588577bb5e6fffd/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f66306633613664303664336630356330333761663535346139353530343165652e706e67" alt="langchain下如何加载embeding模型_langchain embedding-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/f0f3a6d06d3f05c037af554a955041ee.png" style="max-width: 100%;"></a></p>
 <h4>阶段1：AI大模型时代的基础理解</h4>
 <ul>
 <li><strong>目标</strong>：了解AI大模型的基本概念、发展历程和核心原理。</li>
@@ -282,8 +297,21 @@ vectorstore = Chroma.from_documents(documents=splits, embedding=HuggingFaceEmbed
 <blockquote>
 <p>👉CSDN大礼包🎁：全网最全《LLM大模型入门+进阶学习资源包》免费分享**（安全链接，放心点击）**👈</p>
 </blockquote>
-<p>​<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2fe02b73498ffc5e7bd4cb38fb6155174739b4b1b038eddcf50a4b156caef94b/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f61633566353561343364363238656630623834353733323564346564663935362e6a706567"><img src="https://camo.githubusercontent.com/2fe02b73498ffc5e7bd4cb38fb6155174739b4b1b038eddcf50a4b156caef94b/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f61633566353561343364363238656630623834353733323564346564663935362e6a706567" alt="" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/ac5f55a43d628ef0b8457325d4edf956.jpeg" style="max-width: 100%;"></a></p></div>
+<p>​<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2fe02b73498ffc5e7bd4cb38fb6155174739b4b1b038eddcf50a4b156caef94b/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f61633566353561343364363238656630623834353733323564346564663935362e6a706567"><img src="https://camo.githubusercontent.com/2fe02b73498ffc5e7bd4cb38fb6155174739b4b1b038eddcf50a4b156caef94b/68747470733a2f2f692d626c6f672e6373646e696d672e636e2f626c6f675f6d6967726174652f61633566353561343364363238656630623834353733323564346564663935362e6a706567" alt="langchain下如何加载embeding模型_langchain embedding-CSDN博客" data-canonical-src="https://i-blog.csdnimg.cn/blog_migrate/ac5f55a43d628ef0b8457325d4edf956.jpeg" style="max-width: 100%;"></a></p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="relatedDate">2026-09-26</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -335,7 +363,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

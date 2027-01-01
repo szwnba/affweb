@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/%E3%80%90-kai-yuan-%E3%80%91-yi-tiao-ming-ling-%EF%BC%8C-rang-ni-de-AI-yong-you-hua-er-jie-zhi-yan-%EF%BC%9AVibe-Trading%20-zhi-neng-ti-quan-jie-xi.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="深夜，屏幕的冷光照在脸上，你盯着满屏的红绿K线，手指在键盘上悬停，却迟迟无法按下“买入”或“卖出”。">
+<meta name="description" content="深夜，屏幕的冷光照在脸上，你盯着满屏的红绿K线，手指在键盘上悬停，却迟迟无法按下“买入”或“卖出”。你是不是也经历过这样的时刻——">
 <meta property="og:title" content="【开源】一条命令，让你的AI拥有华尔街之眼：Vibe-Trading 智能体全解析">
-<meta property="og:description" content="深夜，屏幕的冷光照在脸上，你盯着满屏的红绿K线，手指在键盘上悬停，却迟迟无法按下“买入”或“卖出”。">
+<meta property="og:description" content="深夜，屏幕的冷光照在脸上，你盯着满屏的红绿K线，手指在键盘上悬停，却迟迟无法按下“买入”或“卖出”。你是不是也经历过这样的时刻——">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/%E3%80%90-kai-yuan-%E3%80%91-yi-tiao-ming-ling-%EF%BC%8C-rang-ni-de-AI-yong-you-hua-er-jie-zhi-yan-%EF%BC%9AVibe-Trading%20-zhi-neng-ti-quan-jie-xi.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_png/6wEpbjZhHQyRskEaalDTicZc9GwMXjbpC7BdiaATqotvKEoiaoAIAqv4JBrKL8fgr1c0FXVfR41TQ742cg6YPmScYxxJNAktEOzLB0RWicDDXKk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2026-09-03T17:29:54+08:00">
+<meta property="article:modified_time" content="2026-09-03T17:29:54+08:00">
+
 <title>【开源】一条命令，让你的AI拥有华尔街之眼：Vibe-Trading 智能体全解析</title>
 <link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/%E3%80%90-kai-yuan-%E3%80%91-yi-tiao-ming-ling-%EF%BC%8C-rang-ni-de-AI-yong-you-hua-er-jie-zhi-yan-%EF%BC%9AVibe-Trading%20-zhi-neng-ti-quan-jie-xi.html"},"headline":"【开源】一条命令，让你的AI拥有华尔街之眼：Vibe-Trading 智能体全解析","description":"深夜，屏幕的冷光照在脸上，你盯着满屏的红绿K线，手指在键盘上悬停，却迟迟无法按下“买入”或“卖出”。你是不是也经历过这样的时刻——","image":["https://mmbiz.qpic.cn/mmbiz_png/6wEpbjZhHQyRskEaalDTicZc9GwMXjbpC7BdiaATqotvKEoiaoAIAqv4JBrKL8fgr1c0FXVfR41TQ742cg6YPmScYxxJNAktEOzLB0RWicDDXKk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2026-09-03T17:29:54+08:00","dateModified":"2026-09-03T17:29:54+08:00","keywords":"量化","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"量化","item":"https://126.plus/tag/liang-hua.html"},{"@type":"ListItem","position":3,"name":"【开源】一条命令，让你的AI拥有华尔街之眼：Vibe-Trading 智能体全解析","item":"https://126.plus/post/%E3%80%90-kai-yuan-%E3%80%91-yi-tiao-ming-ling-%EF%BC%8C-rang-ni-de-AI-yong-you-hua-er-jie-zhi-yan-%EF%BC%9AVibe-Trading%20-zhi-neng-ti-quan-jie-xi.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -83,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/liang-hua.html" rel="tag">量化</a> · <time datetime="2026-09-03">2026-09-03</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>深夜，屏幕的冷光照在脸上，你盯着满屏的红绿K线，手指在键盘上悬停，却迟迟无法按下“买入”或“卖出”。</p>
 <p>你是不是也经历过这样的时刻——</p>
 <p>想交易，但不知道该看什么数据；</p>
@@ -108,7 +129,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>第三步，风险评估。给出具体的入场区间、止损位、仓位建议，以及不同情景下的应对策略。</p>
 <p>第四步，研究报告。输出一份结构化的研究摘要，重点信息一目了然，你只需要做最后的决策。</p>
 <p>整个过程，从你按下回车到拿到完整报告，可能只需要几十秒。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6d9a8ad33ae8184efe4dc6406b8a45b4c3ddf32b4ad7958f07d03dc2e438b240/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f36774570626a5a6848517952736b4561616c445469635a633947774d586a62704337426469614154716f74764b456f69616f4149417176344a42724b4c3866677231633046585666523431545137343263673659506d53635978784a4e416b74454f7a4c4230525769634444584b6b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/6d9a8ad33ae8184efe4dc6406b8a45b4c3ddf32b4ad7958f07d03dc2e438b240/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f36774570626a5a6848517952736b4561616c445469635a633947774d586a62704337426469614154716f74764b456f69616f4149417176344a42724b4c3866677231633046585666523431545137343263673659506d53635978784a4e416b74454f7a4c4230525769634444584b6b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/6wEpbjZhHQyRskEaalDTicZc9GwMXjbpC7BdiaATqotvKEoiaoAIAqv4JBrKL8fgr1c0FXVfR41TQ742cg6YPmScYxxJNAktEOzLB0RWicDDXKk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6d9a8ad33ae8184efe4dc6406b8a45b4c3ddf32b4ad7958f07d03dc2e438b240/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f36774570626a5a6848517952736b4561616c445469635a633947774d586a62704337426469614154716f74764b456f69616f4149417176344a42724b4c3866677231633046585666523431545137343263673659506d53635978784a4e416b74454f7a4c4230525769634444584b6b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/6d9a8ad33ae8184efe4dc6406b8a45b4c3ddf32b4ad7958f07d03dc2e438b240/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f36774570626a5a6848517952736b4561616c445469635a633947774d586a62704337426469614154716f74764b456f69616f4149417176344a42724b4c3866677231633046585666523431545137343263673659506d53635978784a4e416b74454f7a4c4230525769634444584b6b2f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="【开源】一条命令，让你的AI拥有华尔街之眼：Vibe-Trading 智能体全解析" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/6wEpbjZhHQyRskEaalDTicZc9GwMXjbpC7BdiaATqotvKEoiaoAIAqv4JBrKL8fgr1c0FXVfR41TQ742cg6YPmScYxxJNAktEOzLB0RWicDDXKk/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <hr>
 <p>Vibe-Trading 的名字里有个"Vibe"，这不是随便起的。</p>
 <p>传统的量化交易是什么？写代码、回测、调参数、过拟合、再回测……门槛高、周期长、容错率低。</p>
@@ -161,9 +182,18 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>开源地址</p>
 <div class="highlight highlight-source-js"><pre class="notranslate">https:<span class="pl-kos"></span></pre></div>
 <p><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTQyNDc5MA==&amp;mid=2247504934&amp;idx=1&amp;sn=d781838f7483fbdf5292f17c22f54c50&amp;scene=21#wechat_redirect" rel="nofollow">8元解锁820+优质项目！别再瞎找资料了！AI、低代码、Agent实战教程一网打尽，永久更新！</a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ba40ebcbfe3548edb6898597ae7c0335f0949ac03442268cbfde69123c24a3f7/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f36774570626a5a6848517a74303938637757595431765a665245447469624a39673944435961327a3168444c324b4a665248507145387055614753776638506962724e795563554b7336486554496b474730324456705878683676696269636541395a42725039455a5069615a4644452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/ba40ebcbfe3548edb6898597ae7c0335f0949ac03442268cbfde69123c24a3f7/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f36774570626a5a6848517a74303938637757595431765a665245447469624a39673944435961327a3168444c324b4a665248507145387055614753776638506962724e795563554b7336486554496b474730324456705878683676696269636541395a42725039455a5069615a4644452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/6wEpbjZhHQzt098cwWYT1vZfREDtibJ9g9DCYa2z1hDL2KJfRHPqE8pUaGSwf8PibrNyUcUKs6HeTIkGG02DVpXxh6vibiceA9ZBrP9EZPiaZFDE/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ba40ebcbfe3548edb6898597ae7c0335f0949ac03442268cbfde69123c24a3f7/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f36774570626a5a6848517a74303938637757595431765a665245447469624a39673944435961327a3168444c324b4a665248507145387055614753776638506962724e795563554b7336486554496b474730324456705878683676696269636541395a42725039455a5069615a4644452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/ba40ebcbfe3548edb6898597ae7c0335f0949ac03442268cbfde69123c24a3f7/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f36774570626a5a6848517a74303938637757595431765a665245447469624a39673944435961327a3168444c324b4a665248507145387055614753776638506962724e795563554b7336486554496b474730324456705878683676696269636541395a42725039455a5069615a4644452f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="【开源】一条命令，让你的AI拥有华尔街之眼：Vibe-Trading 智能体全解析" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/6wEpbjZhHQzt098cwWYT1vZfREDtibJ9g9DCYa2z1hDL2KJfRHPqE8pUaGSwf8PibrNyUcUKs6HeTIkGG02DVpXxh6vibiceA9ZBrP9EZPiaZFDE/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
 <hr></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/%E3%80%90-kai-yuan-%E3%80%91-ba-jiao-yi-yan-jiu-ban-jin-wei-xin--Telegram--fei-shu-%EF%BC%9AVibe-Trading%20-ge-ren-jiao-yi-zhi-neng-ti-shen-du-jie-xi.html">【开源】把交易研究搬进微信/Telegram/飞书：Vibe-Trading 个人交易智能体深度解析</a><span class="relatedDate">2026-09-15</span></li>
+        <li><a href="https://126.plus/post/%E3%80%90-kai-yuan-%E3%80%91-gao-bie-xie-dai-ma-%EF%BC%81-yong-%20Vibe-Trading%20-da-zao-ni-de-ge-ren-%20AI%20-jiao-yi-zhi-neng-ti.html">【开源】告别写代码！用 Vibe-Trading 打造你的个人 AI 交易智能体</a><span class="relatedDate">2026-08-31</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -215,7 +245,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

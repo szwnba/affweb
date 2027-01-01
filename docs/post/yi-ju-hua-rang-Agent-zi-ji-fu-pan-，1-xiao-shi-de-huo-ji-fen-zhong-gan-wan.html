@@ -4,9 +4,11 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
@@ -15,11 +17,16 @@
 <meta property="og:description" content="人可以不断的进行自我复盘进行迭代，那么agent是不是也可以啊？于是尝试在它每天的定时任务后面加了一句话，结果，agent仿佛开了挂，之前一个小时的任务，现在几分钟干完。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib365xib1ictVKeWWqtfkQaPn93gLgoSKzZSQgkCH1rTeqsRRhCbyBqzpAODpoXUQSiaVlvHeXpgCibrb0CAkaVGIKthdIK0mwRLFsw/640?from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2026-12-05T00:56:34+08:00">
+<meta property="article:modified_time" content="2026-12-05T00:56:34+08:00">
+
 <title>一句话让Agent自己复盘，1小时的活几分钟干完</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html"},"headline":"一句话让Agent自己复盘，1小时的活几分钟干完","description":"人可以不断的进行自我复盘进行迭代，那么agent是不是也可以啊？于是尝试在它每天的定时任务后面加了一句话，结果，agent仿佛开了挂，之前一个小时的任务，现在几分钟干完。","image":["https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib365xib1ictVKeWWqtfkQaPn93gLgoSKzZSQgkCH1rTeqsRRhCbyBqzpAODpoXUQSiaVlvHeXpgCibrb0CAkaVGIKthdIK0mwRLFsw/640?from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2026-12-05T00:56:34+08:00","dateModified":"2026-12-05T00:56:34+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"一句话让Agent自己复盘，1小时的活几分钟干完","item":"https://126.plus/post/yi-ju-hua-rang-Agent-zi-ji-fu-pan-%EF%BC%8C1-xiao-shi-de-huo-ji-fen-zhong-gan-wan.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,6 +89,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-12-05">2026-12-05</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>人可以不断的进行自我复盘进行迭代，那么agent是不是也可以啊？于是尝试在它每天的定时任务后面加了一句话，结果，agent仿佛开了挂，之前一个小时的任务，现在几分钟干完。</p>
 <p>我有个 agent 叫 mini，跑在 OpenClaw 里。它身上挂着一条定时任务，每天 21:30 开跑，盯各家大模型厂商的动态：新模型、新论文、新开的代码仓库，抓到就整理成一份简报推给我。</p>
 <p>活干得不算差，就是两个毛病。一是慢，一趟下来一个小时左右。二是闷，中间它查了什么、查了几遍、哪一步最费时间，我不知道。我能看到的只有最后那份简报。（有点像等一份不显示骑手位置的外卖，你只知道它超时了）</p>
@@ -82,7 +103,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>我没写提示词模板，也没查文档，直接在它的简报下面回了一句。原话照抄，想拿去用的把“这个任务”换成你的任务名就行：</p>
 <p><code class="notranslate">每天这个任务处理完的话，后面要再加一个对整个任务的执行以及推送过程的一个复盘，看还有哪些可以进行一下优化的</code></p>
 <p>（对，就这么口语，“一个”用了两次，我也没改）</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4857ecb714682a986241fc00afdc8356f18ee72917ca30347f45473e43d3fe93/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233363578696231696374564b6557577174666b5161506e3933674c676f534b7a5a5351676b434831725465717352526843627942717a70414f44706f585551536961566c76486558706743696272623043416b615647494b746864494b306d77524c4673772f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/4857ecb714682a986241fc00afdc8356f18ee72917ca30347f45473e43d3fe93/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233363578696231696374564b6557577174666b5161506e3933674c676f534b7a5a5351676b434831725465717352526843627942717a70414f44706f585551536961566c76486558706743696272623043416b615647494b746864494b306d77524c4673772f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib365xib1ictVKeWWqtfkQaPn93gLgoSKzZSQgkCH1rTeqsRRhCbyBqzpAODpoXUQSiaVlvHeXpgCibrb0CAkaVGIKthdIK0mwRLFsw/640?from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4857ecb714682a986241fc00afdc8356f18ee72917ca30347f45473e43d3fe93/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233363578696231696374564b6557577174666b5161506e3933674c676f534b7a5a5351676b434831725465717352526843627942717a70414f44706f585551536961566c76486558706743696272623043416b615647494b746864494b306d77524c4673772f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/4857ecb714682a986241fc00afdc8356f18ee72917ca30347f45473e43d3fe93/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233363578696231696374564b6557577174666b5161506e3933674c676f534b7a5a5351676b434831725465717352526843627942717a70414f44706f585551536961566c76486558706743696272623043416b615647494b746864494b306d77524c4673772f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="一句话让Agent自己复盘，1小时的活几分钟干完" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib365xib1ictVKeWWqtfkQaPn93gLgoSKzZSQgkCH1rTeqsRRhCbyBqzpAODpoXUQSiaVlvHeXpgCibrb0CAkaVGIKthdIK0mwRLFsw/640?from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>它回了我一大段，意思是这样的。</p>
 <p>任务单里加了第 7 步：简报推出去以后立刻自查，复盘直接附在简报末尾。哪天没抓到新动态，复盘只写进它自己的台账，不单独发消息。</p>
 <p>复盘固定看六项。翻成人话：</p>
@@ -128,7 +149,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>我写了 51 个字，它回了一大段，定了六项检查，还自曝了两条旧账。有点像你跟实习生说了句“以后注意质量”，第二天收到一份 SOP。</p>
 <p>二、第一份复盘：不是检讨书，是改动清单</p>
 <p>第二天晚上，简报末尾多了一小块，标题就两个字：复盘。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9df468b49676009961903f876bd907c7552aa32f23661be506f176ee87a93ddd/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233324b736c796e7a52316d537461346d4c646769616f777a306f436377305535584542774c6175636d716f34674467775856764d704178434e644b42716179747a6d4b306d513935714769615978674d6e3849614e64586d57454f416c784f615455452f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/9df468b49676009961903f876bd907c7552aa32f23661be506f176ee87a93ddd/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233324b736c796e7a52316d537461346d4c646769616f777a306f436377305535584542774c6175636d716f34674467775856764d704178434e644b42716179747a6d4b306d513935714769615978674d6e3849614e64586d57454f416c784f615455452f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib32KslynzR1mSta4mLdgiaowz0oCcw0U5XEBwLaucmqo4gDgwXVvMpAxCNdKBqaytzmK0mQ95qGiaYxgMn8IaNdXmWEOAlxOaTUE/640?from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9df468b49676009961903f876bd907c7552aa32f23661be506f176ee87a93ddd/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233324b736c796e7a52316d537461346d4c646769616f777a306f436377305535584542774c6175636d716f34674467775856764d704178434e644b42716179747a6d4b306d513935714769615978674d6e3849614e64586d57454f416c784f615455452f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/9df468b49676009961903f876bd907c7552aa32f23661be506f176ee87a93ddd/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f424166546338696233324b736c796e7a52316d537461346d4c646769616f777a306f436377305535584542774c6175636d716f34674467775856764d704178434e644b42716179747a6d4b306d513935714769615978674d6e3849614e64586d57454f416c784f615455452f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="一句话让Agent自己复盘，1小时的活几分钟干完" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib32KslynzR1mSta4mLdgiaowz0oCcw0U5XEBwLaucmqo4gDgwXVvMpAxCNdKBqaytzmK0mQ95qGiaYxgMn8IaNdXmWEOAlxOaTUE/640?from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
 <p>那一趟它查了 22 次，覆盖 12 家厂商。复盘里交上来 3 条漏检补报、1 条误判、3 条优化、3 条等我确认的事。</p>
 <p>漏检的 3 条里有一条，智谱的 GLM-5.4 API 白天就上线了。前一个班把发布记录页判成 404，模型页改版以后也没去核验，就这么漏了过去。这一班是顺着网站的 llms.txt（网站放在根目录、专门写给 AI 看的一份说明）找到新地址，才检出来的。</p>
 <p>误判那条更实在。它自己交代：搜索工具的时间筛选和域名筛选两个参数实际都没生效，搜出来的结果既不带日期也不限域名，查询这一层基本是坏的。</p>
@@ -139,7 +160,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>3 条待确认的事里，有一条是它的台账已经写到 31.9KB，快到 34KB 那条截断线，问我要不要把旧的扫描记录挪到单独的文件里。动台账的事它不自己拍板，列出来等我。</p>
 <p>我回的字比上次少 50 个：</p>
 <p><code class="notranslate">优化</code></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/385e46a887523ea874fb17b0a4387d82c415f2d14abb491a23a8573874847c52/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f42416654633869623156346e6e77654848753076496d596e774d7453586762785a484567357a57344c435a706963666752696369626467483376357a4a6878504151696166615178735368764c78466b69635a7063366c33643479536857646a4c526c6733593334646456714e512f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/385e46a887523ea874fb17b0a4387d82c415f2d14abb491a23a8573874847c52/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f42416654633869623156346e6e77654848753076496d596e774d7453586762785a484567357a57344c435a706963666752696369626467483376357a4a6878504151696166615178735368764c78466b69635a7063366c33643479536857646a4c526c6733593334646456714e512f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib1V4nnweHHu0vImYnwMtSXgbxZHEg5zW4LCZpicfgRicibdgH3v5zJhxPAQiafaQxsShvLxFkicZpc6l3d4yShWdjLRlg3Y34ddVqNQ/640?from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/385e46a887523ea874fb17b0a4387d82c415f2d14abb491a23a8573874847c52/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f42416654633869623156346e6e77654848753076496d596e774d7453586762785a484567357a57344c435a706963666752696369626467483376357a4a6878504151696166615178735368764c78466b69635a7063366c33643479536857646a4c526c6733593334646456714e512f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/385e46a887523ea874fb17b0a4387d82c415f2d14abb491a23a8573874847c52/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f48646f42416654633869623156346e6e77654848753076496d596e774d7453586762785a484567357a57344c435a706963666752696369626467483376357a4a6878504151696166615178735368764c78466b69635a7063366c33643479536857646a4c526c6733593334646456714e512f3634303f66726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="一句话让Agent自己复盘，1小时的活几分钟干完" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/HdoBAfTc8ib1V4nnweHHu0vImYnwMtSXgbxZHEg5zW4LCZpicfgRicibdgH3v5zJhxPAQiafaQxsShvLxFkicZpc6l3d4yShWdjLRlg3Y34ddVqNQ/640?from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
 <p>发出去那一下，确实有点批奏章的意思。它写奏折，我朱批一个字。</p>
 <p>它回话：三条优化都写进了任务单和台账，明晚 21:30 那一班开始生效。顺手把几个漏检的原因也补了：订阅源的回看改成 48 小时，靠已经报过的记录去重，不再靠时间窗硬截；遇到页面 404 先回去查 llms.txt；搜索工具只能当线索，不能拿它下“没有新动态”的结论。</p>
 <p>还有一条，是我之前没搞明白的。那天晚上我收到了两份简报，原因它自己查出来了：这个任务单次上限 20 分钟，连着两次超时，超时后系统自动重跑。它说一并修了。</p>
@@ -160,6 +181,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>我是LSP，一个十八年的老猿，AI实战者，希望我的分享可以帮到你！</p>
 <p><strong>关注我的公众号"LSP做AI"</strong>，第一时间获取更多AI干货！</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -211,7 +245,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

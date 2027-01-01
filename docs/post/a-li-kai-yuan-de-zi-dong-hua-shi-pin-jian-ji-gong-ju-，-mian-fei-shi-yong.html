@@ -4,9 +4,11 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/a-li-kai-yuan-de-zi-dong-hua-shi-pin-jian-ji-gong-ju-%EF%BC%8C-mian-fei-shi-yong.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
@@ -15,11 +17,16 @@
 <meta property="og:description" content="这几年短视频非常火爆，尤其是抖音等短视频平台的崛起，很多人都可以把自己的日常生活或者工作发到网上，吸引很多人的关注，也有一些人因此赚到了人生第一桶金。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/a-li-kai-yuan-de-zi-dong-hua-shi-pin-jian-ji-gong-ju-%EF%BC%8C-mian-fei-shi-yong.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_jpg/xErpzPePMS6eOSvCrflLsB1QJ1IfyIibwxyl01xicaUibdOutMCgZMTuXrpUILPAo3pRwgVMibOib14EuGU0ibiasFW7A/640?wx_fmt=jpeg">
+
+<meta property="article:published_time" content="2024-05-29T07:38:49+08:00">
+<meta property="article:modified_time" content="2024-05-29T07:38:49+08:00">
+
 <title>阿里开源的自动化视频剪辑工具，免费使用</title>
 <link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/a-li-kai-yuan-de-zi-dong-hua-shi-pin-jian-ji-gong-ju-%EF%BC%8C-mian-fei-shi-yong.html"},"headline":"阿里开源的自动化视频剪辑工具，免费使用","description":"这几年短视频非常火爆，尤其是抖音等短视频平台的崛起，很多人都可以把自己的日常生活或者工作发到网上，吸引很多人的关注，也有一些人因此赚到了人生第一桶金。","image":["https://mmbiz.qpic.cn/mmbiz_jpg/xErpzPePMS6eOSvCrflLsB1QJ1IfyIibwxyl01xicaUibdOutMCgZMTuXrpUILPAo3pRwgVMibOib14EuGU0ibiasFW7A/640?wx_fmt=jpeg"],"datePublished":"2024-05-29T07:38:49+08:00","dateModified":"2024-05-29T07:38:49+08:00","keywords":"TODO","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"TODO","item":"https://126.plus/tag/TODO.html"},{"@type":"ListItem","position":3,"name":"阿里开源的自动化视频剪辑工具，免费使用","item":"https://126.plus/post/a-li-kai-yuan-de-zi-dong-hua-shi-pin-jian-ji-gong-ju-%EF%BC%8C-mian-fei-shi-yong.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -83,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/TODO.html" rel="tag">TODO</a> · <time datetime="2024-05-29">2024-05-29</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>这几年短视频非常火爆，尤其是抖音等短视频平台的崛起，很多人都可以把自己的日常生活或者工作发到网上，吸引很多人的关注，也有一些人因此赚到了人生第一桶金。</p>
 <p>然后剪辑视频却是一件非常耗费精力的事情，经常要几个小时才能剪出来一个视频。</p>
 <p>今天给大家推荐一个阿里开源的自动化视频剪辑工具—FunClip，可以帮助大家轻松剪辑视频。</p>
@@ -110,16 +131,16 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </li>
 </ul>
 <p>而且FunClip还加入了大语言模型智能裁剪功能，集成了qwen系列，gpt系列等模型，提供默认prompt，我们也可以训练自己的prompt，还支持通过FunASR开源的SeACo-Paraformer模型在视频剪辑中进一步支持热词定制化。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ce6909746a3e386d8425082185a64d95e4197e3d1401d25e17ea27a7a02e7a5b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f784572707a5065504d5336654f53764372666c4c734231514a314966794969627778796c303178696361556962644f75744d43675a4d547558727055494c50416f3370527767564d69624f6962313445754755306962696173465737412f3634303f77785f666d743d6a706567"><img src="https://camo.githubusercontent.com/ce6909746a3e386d8425082185a64d95e4197e3d1401d25e17ea27a7a02e7a5b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f784572707a5065504d5336654f53764372666c4c734231514a314966794969627778796c303178696361556962644f75744d43675a4d547558727055494c50416f3370527767564d69624f6962313445754755306962696173465737412f3634303f77785f666d743d6a706567" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/xErpzPePMS6eOSvCrflLsB1QJ1IfyIibwxyl01xicaUibdOutMCgZMTuXrpUILPAo3pRwgVMibOib14EuGU0ibiasFW7A/640?wx_fmt=jpeg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ce6909746a3e386d8425082185a64d95e4197e3d1401d25e17ea27a7a02e7a5b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f784572707a5065504d5336654f53764372666c4c734231514a314966794969627778796c303178696361556962644f75744d43675a4d547558727055494c50416f3370527767564d69624f6962313445754755306962696173465737412f3634303f77785f666d743d6a706567"><img src="https://camo.githubusercontent.com/ce6909746a3e386d8425082185a64d95e4197e3d1401d25e17ea27a7a02e7a5b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f784572707a5065504d5336654f53764372666c4c734231514a314966794969627778796c303178696361556962644f75744d43675a4d547558727055494c50416f3370527767564d69624f6962313445754755306962696173465737412f3634303f77785f666d743d6a706567" alt="阿里开源的自动化视频剪辑工具，免费使用" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/xErpzPePMS6eOSvCrflLsB1QJ1IfyIibwxyl01xicaUibdOutMCgZMTuXrpUILPAo3pRwgVMibOib14EuGU0ibiasFW7A/640?wx_fmt=jpeg" style="max-width: 100%;"></a></p>
 <h2><strong>安装🔨</strong></h2>
-<p><strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c895239bd32b31c1fbc610ad6a22ded9b9bbf64a8c42651f0eebc4b77a241fe1/68747470733a2f2f7265732e77782e71712e636f6d2f742f77785f6665642f77652d656d6f6a692f7265732f76312e332e31302f6173736574732f6e6577656d6f6a692f4e6f50726f622e706e67"><img src="https://camo.githubusercontent.com/c895239bd32b31c1fbc610ad6a22ded9b9bbf64a8c42651f0eebc4b77a241fe1/68747470733a2f2f7265732e77782e71712e636f6d2f742f77785f6665642f77652d656d6f6a692f7265732f76312e332e31302f6173736574732f6e6577656d6f6a692f4e6f50726f622e706e67" alt="" data-canonical-src="https://res.wx.qq.com/t/wx_fed/we-emoji/res/v1.3.10/assets/newemoji/NoProb.png" style="max-width: 100%;"></a><br>
+<p><strong><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c895239bd32b31c1fbc610ad6a22ded9b9bbf64a8c42651f0eebc4b77a241fe1/68747470733a2f2f7265732e77782e71712e636f6d2f742f77785f6665642f77652d656d6f6a692f7265732f76312e332e31302f6173736574732f6e6577656d6f6a692f4e6f50726f622e706e67"><img src="https://camo.githubusercontent.com/c895239bd32b31c1fbc610ad6a22ded9b9bbf64a8c42651f0eebc4b77a241fe1/68747470733a2f2f7265732e77782e71712e636f6d2f742f77785f6665642f77652d656d6f6a692f7265732f76312e332e31302f6173736574732f6e6577656d6f6a692f4e6f50726f622e706e67" alt="阿里开源的自动化视频剪辑工具，免费使用" data-canonical-src="https://res.wx.qq.com/t/wx_fed/we-emoji/res/v1.3.10/assets/newemoji/NoProb.png" style="max-width: 100%;"></a><br>
  安装python环境</strong></p>
 <p>FunClip的运行仅依赖python环境，所以我们只需要搭建好python环境就OK了。</p>
 <div class="highlight highlight-source-ini"><pre class="notranslate">git clone https://github.com/alibaba-damo-academy/FunClip.git
 cd FunClip
 
 pip install -r ./requirements.txt</pre></div>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/98a8c24a36893dcae414dff90215f40d5a0d4e5c819d4c784381e2fd8f10c9a8/68747470733a2f2f7265732e77782e71712e636f6d2f742f77785f6665642f77652d656d6f6a692f7265732f76312e332e31302f6173736574732f6e6577656d6f6a692f4c65744d655365652e706e67"><img src="https://camo.githubusercontent.com/98a8c24a36893dcae414dff90215f40d5a0d4e5c819d4c784381e2fd8f10c9a8/68747470733a2f2f7265732e77782e71712e636f6d2f742f77785f6665642f77652d656d6f6a692f7265732f76312e332e31302f6173736574732f6e6577656d6f6a692f4c65744d655365652e706e67" alt="" data-canonical-src="https://res.wx.qq.com/t/wx_fed/we-emoji/res/v1.3.10/assets/newemoji/LetMeSee.png" style="max-width: 100%;"></a> <strong>安装 imagemagick</strong></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/98a8c24a36893dcae414dff90215f40d5a0d4e5c819d4c784381e2fd8f10c9a8/68747470733a2f2f7265732e77782e71712e636f6d2f742f77785f6665642f77652d656d6f6a692f7265732f76312e332e31302f6173736574732f6e6577656d6f6a692f4c65744d655365652e706e67"><img src="https://camo.githubusercontent.com/98a8c24a36893dcae414dff90215f40d5a0d4e5c819d4c784381e2fd8f10c9a8/68747470733a2f2f7265732e77782e71712e636f6d2f742f77785f6665642f77652d656d6f6a692f7265732f76312e332e31302f6173736574732f6e6577656d6f6a692f4c65744d655365652e706e67" alt="阿里开源的自动化视频剪辑工具，免费使用" data-canonical-src="https://res.wx.qq.com/t/wx_fed/we-emoji/res/v1.3.10/assets/newemoji/LetMeSee.png" style="max-width: 100%;"></a> <strong>安装 imagemagick</strong></p>
 <p>希望使用自动生成字幕的视频裁剪功能，那么需要安装imagemagick：</p>
 <ul>
 <li>Ubuntu</li>
@@ -161,17 +182,30 @@ sed <span class="pl-k">-</span>i <span class="pl-s"><span class="pl-pds">'</span
 <p>点击“裁剪”或“裁剪+字幕”按钮</p>
 </li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7b9dd897a63d52a9bab8038532b1dd9f0bc134f1bc14cf140250999ee0a3c7a8/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f784572707a5065504d5336654f53764372666c4c734231514a31496679496962777969634f6f5330455636464a4548504e6a63336f316449353233484c454b304a37376d4772493266613469624161785462434a696138674a772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/7b9dd897a63d52a9bab8038532b1dd9f0bc134f1bc14cf140250999ee0a3c7a8/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f784572707a5065504d5336654f53764372666c4c734231514a31496679496962777969634f6f5330455636464a4548504e6a63336f316449353233484c454b304a37376d4772493266613469624161785462434a696138674a772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/xErpzPePMS6eOSvCrflLsB1QJ1IfyIibwyicOoS0EV6FJEHPNjc3o1dI523HLEK0J77mGrI2fa4ibAaxTbCJia8gJw/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7b9dd897a63d52a9bab8038532b1dd9f0bc134f1bc14cf140250999ee0a3c7a8/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f784572707a5065504d5336654f53764372666c4c734231514a31496679496962777969634f6f5330455636464a4548504e6a63336f316449353233484c454b304a37376d4772493266613469624161785462434a696138674a772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/7b9dd897a63d52a9bab8038532b1dd9f0bc134f1bc14cf140250999ee0a3c7a8/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f784572707a5065504d5336654f53764372666c4c734231514a31496679496962777969634f6f5330455636464a4548504e6a63336f316449353233484c454b304a37376d4772493266613469624161785462434a696138674a772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="阿里开源的自动化视频剪辑工具，免费使用" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/xErpzPePMS6eOSvCrflLsB1QJ1IfyIibwyicOoS0EV6FJEHPNjc3o1dI523HLEK0J77mGrI2fa4ibAaxTbCJia8gJw/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>使用大语言模型裁剪请参考如下教程：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e50eca360b86efb62894f3b3926de298c46c4a2151098b58534133f23cc705e2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f784572707a5065504d5336654f53764372666c4c734231514a31496679496962777a447938726c39386e6753546963596d6f78644b306a5a363969614268727a4f39527277716c4e596733796564644536564e38336f4455412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/e50eca360b86efb62894f3b3926de298c46c4a2151098b58534133f23cc705e2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f784572707a5065504d5336654f53764372666c4c734231514a31496679496962777a447938726c39386e6753546963596d6f78644b306a5a363969614268727a4f39527277716c4e596733796564644536564e38336f4455412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/xErpzPePMS6eOSvCrflLsB1QJ1IfyIibwzDy8rl98ngSTicYmoxdK0jZ69iaBhrzO9RrwqlNYg3yeddE6VN83oDUA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e50eca360b86efb62894f3b3926de298c46c4a2151098b58534133f23cc705e2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f784572707a5065504d5336654f53764372666c4c734231514a31496679496962777a447938726c39386e6753546963596d6f78644b306a5a363969614268727a4f39527277716c4e596733796564644536564e38336f4455412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/e50eca360b86efb62894f3b3926de298c46c4a2151098b58534133f23cc705e2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f784572707a5065504d5336654f53764372666c4c734231514a31496679496962777a447938726c39386e6753546963596d6f78644b306a5a363969614268727a4f39527277716c4e596733796564644536564e38336f4455412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="阿里开源的自动化视频剪辑工具，免费使用" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/xErpzPePMS6eOSvCrflLsB1QJ1IfyIibwzDy8rl98ngSTicYmoxdK0jZ69iaBhrzO9RrwqlNYg3yeddE6VN83oDUA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>FunClip 在魔塔社区部署了在线服务，可以通过下面的地址体验：</p>
 <p><a href="https://modelscope.cn/studios/iic/funasr%5C_app%5C_clipvideo/summary" rel="nofollow">https://modelscope.cn/studios/iic/funasr\_app\_clipvideo/summary</a></p>
 <p>我们可以上传自己的视频或者音频，也可以使用 FunClip 提供的demo：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c2e8a8913e3f2b8d426a9d59cd5287dfc0b3b1115c8f46bb98ea9e5bfceaba50/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f784572707a5065504d5336654f53764372666c4c734231514a3149667949696277696249306d4f696236504e444572487a4e6c735a776f6246614d577a4751696231566b69636963777a4e6a746b6c566c56324a4f6a306f6b4157772f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/c2e8a8913e3f2b8d426a9d59cd5287dfc0b3b1115c8f46bb98ea9e5bfceaba50/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f784572707a5065504d5336654f53764372666c4c734231514a3149667949696277696249306d4f696236504e444572487a4e6c735a776f6246614d577a4751696231566b69636963777a4e6a746b6c566c56324a4f6a306f6b4157772f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/xErpzPePMS6eOSvCrflLsB1QJ1IfyIibwibI0mOib6PNDErHzNlsZwobFaMWzGQib1VkicicwzNjtklVlV2JOj0okAWw/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c2e8a8913e3f2b8d426a9d59cd5287dfc0b3b1115c8f46bb98ea9e5bfceaba50/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f784572707a5065504d5336654f53764372666c4c734231514a3149667949696277696249306d4f696236504e444572487a4e6c735a776f6246614d577a4751696231566b69636963777a4e6a746b6c566c56324a4f6a306f6b4157772f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/c2e8a8913e3f2b8d426a9d59cd5287dfc0b3b1115c8f46bb98ea9e5bfceaba50/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f784572707a5065504d5336654f53764372666c4c734231514a3149667949696277696249306d4f696236504e444572487a4e6c735a776f6246614d577a4751696231566b69636963777a4e6a746b6c566c56324a4f6a306f6b4157772f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="阿里开源的自动化视频剪辑工具，免费使用" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/xErpzPePMS6eOSvCrflLsB1QJ1IfyIibwibI0mOib6PNDErHzNlsZwobFaMWzGQib1VkicicwzNjtklVlV2JOj0okAWw/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>更多内容，可以到github了解：</p>
 <p><a href="https://github.com/alibaba-damo-academy/FunClip">https://github.com/alibaba-damo-academy/FunClip</a></p>
 <p>总的来说，FunClip是一款完全开源、本地部署的自动化视频剪辑工具，可以帮助我们更加轻松地剪辑视频，记录我们的美好生活。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/zha-lie-%EF%BC%81-wen-zhang-fang-xie-%EF%BC%8C-yong-kimi-da-zao-zuo-bi-shen-qi-%EF%BC%81.html">炸裂！文章仿写，用kimi打造作弊神器！</a><span class="relatedDate">2024-07-12</span></li>
+        <li><a href="https://126.plus/post/yong-AI-fang-xie-wen-zhang-%EF%BC%8C10w%2B-bo-zhu-yuan-lai-shi-zhe-yang-zuo-de-%EF%BC%88-han-dui-hua-liu-cheng-%EF%BC%89.html">用AI仿写文章，10w+博主原来是这样做的（含对话流程）</a><span class="relatedDate">2024-07-08</span></li>
+        <li><a href="https://126.plus/post/shou-ba-shou-jiao-ni-ru-he-yong-kou-zi-%EF%BC%88COZE%EF%BC%89-da-zao-yi-ge-qi-ye-ji-de-zhi-shi-ku-ji-qi-ren.html">手把手教你如何用扣子（COZE）打造一个企业级的知识库机器人</a><span class="relatedDate">2024-06-11</span></li>
+        <li><a href="https://126.plus/post/yi-ge-ren-ru-he-kai-tong-gong-zhong-hao-%EF%BC%8C-xiao-bai-qi-hao-hou-bu-de-bu-zhi-de-shi-yong-xiao-gong-ju-%E3%80%82.html">一个人如何开通公众号，小白起号后不得不知的实用小工具。</a><span class="relatedDate">2024-06-06</span></li>
+        <li><a href="https://126.plus/post/AI-chuang-yi-xiang-mu-%EF%BC%9A-yong-Coze-tu-xiang-liu-da-zao-gao-jia-er-tong-yi-shu-xiang-ce-%20-yi-ben-qing-song-shou-mai-300-yuan-%EF%BC%88-fu-jiao-cheng-ji-Midjourney%20Prompt%EF%BC%89.html">AI创意项目：用Coze图像流打造高价儿童艺术相册 一本轻松售卖300元（附教程及Midjourney Prompt）</a><span class="relatedDate">2024-06-06</span></li>
+        <li><a href="https://126.plus/post/mian-fei-wu-xian-zhi-%EF%BC%81-yong-zhe-ge-%20AI%20-gong-ju-yi-jian-sheng-cheng-yuan-chuang-duan-shi-pin-%EF%BC%81-fu-xiang-xi-jiao-cheng.html">免费无限制！用这个 AI 工具一键生成原创短视频！附详细教程</a><span class="relatedDate">2024-06-06</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -223,7 +257,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/5-fen-zhong-jiao-ni-li-yong-fu-wu-qi-%EF%BC%8C-da-zao-1-ge-%207-24H-zhi-bo-de-zhi-bo-jian.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="最近在折腾无人直播。">
+<meta name="description" content="最近在折腾无人直播。觉得还挺有意思，接下来就分享一下如何实现。实现后就可以给一些主流的平台直播间不间断推流，达到无人直播的效果。">
 <meta property="og:title" content="5分钟教你利用服务器，打造1个 7*24H直播的直播间">
-<meta property="og:description" content="最近在折腾无人直播。">
+<meta property="og:description" content="最近在折腾无人直播。觉得还挺有意思，接下来就分享一下如何实现。实现后就可以给一些主流的平台直播间不间断推流，达到无人直播的效果。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/5-fen-zhong-jiao-ni-li-yong-fu-wu-qi-%EF%BC%8C-da-zao-1-ge-%207-24H-zhi-bo-de-zhi-bo-jian.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icANvToltm4mBibg1Pa3XWFziaxCcjSOVawvvC9ELLkshah9Yjic72soe17Q/640?wx_fmt=png">
+
+<meta property="article:published_time" content="2023-07-01T17:04:14+08:00">
+<meta property="article:modified_time" content="2023-07-01T17:04:14+08:00">
+
 <title>5分钟教你利用服务器，打造1个 7*24H直播的直播间</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/5-fen-zhong-jiao-ni-li-yong-fu-wu-qi-%EF%BC%8C-da-zao-1-ge-%207-24H-zhi-bo-de-zhi-bo-jian.html"},"headline":"5分钟教你利用服务器，打造1个 7*24H直播的直播间","description":"最近在折腾无人直播。觉得还挺有意思，接下来就分享一下如何实现。实现后就可以给一些主流的平台直播间不间断推流，达到无人直播的效果。","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icANvToltm4mBibg1Pa3XWFziaxCcjSOVawvvC9ELLkshah9Yjic72soe17Q/640?wx_fmt=png"],"datePublished":"2023-07-01T17:04:14+08:00","dateModified":"2023-07-01T17:04:14+08:00","keywords":"项目","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"项目","item":"https://126.plus/tag/xiang-mu.html"},{"@type":"ListItem","position":3,"name":"5分钟教你利用服务器，打造1个 7*24H直播的直播间","item":"https://126.plus/post/5-fen-zhong-jiao-ni-li-yong-fu-wu-qi-%EF%BC%8C-da-zao-1-ge-%207-24H-zhi-bo-de-zhi-bo-jian.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -83,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a> · <time datetime="2023-07-01">2023-07-01</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>最近在折腾无人直播。觉得还挺有意思，接下来就分享一下如何实现。实现后就可以给一些主流的平台直播间不间断推流，达到无人直播的效果。 前提：拥有一台服务器。最好流量是1T或者以上。直播对流量要求比较高，视频码率越大，越费流量，所以最好买个国外的服务器。流量相对便宜。 接下来开始整，以centos作为演示搭建平台：</p>
 <ol>
 <li>先vim创建文件，然后复制lala大佬的写的比较傻瓜式的操作的脚本，给放到服务器上，脚本内容如下：我这里创建的文件名字是test.sh。（ 就是vim test.sh 。然后输入i进入编辑模式，然后复制粘贴以下内容，然后:wq 保存退出即可应该都会用vim吧，不会的可以留言~ ）</li>
@@ -92,20 +113,20 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <ol start="2">
 <li>第一步如果折腾好的话是这样的</li>
 </ol>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a1c482a8a14e13f2b0b62d5905f4c38ee345994eb8f7d7f8ea4066f6b3ef815d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963414e76546f6c746d346d42696267315061335857467a69617843636a534f56617776764339454c4c6b7368616839596a69633732736f653137512f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/a1c482a8a14e13f2b0b62d5905f4c38ee345994eb8f7d7f8ea4066f6b3ef815d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963414e76546f6c746d346d42696267315061335857467a69617843636a534f56617776764339454c4c6b7368616839596a69633732736f653137512f3634303f77785f666d743d706e67" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icANvToltm4mBibg1Pa3XWFziaxCcjSOVawvvC9ELLkshah9Yjic72soe17Q/640?wx_fmt=png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a1c482a8a14e13f2b0b62d5905f4c38ee345994eb8f7d7f8ea4066f6b3ef815d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963414e76546f6c746d346d42696267315061335857467a69617843636a534f56617776764339454c4c6b7368616839596a69633732736f653137512f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/a1c482a8a14e13f2b0b62d5905f4c38ee345994eb8f7d7f8ea4066f6b3ef815d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963414e76546f6c746d346d42696267315061335857467a69617843636a534f56617776764339454c4c6b7368616839596a69633732736f653137512f3634303f77785f666d743d706e67" alt="5分钟教你利用服务器，打造1个 7*24H直播的直播间" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icANvToltm4mBibg1Pa3XWFziaxCcjSOVawvvC9ELLkshah9Yjic72soe17Q/640?wx_fmt=png" style="max-width: 100%;"></a></p>
 <p>然后执行bash test.sh。显示这样</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9b5e2adbf66a2e3f222705a606f5e19446d36b36ef538bbffdc48c296fba3705/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963415247504c7769636c3067306f4a623564665572306b3770575362475433766b63696366373769617069626b6d75534f7a536432364152634f61412f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/9b5e2adbf66a2e3f222705a606f5e19446d36b36ef538bbffdc48c296fba3705/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963415247504c7769636c3067306f4a623564665572306b3770575362475433766b63696366373769617069626b6d75534f7a536432364152634f61412f3634303f77785f666d743d706e67" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icARGPLwicl0g0oJb5dfUr0k7pWSbGT3vkcicf77iapibkmuSOzSd26ARcOaA/640?wx_fmt=png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9b5e2adbf66a2e3f222705a606f5e19446d36b36ef538bbffdc48c296fba3705/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963415247504c7769636c3067306f4a623564665572306b3770575362475433766b63696366373769617069626b6d75534f7a536432364152634f61412f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/9b5e2adbf66a2e3f222705a606f5e19446d36b36ef538bbffdc48c296fba3705/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963415247504c7769636c3067306f4a623564665572306b3770575362475433766b63696366373769617069626b6d75534f7a536432364152634f61412f3634303f77785f666d743d706e67" alt="5分钟教你利用服务器，打造1个 7*24H直播的直播间" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icARGPLwicl0g0oJb5dfUr0k7pWSbGT3vkcicf77iapibkmuSOzSd26ARcOaA/640?wx_fmt=png" style="max-width: 100%;"></a></p>
 <ol start="3">
 <li>
-<p>选择1，回车，yes，先安装FFmpeg。 安装完成之后，再次允许脚本。这次我们选择2.<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/eb1e5bef9bffc5382513764fca4c6ca5fde590d5915a075e468d8f4342485600/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d50583769634138426854704172436651316963664d334f4c4b564a6c6648616e654c696274746f696255324b3754544e3549614971526963305a6865596e57772f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/eb1e5bef9bffc5382513764fca4c6ca5fde590d5915a075e468d8f4342485600/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d50583769634138426854704172436651316963664d334f4c4b564a6c6648616e654c696274746f696255324b3754544e3549614971526963305a6865596e57772f3634303f77785f666d743d706e67" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icA8BhTpArCfQ1icfM3OLKVJlfHaneLibttoibU2K7TTN5IaIqRic0ZheYnWw/640?wx_fmt=png" style="max-width: 100%;"></a></p>
+<p>选择1，回车，yes，先安装FFmpeg。 安装完成之后，再次允许脚本。这次我们选择2.<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/eb1e5bef9bffc5382513764fca4c6ca5fde590d5915a075e468d8f4342485600/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d50583769634138426854704172436651316963664d334f4c4b564a6c6648616e654c696274746f696255324b3754544e3549614971526963305a6865596e57772f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/eb1e5bef9bffc5382513764fca4c6ca5fde590d5915a075e468d8f4342485600/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d50583769634138426854704172436651316963664d334f4c4b564a6c6648616e654c696274746f696255324b3754544e3549614971526963305a6865596e57772f3634303f77785f666d743d706e67" alt="5分钟教你利用服务器，打造1个 7*24H直播的直播间" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icA8BhTpArCfQ1icfM3OLKVJlfHaneLibttoibU2K7TTN5IaIqRic0ZheYnWw/640?wx_fmt=png" style="max-width: 100%;"></a></p>
 </li>
 <li>
 <p>这一步我们需要准备推流地址和推流码。这里我以youtube的为例子，把推流地址和推流码复制过来。</p>
 </li>
 </ol>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3ef3840f2dad6e374a294641a564f4d6dd9b4e013ee02565ca3f402115f8799e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963416c37774e6e7a7647646333556c76704b334d4230464e594951645948304c307a4a4a534b31786576696263313469624d44597676505a4a412f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/3ef3840f2dad6e374a294641a564f4d6dd9b4e013ee02565ca3f402115f8799e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963416c37774e6e7a7647646333556c76704b334d4230464e594951645948304c307a4a4a534b31786576696263313469624d44597676505a4a412f3634303f77785f666d743d706e67" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icAl7wNnzvGdc3UlvpK3MB0FNYIQdYH0L0zJJSK1xevibc14ibMDYvvPZJA/640?wx_fmt=png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3ef3840f2dad6e374a294641a564f4d6dd9b4e013ee02565ca3f402115f8799e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963416c37774e6e7a7647646333556c76704b334d4230464e594951645948304c307a4a4a534b31786576696263313469624d44597676505a4a412f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/3ef3840f2dad6e374a294641a564f4d6dd9b4e013ee02565ca3f402115f8799e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d5058376963416c37774e6e7a7647646333556c76704b334d4230464e594951645948304c307a4a4a534b31786576696263313469624d44597676505a4a412f3634303f77785f666d743d706e67" alt="5分钟教你利用服务器，打造1个 7*24H直播的直播间" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icAl7wNnzvGdc3UlvpK3MB0FNYIQdYH0L0zJJSK1xevibc14ibMDYvvPZJA/640?wx_fmt=png" style="max-width: 100%;"></a></p>
 <p>注意先复制1，然后复制2，这中间要有斜杠。有的直播平台会自己带，有的没有。最后服务器上是这样的。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9c0630c45e6b6ccc4a719e376a60173d5eaef60a7c1bbad207b39b2faba8be3f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d50583769634171576c716257366e466c71524b3070444a614e6e4b32685347684a566559497175676962456b75646c4b51455a316352503964314d6d672f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/9c0630c45e6b6ccc4a719e376a60173d5eaef60a7c1bbad207b39b2faba8be3f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d50583769634171576c716257366e466c71524b3070444a614e6e4b32685347684a566559497175676962456b75646c4b51455a316352503964314d6d672f3634303f77785f666d743d706e67" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icAqWlqbW6nFlqRK0pDJaNnK2hSGhJVeYIqugibEkudlKQEZ1cRP9d1Mmg/640?wx_fmt=png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9c0630c45e6b6ccc4a719e376a60173d5eaef60a7c1bbad207b39b2faba8be3f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d50583769634171576c716257366e466c71524b3070444a614e6e4b32685347684a566559497175676962456b75646c4b51455a316352503964314d6d672f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/9c0630c45e6b6ccc4a719e376a60173d5eaef60a7c1bbad207b39b2faba8be3f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d50583769634171576c716257366e466c71524b3070444a614e6e4b32685347684a566559497175676962456b75646c4b51455a316352503964314d6d672f3634303f77785f666d743d706e67" alt="5分钟教你利用服务器，打造1个 7*24H直播的直播间" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icAqWlqbW6nFlqRK0pDJaNnK2hSGhJVeYIqugibEkudlKQEZ1cRP9d1Mmg/640?wx_fmt=png" style="max-width: 100%;"></a></p>
 <p>一定要注意推流地址和推流码之间的'/' 5. 然后回车进入下一步。把MP4格式的视频准备好，就是把你想直播的mp4放到服务器上，不会命令行操作的可用moba这些的ssh终端操作。最好放在和这个脚本一个路径的地方，当然别的地方也可以，随意~ 6. 至此，我们推流脚本和要推流的视频都已经准备好了。其实已经开始直播了，但是我们这里要再使用一个screen工具来实现后台执行这个命令，让我们可以在服务器上可以继续干别的事情 yum -y install screen 。安装即可。 7.接着我们还是在当前路径，即视频和脚本所在的路径输入 screen。新建一个屏幕。然后执行bash test.sh 然后 输入2.然后输入推流地址和推流码。然后回车，然后输入你视频存放的路径。继续回车，选择是否要添加水印。如果服务器cpu不错。，可以开启，否则不开启。继续回车，就开始推流了</p>
 <ol start="8">
 <li>
@@ -115,9 +136,22 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>若是想中断直播，输入，screen -ls 。</p>
 </li>
 </ol>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4bde52b04cb16fc98b43b42a2662f3416ccd4bdd0c27a8c94fa02c606cd67d03/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d505837696341515855493753686344696347766d53614e445a5862696137776963756e55357077516169626e4d7a6a766a376d39334a4a455130424957334b512f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/4bde52b04cb16fc98b43b42a2662f3416ccd4bdd0c27a8c94fa02c606cd67d03/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d505837696341515855493753686344696347766d53614e445a5862696137776963756e55357077516169626e4d7a6a766a376d39334a4a455130424957334b512f3634303f77785f666d743d706e67" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icAQXUI7ShcDicGvmSaNDZXbia7wicunU5pwQaibnMzjvj7m93JJEQ0BIW3KQ/640?wx_fmt=png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4bde52b04cb16fc98b43b42a2662f3416ccd4bdd0c27a8c94fa02c606cd67d03/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d505837696341515855493753686344696347766d53614e445a5862696137776963756e55357077516169626e4d7a6a766a376d39334a4a455130424957334b512f3634303f77785f666d743d706e67"><img src="https://camo.githubusercontent.com/4bde52b04cb16fc98b43b42a2662f3416ccd4bdd0c27a8c94fa02c606cd67d03/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f30664d394a50564b394a55756c44616e447a496b585071776d386d505837696341515855493753686344696347766d53614e445a5862696137776963756e55357077516169626e4d7a6a766a376d39334a4a455130424957334b512f3634303f77785f666d743d706e67" alt="5分钟教你利用服务器，打造1个 7*24H直播的直播间" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/0fM9JPVK9JUulDanDzIkXPqwm8mPX7icAQXUI7ShcDicGvmSaNDZXbia7wicunU5pwQaibnMzjvj7m93JJEQ0BIW3KQ/640?wx_fmt=png" style="max-width: 100%;"></a></p>
 <p>看到前面的进程号之后，kill掉即可。 若要重新回去这个屏幕 screen -r 进程号 即可。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/tui-jian-%208%20-ge-zui-jin-huo-huo-huo-huo-de-kai-yuan-xiang-mu-%EF%BC%8C-deng-shang-%20GitHub%20-jin-ri-re-bang-%E3%80%82.html">推荐 8 个最近火火火火的开源项目，登上 GitHub 今日热榜。</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/GitHub%20465K%2B%20Star%EF%BC%81-quan-shi-jie-mian-fei-%20API%20-de-ji-he-ti-%EF%BC%81.html">GitHub 465K+ Star！全世界免费 API 的集合体！</a><span class="relatedDate">2026-09-05</span></li>
+        <li><a href="https://126.plus/post/AI%20-shi-dai-%20Markdown%20-you-huo-le-%EF%BC%8C7%20-kuan-%20GitHub%20-gao-zan-kai-yuan-bian-ji-qi-%E3%80%82.html">AI 时代 Markdown 又火了，7 款 GitHub 高赞开源编辑器。</a><span class="relatedDate">2026-08-27</span></li>
+        <li><a href="https://126.plus/post/bei-xia-zai-chao-%2087%20-wan-ci-%EF%BC%8C-you-yi-ge-shen-ji-%20Skill%20-kai-yuan-%EF%BC%81.html">被下载超 87 万次，又一个神级 Skill 开源！</a><span class="relatedDate">2026-08-17</span></li>
+        <li><a href="https://126.plus/post/zen-me-zai-kong-xian-shi-jian-yong-wang-luo-zhuan-qian-qie-shou-ru-bu-di-yu-50-%20-%20-bai-xiao-mo-%20-de-hui-da-%20-%20-zhi-hu.html">怎么在空闲时间用网络赚钱且收入不低于50? - 柏小陌 的回答 - 知乎</a><span class="relatedDate">2024-11-07</span></li>
+        <li><a href="https://126.plus/post/rang-ren-he-she-bei-miao-bian-dian-nao-di-er-ping-%EF%BC%8C-you-liu-lan-qi-jiu-xing-%EF%BC%81.html">让任何设备秒变电脑第二屏，有浏览器就行！</a><span class="relatedDate">2024-11-01</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -169,7 +203,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

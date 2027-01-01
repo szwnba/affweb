@@ -4,9 +4,11 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/du-Agent-shi-dai-le-%EF%BC%8C-wo-huan-shi-xiang-fen-xiang-gei-ni-zhe-12-ge-wo-zui-chang-yong-de-Prompt%E3%80%82.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
@@ -15,11 +17,16 @@
 <meta property="og:description" content="前两天发了个深度思考的Prompt，没想到大家反馈还挺好，然后也有人说，能不能把过去我写过以及一些最有用的Prompt整理个合集，再给大家分享一下。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/du-Agent-shi-dai-le-%EF%BC%8C-wo-huan-shi-xiang-fen-xiang-gei-ni-zhe-12-ge-wo-zui-chang-yong-de-Prompt%E3%80%82.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_jpg/2jjfQoZLoqURj9VvYSxohyK2ydhI7ko3QkiaprM00DnIiaZX0hTSiclWM2vflAicibaTKnibuOediaDSXoAFpCrwalo8TWOhrnv7HfyHXBdXzvfkx0/640?wx_fmt=jpeg#imgIndex=0">
+
+<meta property="article:published_time" content="2026-08-21T08:45:27+08:00">
+<meta property="article:modified_time" content="2026-08-21T08:45:27+08:00">
+
 <title>都Agent时代了，我还是想分享给你这12个我最常用的Prompt。</title>
 <link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/du-Agent-shi-dai-le-%EF%BC%8C-wo-huan-shi-xiang-fen-xiang-gei-ni-zhe-12-ge-wo-zui-chang-yong-de-Prompt%E3%80%82.html"},"headline":"都Agent时代了，我还是想分享给你这12个我最常用的Prompt。","description":"前两天发了个深度思考的Prompt，没想到大家反馈还挺好，然后也有人说，能不能把过去我写过以及一些最有用的Prompt整理个合集，再给大家分享一下。","image":["https://mmbiz.qpic.cn/mmbiz_jpg/2jjfQoZLoqURj9VvYSxohyK2ydhI7ko3QkiaprM00DnIiaZX0hTSiclWM2vflAicibaTKnibuOediaDSXoAFpCrwalo8TWOhrnv7HfyHXBdXzvfkx0/640?wx_fmt=jpeg#imgIndex=0"],"datePublished":"2026-08-21T08:45:27+08:00","dateModified":"2026-08-21T08:45:27+08:00","keywords":"OpenAI","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"OpenAI","item":"https://126.plus/tag/OpenAI.html"},{"@type":"ListItem","position":3,"name":"都Agent时代了，我还是想分享给你这12个我最常用的Prompt。","item":"https://126.plus/post/du-Agent-shi-dai-le-%EF%BC%8C-wo-huan-shi-xiang-fen-xiang-gei-ni-zhe-12-ge-wo-zui-chang-yong-de-Prompt%E3%80%82.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -83,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2026-08-21">2026-08-21</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>前两天发了个深度思考的Prompt，没想到大家反馈还挺好，然后也有人说，能不能把过去我写过以及一些最有用的Prompt整理个合集，再给大家分享一下。</p>
 <p>然后我就翻了一下，才发现过去几年，确实已经零零散散写过挺多了。</p>
 <p>只不过它们散落在很多篇不同的文章里。</p>
@@ -99,7 +120,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>问问题可能是这个世界上，跟AI交互最基础的一环。</p>
 <p>这一趴，专门帮你理清楚你的问题，只有知道自己真正想问的是什么，才有后面的一切。</p>
 <p>底层本质上，我非常推荐大家去读一下非常经典的一本书，在美团内部也被列为四大名著之一，就是尼尔·布朗的《学会提问》。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a2a95ee382ed2176065086cf9a09496b65cffd5287bb8cbe49f0529bfd0ce8cc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326a6a66516f5a4c6f7155526a3956765953786f68794b3279646849376b6f33516b696170724d3030446e4969615a583068545369636c574d3276666c416963696261544b6e6962754f656469614453586f414670437277616c6f3854574f68726e763748667948584264587a76666b78302f3634303f77785f666d743d6a70656723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/a2a95ee382ed2176065086cf9a09496b65cffd5287bb8cbe49f0529bfd0ce8cc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326a6a66516f5a4c6f7155526a3956765953786f68794b3279646849376b6f33516b696170724d3030446e4969615a583068545369636c574d3276666c416963696261544b6e6962754f656469614453586f414670437277616c6f3854574f68726e763748667948584264587a76666b78302f3634303f77785f666d743d6a70656723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/2jjfQoZLoqURj9VvYSxohyK2ydhI7ko3QkiaprM00DnIiaZX0hTSiclWM2vflAicibaTKnibuOediaDSXoAFpCrwalo8TWOhrnv7HfyHXBdXzvfkx0/640?wx_fmt=jpeg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a2a95ee382ed2176065086cf9a09496b65cffd5287bb8cbe49f0529bfd0ce8cc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326a6a66516f5a4c6f7155526a3956765953786f68794b3279646849376b6f33516b696170724d3030446e4969615a583068545369636c574d3276666c416963696261544b6e6962754f656469614453586f414670437277616c6f3854574f68726e763748667948584264587a76666b78302f3634303f77785f666d743d6a70656723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/a2a95ee382ed2176065086cf9a09496b65cffd5287bb8cbe49f0529bfd0ce8cc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f326a6a66516f5a4c6f7155526a3956765953786f68794b3279646849376b6f33516b696170724d3030446e4969615a583068545369636c574d3276666c416963696261544b6e6962754f656469614453586f414670437277616c6f3854574f68726e763748667948584264587a76666b78302f3634303f77785f666d743d6a70656723696d67496e6465783d30" alt="都Agent时代了，我还是想分享给你这12个我最常用的Prompt。" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/2jjfQoZLoqURj9VvYSxohyK2ydhI7ko3QkiaprM00DnIiaZX0hTSiclWM2vflAicibaTKnibuOediaDSXoAFpCrwalo8TWOhrnv7HfyHXBdXzvfkx0/640?wx_fmt=jpeg#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>当然，也有一些Skill，比如著名的grill me之类的，不过本质上其实都是互通的，就是怎么让你更加精确的进行提问。</p>
 <p>不过我不怎么喜欢在聊天的时候用Skill，有一些Prompt也会一直拷打我无限追问导致我很烦，所以有一个苏格拉底提问法是我最常用的。</p>
 <p>1. 苏格拉底式提问</p>
@@ -177,7 +198,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>它的核心只有两条轴。</p>
 <p>纵轴看一个东西怎么走到今天的，横轴看它今天跟一众竞品比到底有啥区别。两条轴交叉起来，才能看见历史上的选择，以及是怎么演化到今天这样的。</p>
 <p>之前那一版Prompt很长，这次我把它优化了一下，然后一定要配合各个AI产品的深度研究功能来用。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/abacabd0108fe9a9e147dd1e8a81ed2aa5817f28ab9b6b7fd81cb05eccc2ceb8/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f715731454c66314e4e6744376b3642794e69636c73454a756f344e7033454358764b6b4d574452576c45696136705169634a576d367130563045516f76696171426c397a44447573496e66424d66706e654a33523555487763645547387749394977716c4b492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/abacabd0108fe9a9e147dd1e8a81ed2aa5817f28ab9b6b7fd81cb05eccc2ceb8/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f715731454c66314e4e6744376b3642794e69636c73454a756f344e7033454358764b6b4d574452576c45696136705169634a576d367130563045516f76696171426c397a44447573496e66424d66706e654a33523555487763645547387749394977716c4b492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/2jjfQoZLoqW1ELf1NNgD7k6ByNiclsEJuo4Np3ECXvKkMWDRWlEia6pQicJWm6q0V0EQoviaqBl9zDDusInfBMfpneJ3R5UHwcdUG8wI9IwqlKI/640?wx_fmt=png&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/abacabd0108fe9a9e147dd1e8a81ed2aa5817f28ab9b6b7fd81cb05eccc2ceb8/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f715731454c66314e4e6744376b3642794e69636c73454a756f344e7033454358764b6b4d574452576c45696136705169634a576d367130563045516f76696171426c397a44447573496e66424d66706e654a33523555487763645547387749394977716c4b492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/abacabd0108fe9a9e147dd1e8a81ed2aa5817f28ab9b6b7fd81cb05eccc2ceb8/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f326a6a66516f5a4c6f715731454c66314e4e6744376b3642794e69636c73454a756f344e7033454358764b6b4d574452576c45696136705169634a576d367130563045516f76696171426c397a44447573496e66424d66706e654a33523555487763645547387749394977716c4b492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31" alt="都Agent时代了，我还是想分享给你这12个我最常用的Prompt。" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/2jjfQoZLoqW1ELf1NNgD7k6ByNiclsEJuo4Np3ECXvKkMWDRWlEia6pQicJWm6q0V0EQoviaqBl9zDDusInfBMfpneJ3R5UHwcdUG8wI9IwqlKI/640?wx_fmt=png&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
 <p>效果才是满血版。</p>
 <div class="highlight highlight-text-md"><pre class="notranslate">研究对象是：【填写产品、公司、人物、技术、行业或事件】。
 
@@ -485,6 +506,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>&gt;/ 投稿或爆料，请联系邮箱：<a href="mailto:wzglyay@virxact.com">wzglyay@virxact.com</a></p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
 
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="relatedDate">2026-09-26</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+    </ul>
+</nav>
+
+
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
 
@@ -535,7 +569,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

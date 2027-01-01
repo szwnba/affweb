@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/ruan-lu-you-zen-me-xuan-%EF%BC%8C-kan-zhe-yi-pian-jiu-gou-le.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="陆陆续续折腾软路由2年多了，越来越发现，软路由不单纯是一个路由器了，更多是一个**家用服务器**。">
+<meta name="description" content="陆陆续续折腾软路由2年多了，越来越发现，软路由不单纯是一个路由器了，更多是一个家用服务器。之前写过一篇关于软路由能干啥的，其实很多都超出路由上网的范畴了。">
 <meta property="og:title" content="软路由怎么选，看这一篇就够了">
-<meta property="og:description" content="陆陆续续折腾软路由2年多了，越来越发现，软路由不单纯是一个路由器了，更多是一个**家用服务器**。">
+<meta property="og:description" content="陆陆续续折腾软路由2年多了，越来越发现，软路由不单纯是一个路由器了，更多是一个家用服务器。之前写过一篇关于软路由能干啥的，其实很多都超出路由上网的范畴了。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/ruan-lu-you-zen-me-xuan-%EF%BC%8C-kan-zhe-yi-pian-jiu-gou-le.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_png/XMr9mJmCZvFnbg74zibNUnNlOL3yAtAia1D3VSnE2z0SeEDOVqBBowsXcJdRib45WN3dTrZTJyWEr8PxpfTCRRPMA/640?wx_fmt=png&amp;from=appmsg">
+
+<meta property="article:published_time" content="2024-10-18T14:56:05+08:00">
+<meta property="article:modified_time" content="2024-10-18T14:56:05+08:00">
+
 <title>软路由怎么选，看这一篇就够了</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/ruan-lu-you-zen-me-xuan-%EF%BC%8C-kan-zhe-yi-pian-jiu-gou-le.html"},"headline":"软路由怎么选，看这一篇就够了","description":"陆陆续续折腾软路由2年多了，越来越发现，软路由不单纯是一个路由器了，更多是一个家用服务器。之前写过一篇关于软路由能干啥的，其实很多都超出路由上网的范畴了。","image":["https://mmbiz.qpic.cn/mmbiz_png/XMr9mJmCZvFnbg74zibNUnNlOL3yAtAia1D3VSnE2z0SeEDOVqBBowsXcJdRib45WN3dTrZTJyWEr8PxpfTCRRPMA/640?wx_fmt=png&amp;from=appmsg"],"datePublished":"2024-10-18T14:56:05+08:00","dateModified":"2024-10-18T14:56:05+08:00","keywords":"Devops","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"Devops","item":"https://126.plus/tag/Devops.html"},{"@type":"ListItem","position":3,"name":"软路由怎么选，看这一篇就够了","item":"https://126.plus/post/ruan-lu-you-zen-me-xuan-%EF%BC%8C-kan-zhe-yi-pian-jiu-gou-le.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,6 +89,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/Devops.html" rel="tag">Devops</a> · <time datetime="2024-10-18">2024-10-18</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>陆陆续续折腾软路由2年多了，越来越发现，软路由不单纯是一个路由器了，更多是一个<strong>家用服务器</strong>。之前写过一篇关于软路由能干啥的，其实很多都超出路由上网的范畴了。</p>
 <p>作为家用服务器这类，需要满足<strong>长期运行</strong>、<strong>网络灵活</strong>、<strong>性能满足要求</strong>等几个方面，所以大家都把目光注意到路由器上，才有软路由这一说。目前软路由的形态主要有如下几种</p>
 <ul>
@@ -119,7 +140,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </ul>
 <p>当然，你以上技术都不具备，你有<strong>钞能力</strong>，哈哈哈，也行。现在淘宝，咸鱼、各种论坛，群都有这样的资源，可以直接找人来搞。</p>
 <p>选择软路由，需要考虑下家庭环境的网络布线，以及安装环境。如果你是工厂或者办公室一类有专门的弱电机房，当我没说。现在很多家庭的组网可能都是这样：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1dbc0bcd00b0d303074dfd9f59cdc9af2d7005584d9a13f3ee2e98d1a34409c2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131443356536e45327a30536545444f567142426f777358634a645269623435574e336454725a544a79574572385078706654435252504d412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/1dbc0bcd00b0d303074dfd9f59cdc9af2d7005584d9a13f3ee2e98d1a34409c2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131443356536e45327a30536545444f567142426f777358634a645269623435574e336454725a544a79574572385078706654435252504d412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/XMr9mJmCZvFnbg74zibNUnNlOL3yAtAia1D3VSnE2z0SeEDOVqBBowsXcJdRib45WN3dTrZTJyWEr8PxpfTCRRPMA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1dbc0bcd00b0d303074dfd9f59cdc9af2d7005584d9a13f3ee2e98d1a34409c2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131443356536e45327a30536545444f567142426f777358634a645269623435574e336454725a544a79574572385078706654435252504d412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/1dbc0bcd00b0d303074dfd9f59cdc9af2d7005584d9a13f3ee2e98d1a34409c2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131443356536e45327a30536545444f567142426f777358634a645269623435574e336454725a544a79574572385078706654435252504d412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="软路由怎么选，看这一篇就够了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/XMr9mJmCZvFnbg74zibNUnNlOL3yAtAia1D3VSnE2z0SeEDOVqBBowsXcJdRib45WN3dTrZTJyWEr8PxpfTCRRPMA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>你上了软路由，考虑下安装在什么地方。如果在弱电箱，需要考虑弱电箱的散热问题。我之前就是在弱电箱放了一个光猫，加了一个rax3km的路由器，因为弱电箱的局限，导致路由器经常断流，丢包。如果放在客厅或者某一个房间，首先要考虑信号覆盖问题，另外就是后续软路由使用一系列的问题，比如你是用路由器拨号，还是光猫拨号，你是准备做主路由，还是做旁路路由，各个房间网络设备互访的问题等。</p>
 <blockquote>
 <p>说到这里，也给正在装修或者准备装修的同学一点建议， 今后智能家居越来越火，需要联网的终端也越来越多，建议<strong>1）：弱电箱到每一个房间</strong>尽量<strong>都留线，至少用那种好一点的6类线；2）尽量保证弱电箱通风条件，建议不要遮挡隐藏起来</strong>。</p>
@@ -134,19 +155,32 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </li>
 <li>
 <p><strong>内存</strong>这里其实有个小坑，很多人认为我随便淘个二手的内存条加上去就行了，其实是有问题的，也是很多人买了内存点不亮的原因。这个是完全受限处理器的， 这里以最火的N100处理器举例，他支持的内存如下：框起来的部分，最大容量16G，这个没啥说的，不过集合其中Max # of Memory Channels表示最大支持几根内存条，1就是1根，所以这里如果加一根32G的内存条，估计也是点不亮的；支持内存条数这个在主板上也有体现，留了几个槽位给你，就支持几个。Memory Types这里表示支持的内存的类型，ddr4起，然后频率是3200MT/s， 所以你买个一个DDR4 2666MT/s的，大概率是点不亮的。想要加内存的时候，看下你的主板，以及处理器支持的情况，不要盲目选择。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7fa1283a016c7b7981b13e544e003485d0a0c5d456d80f262001333f957ee939/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c337941744169613169625769616f6132416a676962716362575646626131334c4845616d357372346b6f3961314c4c327a376432643469634b56537449704e4a53772f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/7fa1283a016c7b7981b13e544e003485d0a0c5d456d80f262001333f957ee939/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c337941744169613169625769616f6132416a676962716362575646626131334c4845616d357372346b6f3961314c4c327a376432643469634b56537449704e4a53772f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/XMr9mJmCZvFnbg74zibNUnNlOL3yAtAia1ibWiaoa2AjgibqcbWVFba13LHEam5sr4ko9a1LL2z7d2d4icKVStIpNJSw/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7fa1283a016c7b7981b13e544e003485d0a0c5d456d80f262001333f957ee939/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c337941744169613169625769616f6132416a676962716362575646626131334c4845616d357372346b6f3961314c4c327a376432643469634b56537449704e4a53772f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/7fa1283a016c7b7981b13e544e003485d0a0c5d456d80f262001333f957ee939/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c337941744169613169625769616f6132416a676962716362575646626131334c4845616d357372346b6f3961314c4c327a376432643469634b56537449704e4a53772f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="软路由怎么选，看这一篇就够了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/XMr9mJmCZvFnbg74zibNUnNlOL3yAtAia1ibWiaoa2AjgibqcbWVFba13LHEam5sr4ko9a1LL2z7d2d4icKVStIpNJSw/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
 </li>
 <li>
 <p><strong>硬盘</strong>增加硬盘，主要是想做NAS的同学考虑的了。这个直接看主板吧，给你留了几个接口，一般估计会有一个M.2的nmve，一个sata接口，具体根据主板来看吧。这里需要注意下支持的HDD硬盘的尺寸，一般可能都是2.5寸的。</p>
 </li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4e12454b310fe249204c20785bc7f052f2a7b7a02d51ef2b81532d8f0ac19e33/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131574b447038304345763673724279476650366c6c486162774b6b4b3573696272635941416961627738304267574645336c563367736e63412f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/4e12454b310fe249204c20785bc7f052f2a7b7a02d51ef2b81532d8f0ac19e33/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131574b447038304345763673724279476650366c6c486162774b6b4b3573696272635941416961627738304267574645336c563367736e63412f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/XMr9mJmCZvFnbg74zibNUnNlOL3yAtAia1WKDp80CEv6srByGfP6llHabwKkK5sibrcYAAiabw80BgWFE3lV3gsncA/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4e12454b310fe249204c20785bc7f052f2a7b7a02d51ef2b81532d8f0ac19e33/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131574b447038304345763673724279476650366c6c486162774b6b4b3573696272635941416961627738304267574645336c563367736e63412f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/4e12454b310fe249204c20785bc7f052f2a7b7a02d51ef2b81532d8f0ac19e33/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131574b447038304345763673724279476650366c6c486162774b6b4b3573696272635941416961627738304267574645336c563367736e63412f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="软路由怎么选，看这一篇就够了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/XMr9mJmCZvFnbg74zibNUnNlOL3yAtAia1WKDp80CEv6srByGfP6llHabwKkK5sibrcYAAiabw80BgWFE3lV3gsncA/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>这里主要是说CPU的性能。基本上x86的（Intel和Amd）是强于Arm架构的。另外，就是同样的架构下，新一代的cpu应该是强于老一代的。以目前Intel的来举例，最新的12代的CPU里面，n100，是强于过往的4100，5105、4125这些的。另外就是基于你的需求，有些特性只有某一个CPU才有，比如玩NAS的需要的硬件解码，在一些新一代的cpu上才有。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/445d57f23d47b37333e2d8ad3c97274b8ff9e2003f71f7c33acd17713a34d369/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131383931336961566f35335969626847474874496f6f386633545032696232696367723459674b6a44615344334a777772483865327a37616c6c512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/445d57f23d47b37333e2d8ad3c97274b8ff9e2003f71f7c33acd17713a34d369/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131383931336961566f35335969626847474874496f6f386633545032696232696367723459674b6a44615344334a777772483865327a37616c6c512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/XMr9mJmCZvFnbg74zibNUnNlOL3yAtAia18913iaVo53YibhGGHtIoo8f3TP2ib2icgr4YgKjDaSD3JwwrH8e2z7allQ/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/445d57f23d47b37333e2d8ad3c97274b8ff9e2003f71f7c33acd17713a34d369/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131383931336961566f35335969626847474874496f6f386633545032696232696367723459674b6a44615344334a777772483865327a37616c6c512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/445d57f23d47b37333e2d8ad3c97274b8ff9e2003f71f7c33acd17713a34d369/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f584d72396d4a6d435a76466e626737347a69624e556e4e6c4f4c3379417441696131383931336961566f35335969626847474874496f6f386633545032696232696367723459674b6a44615344334a777772483865327a37616c6c512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="软路由怎么选，看这一篇就够了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/XMr9mJmCZvFnbg74zibNUnNlOL3yAtAia18913iaVo53YibhGGHtIoo8f3TP2ib2icgr4YgKjDaSD3JwwrH8e2z7allQ/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>以上就是我建议的购买软路由考虑的点，说了这么多，也分享下我怎么选择的吧，供大家参考。基于以上考虑，我一开始只想折腾iptv，我就二手市场淘了一个RAX3000M，从刷固件到融合配置，都很顺利。但是老的arm架构的处理器，256的内存，除了上网，干不了其他的。用了一段时间后，因为和光猫一起，夏天发热严重，丢包断流情况比较严重，然后就考虑换了。换的时候对比了下，综合考虑，买新不买旧，还是选了N100空壳版，600出头一点，带了4个2.5G的网卡。然后京东选了一个16G的内存，一个500G的M2.nvme。目前运行稳定，性能也完全够用了，安装的pve系统，上面跑了一个openwrt的软路由虚拟机，还有一个nas虚拟机，日常存放点照片以及短期要看的电视电影，以及一个ubuntu，跑了一些日常的python脚本。</p>
 <p>如果你赞同给我的观点，可以给我一个大拇指，如果不同意，欢迎留言讨论。</p>
 <p>- END -</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/bie-zhi-ding-zhao-%20Codex%EF%BC%8C-fen-xiang-yi-kuan-mian-fei-qie-zhi-chi-sui-shi-sui-di-yuan-cheng-kong-zhi-gong-ju-UU%EF%BC%8C%20-wo-ye-zai-yong-....html">别只盯着 Codex，分享一款免费且支持随时随地远程控制工具UU， 我也在用...</a><span class="relatedDate">2026-09-24</span></li>
+        <li><a href="https://126.plus/post/yong-jiu-you-xiao-de-mian-fei-yu-ming-lai-le-%EF%BC%814-ge-hou-zhui-ke-xuan-%EF%BC%8C-bai-piao-dang-bie-cuo-guo.html">永久有效的免费域名来了！4个后缀可选，白嫖党别错过</a><span class="relatedDate">2026-09-11</span></li>
+        <li><a href="https://126.plus/post/ling-cheng-ben-da-jian-si-ren-dao-hang-zhan-%EF%BD%9CCloudflare%20Workers-bu-shu-jiao-cheng-%EF%BC%8C-mi-ma-deng-lu-%2B-quan-qiu-CDN-jia-su.html">零成本搭建私人导航站｜Cloudflare Workers部署教程，密码登录+全球CDN加速</a><span class="relatedDate">2026-09-08</span></li>
+        <li><a href="https://126.plus/post/Cloudflare%20Workers%20-mian-fei-ban-sheng-dao-%2064MB%EF%BC%8C-wo-zhao-le-%2010%20-ge-zhi-de-bu-shu-de-kai-yuan-xiang-mu.html">Cloudflare Workers 免费版升到 64MB，我找了 10 个值得部署的开源项目</a><span class="relatedDate">2026-09-07</span></li>
+        <li><a href="https://126.plus/post/UU-yuan-cheng-shi-shi-ji-sheng-ji-%EF%BC%8C-zhe-jiu-shi-ru-jin-yuan-cheng-Vibe%20Coding-de-di-yi-shen-qi-%E3%80%82.html">UU远程史诗级升级，这就是如今远程Vibe Coding的第一神器。</a><span class="relatedDate">2026-09-02</span></li>
+        <li><a href="https://126.plus/post/teng-xun-yun-guo-ji-zhan-ti-gong-EdgeOne%20Pages-fu-wu-%EF%BC%8C-mian-fei-bu-shu-wang-zhan.html">腾讯云国际站提供EdgeOne Pages服务，免费部署网站</a><span class="relatedDate">2024-10-28</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -198,7 +232,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

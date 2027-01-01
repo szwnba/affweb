@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="**摘要：** 本文记录我在开源 Web 自动化测试框架 tester-arymy-e2e 上的探索实践：搭建示例工程、写用例、接 CI、踩坑。">
+<meta name="description" content="摘要： 本文记录我在开源 Web 自动化测试框架 tester-arymy-e2e 上的探索实践：搭建示例工程、写用例、接 CI、踩坑。">
 <meta property="og:title" content="基于开源 Web 自动化框架 tester-arymy-e2e 的 AI 实践：自然语言写用例，回放不烧 token">
-<meta property="og:description" content="**摘要：** 本文记录我在开源 Web 自动化测试框架 tester-arymy-e2e 上的探索实践：搭建示例工程、写用例、接 CI、踩坑。">
+<meta property="og:description" content="摘要： 本文记录我在开源 Web 自动化测试框架 tester-arymy-e2e 上的探索实践：搭建示例工程、写用例、接 CI、踩坑。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html">
 <meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+
+<meta property="article:published_time" content="2026-12-03T20:20:13+08:00">
+<meta property="article:modified_time" content="2026-12-03T20:20:13+08:00">
+
 <title>基于开源 Web 自动化框架 tester-arymy-e2e 的 AI 实践：自然语言写用例，回放不烧 token</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html"},"headline":"基于开源 Web 自动化框架 tester-arymy-e2e 的 AI 实践：自然语言写用例，回放不烧 token","description":"摘要： 本文记录我在开源 Web 自动化测试框架 tester-arymy-e2e 上的探索实践：搭建示例工程、写用例、接 CI、踩坑。","image":["https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"],"datePublished":"2026-12-03T20:20:13+08:00","dateModified":"2026-12-03T20:20:13+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"基于开源 Web 自动化框架 tester-arymy-e2e 的 AI 实践：自然语言写用例，回放不烧 token","item":"https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -83,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-12-03">2026-12-03</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p><strong>摘要：</strong> 本文记录我在开源 Web 自动化测试框架 tester-arymy-e2e 上的探索实践：搭建示例工程、写用例、接 CI、踩坑。框架支持用自然语言描述用例——第一次执行时由 AI 操作页面、会消耗 token；框架会把动作录制下来，后续执行直接回放，不再消耗 token。本文先介绍项目用到的技术栈与工具，再讲框架机制、实践过程、实际效果与快速上手。</p>
 <p><strong>关键词：</strong> AI 自动化测试、Web UI 自动化、tester-arymy-e2e、Node.js、TypeScript、Playwright、Jenkins、自然语言写用例、回放缓存、AI 自愈</p>
 <h2>一、先介绍技术栈与工具</h2>
@@ -407,6 +428,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>下一篇会讲「从零跑通 25 条用例」的完整步骤：装环境、装依赖、装浏览器、跑测试、看报告。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
 
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
+
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
 
@@ -457,7 +491,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

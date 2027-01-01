@@ -4,38 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/rang-AI-sheng-cheng-%E3%80%8C-mei-you-AI-wei-%E3%80%8D-de-wen-zhang-%EF%BC%9A-yi-ge-%E3%80%8C-jian-shao-AI-wei-%E3%80%8D-de-tong-yong-ti-shi-ci-%EF%BC%88-sheng-ji-ban-%EF%BC%89.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="之前写过一篇「减少AI味」的通用提示词：[让AI写出「没有AI味」的文章，一个「减少AI味」的通用提示词](http://mp.weixin.qq.com/s?__biz=MzIzMTEzMjQ1NQ==&mid=2648260323&idx=1&sn=4e8e55b0b7d7c9f97fa1d053487121d2&chksm=f08542abc7f2cbbd1f4131cc04abbe62e1af1a4dbe6fd5d23b56fcacedcf36312e8b083353e0&scene=21#wechat_redirect)
-
-今天我们再写一个，不能完全说是升级版本，两个提示词各有特色！  
-
-**先看提示词的生成效果（复制全文）：** 
-
-![](https://mmbiz.qpic.cn/sz_mmbiz_png/wjItcr1EcRdciabNpKQUaYHibB72MiaHfCqGIUAuZff3Tibm4vPmRH1jR2F8cgHGHI7ZqxiaUb3mRL2PF81DQqDibgdA/640?wx_fmt=png&from=appmsg)
-
-嘿，你有没有发现，生活中总有些人，特别擅长在茶水间、走廊拐角，甚至是朋友圈的小角落里“开小会”？不是说八卦不好玩，毕竟谁不喜欢一点新鲜事儿来点缀平淡的日子呢？但是，咱们得聊聊那个老生常谈的话题——不要在背后议论他人。">
+<meta name="description" content="之前写过一篇「减少AI味」的通用提示词：让AI写出「没有AI味」的文章，一个「减少AI味」的通用提示词今天我们再写一个，不能完全说是升级版本，两个提示词各有特色！">
 <meta property="og:title" content="让AI生成「没有AI味」的文章：一个「减少AI味」的通用提示词（升级版）">
-<meta property="og:description" content="之前写过一篇「减少AI味」的通用提示词：[让AI写出「没有AI味」的文章，一个「减少AI味」的通用提示词](http://mp.weixin.qq.com/s?__biz=MzIzMTEzMjQ1NQ==&mid=2648260323&idx=1&sn=4e8e55b0b7d7c9f97fa1d053487121d2&chksm=f08542abc7f2cbbd1f4131cc04abbe62e1af1a4dbe6fd5d23b56fcacedcf36312e8b083353e0&scene=21#wechat_redirect)
-
-今天我们再写一个，不能完全说是升级版本，两个提示词各有特色！  
-
-**先看提示词的生成效果（复制全文）：** 
-
-![](https://mmbiz.qpic.cn/sz_mmbiz_png/wjItcr1EcRdciabNpKQUaYHibB72MiaHfCqGIUAuZff3Tibm4vPmRH1jR2F8cgHGHI7ZqxiaUb3mRL2PF81DQqDibgdA/640?wx_fmt=png&from=appmsg)
-
-嘿，你有没有发现，生活中总有些人，特别擅长在茶水间、走廊拐角，甚至是朋友圈的小角落里“开小会”？不是说八卦不好玩，毕竟谁不喜欢一点新鲜事儿来点缀平淡的日子呢？但是，咱们得聊聊那个老生常谈的话题——不要在背后议论他人。">
+<meta property="og:description" content="之前写过一篇「减少AI味」的通用提示词：让AI写出「没有AI味」的文章，一个「减少AI味」的通用提示词今天我们再写一个，不能完全说是升级版本，两个提示词各有特色！">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/rang-AI-sheng-cheng-%E3%80%8C-mei-you-AI-wei-%E3%80%8D-de-wen-zhang-%EF%BC%9A-yi-ge-%E3%80%8C-jian-shao-AI-wei-%E3%80%8D-de-tong-yong-ti-shi-ci-%EF%BC%88-sheng-ji-ban-%EF%BC%89.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/sz_mmbiz_png/wjItcr1EcRdciabNpKQUaYHibB72MiaHfCqGIUAuZff3Tibm4vPmRH1jR2F8cgHGHI7ZqxiaUb3mRL2PF81DQqDibgdA/640?wx_fmt=png&amp;from=appmsg">
+
+<meta property="article:published_time" content="2024-07-16T20:41:06+08:00">
+<meta property="article:modified_time" content="2024-07-16T20:41:06+08:00">
+
 <title>让AI生成「没有AI味」的文章：一个「减少AI味」的通用提示词（升级版）</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/rang-AI-sheng-cheng-%E3%80%8C-mei-you-AI-wei-%E3%80%8D-de-wen-zhang-%EF%BC%9A-yi-ge-%E3%80%8C-jian-shao-AI-wei-%E3%80%8D-de-tong-yong-ti-shi-ci-%EF%BC%88-sheng-ji-ban-%EF%BC%89.html"},"headline":"让AI生成「没有AI味」的文章：一个「减少AI味」的通用提示词（升级版）","description":"之前写过一篇「减少AI味」的通用提示词：让AI写出「没有AI味」的文章，一个「减少AI味」的通用提示词今天我们再写一个，不能完全说是升级版本，两个提示词各有特色！","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/wjItcr1EcRdciabNpKQUaYHibB72MiaHfCqGIUAuZff3Tibm4vPmRH1jR2F8cgHGHI7ZqxiaUb3mRL2PF81DQqDibgdA/640?wx_fmt=png&amp;from=appmsg"],"datePublished":"2024-07-16T20:41:06+08:00","dateModified":"2024-07-16T20:41:06+08:00","keywords":"OpenAI","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"OpenAI","item":"https://126.plus/tag/OpenAI.html"},{"@type":"ListItem","position":3,"name":"让AI生成「没有AI味」的文章：一个「减少AI味」的通用提示词（升级版）","item":"https://126.plus/post/rang-AI-sheng-cheng-%E3%80%8C-mei-you-AI-wei-%E3%80%8D-de-wen-zhang-%EF%BC%9A-yi-ge-%E3%80%8C-jian-shao-AI-wei-%E3%80%8D-de-tong-yong-ti-shi-ci-%EF%BC%88-sheng-ji-ban-%EF%BC%89.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -53,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -89,10 +89,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2024-07-16">2024-07-16</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>之前写过一篇「减少AI味」的通用提示词：<a href="http://mp.weixin.qq.com/s?__biz=MzIzMTEzMjQ1NQ==&amp;mid=2648260323&amp;idx=1&amp;sn=4e8e55b0b7d7c9f97fa1d053487121d2&amp;chksm=f08542abc7f2cbbd1f4131cc04abbe62e1af1a4dbe6fd5d23b56fcacedcf36312e8b083353e0&amp;scene=21#wechat_redirect" rel="nofollow">让AI写出「没有AI味」的文章，一个「减少AI味」的通用提示词</a></p>
 <p>今天我们再写一个，不能完全说是升级版本，两个提示词各有特色！</p>
 <p><strong>先看提示词的生成效果（复制全文）：</strong></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d89c739c68e4ac0bef4d045f5482896ef3876956fb0f7efd8c3ff3850acd8ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f776a497463723145635264636961624e704b515561594869624237324d69614866437147495541755a6666335469626d3476506d5248316a52324638636748474849375a717869615562336d524c32504638314451714469626764412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/d89c739c68e4ac0bef4d045f5482896ef3876956fb0f7efd8c3ff3850acd8ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f776a497463723145635264636961624e704b515561594869624237324d69614866437147495541755a6666335469626d3476506d5248316a52324638636748474849375a717869615562336d524c32504638314451714469626764412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/wjItcr1EcRdciabNpKQUaYHibB72MiaHfCqGIUAuZff3Tibm4vPmRH1jR2F8cgHGHI7ZqxiaUb3mRL2PF81DQqDibgdA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d89c739c68e4ac0bef4d045f5482896ef3876956fb0f7efd8c3ff3850acd8ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f776a497463723145635264636961624e704b515561594869624237324d69614866437147495541755a6666335469626d3476506d5248316a52324638636748474849375a717869615562336d524c32504638314451714469626764412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/d89c739c68e4ac0bef4d045f5482896ef3876956fb0f7efd8c3ff3850acd8ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f776a497463723145635264636961624e704b515561594869624237324d69614866437147495541755a6666335469626d3476506d5248316a52324638636748474849375a717869615562336d524c32504638314451714469626764412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="让AI生成「没有AI味」的文章：一个「减少AI味」的通用提示词（升级版）" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/wjItcr1EcRdciabNpKQUaYHibB72MiaHfCqGIUAuZff3Tibm4vPmRH1jR2F8cgHGHI7ZqxiaUb3mRL2PF81DQqDibgdA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>嘿，你有没有发现，生活中总有些人，特别擅长在茶水间、走廊拐角，甚至是朋友圈的小角落里“开小会”？不是说八卦不好玩，毕竟谁不喜欢一点新鲜事儿来点缀平淡的日子呢？但是，咱们得聊聊那个老生常谈的话题——不要在背后议论他人。这事儿，真的没那么简单，对吧？</p>
 <p>首先，咱们得承认，人嘛，天生就有那么点好奇心和社交需求。听到点风吹草动，就像猫儿闻到了鱼腥味，忍不住想凑过去探个究竟。但转念一想，那些我们在背后嚼舌根的话，如果主角突然出现，是不是瞬间空气都能凝固成尴尬的冰块？那场面，想想都让人脚趾抠地。</p>
 <p>有时候，我们议论别人，可能是为了寻找共鸣，或者是想要通过贬低别人来抬高自己，心里那个小九九，可能连自己都没察觉。但这真的是提升自我价值的好方法吗？我觉得，未必。与其花时间在别人的剧本里当配角，不如多关心关心自己的人生大戏，努力成为自己的主角，你说呢？</p>
@@ -105,7 +110,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>------</p>
 <p>怎么样？当然还是需要人工再稍加增减一些内容的。并不是说AI生成后就可以直接复制粘贴了......</p>
 <p>另外还是之前说的，今天的提示词只是一整个提示词中专门负责「减少AI味」的部分单独拎出来测试的，在实际应用中，要想发挥更好的效果，需要在提示词中有更多的限制。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4ec02d0dc80b8c586715e2022e3198a3ac589e4019fcc0525813797ef3918f84/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f776a49746372314563526569616b65446f69626e4e6b31456e5435356d55384c743468583544786962416477416963376f43335636676962484d48756f676f72767861594a4d6d7a5539394653524470357672426c704361584f412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/4ec02d0dc80b8c586715e2022e3198a3ac589e4019fcc0525813797ef3918f84/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f776a49746372314563526569616b65446f69626e4e6b31456e5435356d55384c743468583544786962416477416963376f43335636676962484d48756f676f72767861594a4d6d7a5539394653524470357672426c704361584f412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/wjItcr1EcReiakeDoibnNk1EnT55mU8Lt4hX5DxibAdwAic7oC3V6gibHMHuogorvxaYJMmzU99FSRDp5vrBlpCaXOA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/4ec02d0dc80b8c586715e2022e3198a3ac589e4019fcc0525813797ef3918f84/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f776a49746372314563526569616b65446f69626e4e6b31456e5435356d55384c743468583544786962416477416963376f43335636676962484d48756f676f72767861594a4d6d7a5539394653524470357672426c704361584f412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/4ec02d0dc80b8c586715e2022e3198a3ac589e4019fcc0525813797ef3918f84/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f776a49746372314563526569616b65446f69626e4e6b31456e5435356d55384c743468583544786962416477416963376f43335636676962484d48756f676f72767861594a4d6d7a5539394653524470357672426c704361584f412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="让AI生成「没有AI味」的文章：一个「减少AI味」的通用提示词（升级版）" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/wjItcr1EcReiakeDoibnNk1EnT55mU8Lt4hX5DxibAdwAic7oC3V6gibHMHuogorvxaYJMmzU99FSRDp5vrBlpCaXOA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p><strong>提示词如下：</strong></p>
 <p>在生成文章时，请遵循以下指引：</p>
 <p>1. 使用自然、口语化的表达。加入日常用语、俚语或网络流行语，让文章更接地气。</p>
@@ -126,12 +131,25 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p><strong>推荐阅读：</strong></p>
 <p><a href="http://mp.weixin.qq.com/s?__biz=MzIzMTEzMjQ1NQ==&amp;mid=2648259999&amp;idx=1&amp;sn=dcc3e88c0d4b330b26407e66575c6d7b&amp;chksm=f08541d7c7f2c8c17f8f306adbb4d6771d415e43fa3508a64158445b742af3c4c9686112e54e&amp;scene=21#wechat_redirect" rel="nofollow">1. AI入门到精深：AI自学与实战精品教程汇总！</a></p>
 <p><a href="http://mp.weixin.qq.com/s?__biz=MzIzMTEzMjQ1NQ==&amp;mid=2648260257&amp;idx=1&amp;sn=f7926045d8c3408061bc19714b4e00be&amp;chksm=f08542e9c7f2cbffdeda71e3070ed5105ed43212dddae0c2ee3633e80e63b7baf0c40bf3ebd5&amp;scene=21#wechat_redirect" rel="nofollow">2. 教你轻松打造「简单高效的AI提示词prompt」</a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9071ae2dcd07b81875fdf55a0f5c2bca4c5391d140ed3660cd009eaf19ed80b9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f776a4974637231456352667a6274516c454c38786962377056523750594a785375376f474a726c436f426d5450714d75586a6732666b6a6d566332337475505a39494557766b69634f79526661366961764169616249525447672f3634303f77785f666d743d6f7468657226777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270"><img src="https://camo.githubusercontent.com/9071ae2dcd07b81875fdf55a0f5c2bca4c5391d140ed3660cd009eaf19ed80b9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f776a4974637231456352667a6274516c454c38786962377056523750594a785375376f474a726c436f426d5450714d75586a6732666b6a6d566332337475505a39494557766b69634f79526661366961764169616249525447672f3634303f77785f666d743d6f7468657226777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/wjItcr1EcRfzbtQlEL8xib7pVR7PYJxSu7oGJrlCoBmTPqMuXjg2fkjmVc23tuPZ9IEWvkicOyRfa6iavAiabIRTGg/640?wx_fmt=other&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1&amp;tp=webp" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9071ae2dcd07b81875fdf55a0f5c2bca4c5391d140ed3660cd009eaf19ed80b9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f776a4974637231456352667a6274516c454c38786962377056523750594a785375376f474a726c436f426d5450714d75586a6732666b6a6d566332337475505a39494557766b69634f79526661366961764169616249525447672f3634303f77785f666d743d6f7468657226777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270"><img src="https://camo.githubusercontent.com/9071ae2dcd07b81875fdf55a0f5c2bca4c5391d140ed3660cd009eaf19ed80b9/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f776a4974637231456352667a6274516c454c38786962377056523750594a785375376f474a726c436f426d5450714d75586a6732666b6a6d566332337475505a39494557766b69634f79526661366961764169616249525447672f3634303f77785f666d743d6f7468657226777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270" alt="让AI生成「没有AI味」的文章：一个「减少AI味」的通用提示词（升级版）" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/wjItcr1EcRfzbtQlEL8xib7pVR7PYJxSu7oGJrlCoBmTPqMuXjg2fkjmVc23tuPZ9IEWvkicOyRfa6iavAiabIRTGg/640?wx_fmt=other&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1&amp;tp=webp" style="max-width: 100%;"></a></p>
 <p>长按下方二维码</p>
 <p>备注：AI，加我微信</p>
 <p>不闲聊哦</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e3b18ebdc91c87cd6d123d6a4d3805fffdb1777f30f56ef9d3387be4ca75b3f2/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f776a4974637231456352647254766237486d52543752687478335257316b6f6872455668445642437769616630426c7a69616f6465684b7745394b4d5a3573735534737a51764e52586270544f38696169634837565269635055772f3634303f77785f666d743d6f746865722666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270"><img src="https://camo.githubusercontent.com/e3b18ebdc91c87cd6d123d6a4d3805fffdb1777f30f56ef9d3387be4ca75b3f2/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f776a4974637231456352647254766237486d52543752687478335257316b6f6872455668445642437769616630426c7a69616f6465684b7745394b4d5a3573735534737a51764e52586270544f38696169634837565269635055772f3634303f77785f666d743d6f746865722666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/wjItcr1EcRdrTvb7HmRT7Rhtx3RW1kohrEVhDVBCwiaf0BlziaodehKwE9KMZ5ssU4szQvNRXbpTO8iaicH7VRicPUw/640?wx_fmt=other&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1&amp;tp=webp" style="max-width: 100%;"></a></p></div>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e3b18ebdc91c87cd6d123d6a4d3805fffdb1777f30f56ef9d3387be4ca75b3f2/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f776a4974637231456352647254766237486d52543752687478335257316b6f6872455668445642437769616630426c7a69616f6465684b7745394b4d5a3573735534737a51764e52586270544f38696169634837565269635055772f3634303f77785f666d743d6f746865722666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270"><img src="https://camo.githubusercontent.com/e3b18ebdc91c87cd6d123d6a4d3805fffdb1777f30f56ef9d3387be4ca75b3f2/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f776a4974637231456352647254766237486d52543752687478335257316b6f6872455668445642437769616630426c7a69616f6465684b7745394b4d5a3573735534737a51764e52586270544f38696169634837565269635055772f3634303f77785f666d743d6f746865722666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270" alt="让AI生成「没有AI味」的文章：一个「减少AI味」的通用提示词（升级版）" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/wjItcr1EcRdrTvb7HmRT7Rhtx3RW1kohrEVhDVBCwiaf0BlziaodehKwE9KMZ5ssU4szQvNRXbpTO8iaicH7VRicPUw/640?wx_fmt=other&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1&amp;tp=webp" style="max-width: 100%;"></a></p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="relatedDate">2026-09-26</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -183,7 +201,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

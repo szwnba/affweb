@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/zuo-yi-kuan-%20AI%20-sheng-tu-xiao-cheng-xu-%EF%BC%8C-dao-di-yao-zhun-bei-na-xie-dong-xi-%EF%BC%88-fu-wan-zheng-shi-xian-qing-dan-%EF%BC%89.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="做AI生图类小程序，从服务器到上线，核心要准备1道资质前提+7样技术准备，再按6个模块实现。">
+<meta name="description" content="做AI生图类小程序，从服务器到上线，核心要准备1道资质前提+7样技术准备，再按6个模块实现。下面用我今天刚迭代的「灵感旅迹」为例，把清单和实现过程一次列清，照着抄能少踩很多坑。">
 <meta property="og:title" content="做一款 AI 生图小程序，到底要准备哪些东西（附完整实现清单）">
-<meta property="og:description" content="做AI生图类小程序，从服务器到上线，核心要准备1道资质前提+7样技术准备，再按6个模块实现。">
+<meta property="og:description" content="做AI生图类小程序，从服务器到上线，核心要准备1道资质前提+7样技术准备，再按6个模块实现。下面用我今天刚迭代的「灵感旅迹」为例，把清单和实现过程一次列清，照着抄能少踩很多坑。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/zuo-yi-kuan-%20AI%20-sheng-tu-xiao-cheng-xu-%EF%BC%8C-dao-di-yao-zhun-bei-na-xie-dong-xi-%EF%BC%88-fu-wan-zheng-shi-xian-qing-dan-%EF%BC%89.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_jpg/Lf2QIwcdfEMFdgAjSTRjfCtWDFfKRsgO0CYcTwlibK9rTf4EIIQGPEv9rg8zx3jyBUul9ZiaxdwIBShKWbqQFb4oMajKAzudVMNn5JcC4NCV4/640?wx_fmt=jpeg&amp;from=appmsg#imgIndex=0">
+
+<meta property="article:published_time" content="2026-09-21T20:14:19+08:00">
+<meta property="article:modified_time" content="2026-09-21T20:14:19+08:00">
+
 <title>做一款 AI 生图小程序，到底要准备哪些东西（附完整实现清单）</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/zuo-yi-kuan-%20AI%20-sheng-tu-xiao-cheng-xu-%EF%BC%8C-dao-di-yao-zhun-bei-na-xie-dong-xi-%EF%BC%88-fu-wan-zheng-shi-xian-qing-dan-%EF%BC%89.html"},"headline":"做一款 AI 生图小程序，到底要准备哪些东西（附完整实现清单）","description":"做AI生图类小程序，从服务器到上线，核心要准备1道资质前提+7样技术准备，再按6个模块实现。下面用我今天刚迭代的「灵感旅迹」为例，把清单和实现过程一次列清，照着抄能少踩很多坑。","image":["https://mmbiz.qpic.cn/mmbiz_jpg/Lf2QIwcdfEMFdgAjSTRjfCtWDFfKRsgO0CYcTwlibK9rTf4EIIQGPEv9rg8zx3jyBUul9ZiaxdwIBShKWbqQFb4oMajKAzudVMNn5JcC4NCV4/640?wx_fmt=jpeg&amp;from=appmsg#imgIndex=0"],"datePublished":"2026-09-21T20:14:19+08:00","dateModified":"2026-09-21T20:14:19+08:00","keywords":"MVP","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"MVP","item":"https://126.plus/tag/MVP.html"},{"@type":"ListItem","position":3,"name":"做一款 AI 生图小程序，到底要准备哪些东西（附完整实现清单）","item":"https://126.plus/post/zuo-yi-kuan-%20AI%20-sheng-tu-xiao-cheng-xu-%EF%BC%8C-dao-di-yao-zhun-bei-na-xie-dong-xi-%EF%BC%88-fu-wan-zheng-shi-xian-qing-dan-%EF%BC%89.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,9 +89,14 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/MVP.html" rel="tag">MVP</a> · <time datetime="2026-09-21">2026-09-21</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>做AI生图类小程序，从服务器到上线，核心要准备1道资质前提+7样技术准备，再按6个模块实现。</p>
 <p>下面用我今天刚迭代的「灵感旅迹」为例，把清单和实现过程一次列清，照着抄能少踩很多坑。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/592de29fe64a59fa163f7f3c898131eb8b2c0a9fad23419d9b54b1f72a466f82/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4c6632514977636466454d466467416a5354526a664374574446664b5273674f3043596354776c69624b39725466344549495147504576397267387a78336a794255756c395a6961786477494253684b576271514662346f4d616a4b417a7564564d4e6e354a6343344e4356342f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/592de29fe64a59fa163f7f3c898131eb8b2c0a9fad23419d9b54b1f72a466f82/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4c6632514977636466454d466467416a5354526a664374574446664b5273674f3043596354776c69624b39725466344549495147504576397267387a78336a794255756c395a6961786477494253684b576271514662346f4d616a4b417a7564564d4e6e354a6343344e4356342f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Lf2QIwcdfEMFdgAjSTRjfCtWDFfKRsgO0CYcTwlibK9rTf4EIIQGPEv9rg8zx3jyBUul9ZiaxdwIBShKWbqQFb4oMajKAzudVMNn5JcC4NCV4/640?wx_fmt=jpeg&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/592de29fe64a59fa163f7f3c898131eb8b2c0a9fad23419d9b54b1f72a466f82/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4c6632514977636466454d466467416a5354526a664374574446664b5273674f3043596354776c69624b39725466344549495147504576397267387a78336a794255756c395a6961786477494253684b576271514662346f4d616a4b417a7564564d4e6e354a6343344e4356342f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/592de29fe64a59fa163f7f3c898131eb8b2c0a9fad23419d9b54b1f72a466f82/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4c6632514977636466454d466467416a5354526a664374574446664b5273674f3043596354776c69624b39725466344549495147504576397267387a78336a794255756c395a6961786477494253684b576271514662346f4d616a4b417a7564564d4e6e354a6343344e4356342f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d30" alt="做一款 AI 生图小程序，到底要准备哪些东西（附完整实现清单）" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Lf2QIwcdfEMFdgAjSTRjfCtWDFfKRsgO0CYcTwlibK9rTf4EIIQGPEv9rg8zx3jyBUul9ZiaxdwIBShKWbqQFb4oMajKAzudVMNn5JcC4NCV4/640?wx_fmt=jpeg&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>一、上线前必须准备好的东西</p>
 <p>前提（最重要，没有它AI类小程序根本无法上架）：深度合成资质。</p>
 <p>AI生图、视频、文案这类应用，微信小程序统一归入"深度合成"管理。上架前必须完成三件事：</p>
@@ -138,7 +159,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>手续费：微信支付约0.6%</p>
 <p>收入端：客户会员充值，流量主激励视频广告</p>
 <p>做这类小程序，最难的不是生图本身，而是"身份稳定 + 点数幂等 + 失败退点 + 审核兜底"这几条链路做扎实。这几处不稳，用户一清缓存或一遇生图失败就会来找你。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1ce12e36780977b5ae40add2f149313962750cea4a2bb4a0ef5643e151bf014f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4c663251497763646645504d49393535667769625232516753696147595471685a705a72457056375a6e39523469636f7845636f79784173506e6e416155586257396275584157396962764877395264696345446a5848623378426c4d6658796e554566394a4d4c68584e55615137512f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/1ce12e36780977b5ae40add2f149313962750cea4a2bb4a0ef5643e151bf014f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4c663251497763646645504d49393535667769625232516753696147595471685a705a72457056375a6e39523469636f7845636f79784173506e6e416155586257396275584157396962764877395264696345446a5848623378426c4d6658796e554566394a4d4c68584e55615137512f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Lf2QIwcdfEPMI955fwibR2QgSiaGYTqhZpZrEpV7Zn9R4icoxEcoyxAsPnnAaUXbW9buXAW9ibvHw9RdicEDjXHb3xBlMfXynUEf9JMLhXNUaQ7Q/640?wx_fmt=jpeg&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1ce12e36780977b5ae40add2f149313962750cea4a2bb4a0ef5643e151bf014f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4c663251497763646645504d49393535667769625232516753696147595471685a705a72457056375a6e39523469636f7845636f79784173506e6e416155586257396275584157396962764877395264696345446a5848623378426c4d6658796e554566394a4d4c68584e55615137512f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/1ce12e36780977b5ae40add2f149313962750cea4a2bb4a0ef5643e151bf014f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f4c663251497763646645504d49393535667769625232516753696147595471685a705a72457056375a6e39523469636f7845636f79784173506e6e416155586257396275584157396962764877395264696345446a5848623378426c4d6658796e554566394a4d4c68584e55615137512f3634303f77785f666d743d6a7065672666726f6d3d6170706d736723696d67496e6465783d31" alt="做一款 AI 生图小程序，到底要准备哪些东西（附完整实现清单）" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Lf2QIwcdfEPMI955fwibR2QgSiaGYTqhZpZrEpV7Zn9R4icoxEcoyxAsPnnAaUXbW9buXAW9ibvHw9RdicEDjXHb3xBlMfXynUEf9JMLhXNUaQ7Q/640?wx_fmt=jpeg&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
 <p>（美女镇楼）</p>
 <p>附小程序体验链接：</p>
 <p>灵感旅迹 （新版暂未上线，审核中）</p>
@@ -150,6 +171,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>不上班的真实记录，AI一人公司的实操复盘</p>
 <p>2026，带100个人一起做小程序。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/20-fen-zhong-%EF%BC%8C-jiu-ke-yi-rang-GLM-5.3-Flash-bang-wo-xie-yi-ge-zhao-pian-diao-se-ruan-jian-%EF%BC%81.html">20分钟，就可以让GLM-5.3-Flash帮我写一个照片调色软件！</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/wo-yong-AI-gei-zi-ji-jia-wa-zuo-le-ge-%E3%80%8C3-9%20-nian-ji-quan-ke-xue-xi-fang-fa-tai-%E3%80%8D%EF%BC%8C-zhi-jiao-fang-fa-%EF%BC%8C-bu-gei-da-an.html">我用AI给自己家娃做了个「3-9 年级全科学习方法台」，只教方法，不给答案</a><span class="relatedDate">2026-09-24</span></li>
+        <li><a href="https://126.plus/post/wo-yong-AI-kai-fa-le-yi-ge-xiao-cheng-xu-%EF%BC%8C-yi-jing-kai-shi-zheng-qian-le.html">我用AI开发了一个小程序，已经开始挣钱了</a><span class="relatedDate">2026-09-15</span></li>
+        <li><a href="https://126.plus/post/yong-%20AI%20-xie-wei-xin-xiao-cheng-xu-%EF%BC%8C-wo-zheng-li-le-yi-fen-ti-shi-ci-mo-ban-%EF%BC%88-ke-zhi-jie-chao-%EF%BC%89.html">用 AI 写微信小程序，我整理了一份提示词模板（可直接抄）</a><span class="relatedDate">2026-09-07</span></li>
+        <li><a href="https://126.plus/post/yong-%20Workbuddy%20-cong-%200%EF%BD%9E1%20-kai-fa-zi-ji-de-wei-xin-xiao-cheng-xu-%EF%BC%88-zhen-xiao-bai-jiao-cheng-%EF%BC%89.html">用 Workbuddy 从 0～1 开发自己的微信小程序（真小白教程）</a><span class="relatedDate">2026-08-27</span></li>
+        <li><a href="https://126.plus/post/Python%20Playwright%20-ku-shen-du-jie-xi-yu-shi-zhan-zhi-nan-_python%20playwright%20-jie-xi-tou-bu-shu-ju--CSDN-bo-ke.html">Python Playwright 库深度解析与实战指南_python playwright 解析头部数据-CSDN博客</a><span class="relatedDate">2025-07-07</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -201,7 +235,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

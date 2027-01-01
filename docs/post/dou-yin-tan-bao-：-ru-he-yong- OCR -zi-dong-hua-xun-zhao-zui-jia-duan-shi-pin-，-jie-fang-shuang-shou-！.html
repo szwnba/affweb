@@ -4,80 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/dou-yin-tan-bao-%EF%BC%9A-ru-he-yong-%20OCR%20-zi-dong-hua-xun-zhao-zui-jia-duan-shi-pin-%EF%BC%8C-jie-fang-shuang-shou-%EF%BC%81.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="做视频剪辑的同学都知道，搜索对标账号和样片是相当耗时的，一般我们通过关键字检索可以获取少量账号和视频素材，并且短时间检索的数据是相同的，因此没法持续获取数据  
-
-那么，如何持续获取相关账户信息和样片呢？
-
-以某音为例，我们只需要前期针对账号做一些特定的训练，后期推荐的大部分内容都是我们想要的数据；然后模拟刷视频的动作，通过 OCR 截取视频相关的信息（视频标题、时长、喜欢量等）进行过滤，最后通过点击复制链接按钮，将视频信息写入到本地即可
-
-本篇文章将聊聊常见可行的方案
-
-1、**pytesseract**
-
-借助 pyautogui 和 pytesseract，可以先对屏幕进行截图，然后利用 pytesseract 进行文字识别
-
-首先，下载 pytesseract 客户端，安装后将运行目录配置到环境变量中
-
-下载地址：https://github.com/UB-Mannheim/tesseract/wiki
-
-然后，下载中文语音训练库并放到应用安装目录
-
-PS：最新版本为 4.1.0
-
-下载地址：https://github.com/tesseract-ocr/tessdata
-
-接着，安装依赖
-
-pip3 install pyautogui pytesseract
-
-核心源码如下：
-
-```
-`import pyautogui, pytesseract, os, re``from zhon.hanzi import punctuation``os.environ['TESSDATA_PREFIX'] = r'C:\Program Files\Tesseract-OCR'``def remove_special_characters(text):` `text = re.sub(r'[{}]+'.format(punctuation), '', text)  # 去除特殊字符` `text = re.sub(r'\s+', '', text)  # 去除空格和换行符` `return text``def __convert_to_minutes(time_str):` `'''` `将视频时长的字符串格式转换为分钟数。">
+<meta name="description" content="做视频剪辑的同学都知道，搜索对标账号和样片是相当耗时的，一般我们通过关键字检索可以获取少量账号和视频素材，并且短时间检索的数据是相同的，因此没法持续获取数据">
 <meta property="og:title" content="抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！">
-<meta property="og:description" content="做视频剪辑的同学都知道，搜索对标账号和样片是相当耗时的，一般我们通过关键字检索可以获取少量账号和视频素材，并且短时间检索的数据是相同的，因此没法持续获取数据  
-
-那么，如何持续获取相关账户信息和样片呢？
-
-以某音为例，我们只需要前期针对账号做一些特定的训练，后期推荐的大部分内容都是我们想要的数据；然后模拟刷视频的动作，通过 OCR 截取视频相关的信息（视频标题、时长、喜欢量等）进行过滤，最后通过点击复制链接按钮，将视频信息写入到本地即可
-
-本篇文章将聊聊常见可行的方案
-
-1、**pytesseract**
-
-借助 pyautogui 和 pytesseract，可以先对屏幕进行截图，然后利用 pytesseract 进行文字识别
-
-首先，下载 pytesseract 客户端，安装后将运行目录配置到环境变量中
-
-下载地址：https://github.com/UB-Mannheim/tesseract/wiki
-
-然后，下载中文语音训练库并放到应用安装目录
-
-PS：最新版本为 4.1.0
-
-下载地址：https://github.com/tesseract-ocr/tessdata
-
-接着，安装依赖
-
-pip3 install pyautogui pytesseract
-
-核心源码如下：
-
-```
-`import pyautogui, pytesseract, os, re``from zhon.hanzi import punctuation``os.environ['TESSDATA_PREFIX'] = r'C:\Program Files\Tesseract-OCR'``def remove_special_characters(text):` `text = re.sub(r'[{}]+'.format(punctuation), '', text)  # 去除特殊字符` `text = re.sub(r'\s+', '', text)  # 去除空格和换行符` `return text``def __convert_to_minutes(time_str):` `'''` `将视频时长的字符串格式转换为分钟数。">
+<meta property="og:description" content="做视频剪辑的同学都知道，搜索对标账号和样片是相当耗时的，一般我们通过关键字检索可以获取少量账号和视频素材，并且短时间检索的数据是相同的，因此没法持续获取数据">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/dou-yin-tan-bao-%EF%BC%9A-ru-he-yong-%20OCR%20-zi-dong-hua-xun-zhao-zui-jia-duan-shi-pin-%EF%BC%8C-jie-fang-shuang-shou-%EF%BC%81.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXDhqkeibEaNoHNfB1axdvdnD2Gcnibmw6qyLTeTgqiamGl43kgBUicAwIsA/640?wx_fmt=png&amp;from=appmsg">
+
+<meta property="article:published_time" content="2024-06-03T22:06:48+08:00">
+<meta property="article:modified_time" content="2024-06-03T22:06:48+08:00">
+
 <title>抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/dou-yin-tan-bao-%EF%BC%9A-ru-he-yong-%20OCR%20-zi-dong-hua-xun-zhao-zui-jia-duan-shi-pin-%EF%BC%8C-jie-fang-shuang-shou-%EF%BC%81.html"},"headline":"抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！","description":"做视频剪辑的同学都知道，搜索对标账号和样片是相当耗时的，一般我们通过关键字检索可以获取少量账号和视频素材，并且短时间检索的数据是相同的，因此没法持续获取数据","image":["https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXDhqkeibEaNoHNfB1axdvdnD2Gcnibmw6qyLTeTgqiamGl43kgBUicAwIsA/640?wx_fmt=png&amp;from=appmsg"],"datePublished":"2024-06-03T22:06:48+08:00","dateModified":"2024-06-03T22:06:48+08:00","keywords":"OpenAI","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"OpenAI","item":"https://126.plus/tag/OpenAI.html"},{"@type":"ListItem","position":3,"name":"抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！","item":"https://126.plus/post/dou-yin-tan-bao-%EF%BC%9A-ru-he-yong-%20OCR%20-zi-dong-hua-xun-zhao-zui-jia-duan-shi-pin-%EF%BC%8C-jie-fang-shuang-shou-%EF%BC%81.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -95,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -141,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2024-06-03">2024-06-03</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>做视频剪辑的同学都知道，搜索对标账号和样片是相当耗时的，一般我们通过关键字检索可以获取少量账号和视频素材，并且短时间检索的数据是相同的，因此没法持续获取数据</p>
 <p>那么，如何持续获取相关账户信息和样片呢？</p>
 <p>以某音为例，我们只需要前期针对账号做一些特定的训练，后期推荐的大部分内容都是我们想要的数据；然后模拟刷视频的动作，通过 OCR 截取视频相关的信息（视频标题、时长、喜欢量等）进行过滤，最后通过点击复制链接按钮，将视频信息写入到本地即可</p>
@@ -191,17 +154,17 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <pre class="notranslate"><code class="notranslate">`def start():` `# 点击视频画面，停止播放，并窗口focus` `pyautogui.click(dy_video_region)` `while True:` `video_duration_result, video_content_result, video_like_result = current_video_check()` `if video_duration_result and video_content_result and video_like_result:` `write_to_file()` `elif not video_duration_result:` `logger.error("Fail-时长不满足要求")` `elif not video_content_result:` `logger.error("Fail-视频内容不满足要求")` `elif not video_like_result:` `logger.error("Fail-视频点赞数不满足要求")` `# 下一个片子` `# 模拟按下方向下键` `pyautogui.press('down')` `# 等待一段时间` `time.sleep(random.uniform(0.5, 2.0))` `if is_studio_video():` `print("直播间，过滤。。。")` `pyautogui.press('down')` `time.sleep(1)` `else:` `# 模拟按下空格键（暂停）` `# pyautogui.press('space')` `pyautogui.click(dy_video_region)`
 </code></pre>
 <p>完整思路及核心源码上面已全部包含。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXDhqkeibEaNoHNfB1axdvdnD2Gcnibmw6qyLTeTgqiamGl43kgBUicAwIsA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXDhqkeibEaNoHNfB1axdvdnD2Gcnibmw6qyLTeTgqiamGl43kgBUicAwIsA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXDhqkeibEaNoHNfB1axdvdnD2Gcnibmw6qyLTeTgqiamGl43kgBUicAwIsA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXDhqkeibEaNoHNfB1axdvdnD2Gcnibmw6qyLTeTgqiamGl43kgBUicAwIsA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/393f764e8c5c3c44a60fe0ee10bf67779d80d53de509dcae0d7b71c6dd32a4d6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584e434d4569626832396f396f59315474576834437a746d444554383068316753743653696271544579533564677054584d66384b6a3947412f3634303f77785f666d743d6769662666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/393f764e8c5c3c44a60fe0ee10bf67779d80d53de509dcae0d7b71c6dd32a4d6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584e434d4569626832396f396f59315474576834437a746d444554383068316753743653696271544579533564677054584d66384b6a3947412f3634303f77785f666d743d6769662666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXNCMEibh29o9oY1TtWh4CztmDET80h1gSt6SibqTEyS5dgpTXMf8Kj9GA/640?wx_fmt=gif&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXDhqkeibEaNoHNfB1axdvdnD2Gcnibmw6qyLTeTgqiamGl43kgBUicAwIsA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXDhqkeibEaNoHNfB1axdvdnD2Gcnibmw6qyLTeTgqiamGl43kgBUicAwIsA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXDhqkeibEaNoHNfB1axdvdnD2Gcnibmw6qyLTeTgqiamGl43kgBUicAwIsA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/0296e5543231c07a8555a2b1344684a02268de028603773c2664f9ba7e374ff0/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584468716b65696245614e6f484e66423161786476646e443247636e69626d773671794c546554677169616d476c34336b674255696341774973412f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXDhqkeibEaNoHNfB1axdvdnD2Gcnibmw6qyLTeTgqiamGl43kgBUicAwIsA/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/393f764e8c5c3c44a60fe0ee10bf67779d80d53de509dcae0d7b71c6dd32a4d6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584e434d4569626832396f396f59315474576834437a746d444554383068316753743653696271544579533564677054584d66384b6a3947412f3634303f77785f666d743d6769662666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/393f764e8c5c3c44a60fe0ee10bf67779d80d53de509dcae0d7b71c6dd32a4d6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584e434d4569626832396f396f59315474576834437a746d444554383068316753743653696271544579533564677054584d66384b6a3947412f3634303f77785f666d743d6769662666726f6d3d6170706d7367" alt="抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXNCMEibh29o9oY1TtWh4CztmDET80h1gSt6SibqTEyS5dgpTXMf8Kj9GA/640?wx_fmt=gif&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p><strong>更多每日开发小技巧</strong></p>
 <p><strong>尽在****未闻 Code Telegram Channel</strong> <strong>!</strong></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/393f764e8c5c3c44a60fe0ee10bf67779d80d53de509dcae0d7b71c6dd32a4d6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584e434d4569626832396f396f59315474576834437a746d444554383068316753743653696271544579533564677054584d66384b6a3947412f3634303f77785f666d743d6769662666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/393f764e8c5c3c44a60fe0ee10bf67779d80d53de509dcae0d7b71c6dd32a4d6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584e434d4569626832396f396f59315474576834437a746d444554383068316753743653696271544579533564677054584d66384b6a3947412f3634303f77785f666d743d6769662666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXNCMEibh29o9oY1TtWh4CztmDET80h1gSt6SibqTEyS5dgpTXMf8Kj9GA/640?wx_fmt=gif&amp;from=appmsg" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/55f9784b436a03dbca0da074c5524250e4d77c673c7289e2f4cbad9d1fd74a28/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a586478396559753861663832696143476b397a6d4136507970326b6171757a4851344647376e713164446f673168556661644b6d6c7952772f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/55f9784b436a03dbca0da074c5524250e4d77c673c7289e2f4cbad9d1fd74a28/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a586478396559753861663832696143476b397a6d4136507970326b6171757a4851344647376e713164446f673168556661644b6d6c7952772f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXdx9eYu8af82iaCGk9zmA6Pyp2kaquzHQ4FG7nq1dDog1hUfadKmlyRw/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/393f764e8c5c3c44a60fe0ee10bf67779d80d53de509dcae0d7b71c6dd32a4d6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584e434d4569626832396f396f59315474576834437a746d444554383068316753743653696271544579533564677054584d66384b6a3947412f3634303f77785f666d743d6769662666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/393f764e8c5c3c44a60fe0ee10bf67779d80d53de509dcae0d7b71c6dd32a4d6/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a584e434d4569626832396f396f59315474576834437a746d444554383068316753743653696271544579533564677054584d66384b6a3947412f3634303f77785f666d743d6769662666726f6d3d6170706d7367" alt="抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXNCMEibh29o9oY1TtWh4CztmDET80h1gSt6SibqTEyS5dgpTXMf8Kj9GA/640?wx_fmt=gif&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/55f9784b436a03dbca0da074c5524250e4d77c673c7289e2f4cbad9d1fd74a28/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a586478396559753861663832696143476b397a6d4136507970326b6171757a4851344647376e713164446f673168556661644b6d6c7952772f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/55f9784b436a03dbca0da074c5524250e4d77c673c7289e2f4cbad9d1fd74a28/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a586478396559753861663832696143476b397a6d4136507970326b6171757a4851344647376e713164446f673168556661644b6d6c7952772f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXdx9eYu8af82iaCGk9zmA6Pyp2kaquzHQ4FG7nq1dDog1hUfadKmlyRw/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>END</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/34ff89b38c106bc8fd0e86e139127b756e9e094a4ca4e8e366a44162188c0080/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a58696250753130714e674f524445696158656165534f7675784b786f615875656b613049706245633469614c4c4c61436963424b4e764d585966512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/34ff89b38c106bc8fd0e86e139127b756e9e094a4ca4e8e366a44162188c0080/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a58696250753130714e674f524445696158656165534f7675784b786f615875656b613049706245633469614c4c4c61436963424b4e764d585966512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXibPu10qNgORDEiaXeaeSOvuxKxoaXueka0IpbEc4iaLLLaCicBKNvMXYfQ/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/34ff89b38c106bc8fd0e86e139127b756e9e094a4ca4e8e366a44162188c0080/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a58696250753130714e674f524445696158656165534f7675784b786f615875656b613049706245633469614c4c4c61436963424b4e764d585966512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/34ff89b38c106bc8fd0e86e139127b756e9e094a4ca4e8e366a44162188c0080/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a58696250753130714e674f524445696158656165534f7675784b786f615875656b613049706245633469614c4c4c61436963424b4e764d585966512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXibPu10qNgORDEiaXeaeSOvuxKxoaXueka0IpbEc4iaLLLaCicBKNvMXYfQ/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>未闻 Code·知识星球开放啦！</p>
 <p>一对一答疑爬虫相关问题</p>
 <p>职业生涯咨询</p>
@@ -209,7 +172,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>每周直播分享</p>
 <p>......</p>
 <p>未闻 Code·知识星球期待与你相见~</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/933ba0633abe21bb0214f704765587c5ec4ac932e6cfc7e98ec734820780eb87/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a5859546a47546c67456169636d7552715150696156397075714154344f4172634d497a4736744b5a43503562545761684441344b626e6663672f3634303f77785f666d743d6769662666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/933ba0633abe21bb0214f704765587c5ec4ac932e6cfc7e98ec734820780eb87/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a5859546a47546c67456169636d7552715150696156397075714154344f4172634d497a4736744b5a43503562545761684441344b626e6663672f3634303f77785f666d743d6769662666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXYTjGTlgEaicmuRqQPiaV9puqAT4OArcMIzG6tKZCP5bTWahDA4Kbnfcg/640?wx_fmt=gif&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/933ba0633abe21bb0214f704765587c5ec4ac932e6cfc7e98ec734820780eb87/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a5859546a47546c67456169636d7552715150696156397075714154344f4172634d497a4736744b5a43503562545761684441344b626e6663672f3634303f77785f666d743d6769662666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/933ba0633abe21bb0214f704765587c5ec4ac932e6cfc7e98ec734820780eb87/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f6f686f6f3164436d7671666174447432547365686a5169636e4d644e4e50306a5859546a47546c67456169636d7552715150696156397075714154344f4172634d497a4736744b5a43503562545761684441344b626e6663672f3634303f77785f666d743d6769662666726f6d3d6170706d7367" alt="抖音探宝：如何用 OCR 自动化寻找最佳短视频，解放双手！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/ohoo1dCmvqfatDt2TsehjQicnMdNNP0jXYTjGTlgEaicmuRqQPiaV9puqAT4OArcMIzG6tKZCP5bTWahDA4Kbnfcg/640?wx_fmt=gif&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>一二线大厂在职员工</p>
 <p>十多年码龄的编程老鸟</p>
 <p>国内外高校在读学生</p>
@@ -217,6 +180,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>在“未闻 Code技术交流群”等你来！</p>
 <p><em>入群方式：添加微信“mekingname”，备注“粉丝群”（谢绝广告党，非诚勿扰！)</em></p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="relatedDate">2026-09-26</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -268,7 +244,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

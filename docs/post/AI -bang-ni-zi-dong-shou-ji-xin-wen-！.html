@@ -4,9 +4,11 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/AI%20-bang-ni-zi-dong-shou-ji-xin-wen-%EF%BC%81.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
@@ -15,11 +17,16 @@
 <meta property="og:description" content="Agently Daily News Collector 是一个基于 Agently AI 应用开发框架的开源大型语言模型（LLM）新闻自动收集工作流项目。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/AI%20-bang-ni-zi-dong-shou-ji-xin-wen-%EF%BC%81.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/sz_mmbiz_png/ePw3ZeGRruwAT4ZuYgPaCN1znKM46QuwZpRD2jSDsJSfdXtXOpjzrHdZTfhUyn8f10w2Z8gSRb2fhywhdkAQrw/640?wx_fmt=png&amp;from=appmsg">
+
+<meta property="article:published_time" content="2024-06-05T08:04:44+08:00">
+<meta property="article:modified_time" content="2024-06-05T08:04:44+08:00">
+
 <title>AI 帮你自动收集新闻！</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/AI%20-bang-ni-zi-dong-shou-ji-xin-wen-%EF%BC%81.html"},"headline":"AI 帮你自动收集新闻！","description":"Agently Daily News Collector 是一个基于 Agently AI 应用开发框架的开源大型语言模型（LLM）新闻自动收集工作流项目。","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/ePw3ZeGRruwAT4ZuYgPaCN1znKM46QuwZpRD2jSDsJSfdXtXOpjzrHdZTfhUyn8f10w2Z8gSRb2fhywhdkAQrw/640?wx_fmt=png&amp;from=appmsg"],"datePublished":"2024-06-05T08:04:44+08:00","dateModified":"2024-06-05T08:04:44+08:00","keywords":"OpenAI","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"OpenAI","item":"https://126.plus/tag/OpenAI.html"},{"@type":"ListItem","position":3,"name":"AI 帮你自动收集新闻！","item":"https://126.plus/post/AI%20-bang-ni-zi-dong-shou-ji-xin-wen-%EF%BC%81.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,8 +89,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2024-06-05">2024-06-05</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>Agently Daily News Collector 是一个基于 Agently AI 应用开发框架的开源大型语言模型（LLM）新闻自动收集工作流项目。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/997e0cb64e5bb956b686321a520074ec88e899b7567619564ebe5c3ab96f8ed7/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f655077335a6547527275774154345a7559675061434e317a6e4b4d34365175775a705244326a5344734a5366645874584f706a7a7248645a54666855796e3866313077325a3867535262326668797768646b415172772f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/997e0cb64e5bb956b686321a520074ec88e899b7567619564ebe5c3ab96f8ed7/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f655077335a6547527275774154345a7559675061434e317a6e4b4d34365175775a705244326a5344734a5366645874584f706a7a7248645a54666855796e3866313077325a3867535262326668797768646b415172772f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/ePw3ZeGRruwAT4ZuYgPaCN1znKM46QuwZpRD2jSDsJSfdXtXOpjzrHdZTfhUyn8f10w2Z8gSRb2fhywhdkAQrw/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/997e0cb64e5bb956b686321a520074ec88e899b7567619564ebe5c3ab96f8ed7/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f655077335a6547527275774154345a7559675061434e317a6e4b4d34365175775a705244326a5344734a5366645874584f706a7a7248645a54666855796e3866313077325a3867535262326668797768646b415172772f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/997e0cb64e5bb956b686321a520074ec88e899b7567619564ebe5c3ab96f8ed7/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f655077335a6547527275774154345a7559675061434e317a6e4b4d34365175775a705244326a5344734a5366645874584f706a7a7248645a54666855796e3866313077325a3867535262326668797768646b415172772f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="AI 帮你自动收集新闻！" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/ePw3ZeGRruwAT4ZuYgPaCN1znKM46QuwZpRD2jSDsJSfdXtXOpjzrHdZTfhUyn8f10w2Z8gSRb2fhywhdkAQrw/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p><strong>用户只需简单地输入感兴趣领域的新闻，AI 代理将自动完成收集工作，总结成高质量的新闻并保存到 Markdown 文件中。</strong></p>
 <p>该开源项目有一个简单易用的界面，可以自定义新闻收集的参数，并通过 AI 技术自动搜索、筛选、总结生成新闻报道。项目支持多种输出格式，包括 Markdown 和 PDF 文件。</p>
 <p><strong>项目的使用步骤如下：</strong></p>
@@ -88,14 +109,27 @@ python app.py</p>
 <p>输入你想要汇总的新闻领域主题关键词，或是用一句话描述您想要生成什么样的新闻汇总报告，然后任务就会开始自动运行了。</p>
 <p><strong>5.</strong> 收集完成后，将在项目目录中生成一个 Markdown 文件，包含收集的新闻。</p>
 <p>下面这个文章就是 5.2 日当天 AI 最新的相关新闻报道：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/fb183f0393b3093bdbfed554dd1619fd9dc1bc2690d530948b4184269f026b2d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f655077335a6547527275774154345a7559675061434e317a6e4b4d3436517577696261696274756a735269627a735032517569636d754630454d503754356f4e4437377a6f4435654c5a4f69625969626e4e6469616b413135703976512f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/fb183f0393b3093bdbfed554dd1619fd9dc1bc2690d530948b4184269f026b2d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f655077335a6547527275774154345a7559675061434e317a6e4b4d3436517577696261696274756a735269627a735032517569636d754630454d503754356f4e4437377a6f4435654c5a4f69625969626e4e6469616b413135703976512f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/ePw3ZeGRruwAT4ZuYgPaCN1znKM46QuwibaibtujsRibzsP2QuicmuF0EMP7T5oND77zoD5eLZOibYibnNdiakA15p9vQ/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/fb183f0393b3093bdbfed554dd1619fd9dc1bc2690d530948b4184269f026b2d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f655077335a6547527275774154345a7559675061434e317a6e4b4d3436517577696261696274756a735269627a735032517569636d754630454d503754356f4e4437377a6f4435654c5a4f69625969626e4e6469616b413135703976512f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/fb183f0393b3093bdbfed554dd1619fd9dc1bc2690d530948b4184269f026b2d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f655077335a6547527275774154345a7559675061434e317a6e4b4d3436517577696261696274756a735269627a735032517569636d754630454d503754356f4e4437377a6f4435654c5a4f69625969626e4e6469616b413135703976512f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="AI 帮你自动收集新闻！" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/ePw3ZeGRruwAT4ZuYgPaCN1znKM46QuwibaibtujsRibzsP2QuicmuF0EMP7T5oND77zoD5eLZOibYibnNdiakA15p9vQ/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>推荐阅读</p>
 <p>_1. _<a href="http://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA==&amp;mid=2247498662&amp;idx=1&amp;sn=0087c4f3b79ba3420e917e9b42d45eda&amp;chksm=f9a2286fced5a1794eb9a73d0be7c2e16eaceabf3a0420647c40cb4202bd116d9a15dd57c008&amp;scene=21#wechat_redirect" rel="nofollow">GitHub 上有什么好玩的项目？</a></p>
 <p><em>2.</em> <a href="http://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA==&amp;mid=2247515984&amp;idx=1&amp;sn=25df81d1db8d41bbc6e25faa105d63ee&amp;chksm=f9a26c99ced5e58fc0cf66d6a9f91d3a88da2baebbb3cb5cd4cd25a5fd79902e929ee7aa9455&amp;scene=21#wechat_redirect" rel="nofollow">推荐 5 个本周很火的 GitHub 项目</a></p>
 <p>_3. _<a href="http://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA==&amp;mid=2247515963&amp;idx=1&amp;sn=830b3604e4328273564e46f238b6543f&amp;chksm=f9a26cf2ced5e5e4e630c23df70206103c18dda2c3813b5c190b0a3914ba8e947bfda1847275&amp;scene=21#wechat_redirect" rel="nofollow">推荐 5 个近期火火火的 GitHub 项目</a></p>
 <p>_4.  _<a href="http://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA==&amp;mid=2247515918&amp;idx=1&amp;sn=42c6a11d315dbe7bd95fda37a6ffa8fc&amp;chksm=f9a26cc7ced5e5d11ca1a79dfe785e4e88e6dc9bff5e4f8fcc00be6001861d151443f0eb1bdc&amp;scene=21#wechat_redirect" rel="nofollow">推荐 5 个令人惊艳的 GitHub 项目</a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a895eac0291b42d6dd74af1fbb6032b6fb547e1830310e6a6361e3de07c090e2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f655077335a65475272757857374c4d5832497a3544666a5249624654533755524f68786962426d69636963543048706a496831796e69614a4a6962536e4c467569634d485278354e456469614f68324f4f41436672364d765233386962512f3634303f77785f666d743d6f7468657226777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270"><img src="https://camo.githubusercontent.com/a895eac0291b42d6dd74af1fbb6032b6fb547e1830310e6a6361e3de07c090e2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f655077335a65475272757857374c4d5832497a3544666a5249624654533755524f68786962426d69636963543048706a496831796e69614a4a6962536e4c467569634d485278354e456469614f68324f4f41436672364d765233386962512f3634303f77785f666d743d6f7468657226777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ePw3ZeGRruxW7LMX2Iz5DfjRIbFTS7UROhxibBmicicT0HpjIh1yniaJJibSnLFuicMHRx5NEdiaOh2OOACfr6MvR38ibQ/640?wx_fmt=other&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1&amp;tp=webp" style="max-width: 100%;"></a></p></div>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a895eac0291b42d6dd74af1fbb6032b6fb547e1830310e6a6361e3de07c090e2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f655077335a65475272757857374c4d5832497a3544666a5249624654533755524f68786962426d69636963543048706a496831796e69614a4a6962536e4c467569634d485278354e456469614f68324f4f41436672364d765233386962512f3634303f77785f666d743d6f7468657226777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270"><img src="https://camo.githubusercontent.com/a895eac0291b42d6dd74af1fbb6032b6fb547e1830310e6a6361e3de07c090e2/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f655077335a65475272757857374c4d5832497a3544666a5249624654533755524f68786962426d69636963543048706a496831796e69614a4a6962536e4c467569634d485278354e456469614f68324f4f41436672364d765233386962512f3634303f77785f666d743d6f7468657226777866726f6d3d352677785f6c617a793d312677785f636f3d312674703d77656270" alt="AI 帮你自动收集新闻！" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ePw3ZeGRruxW7LMX2Iz5DfjRIbFTS7UROhxibBmicicT0HpjIh1yniaJJibSnLFuicMHRx5NEdiaOh2OOACfr6MvR38ibQ/640?wx_fmt=other&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1&amp;tp=webp" style="max-width: 100%;"></a></p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="relatedDate">2026-09-26</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -147,7 +181,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

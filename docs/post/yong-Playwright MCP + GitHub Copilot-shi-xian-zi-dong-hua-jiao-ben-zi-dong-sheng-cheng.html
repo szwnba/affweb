@@ -4,30 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/yong-Playwright%20MCP%20%2B%20GitHub%20Copilot-shi-xian-zi-dong-hua-jiao-ben-zi-dong-sheng-cheng.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="> 关注 霍格沃兹软件测试开发 公众号，回复「**资料**」, 领取人工智能测试开发技术合集
-
-我在3个迭代里，把27条E2E脚本的编写时间从28小时压到了90分钟
-
-上个月产品扔过来一个需求：新上线的B端商户后台，要补全核心流程的E2E自动化回归集，一共27条用例，要求两周内交付完。">
+<meta name="description" content="我在3个迭代里，把27条E2E脚本的编写时间从28小时压到了90分钟上个月产品扔过来一个需求：新上线的B端商户后台，要补全核心流程的E2E自动化回归集，一共27条用例，要求两周内交付完。">
 <meta property="og:title" content="用Playwright MCP + GitHub Copilot实现自动化脚本自动生成">
-<meta property="og:description" content="> 关注 霍格沃兹软件测试开发 公众号，回复「**资料**」, 领取人工智能测试开发技术合集
-
-我在3个迭代里，把27条E2E脚本的编写时间从28小时压到了90分钟
-
-上个月产品扔过来一个需求：新上线的B端商户后台，要补全核心流程的E2E自动化回归集，一共27条用例，要求两周内交付完。">
+<meta property="og:description" content="我在3个迭代里，把27条E2E脚本的编写时间从28小时压到了90分钟上个月产品扔过来一个需求：新上线的B端商户后台，要补全核心流程的E2E自动化回归集，一共27条用例，要求两周内交付完。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/yong-Playwright%20MCP%20%2B%20GitHub%20Copilot-shi-xian-zi-dong-hua-jiao-ben-zi-dong-sheng-cheng.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_png/S9INqT7Da92oMca9UgyfdhrK2cVU5vVoiayjPsevethpXjwH4anjpuc26yXmsYD3uBMCvL8iaBLTOBxNJunWtnAw/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=0">
+
+<meta property="article:published_time" content="2026-10-17T10:26:35+08:00">
+<meta property="article:modified_time" content="2026-10-17T10:26:35+08:00">
+
 <title>用Playwright MCP + GitHub Copilot实现自动化脚本自动生成</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/yong-Playwright%20MCP%20%2B%20GitHub%20Copilot-shi-xian-zi-dong-hua-jiao-ben-zi-dong-sheng-cheng.html"},"headline":"用Playwright MCP + GitHub Copilot实现自动化脚本自动生成","description":"我在3个迭代里，把27条E2E脚本的编写时间从28小时压到了90分钟上个月产品扔过来一个需求：新上线的B端商户后台，要补全核心流程的E2E自动化回归集，一共27条用例，要求两周内交付完。","image":["https://mmbiz.qpic.cn/mmbiz_png/S9INqT7Da92oMca9UgyfdhrK2cVU5vVoiayjPsevethpXjwH4anjpuc26yXmsYD3uBMCvL8iaBLTOBxNJunWtnAw/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=0"],"datePublished":"2026-10-17T10:26:35+08:00","dateModified":"2026-10-17T10:26:35+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"用Playwright MCP + GitHub Copilot实现自动化脚本自动生成","item":"https://126.plus/post/yong-Playwright%20MCP%20%2B%20GitHub%20Copilot-shi-xian-zi-dong-hua-jiao-ben-zi-dong-sheng-cheng.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -45,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -81,6 +89,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-10-17">2026-10-17</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><blockquote>
 <p>关注 霍格沃兹软件测试开发 公众号，回复「<strong>资料</strong>」, 领取人工智能测试开发技术合集</p>
 </blockquote>
@@ -90,7 +103,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>这篇我不聊环境配置的基础步骤，直接给你三个我在项目里真跑通的实战案例，从“第一次生成就翻车”到“零修改直接进CI”，每一步都是我踩完坑之后磨出来的落地流程。</p>
 <h2>Playwright mcp技术学习交流群</h2>
 <p>伙伴们，对AI测试、大模型评测、质量保障感兴趣吗？我们建了一个 <strong>「Playwright mcp技术学习交流群」</strong>，专门用来探讨相关技术、分享资料、互通有无。无论你是正在实践还是好奇探索，都欢迎扫码加入，一起抱团成长！期待与你交流！👇</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e15c3b47289b9cef6d84428c2d9ae343eaa878df7cc83511b1275e5b8af5b802/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f5339494e715437446139326f4d636139556779666468724b326356553576566f6961796a5073657665746870586a774834616e6a707563323679586d7359443375424d43764c386961424c544f42784e4a756e57746e41772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d30"><img src="https://camo.githubusercontent.com/e15c3b47289b9cef6d84428c2d9ae343eaa878df7cc83511b1275e5b8af5b802/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f5339494e715437446139326f4d636139556779666468724b326356553576566f6961796a5073657665746870586a774834616e6a707563323679586d7359443375424d43764c386961424c544f42784e4a756e57746e41772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/S9INqT7Da92oMca9UgyfdhrK2cVU5vVoiayjPsevethpXjwH4anjpuc26yXmsYD3uBMCvL8iaBLTOBxNJunWtnAw/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e15c3b47289b9cef6d84428c2d9ae343eaa878df7cc83511b1275e5b8af5b802/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f5339494e715437446139326f4d636139556779666468724b326356553576566f6961796a5073657665746870586a774834616e6a707563323679586d7359443375424d43764c386961424c544f42784e4a756e57746e41772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d30"><img src="https://camo.githubusercontent.com/e15c3b47289b9cef6d84428c2d9ae343eaa878df7cc83511b1275e5b8af5b802/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f5339494e715437446139326f4d636139556779666468724b326356553576566f6961796a5073657665746870586a774834616e6a707563323679586d7359443375424d43764c386961424c544f42784e4a756e57746e41772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d30" alt="用Playwright MCP + GitHub Copilot实现自动化脚本自动生成" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/S9INqT7Da92oMca9UgyfdhrK2cVU5vVoiayjPsevethpXjwH4anjpuc26yXmsYD3uBMCvL8iaBLTOBxNJunWtnAw/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=0" style="max-width: 100%;"></a></p>
 <h2>案例一：商户登录+短信验证码流程，从生成到可运行只用了7分钟</h2>
 <p>这个场景是整个后台的入口，以前手写的时候最头疼。短信验证码是动态的，前端元素还做了动态渲染，之前写的老脚本三天两头因为“获取验证码按钮未找到”挂掉。</p>
 <p>这次我完全没碰选择器，全程只做了三件事。</p>
@@ -184,7 +197,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>以前你花3小时写脚本，现在你花3分钟定义规则，产出的脚本质量反而比你手写的更高。这才是自动化脚本自动生成真正该有的样子。</p>
 <h2>推荐学习</h2>
 <p>自动化智能体与测试用例生成课程，限时免费，机会难得。扫码报名，参与直播，希望您在这场课程中收获满满，开启智能自动化测试的新篇章！</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a6b72f6e8f20f6ebc1a97da44136334f54c7171b0d47867da3d3b439a496db67/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f657276544369627761756a45386962465850764965386961586b49344b3078714a496251507569614f45523868356c747038593137446162655768785166554f6164564c6772336159336e336c6c31796277696347493943316e772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d31"><img src="https://camo.githubusercontent.com/a6b72f6e8f20f6ebc1a97da44136334f54c7171b0d47867da3d3b439a496db67/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f657276544369627761756a45386962465850764965386961586b49344b3078714a496251507569614f45523868356c747038593137446162655768785166554f6164564c6772336159336e336c6c31796277696347493943316e772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ervTCibwaujE8ibFXPvIe8iaXkI4K0xqJIbQPuiaOER8h5ltp8Y17DabeWhxQfUOadVLgr3aY3n3ll1ybwicGI9C1nw/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a6b72f6e8f20f6ebc1a97da44136334f54c7171b0d47867da3d3b439a496db67/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f657276544369627761756a45386962465850764965386961586b49344b3078714a496251507569614f45523868356c747038593137446162655768785166554f6164564c6772336159336e336c6c31796277696347493943316e772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d31"><img src="https://camo.githubusercontent.com/a6b72f6e8f20f6ebc1a97da44136334f54c7171b0d47867da3d3b439a496db67/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f657276544369627761756a45386962465850764965386961586b49344b3078714a496251507569614f45523868356c747038593137446162655768785166554f6164564c6772336159336e336c6c31796277696347493943316e772f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312674703d7765627023696d67496e6465783d31" alt="用Playwright MCP + GitHub Copilot实现自动化脚本自动生成" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/ervTCibwaujE8ibFXPvIe8iaXkI4K0xqJIbQPuiaOER8h5ltp8Y17DabeWhxQfUOadVLgr3aY3n3ll1ybwicGI9C1nw/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;tp=webp#imgIndex=1" style="max-width: 100%;"></a></p>
 <h3>关于我们</h3>
 <p>霍格沃兹测试开发学社，隶属于 <strong>测吧（北京）科技有限公司</strong>，是一个面向软件测试爱好者的技术交流社区。</p>
 <p>学社围绕现代软件测试工程体系展开，内容涵盖软件测试入门、自动化测试、性能测试、接口测试、测试开发、全栈测试，以及<strong>人工智能测试与 AI 在测试工程中的应用实践</strong>。</p>
@@ -192,6 +205,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>在技术社区与工程实践之外，学社还参与测试工程人才培养体系建设，面向高校提供<strong>测试实训平台</strong>与实践支持，组织开展 <strong>“火焰杯” 软件测试相关技术赛事</strong>，并探索以能力为导向的人才培养模式，包括高校学员<strong>先学习、就业后付款</strong>的实践路径。</p>
 <p>同时，学社结合真实行业需求，为在职测试工程师与高潜学员提供<strong>名企大厂 1v1 私教服务</strong>，用于个性化能力提升与工程实践指导。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -243,7 +269,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

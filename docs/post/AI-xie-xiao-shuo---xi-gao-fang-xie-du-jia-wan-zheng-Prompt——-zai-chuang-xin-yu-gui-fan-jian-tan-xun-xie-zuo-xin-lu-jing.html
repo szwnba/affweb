@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/AI-xie-xiao-shuo---xi-gao-fang-xie-du-jia-wan-zheng-Prompt%E2%80%94%E2%80%94-zai-chuang-xin-yu-gui-fan-jian-tan-xun-xie-zuo-xin-lu-jing.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="如今，AI 写作已经成为了一个热门话题。">
+<meta name="description" content="如今，AI 写作已经成为了一个热门话题。随着技术的不断发展，AI 在写作方面展现出了越来越强大的能力，但与此同时，也引发了一系列关于创作质量、原创性和道德规范的讨论。">
 <meta property="og:title" content="AI写小说-洗稿仿写独家完整Prompt——在创新与规范间探寻写作新路径">
-<meta property="og:description" content="如今，AI 写作已经成为了一个热门话题。">
+<meta property="og:description" content="如今，AI 写作已经成为了一个热门话题。随着技术的不断发展，AI 在写作方面展现出了越来越强大的能力，但与此同时，也引发了一系列关于创作质量、原创性和道德规范的讨论。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/AI-xie-xiao-shuo---xi-gao-fang-xie-du-jia-wan-zheng-Prompt%E2%80%94%E2%80%94-zai-chuang-xin-yu-gui-fan-jian-tan-xun-xie-zuo-xin-lu-jing.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_jpg/Pf9Gnm8k8FIRNtonAXY66H7QMbutt7aDPoxvlSd2z5O5d5vzmDHurcns6VrAC6YJibWvzmlTozIFkesGHJ5JkAw/640?wx_fmt=jpeg&amp;from=appmsg">
+
+<meta property="article:published_time" content="2024-11-20T19:25:23+08:00">
+<meta property="article:modified_time" content="2024-11-20T19:25:23+08:00">
+
 <title>AI写小说-洗稿仿写独家完整Prompt——在创新与规范间探寻写作新路径</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/AI-xie-xiao-shuo---xi-gao-fang-xie-du-jia-wan-zheng-Prompt%E2%80%94%E2%80%94-zai-chuang-xin-yu-gui-fan-jian-tan-xun-xie-zuo-xin-lu-jing.html"},"headline":"AI写小说-洗稿仿写独家完整Prompt——在创新与规范间探寻写作新路径","description":"如今，AI 写作已经成为了一个热门话题。随着技术的不断发展，AI 在写作方面展现出了越来越强大的能力，但与此同时，也引发了一系列关于创作质量、原创性和道德规范的讨论。","image":["https://mmbiz.qpic.cn/mmbiz_jpg/Pf9Gnm8k8FIRNtonAXY66H7QMbutt7aDPoxvlSd2z5O5d5vzmDHurcns6VrAC6YJibWvzmlTozIFkesGHJ5JkAw/640?wx_fmt=jpeg&amp;from=appmsg"],"datePublished":"2024-11-20T19:25:23+08:00","dateModified":"2024-11-20T19:25:23+08:00","keywords":"OpenAI","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"OpenAI","item":"https://126.plus/tag/OpenAI.html"},{"@type":"ListItem","position":3,"name":"AI写小说-洗稿仿写独家完整Prompt——在创新与规范间探寻写作新路径","item":"https://126.plus/post/AI-xie-xiao-shuo---xi-gao-fang-xie-du-jia-wan-zheng-Prompt%E2%80%94%E2%80%94-zai-chuang-xin-yu-gui-fan-jian-tan-xun-xie-zuo-xin-lu-jing.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,8 +89,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2024-11-20">2024-11-20</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>如今，AI 写作已经成为了一个热门话题。随着技术的不断发展，AI 在写作方面展现出了越来越强大的能力，但与此同时，也引发了一系列关于创作质量、原创性和道德规范的讨论。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/27c48f95a626cd23175e4528fcbcbd6270bb84390876ccebb1d7734b6cfd66b4/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d62757474376144506f78766c5364327a354f356435767a6d44487572636e73365672414336594a696257767a6d6c546f7a49466b657347484a354a6b41772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/27c48f95a626cd23175e4528fcbcbd6270bb84390876ccebb1d7734b6cfd66b4/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d62757474376144506f78766c5364327a354f356435767a6d44487572636e73365672414336594a696257767a6d6c546f7a49466b657347484a354a6b41772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Pf9Gnm8k8FIRNtonAXY66H7QMbutt7aDPoxvlSd2z5O5d5vzmDHurcns6VrAC6YJibWvzmlTozIFkesGHJ5JkAw/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/27c48f95a626cd23175e4528fcbcbd6270bb84390876ccebb1d7734b6cfd66b4/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d62757474376144506f78766c5364327a354f356435767a6d44487572636e73365672414336594a696257767a6d6c546f7a49466b657347484a354a6b41772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/27c48f95a626cd23175e4528fcbcbd6270bb84390876ccebb1d7734b6cfd66b4/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d62757474376144506f78766c5364327a354f356435767a6d44487572636e73365672414336594a696257767a6d6c546f7a49466b657347484a354a6b41772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="AI写小说-洗稿仿写独家完整Prompt——在创新与规范间探寻写作新路径" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Pf9Gnm8k8FIRNtonAXY66H7QMbutt7aDPoxvlSd2z5O5d5vzmDHurcns6VrAC6YJibWvzmlTozIFkesGHJ5JkAw/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p><strong>一、洗稿仿写的概念与争议</strong></p>
 <p>洗稿，简单来说，是一种对已有内容进行改编、重组的创作方式。在 AI 写作的语境下，它有不同的层次和表现形式。</p>
 <p><strong>（一）争议性</strong><br>
@@ -260,7 +281,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>若是原作品是一种轻松幽默的文风，就要使用诙谐的词汇和短句，多采用夸张、拟人等修辞手法来营造幽默氛围。比如原作品风格类似《幽默大师》中的文章，仿写时就可以多写 “他跑得比兔子还快，一溜烟就没影了” 这种句子。</p>
 </li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/45762210c2e1fef47c771a788668771a26a7e247b531d70798da9b29fa58a5c5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d62757474376144334b633258706c566c443452596e6e76425949777a4c706c72307073564b65643646776f304f53306e41655159514b5777766b374c512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/45762210c2e1fef47c771a788668771a26a7e247b531d70798da9b29fa58a5c5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d62757474376144334b633258706c566c443452596e6e76425949777a4c706c72307073564b65643646776f304f53306e41655159514b5777766b374c512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Pf9Gnm8k8FIRNtonAXY66H7QMbutt7aD3Kc2XplVlD4RYnnvBYIwzLplr0psVKed6Fwo0OS0nAeQYQKWwvk7LQ/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/45762210c2e1fef47c771a788668771a26a7e247b531d70798da9b29fa58a5c5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d62757474376144334b633258706c566c443452596e6e76425949777a4c706c72307073564b65643646776f304f53306e41655159514b5777766b374c512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/45762210c2e1fef47c771a788668771a26a7e247b531d70798da9b29fa58a5c5/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d62757474376144334b633258706c566c443452596e6e76425949777a4c706c72307073564b65643646776f304f53306e41655159514b5777766b374c512f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="AI写小说-洗稿仿写独家完整Prompt——在创新与规范间探寻写作新路径" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Pf9Gnm8k8FIRNtonAXY66H7QMbutt7aD3Kc2XplVlD4RYnnvBYIwzLplr0psVKed6Fwo0OS0nAeQYQKWwvk7LQ/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p><strong>五、AI 写作洗稿仿写的约束与规范</strong></p>
 <p><strong>（一）道德约束</strong><br>
 创作者在使用 AI 进行洗稿仿写时，要有道德底线，尊重原作者的知识产权。不能以盈利为目的大量抄袭他人作品，即使是在借鉴思路和框架时，也要进行充分的创新和转化，使其成为具有自己特色的作品。<br>
@@ -273,21 +294,34 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 随着 AI 技术的不断进步，未来的 AI 写作工具可能会在洗稿仿写方面更加智能。例如，能够更好地识别和保留原作品的核心价值，同时进行更合理的创新和改编。AI 可能会结合更多的文学理论和创作技巧，生成质量更高、原创性更强的作品。<br>
 <strong>（二）行业应对策略</strong><br>
 行业内可能会出现更多针对 AI 洗稿仿写的监管技术和措施。例如，开发更精准的原创性检测工具，对创作者进行更严格的身份认证和创作过程追踪等。同时，创作者也需要不断提升自己的创作能力和道德素养，以适应行业发展的变化。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/37615256d7371ad31e1df29fe70ec49d00de533cd8e7292449e12fc86116b976/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d627574743761446e396b415258524339614479724842414f37477641485469625850514e4d643546416e6f326a45334f6962556f5059706234326962414679772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/37615256d7371ad31e1df29fe70ec49d00de533cd8e7292449e12fc86116b976/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d627574743761446e396b415258524339614479724842414f37477641485469625850514e4d643546416e6f326a45334f6962556f5059706234326962414679772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Pf9Gnm8k8FIRNtonAXY66H7QMbutt7aDn9kARXRC9aDyrHBAO7GvAHTibXPQNMd5FAno2jE3OibUoPYpb42ibAFyw/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/37615256d7371ad31e1df29fe70ec49d00de533cd8e7292449e12fc86116b976/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d627574743761446e396b415258524339614479724842414f37477641485469625850514e4d643546416e6f326a45334f6962556f5059706234326962414679772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/37615256d7371ad31e1df29fe70ec49d00de533cd8e7292449e12fc86116b976/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f506639476e6d386b384649524e746f6e41585936364837514d627574743761446e396b415258524339614479724842414f37477641485469625850514e4d643546416e6f326a45334f6962556f5059706234326962414679772f3634303f77785f666d743d6a7065672666726f6d3d6170706d7367" alt="AI写小说-洗稿仿写独家完整Prompt——在创新与规范间探寻写作新路径" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/Pf9Gnm8k8FIRNtonAXY66H7QMbutt7aDn9kARXRC9aDyrHBAO7GvAHTibXPQNMd5FAno2jE3OibUoPYpb42ibAFyw/640?wx_fmt=jpeg&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <p>AI 写小说中的洗稿仿写有其独特的思路和方法，从初级的简单抄袭风险到中级的改编技巧，再到高级的结构化和风格化仿写，每一个阶段都有其特点和操作要点。</p>
 <p>不过，在进行 AI 写作洗稿仿写时，创作者必须要考虑到道德、平台规则和法律规范等多方面的约束。只有在合法、合规和道德的前提下，合理利用 AI 技术进行创作，才能既发挥出 AI 的优势，又保障创作行业的健康发展，创作出既有质量又有原创性的作品。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b2eac8c330f21b044d30cc2bfe56ecbccd287db3dc49039bea3bc3123943076f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f506639476e6d386b38464b3276626f7a6a6a5a7172594b38596271756367515079313445564e664a58303166646269635879774e4c37435674445035316566395069634973656645696355425433354c64764848756c4a73512f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312677785f636f3d31"><img src="https://camo.githubusercontent.com/b2eac8c330f21b044d30cc2bfe56ecbccd287db3dc49039bea3bc3123943076f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f506639476e6d386b38464b3276626f7a6a6a5a7172594b38596271756367515079313445564e664a58303166646269635879774e4c37435674445035316566395069634973656645696355425433354c64764848756c4a73512f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312677785f636f3d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/Pf9Gnm8k8FK2vbozjjZqrYK8YbqucgQPy14EVNfJX01fdbicXywNL7CVtDP51ef9PicIsefEicUBT35LdvHHulJsQ/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b2eac8c330f21b044d30cc2bfe56ecbccd287db3dc49039bea3bc3123943076f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f506639476e6d386b38464b3276626f7a6a6a5a7172594b38596271756367515079313445564e664a58303166646269635879774e4c37435674445035316566395069634973656645696355425433354c64764848756c4a73512f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312677785f636f3d31"><img src="https://camo.githubusercontent.com/b2eac8c330f21b044d30cc2bfe56ecbccd287db3dc49039bea3bc3123943076f/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f506639476e6d386b38464b3276626f7a6a6a5a7172594b38596271756367515079313445564e664a58303166646269635879774e4c37435674445035316566395069634973656645696355425433354c64764848756c4a73512f3634303f77785f666d743d706e672666726f6d3d6170706d736726777866726f6d3d352677785f6c617a793d312677785f636f3d31" alt="AI写小说-洗稿仿写独家完整Prompt——在创新与规范间探寻写作新路径" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/Pf9Gnm8k8FK2vbozjjZqrYK8YbqucgQPy14EVNfJX01fdbicXywNL7CVtDP51ef9PicIsefEicUBT35LdvHHulJsQ/640?wx_fmt=png&amp;from=appmsg&amp;wxfrom=5&amp;wx_lazy=1&amp;wx_co=1" style="max-width: 100%;"></a></p>
 <p>我们建立了AI社群</p>
 <p>如果您想学习AI的使用技巧及变现可以添加微信进群！</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e00cc56852967d7a9128f4f4aadd6f7f18be41bc66a955b9b2f7474140356f65/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f506639476e6d386b38464c49504b696349595169636962317736596379513073696357554731434751393379416166466a4b4a48566a6b5875486249414a6963464938763770524a3479677a324861564974534255315758784c772f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/e00cc56852967d7a9128f4f4aadd6f7f18be41bc66a955b9b2f7474140356f65/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f506639476e6d386b38464c49504b696349595169636962317736596379513073696357554731434751393379416166466a4b4a48566a6b5875486249414a6963464938763770524a3479677a324861564974534255315758784c772f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/Pf9Gnm8k8FLIPKicIYQicib1w6YcyQ0sicWUG1CGQ93yAafFjKJHVjkXuHbIAJicFI8v7pRJ4ygz2HaVItSBU1WXxLw/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e00cc56852967d7a9128f4f4aadd6f7f18be41bc66a955b9b2f7474140356f65/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f506639476e6d386b38464c49504b696349595169636962317736596379513073696357554731434751393379416166466a4b4a48566a6b5875486249414a6963464938763770524a3479677a324861564974534255315758784c772f3634303f77785f666d743d706e672666726f6d3d6170706d7367"><img src="https://camo.githubusercontent.com/e00cc56852967d7a9128f4f4aadd6f7f18be41bc66a955b9b2f7474140356f65/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f506639476e6d386b38464c49504b696349595169636962317736596379513073696357554731434751393379416166466a4b4a48566a6b5875486249414a6963464938763770524a3479677a324861564974534255315758784c772f3634303f77785f666d743d706e672666726f6d3d6170706d7367" alt="AI写小说-洗稿仿写独家完整Prompt——在创新与规范间探寻写作新路径" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/Pf9Gnm8k8FLIPKicIYQicib1w6YcyQ0sicWUG1CGQ93yAafFjKJHVjkXuHbIAJicFI8v7pRJ4ygz2HaVItSBU1WXxLw/640?wx_fmt=png&amp;from=appmsg" style="max-width: 100%;"></a></p>
 <hr>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/321111ed70b74a81ebecfc0eb6d7b5c96f380124fd6b7e332d72590e4b74fc20/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f3077307155316369616545464668733250486a736f4b5479537a53696156306669616e446562304d486963745752537a67466e51436961564e316c3156317758716a55453030664848444948517630445863516e6343304c5277512f3634303f77785f666d743d67696626777866726f6d3d352677785f6c617a793d31"><img src="https://camo.githubusercontent.com/321111ed70b74a81ebecfc0eb6d7b5c96f380124fd6b7e332d72590e4b74fc20/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f3077307155316369616545464668733250486a736f4b5479537a53696156306669616e446562304d486963745752537a67466e51436961564e316c3156317758716a55453030664848444948517630445863516e6343304c5277512f3634303f77785f666d743d67696626777866726f6d3d352677785f6c617a793d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/0w0qU1ciaeEFFhs2PHjsoKTySzSiaV0fianDeb0MHictWRSzgFnQCiaVN1l1V1wXqjUE00fHHDIHQv0DXcQncC0LRwQ/640?wx_fmt=gif&amp;wxfrom=5&amp;wx_lazy=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/321111ed70b74a81ebecfc0eb6d7b5c96f380124fd6b7e332d72590e4b74fc20/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f3077307155316369616545464668733250486a736f4b5479537a53696156306669616e446562304d486963745752537a67466e51436961564e316c3156317758716a55453030664848444948517630445863516e6343304c5277512f3634303f77785f666d743d67696626777866726f6d3d352677785f6c617a793d31"><img src="https://camo.githubusercontent.com/321111ed70b74a81ebecfc0eb6d7b5c96f380124fd6b7e332d72590e4b74fc20/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6769662f3077307155316369616545464668733250486a736f4b5479537a53696156306669616e446562304d486963745752537a67466e51436961564e316c3156317758716a55453030664848444948517630445863516e6343304c5277512f3634303f77785f666d743d67696626777866726f6d3d352677785f6c617a793d31" alt="AI写小说-洗稿仿写独家完整Prompt——在创新与规范间探寻写作新路径" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_gif/0w0qU1ciaeEFFhs2PHjsoKTySzSiaV0fianDeb0MHictWRSzgFnQCiaVN1l1V1wXqjUE00fHHDIHQv0DXcQncC0LRwQ/640?wx_fmt=gif&amp;wxfrom=5&amp;wx_lazy=1" style="max-width: 100%;"></a></p>
 <p>如何免费使用AI？</p>
 <p>①关注公众号“AiBot机器人对话“，<br>
 直接输入即可使用</p>
 <p>👇</p>
 <p>② 左下角点击阅读原文</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="relatedDate">2026-09-26</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -339,7 +373,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

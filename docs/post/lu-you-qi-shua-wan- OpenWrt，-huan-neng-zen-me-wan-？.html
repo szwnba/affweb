@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/lu-you-qi-shua-wan-%20OpenWrt%EF%BC%8C-huan-neng-zen-me-wan-%EF%BC%9F.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。">
+<meta name="description" content="不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。买回来一台路由器，原厂系统用着明明没什么问题，但总有人不满足，非要想办法刷个第三方固件。">
 <meta property="og:title" content="路由器刷完 OpenWrt，还能怎么玩？">
-<meta property="og:description" content="不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。">
+<meta property="og:description" content="不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。买回来一台路由器，原厂系统用着明明没什么问题，但总有人不满足，非要想办法刷个第三方固件。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/lu-you-qi-shua-wan-%20OpenWrt%EF%BC%8C-huan-neng-zen-me-wan-%EF%BC%9F.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZG2UicspZyXRNOvJveDBSmHn9wGVt2ZWuF7OibVfmnMUPWsUJcjB0iayvXzD6GtWamBjIvNPyPAXR9zmXVQHVEoTmNMM7vQ4qaPLI/640?wx_fmt=png&amp;from=appmsg#imgIndex=0">
+
+<meta property="article:published_time" content="2026-12-24T09:07:02+08:00">
+<meta property="article:modified_time" content="2026-12-24T09:07:02+08:00">
+
 <title>路由器刷完 OpenWrt，还能怎么玩？</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/lu-you-qi-shua-wan-%20OpenWrt%EF%BC%8C-huan-neng-zen-me-wan-%EF%BC%9F.html"},"headline":"路由器刷完 OpenWrt，还能怎么玩？","description":"不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。买回来一台路由器，原厂系统用着明明没什么问题，但总有人不满足，非要想办法刷个第三方固件。","image":["https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZG2UicspZyXRNOvJveDBSmHn9wGVt2ZWuF7OibVfmnMUPWsUJcjB0iayvXzD6GtWamBjIvNPyPAXR9zmXVQHVEoTmNMM7vQ4qaPLI/640?wx_fmt=png&amp;from=appmsg#imgIndex=0"],"datePublished":"2026-12-24T09:07:02+08:00","dateModified":"2026-12-24T09:07:02+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"路由器刷完 OpenWrt，还能怎么玩？","item":"https://126.plus/post/lu-you-qi-shua-wan-%20OpenWrt%EF%BC%8C-huan-neng-zen-me-wan-%EF%BC%9F.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,11 +89,16 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-12-24">2026-12-24</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。</p>
 <p>买回来一台路由器，原厂系统用着明明没什么问题，但总有人不满足，非要想办法刷个第三方固件。</p>
 <p>找固件、查教程、研究 SSH、敲命令，有时候为了一个插件，能在论坛里翻几十页帖子。</p>
 <p>刷机这事还伴随着风险。操作不对，轻则系统启动不了，重则直接变砖。好不容易找到一个能用的固件，刷完之后发现 WiFi 没了，或者网口不能用了，又得想办法救砖。</p>
-<p><a href="https://mp.weixin.qq.com/s?__biz=Mzg5MzA3MjE0MA==&amp;mid=2247492956&amp;idx=1&amp;sn=969989129058ea6516947e58addb38c3&amp;scene=21#wechat_redirect" rel="nofollow"><img src="https://camo.githubusercontent.com/be112160a499cfdf37037841b1edba406184867d7be554ecbc4cc1864d75238b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a473255696373705a7958524e4f764a76654442536d486e3977475674325a577546374f696256666d6e4d55505773554a636a423069617976587a4436477457616d426a49764e507950415852397a6d5856514856456f546d4e4d4d377651347161504c492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZG2UicspZyXRNOvJveDBSmHn9wGVt2ZWuF7OibVfmnMUPWsUJcjB0iayvXzD6GtWamBjIvNPyPAXR9zmXVQHVEoTmNMM7vQ4qaPLI/640?wx_fmt=png&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"><br>
+<p><a href="https://mp.weixin.qq.com/s?__biz=Mzg5MzA3MjE0MA==&amp;mid=2247492956&amp;idx=1&amp;sn=969989129058ea6516947e58addb38c3&amp;scene=21#wechat_redirect" rel="nofollow"><img src="https://camo.githubusercontent.com/be112160a499cfdf37037841b1edba406184867d7be554ecbc4cc1864d75238b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a473255696373705a7958524e4f764a76654442536d486e3977475674325a577546374f696256666d6e4d55505773554a636a423069617976587a4436477457616d426a49764e507950415852397a6d5856514856456f546d4e4d4d377651347161504c492f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d30" alt="路由器刷完 OpenWrt，还能怎么玩？" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZG2UicspZyXRNOvJveDBSmHn9wGVt2ZWuF7OibVfmnMUPWsUJcjB0iayvXzD6GtWamBjIvNPyPAXR9zmXVQHVEoTmNMM7vQ4qaPLI/640?wx_fmt=png&amp;from=appmsg#imgIndex=0" style="max-width: 100%;"><br>
 </a></p>
 <p>但即便这样，还是有不少人乐此不疲。</p>
 <p>为什么？</p>
@@ -91,7 +112,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>对于普通家庭来说，插上网线，设置一下 WiFi 密码，基本就能满足日常需求。</p>
 <p>但原厂系统通常比较封闭，能调整的功能有限。</p>
 <p>比如，你可能想让不同设备走不同网络，想给家里的设备设置单独的 WiFi，或者想让路由器统一管理代理节点。这些需求，原厂系统不一定支持。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7b51b2569083334182cfeae6097264dfee8374750e7fd3f05432887791a1d8ba/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a476179696330354942734358543939574c3370334177774432696233625867786f6d50475451703276776548527a336c6d6e4a413553447634776e6857594c356c354d6a637a69637471324c73304d4334464d4c724235716962795946336866415a4957382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/7b51b2569083334182cfeae6097264dfee8374750e7fd3f05432887791a1d8ba/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a476179696330354942734358543939574c3370334177774432696233625867786f6d50475451703276776548527a336c6d6e4a413553447634776e6857594c356c354d6a637a69637471324c73304d4334464d4c724235716962795946336866415a4957382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZGayic05IBsCXT99WL3p3AwwD2ib3bXgxomPGTQp2vweHRz3lmnJA5SDv4wnhWYL5l5Mjczictq2Ls0MC4FMLrB5qibyYF3hfAZIW8/640?wx_fmt=png&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/7b51b2569083334182cfeae6097264dfee8374750e7fd3f05432887791a1d8ba/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a476179696330354942734358543939574c3370334177774432696233625867786f6d50475451703276776548527a336c6d6e4a413553447634776e6857594c356c354d6a637a69637471324c73304d4334464d4c724235716962795946336866415a4957382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/7b51b2569083334182cfeae6097264dfee8374750e7fd3f05432887791a1d8ba/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a476179696330354942734358543939574c3370334177774432696233625867786f6d50475451703276776548527a336c6d6e4a413553447634776e6857594c356c354d6a637a69637471324c73304d4334464d4c724235716962795946336866415a4957382f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d31" alt="路由器刷完 OpenWrt，还能怎么玩？" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZGayic05IBsCXT99WL3p3AwwD2ib3bXgxomPGTQp2vweHRz3lmnJA5SDv4wnhWYL5l5Mjczictq2Ls0MC4FMLrB5qibyYF3hfAZIW8/640?wx_fmt=png&amp;from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
 <p>OpenWrt 就不一样了。</p>
 <p>它是一个开源路由器操作系统，支持大量不同型号的路由器，可以根据设备硬件和实际需求安装软件包、配置网络功能。</p>
 <p>简单来说：</p>
@@ -104,7 +125,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <h2>三、VLESS 节点：让路由器接入代理网络</h2>
 <p>这是很多人关注 OpenWrt 的一个原因。</p>
 <p>VLESS 是一种代理协议。通过支持 VLESS 的 OpenWrt 插件，例如 PassWall、HomeProxy 等，可以在路由器上配置相应的节点。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/916b9ce9beb62aa5a277a251c7266e05e0ba0ec1f461f7377728044a544a5b6d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a4548786869616d4e50496c79787466757a756f4a306b32764a65766a3337797a3233703949586246745659486d31427174776b42574d70447730355848393566764c696249323464495572545473775633314d6a6c6c705748336c5454307466746a552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/916b9ce9beb62aa5a277a251c7266e05e0ba0ec1f461f7377728044a544a5b6d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a4548786869616d4e50496c79787466757a756f4a306b32764a65766a3337797a3233703949586246745659486d31427174776b42574d70447730355848393566764c696249323464495572545473775633314d6a6c6c705748336c5454307466746a552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZEHxhiamNPIlyxtfuzuoJ0k2vJevj37yz23p9IXbFtVYHm1BqtwkBWMpDw05XH95fvLibI24dIUrTTswV31MjllpWH3lTT0tftjU/640?wx_fmt=png&amp;from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/916b9ce9beb62aa5a277a251c7266e05e0ba0ec1f461f7377728044a544a5b6d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a4548786869616d4e50496c79787466757a756f4a306b32764a65766a3337797a3233703949586246745659486d31427174776b42574d70447730355848393566764c696249323464495572545473775633314d6a6c6c705748336c5454307466746a552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/916b9ce9beb62aa5a277a251c7266e05e0ba0ec1f461f7377728044a544a5b6d/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a4548786869616d4e50496c79787466757a756f4a306b32764a65766a3337797a3233703949586246745659486d31427174776b42574d70447730355848393566764c696249323464495572545473775633314d6a6c6c705748336c5454307466746a552f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d32" alt="路由器刷完 OpenWrt，还能怎么玩？" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZEHxhiamNPIlyxtfuzuoJ0k2vJevj37yz23p9IXbFtVYHm1BqtwkBWMpDw05XH95fvLibI24dIUrTTswV31MjllpWH3lTT0tftjU/640?wx_fmt=png&amp;from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
 <p>配置好之后，符合代理规则的网络流量就可以通过指定节点转发。</p>
 <p>它和以前在电脑、手机上单独配置代理客户端有点不一样。</p>
 <p>以前可能是电脑装一个客户端，手机再装一个客户端，每台设备都要单独设置。</p>
@@ -151,7 +172,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>当然，分流规则也不是装好插件就一定准确，有些网站的域名、IP 和 CDN 比较复杂，可能还需要自己调整。</p>
 <h2>五、多 WiFi、广告过滤、设备限速</h2>
 <p>除了代理相关的功能，OpenWrt 还有不少适合家庭使用的玩法。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3ab966070f251f970680bf23d5fa6054b0d505954c2a1054a6cdc00b76b04a69/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a45457a48706a3844326f584a4a52323845494d5233725175484b617a3257316962767a3136357853667130326e62554e555759304f4b504a45796e4e7743707a5745534d31747850724675624d70336b4b64514854696148656f4932784469635a436962412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/3ab966070f251f970680bf23d5fa6054b0d505954c2a1054a6cdc00b76b04a69/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a45457a48706a3844326f584a4a52323845494d5233725175484b617a3257316962767a3136357853667130326e62554e555759304f4b504a45796e4e7743707a5745534d31747850724675624d70336b4b64514854696148656f4932784469635a436962412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZEEzHpj8D2oXJJR28EIMR3rQuHKaz2W1ibvz165xSfq02nbUNUWY0OKPJEynNwCpzWESM1txPrFubMp3kKdQHTiaHeoI2xDicZCibA/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/3ab966070f251f970680bf23d5fa6054b0d505954c2a1054a6cdc00b76b04a69/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a45457a48706a3844326f584a4a52323845494d5233725175484b617a3257316962767a3136357853667130326e62554e555759304f4b504a45796e4e7743707a5745534d31747850724675624d70336b4b64514854696148656f4932784469635a436962412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/3ab966070f251f970680bf23d5fa6054b0d505954c2a1054a6cdc00b76b04a69/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6c3979306b674a61385a45457a48706a3844326f584a4a52323845494d5233725175484b617a3257316962767a3136357853667130326e62554e555759304f4b504a45796e4e7743707a5745534d31747850724675624d70336b4b64514854696148656f4932784469635a436962412f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d33" alt="路由器刷完 OpenWrt，还能怎么玩？" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/l9y0kgJa8ZEEzHpj8D2oXJJR28EIMR3rQuHKaz2W1ibvz165xSfq02nbUNUWY0OKPJEynNwCpzWESM1txPrFubMp3kKdQHTiaHeoI2xDicZCibA/640?wx_fmt=png&amp;from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
 <p>1. 一个路由器，设置多个 WiFi</p>
 <p>例如：</p>
 <ul>
@@ -178,7 +199,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <h2>六、WireGuard：人在外面，也能访问家里的 NAS</h2>
 <p>这个功能可以和我之前折腾的 NAS 联系起来。</p>
 <p>家里有一台 NAS，平时存放照片、视频和文件。在家时，通过局域网就能访问。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a02f493361da2afdfe4f7b30910d24fd2336cac3c9fbbbe0e6b37826018e7732/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a47376d546f736846724c796f54734639433173333278724e556f5174656875384273506d4a317575564174644d4957744751624a66696239325451754a4e526b7961614f4a6254586b377378506a434432584c616c7469625839537278684838516e4d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/a02f493361da2afdfe4f7b30910d24fd2336cac3c9fbbbe0e6b37826018e7732/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a47376d546f736846724c796f54734639433173333278724e556f5174656875384273506d4a317575564174644d4957744751624a66696239325451754a4e526b7961614f4a6254586b377378506a434432584c616c7469625839537278684838516e4d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZG7mToshFrLyoTsF9C1s32xrNUoQtehu8BsPmJ1uuVAtdMIWtGQbJfib92TQuJNRkyaaOJbTXk7sxPjCD2XLaltibX9SrxhH8QnM/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a02f493361da2afdfe4f7b30910d24fd2336cac3c9fbbbe0e6b37826018e7732/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a47376d546f736846724c796f54734639433173333278724e556f5174656875384273506d4a317575564174644d4957744751624a66696239325451754a4e526b7961614f4a6254586b377378506a434432584c616c7469625839537278684838516e4d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/a02f493361da2afdfe4f7b30910d24fd2336cac3c9fbbbe0e6b37826018e7732/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6c3979306b674a61385a47376d546f736846724c796f54734639433173333278724e556f5174656875384273506d4a317575564174644d4957744751624a66696239325451754a4e526b7961614f4a6254586b377378506a434432584c616c7469625839537278684838516e4d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="路由器刷完 OpenWrt，还能怎么玩？" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/l9y0kgJa8ZG7mToshFrLyoTsF9C1s32xrNUoQtehu8BsPmJ1uuVAtdMIWtGQbJfib92TQuJNRkyaaOJbTXk7sxPjCD2XLaltibX9SrxhH8QnM/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
 <p>但人在外面怎么办？</p>
 <p>通过 WireGuard，可以在手机或笔记本与家庭网络之间建立加密连接。人在外面，也能像在家一样访问 NAS、电脑和其他局域网服务。</p>
 <p>当然，远程访问还需要考虑公网 IP、IPv6、端口转发或中继等网络条件，并不是安装后就一定能直接连通。</p>
@@ -191,6 +212,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>这大概就是为什么，直到今天，还有人喜欢刷路由器。</p>
 <p>如果需要订阅，可后台回复【LinkNet】会有惊喜(随机选择回复，不一定每人都有)。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -242,7 +276,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

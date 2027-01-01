@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="哈喽，我是 Raina。">
+<meta name="description" content="在日常测试工作中，我们已经可以借助 Claude Code、Codex 等 AI 工具进行需求分析、测试用例设计、自动化脚本编写等任务。">
 <meta property="og:title" content="Orca：让多个 AI Agent 协同工作，提升测试开发效率">
-<meta property="og:description" content="哈喽，我是 Raina。">
+<meta property="og:description" content="在日常测试工作中，我们已经可以借助 Claude Code、Codex 等 AI 工具进行需求分析、测试用例设计、自动化脚本编写等任务。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUiarWxcwwXtmAHZTaQk1MmwBvxC1icicABicRQkqFKSafubRLZxfoAlO2BYfibSKffTqxicpFSvEiaHMroVSGWXU0n9z0naBxKdmPkJQM/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2026-12-31T08:45:15+08:00">
+<meta property="article:modified_time" content="2026-12-31T08:45:15+08:00">
+
 <title>Orca：让多个 AI Agent 协同工作，提升测试开发效率</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html"},"headline":"Orca：让多个 AI Agent 协同工作，提升测试开发效率","description":"在日常测试工作中，我们已经可以借助 Claude Code、Codex 等 AI 工具进行需求分析、测试用例设计、自动化脚本编写等任务。","image":["https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUiarWxcwwXtmAHZTaQk1MmwBvxC1icicABicRQkqFKSafubRLZxfoAlO2BYfibSKffTqxicpFSvEiaHMroVSGWXU0n9z0naBxKdmPkJQM/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2026-12-31T08:45:15+08:00","dateModified":"2026-12-31T08:45:15+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"Orca：让多个 AI Agent 协同工作，提升测试开发效率","item":"https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -83,6 +99,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-12-31">2026-12-31</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>哈喽，我是 Raina。</p>
 <p>在日常测试工作中，我们已经可以借助 Claude Code、Codex 等 AI 工具进行需求分析、测试用例设计、自动化脚本编写等任务。</p>
 <p>但大多数情况下，我们还是习惯让一个 Agent 从头到尾完成整个任务。</p>
@@ -91,7 +112,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>今天给大家分享一个 GitHub 开源项目：<strong>Orca</strong>。</p>
 <p>它将 Claude Code、Codex、Cursor CLI 等多个 AI Agent 集成到统一的工作环境中，支持并行执行、代码工作区隔离、代码审查及多 Agent 任务编排。</p>
 <p>下面就结合几个测试场景，看看如何借助 Orca 实现多 Agent 分工协作，提升测试效率与质量。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/18f2ef03dee9c4b1a26e898781636f7e3464a973b88cfec4f1c0e5bb6dd004f3/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55696172577863777758746d41485a5461516b314d6d774276784331696369634142696352516b71464b5361667562524c5a78666f416c4f324259666962534b6666547178696370465376456961484d726f565347575855306e397a306e6142784b646d506b4a514d2f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/18f2ef03dee9c4b1a26e898781636f7e3464a973b88cfec4f1c0e5bb6dd004f3/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55696172577863777758746d41485a5461516b314d6d774276784331696369634142696352516b71464b5361667562524c5a78666f416c4f324259666962534b6666547178696370465376456961484d726f565347575855306e397a306e6142784b646d506b4a514d2f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUiarWxcwwXtmAHZTaQk1MmwBvxC1icicABicRQkqFKSafubRLZxfoAlO2BYfibSKffTqxicpFSvEiaHMroVSGWXU0n9z0naBxKdmPkJQM/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/18f2ef03dee9c4b1a26e898781636f7e3464a973b88cfec4f1c0e5bb6dd004f3/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55696172577863777758746d41485a5461516b314d6d774276784331696369634142696352516b71464b5361667562524c5a78666f416c4f324259666962534b6666547178696370465376456961484d726f565347575855306e397a306e6142784b646d506b4a514d2f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/18f2ef03dee9c4b1a26e898781636f7e3464a973b88cfec4f1c0e5bb6dd004f3/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55696172577863777758746d41485a5461516b314d6d774276784331696369634142696352516b71464b5361667562524c5a78666f416c4f324259666962534b6666547178696370465376456961484d726f565347575855306e397a306e6142784b646d506b4a514d2f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="Orca：让多个 AI Agent 协同工作，提升测试开发效率" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUiarWxcwwXtmAHZTaQk1MmwBvxC1icicABicRQkqFKSafubRLZxfoAlO2BYfibSKffTqxicpFSvEiaHMroVSGWXU0n9z0naBxKdmPkJQM/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <h2>1、Orca 是什么？</h2>
 <p>Orca 是 Stably AI 开源的 Agent Development Environment（ADE），可以理解为一个专门管理 AI Agent 的开发工作台。</p>
 <p>它本身不是新的大模型，也不是自动化测试框架，而是将 Claude Code、Codex 等已有的命令行 Agent 集中管理起来，让多个 Agent 能够在统一环境中工作。</p>
@@ -119,14 +140,14 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>远程与移动端协作： 可以连接远程运行环境，在手机上处理 Agent 的消息。</p>
 </li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/53289ad582122685db4f8eda3a98f8f8f95803ddd013b7a163766001edf513f7/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d556a393769623250724e563054307450593078457a49506d6a486455373755724a4c75543137677654326963794f6e525233644c6e3432323077696339746d326474666d557a6a31347a69627956307155756453335a4c59687966504b4675357042566a6963342f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/53289ad582122685db4f8eda3a98f8f8f95803ddd013b7a163766001edf513f7/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d556a393769623250724e563054307450593078457a49506d6a486455373755724a4c75543137677654326963794f6e525233644c6e3432323077696339746d326474666d557a6a31347a69627956307155756453335a4c59687966504b4675357042566a6963342f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUj97ib2PrNV0T0tPY0xEzIPmjHdU77UrJLuT17gvT2icyOnRR3dLn4220wic9tm2dtfmUzj14zibyV0qUudS3ZLYhyfPKFu5pBVjic4/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/53289ad582122685db4f8eda3a98f8f8f95803ddd013b7a163766001edf513f7/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d556a393769623250724e563054307450593078457a49506d6a486455373755724a4c75543137677654326963794f6e525233644c6e3432323077696339746d326474666d557a6a31347a69627956307155756453335a4c59687966504b4675357042566a6963342f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/53289ad582122685db4f8eda3a98f8f8f95803ddd013b7a163766001edf513f7/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d556a393769623250724e563054307450593078457a49506d6a486455373755724a4c75543137677654326963794f6e525233644c6e3432323077696339746d326474666d557a6a31347a69627956307155756453335a4c59687966504b4675357042566a6963342f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="Orca：让多个 AI Agent 协同工作，提升测试开发效率" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUj97ib2PrNV0T0tPY0xEzIPmjHdU77UrJLuT17gvT2icyOnRR3dLn4220wic9tm2dtfmUzj14zibyV0qUudS3ZLYhyfPKFu5pBVjic4/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
 <h2>2、多个 Agent 是如何协作的？</h2>
 <p>这里需要先区分两个概念：<strong>多个 Agent 同时运行，并不意味着它们能够自动协作。</strong></p>
 <p>Orca 主要提供了两种工作方式。</p>
 <h3>2.1 多 Agent 并行执行</h3>
 <p>在同一个 Git 仓库中创建多个独立的 Worktree，分别启动 Claude Code、Codex 等 Agent，并为它们分配不同的任务。</p>
 <p>例如，针对一个用户管理模块，可以进行如下分工：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0919439f7c4190999d7472959cdb9aff5031d165b33a8aa03d2db723d42ba8bc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d55696141424a68796359613766696243566a5953786a6d66796963486b3232696371327869616d62646573767477366857686a7550755469616652787955386b68385276696257616c53573134346c5672696269617952374164385454554272363148314631536b5565382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/0919439f7c4190999d7472959cdb9aff5031d165b33a8aa03d2db723d42ba8bc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d55696141424a68796359613766696243566a5953786a6d66796963486b3232696371327869616d62646573767477366857686a7550755469616652787955386b68385276696257616c53573134346c5672696269617952374164385454554272363148314631536b5565382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/U0CAj2sKmUiaABJhycYa7fibCVjYSxjmfyicHk22icq2xiambdesvtw6hWhjuPuTiafRxyU8kh8RvibWalSW144lVribiayR7Ad8TTUBr61H1F1SkUe8/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0919439f7c4190999d7472959cdb9aff5031d165b33a8aa03d2db723d42ba8bc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d55696141424a68796359613766696243566a5953786a6d66796963486b3232696371327869616d62646573767477366857686a7550755469616652787955386b68385276696257616c53573134346c5672696269617952374164385454554272363148314631536b5565382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/0919439f7c4190999d7472959cdb9aff5031d165b33a8aa03d2db723d42ba8bc/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d55696141424a68796359613766696243566a5953786a6d66796963486b3232696371327869616d62646573767477366857686a7550755469616652787955386b68385276696257616c53573134346c5672696269617952374164385454554272363148314631536b5565382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="Orca：让多个 AI Agent 协同工作，提升测试开发效率" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/U0CAj2sKmUiaABJhycYa7fibCVjYSxjmfyicHk22icq2xiambdesvtw6hWhjuPuTiafRxyU8kh8RvibWalSW144lVribiayR7Ad8TTUBr61H1F1SkUe8/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
 <p>不同 Agent 在各自的工作区内执行任务，互不干扰，最终由测试人员统一审查和整合结果。</p>
 <h3>2.2 多 Agent 协调执行</h3>
 <p>如果希望进一步减少人工分配任务的操作，则可以使用 Orca 的 Orchestration 能力。</p>
@@ -159,7 +180,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>接下来，点击侧边栏的 <strong>Add Repo</strong>，选择本地 Git 项目。</p>
 <p>如果没有现成的项目，也可以先准备一个用于练习的 Git 仓库。</p>
 <p>完成配置后，就可以在 Orca 中管理项目和启动不同的 Agent 了。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1247866b27112a191dec81d53982c0e3b3b79c667621b373f0e3742a17129e8c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d556758423553314a344666396f6352484d7a684b6d6c30575359716462335633586a3944397371567044644d7362484544796b624257346d656761594a39797a4367473935366535557a7864323457743379526b4f497a6962426a62485a77687555382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/1247866b27112a191dec81d53982c0e3b3b79c667621b373f0e3742a17129e8c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d556758423553314a344666396f6352484d7a684b6d6c30575359716462335633586a3944397371567044644d7362484544796b624257346d656761594a39797a4367473935366535557a7864323457743379526b4f497a6962426a62485a77687555382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/U0CAj2sKmUgXB5S1J4Ff9ocRHMzhKml0WSYqdb3V3Xj9D9sqVpDdMsbHEDykbBW4megaYJ9yzCgG956e5Uzxd24Wt3yRkOIzibBjbHZwhuU8/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/1247866b27112a191dec81d53982c0e3b3b79c667621b373f0e3742a17129e8c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d556758423553314a344666396f6352484d7a684b6d6c30575359716462335633586a3944397371567044644d7362484544796b624257346d656761594a39797a4367473935366535557a7864323457743379526b4f497a6962426a62485a77687555382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/1247866b27112a191dec81d53982c0e3b3b79c667621b373f0e3742a17129e8c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d556758423553314a344666396f6352484d7a684b6d6c30575359716462335633586a3944397371567044644d7362484544796b624257346d656761594a39797a4367473935366535557a7864323457743379526b4f497a6962426a62485a77687555382f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="Orca：让多个 AI Agent 协同工作，提升测试开发效率" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/U0CAj2sKmUgXB5S1J4Ff9ocRHMzhKml0WSYqdb3V3Xj9D9sqVpDdMsbHEDykbBW4megaYJ9yzCgG956e5Uzxd24Wt3yRkOIzibBjbHZwhuU8/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
 <h2>4、实战一：让多个 Agent 并行分析测试需求</h2>
 <p>假设现在有一个用户管理模块，需要测试人员完成业务逻辑分析、测试场景设计、接口自动化方案设计和风险检查。</p>
 <p>借助 Orca，我们可以创建多个独立工作区，让不同 Agent 同时处理这些任务。</p>
@@ -192,7 +213,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <h3>4.3 查看执行结果</h3>
 <p>任务执行过程中，可以通过 Orca 侧边栏切换不同的 Worktree，查看各个 Agent 的运行状态、生成文件和代码修改记录。</p>
 <p>如果某个 Agent 的分析结果不符合预期，也可以继续向它反馈，让它进行调整。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2b1c05905623f10a42b50aeda338def5529b5f2dca89e6e2897bfcd68626734c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55673041554c52696139714657793731765675424837564c4642757335744a304f483164545a66513977544d414e7732456e6e4638336b53784e63535a314c647272594e696345547838303547553367785352796d4b38574469634e59444867316b5377302f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/2b1c05905623f10a42b50aeda338def5529b5f2dca89e6e2897bfcd68626734c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55673041554c52696139714657793731765675424837564c4642757335744a304f483164545a66513977544d414e7732456e6e4638336b53784e63535a314c647272594e696345547838303547553367785352796d4b38574469634e59444867316b5377302f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUg0AULRia9qFWy71vVuBH7VLFBus5tJ0OH1dTZfQ9wTMANw2EnnF83kSxNcSZ1LdrrYNicETx805GU3gxSRymK8WDicNYDHg1kSw0/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2b1c05905623f10a42b50aeda338def5529b5f2dca89e6e2897bfcd68626734c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55673041554c52696139714657793731765675424837564c4642757335744a304f483164545a66513977544d414e7732456e6e4638336b53784e63535a314c647272594e696345547838303547553367785352796d4b38574469634e59444867316b5377302f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/2b1c05905623f10a42b50aeda338def5529b5f2dca89e6e2897bfcd68626734c/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f553043416a32734b6d55673041554c52696139714657793731765675424837564c4642757335744a304f483164545a66513977544d414e7732456e6e4638336b53784e63535a314c647272594e696345547838303547553367785352796d4b38574469634e59444867316b5377302f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="Orca：让多个 AI Agent 协同工作，提升测试开发效率" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/U0CAj2sKmUg0AULRia9qFWy71vVuBH7VLFBus5tJ0OH1dTZfQ9wTMANw2EnnF83kSxNcSZ1LdrrYNicETx805GU3gxSRymK8WDicNYDHg1kSw0/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
 <p>需要注意的是，三个 Worktree 的修改结果相互独立，并不会自动合并到同一个分支。</p>
 <p>最终还需要测试人员对分析结果进行审查，选择需要保留的内容，再通过 Git 完成合并或让 Agent 辅助整合。</p>
 <h2>5、实战二：并行编写接口和 UI 自动化脚本</h2>
@@ -208,7 +229,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </code></pre>
 <h3>5.3 检查代码修改结果</h3>
 <p>两个 Agent 分别完成任务后，就可以通过 Orca 查看对应的代码 Diff。重点检查脚本是否符合项目规范、测试断言是否有效，以及是否存在重复代码、公共配置修改冲突、环境或数据依赖冲突，同时确认测试脚本是否经过真实执行。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/fad62cccefa47569f257fb3841d4c280574878221c6afc8488e4c6a685765d4e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f553043416a32734b6d556a475a7a794e556f5a324178506963633250784b7a7169634e79305546303576335049487161493765453252634b79714777387a6351494769633230386a736e755746786e62416b644a656f6d744630557755324f6876584e354456314d6a68725539382f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35"><img src="https://camo.githubusercontent.com/fad62cccefa47569f257fb3841d4c280574878221c6afc8488e4c6a685765d4e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f553043416a32734b6d556a475a7a794e556f5a324178506963633250784b7a7169634e79305546303576335049487161493765453252634b79714777387a6351494769633230386a736e755746786e62416b644a656f6d744630557755324f6876584e354456314d6a68725539382f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/U0CAj2sKmUjGZzyNUoZ2AxPicc2PxKzqicNy0UF05v3PIHqaI7eE2RcKyqGw8zcQIGic208jsnuWFxnbAkdJeomtF0UwU2OhvXN5DV1MjhrU98/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=5" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/fad62cccefa47569f257fb3841d4c280574878221c6afc8488e4c6a685765d4e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f553043416a32734b6d556a475a7a794e556f5a324178506963633250784b7a7169634e79305546303576335049487161493765453252634b79714777387a6351494769633230386a736e755746786e62416b644a656f6d744630557755324f6876584e354456314d6a68725539382f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35"><img src="https://camo.githubusercontent.com/fad62cccefa47569f257fb3841d4c280574878221c6afc8488e4c6a685765d4e/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f553043416a32734b6d556a475a7a794e556f5a324178506963633250784b7a7169634e79305546303576335049487161493765453252634b79714777387a6351494769633230386a736e755746786e62416b644a656f6d744630557755324f6876584e354456314d6a68725539382f3634303f77785f666d743d6a7065672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d35" alt="Orca：让多个 AI Agent 协同工作，提升测试开发效率" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/U0CAj2sKmUjGZzyNUoZ2AxPicc2PxKzqicNy0UF05v3PIHqaI7eE2RcKyqGw8zcQIGic208jsnuWFxnbAkdJeomtF0UwU2OhvXN5DV1MjhrU98/640?wx_fmt=jpeg&amp;from=appmsg&amp;watermark=1#imgIndex=5" style="max-width: 100%;"></a></p>
 <p>这种方式比较适合已经具备一定自动化测试基础的团队，让不同 Agent 分别承担不同工作，再由测试人员统一审核和整合。</p>
 <h2>6、进阶：尝试真正的多 Agent 任务编排</h2>
 <p>前面两个案例，本质上还是多个 Agent 并行工作，任务需要由人工进行分配。</p>
@@ -258,13 +279,26 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <h2>7、Orca 对测试工程师有哪些价值？</h2>
 <p>Orca 并不是直接帮我们完成某一种自动化测试，而是提供了一个组织多个 AI Agent 工作的统一环境。</p>
 <p>结合日常测试工作，我认为有以下几个比较值得尝试的方向：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/815f9501158af2e2cfaf3915dc7ffde602f93130544262fb9b4f2311afd45a15/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d5567424e4356474d744b75424b57656b6a37517635337955494956763557584e45396531354c675531644d30436b366354376a32423450685550774a43317a6334784b5a6451436c7444797948507a587262384841584c49437053505663325735512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36"><img src="https://camo.githubusercontent.com/815f9501158af2e2cfaf3915dc7ffde602f93130544262fb9b4f2311afd45a15/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d5567424e4356474d744b75424b57656b6a37517635337955494956763557584e45396531354c675531644d30436b366354376a32423450685550774a43317a6334784b5a6451436c7444797948507a587262384841584c49437053505663325735512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/U0CAj2sKmUgBNCVGMtKuBKWekj7Qv53yUIIVv5WXNE9e15LgU1dM0Ck6cT7j2B4PhUPwJC1zc4xKZdQCltDyyHPzXrb8HAXLICpSPVc2W5Q/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=6" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/815f9501158af2e2cfaf3915dc7ffde602f93130544262fb9b4f2311afd45a15/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d5567424e4356474d744b75424b57656b6a37517635337955494956763557584e45396531354c675531644d30436b366354376a32423450685550774a43317a6334784b5a6451436c7444797948507a587262384841584c49437053505663325735512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36"><img src="https://camo.githubusercontent.com/815f9501158af2e2cfaf3915dc7ffde602f93130544262fb9b4f2311afd45a15/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f553043416a32734b6d5567424e4356474d744b75424b57656b6a37517635337955494956763557584e45396531354c675531644d30436b366354376a32423450685550774a43317a6334784b5a6451436c7444797948507a587262384841584c49437053505663325735512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d36" alt="Orca：让多个 AI Agent 协同工作，提升测试开发效率" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/U0CAj2sKmUgBNCVGMtKuBKWekj7Qv53yUIIVv5WXNE9e15LgU1dM0Ck6cT7j2B4PhUPwJC1zc4xKZdQCltDyyHPzXrb8HAXLICpSPVc2W5Q/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=6" style="max-width: 100%;"></a></p>
 <p>当然，多 Agent 并不意味着一定比单 Agent 效率更高，实际使用多 Agent 时，需要综合考虑 Token 成本、测试环境隔离、任务协调、权限安全及测试结果的真实性，并不是 Agent 越多，测试效率就越高。</p>
 <h2>8、写在最后</h2>
 <p>Orca 比较值得关注的地方，在于它将多个 AI Agent 的运行、代码隔离、代码审查和任务编排整合到了一个工作环境中。对于测试工程师，我建议先从两个 Agent 分工开始：一个负责编写自动化脚本，另一个负责独立审查。等流程稳定后，再逐步扩展到需求分析、接口自动化、UI 自动化和质量审查等多个方向。</p>
 <p>如果你也对 AI 测试、Agent 测试、AI 赋能测试提效等方向感兴趣，欢迎加入我的知识星球<a href="https://mp.weixin.qq.com/s?__biz=Mzk2NDQzMzMwNA==&amp;mid=2247490206&amp;idx=1&amp;sn=6bba82533e71931c8a31d56355b5ef9f&amp;scene=21#wechat_redirect" rel="nofollow">「Raina 的 AI 测试实战圈」</a>。</p>
 <p>星球内持续分享 AI 测试实战教程、测试提效 Skill、自研 AI 测试平台、Agent 评测平台及多个实战项目源码，帮助大家将 AI 真正应用到日常测试工作中。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/Google-zhong-yu-kai-fang-AI-sou-suo-dian-ji-shu-ju-le-%EF%BC%81-shou-ba-shou-jiao-ni-cha-du-li-zhan-de-AI-liu-liang-%EF%BC%81.html">Google终于开放AI搜索点击数据了！手把手教你查独立站的AI流量！</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -316,7 +350,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

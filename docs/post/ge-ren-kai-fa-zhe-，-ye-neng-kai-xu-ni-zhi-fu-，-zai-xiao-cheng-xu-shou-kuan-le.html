@@ -4,52 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/ge-ren-kai-fa-zhe-%EF%BC%8C-ye-neng-kai-xu-ni-zhi-fu-%EF%BC%8C-zai-xiao-cheng-xu-shou-kuan-le.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="刚刚微信小程序带来了一波极大的更新**个人开发者可以小程序里卖解锁功能、付费功能这类虚拟商品，然后走虚拟支付，直接收款**
-
-要点如下：
-
-*   个人主体，服务类目含「工具」，已完成认证和备案，审核一般 5 分钟内
-    
-*   手续费的话，Android `1%`（腾讯技术服务费），iOS `12%`（Apple 佣金）
-    
-*   账期：Android T+3，iOS 约 45–60 天
-    
-*   限额：每月 `10 万元`，所有终端合计
-    
-
-### **快速接入**
-
- 阅读接入指引，并完成个人主体小程序的虚拟支付接入：https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/person 最后按文末「部署前检查清单」逐项验收。">
+<meta name="description" content="刚刚微信小程序带来了一波极大的更新个人开发者可以小程序里卖解锁功能、付费功能这类虚拟商品，然后走虚拟支付，直接收款个人主体，服务类目含「工具」，已完成认证和备案，审核一般 5 分钟内">
 <meta property="og:title" content="个人开发者，也能开虚拟支付，在小程序收款了">
-<meta property="og:description" content="刚刚微信小程序带来了一波极大的更新**个人开发者可以小程序里卖解锁功能、付费功能这类虚拟商品，然后走虚拟支付，直接收款**
-
-要点如下：
-
-*   个人主体，服务类目含「工具」，已完成认证和备案，审核一般 5 分钟内
-    
-*   手续费的话，Android `1%`（腾讯技术服务费），iOS `12%`（Apple 佣金）
-    
-*   账期：Android T+3，iOS 约 45–60 天
-    
-*   限额：每月 `10 万元`，所有终端合计
-    
-
-### **快速接入**
-
- 阅读接入指引，并完成个人主体小程序的虚拟支付接入：https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/person 最后按文末「部署前检查清单」逐项验收。">
+<meta property="og:description" content="刚刚微信小程序带来了一波极大的更新个人开发者可以小程序里卖解锁功能、付费功能这类虚拟商品，然后走虚拟支付，直接收款个人主体，服务类目含「工具」，已完成认证和备案，审核一般 5 分钟内">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/ge-ren-kai-fa-zhe-%EF%BC%8C-ye-neng-kai-xu-ni-zhi-fu-%EF%BC%8C-zai-xiao-cheng-xu-shou-kuan-le.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/sz_mmbiz_png/jXSGuwJvpdgKdKjCIQ74WLHS2AzlMrpX0dYPQpQcrGgTM3IaficricS4IAqnwd60U8FqscYwTtR3xnAbEibfFlJwwibzROdu0ZsK1MFNtKDHUZM/640?from=appmsg#imgIndex=0">
+
+<meta property="article:published_time" content="2026-11-04T23:04:47+08:00">
+<meta property="article:modified_time" content="2026-11-04T23:04:47+08:00">
+
 <title>个人开发者，也能开虚拟支付，在小程序收款了</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/ge-ren-kai-fa-zhe-%EF%BC%8C-ye-neng-kai-xu-ni-zhi-fu-%EF%BC%8C-zai-xiao-cheng-xu-shou-kuan-le.html"},"headline":"个人开发者，也能开虚拟支付，在小程序收款了","description":"刚刚微信小程序带来了一波极大的更新个人开发者可以小程序里卖解锁功能、付费功能这类虚拟商品，然后走虚拟支付，直接收款个人主体，服务类目含「工具」，已完成认证和备案，审核一般 5 分钟内","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/jXSGuwJvpdgKdKjCIQ74WLHS2AzlMrpX0dYPQpQcrGgTM3IaficricS4IAqnwd60U8FqscYwTtR3xnAbEibfFlJwwibzROdu0ZsK1MFNtKDHUZM/640?from=appmsg#imgIndex=0"],"datePublished":"2026-11-04T23:04:47+08:00","dateModified":"2026-11-04T23:04:47+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"个人开发者，也能开虚拟支付，在小程序收款了","item":"https://126.plus/post/ge-ren-kai-fa-zhe-%EF%BC%8C-ye-neng-kai-xu-ni-zhi-fu-%EF%BC%8C-zai-xiao-cheng-xu-shou-kuan-le.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -67,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -103,6 +89,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-11-04">2026-11-04</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>刚刚微信小程序带来了一波极大的更新<strong>个人开发者可以小程序里卖解锁功能、付费功能这类虚拟商品，然后走虚拟支付，直接收款</strong></p>
 <p>要点如下：</p>
 <ul>
@@ -120,23 +111,36 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </li>
 </ul>
 <h3><strong>快速接入</strong></h3>
-<p> 阅读接入指引，并完成个人主体小程序的虚拟支付接入：<a href="https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/person" rel="nofollow">https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/person</a> 最后按文末「部署前检查清单」逐项验收。<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8d3021c63e4716884510d4edf67cb37e009cca540699db384d362bd68fe87319/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6a58534775774a767064674b644b6a4349513734574c485332417a6c4d7270583064595051705163724767544d33496166696372696353344941716e77643630553846717363597754745233786e416245696266466c4a777769627a524f6475305a734b314d464e744b4448555a4d2f3634303f66726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/8d3021c63e4716884510d4edf67cb37e009cca540699db384d362bd68fe87319/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6a58534775774a767064674b644b6a4349513734574c485332417a6c4d7270583064595051705163724767544d33496166696372696353344941716e77643630553846717363597754745233786e416245696266466c4a777769627a524f6475305a734b314d464e744b4448555a4d2f3634303f66726f6d3d6170706d736723696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/jXSGuwJvpdgKdKjCIQ74WLHS2AzlMrpX0dYPQpQcrGgTM3IaficricS4IAqnwd60U8FqscYwTtR3xnAbEibfFlJwwibzROdu0ZsK1MFNtKDHUZM/640?from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
+<p> 阅读接入指引，并完成个人主体小程序的虚拟支付接入：<a href="https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/person" rel="nofollow">https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/person</a> 最后按文末「部署前检查清单」逐项验收。<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8d3021c63e4716884510d4edf67cb37e009cca540699db384d362bd68fe87319/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6a58534775774a767064674b644b6a4349513734574c485332417a6c4d7270583064595051705163724767544d33496166696372696353344941716e77643630553846717363597754745233786e416245696266466c4a777769627a524f6475305a734b314d464e744b4448555a4d2f3634303f66726f6d3d6170706d736723696d67496e6465783d30"><img src="https://camo.githubusercontent.com/8d3021c63e4716884510d4edf67cb37e009cca540699db384d362bd68fe87319/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f6a58534775774a767064674b644b6a4349513734574c485332417a6c4d7270583064595051705163724767544d33496166696372696353344941716e77643630553846717363597754745233786e416245696266466c4a777769627a524f6475305a734b314d464e744b4448555a4d2f3634303f66726f6d3d6170706d736723696d67496e6465783d30" alt="个人开发者，也能开虚拟支付，在小程序收款了" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/jXSGuwJvpdgKdKjCIQ74WLHS2AzlMrpX0dYPQpQcrGgTM3IaficricS4IAqnwd60U8FqscYwTtR3xnAbEibfFlJwwibzROdu0ZsK1MFNtKDHUZM/640?from=appmsg#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>除了虚拟支付之外，个人开发者现在也支持「赞赏」收款了，可以在个人小程序可以放「喜欢开发者」按钮，平台抽成为 0</p>
 <hr>
 <h2>新增「赞赏」</h2>
 <p>用户点「喜欢开发者」，会跳到你的贴图完成赞赏，页面上再展示人数和头像墙</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/439581b90524c945bd045c94a5481acd53679c728f84fdf38a08ea2fc8691497/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6a58534775774a7670646a78466e4d304471584c6c45634a37424d7062707832554f685275654d43796e51797732754d78725a5439766652584858707345335a69616b514a6e4f337a69614f716961495844616a66474d564777733742686a3938533469633869626664575a726b46342f3634303f66726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/439581b90524c945bd045c94a5481acd53679c728f84fdf38a08ea2fc8691497/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6a58534775774a7670646a78466e4d304471584c6c45634a37424d7062707832554f685275654d43796e51797732754d78725a5439766652584858707345335a69616b514a6e4f337a69614f716961495844616a66474d564777733742686a3938533469633869626664575a726b46342f3634303f66726f6d3d6170706d736723696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/jXSGuwJvpdjxFnM0DqXLlEcJ7BMpbpx2UOhRueMCynQyw2uMxrZT9vfRXHXpsE3ZiakQJnO3ziaOqiaIXDajfGMVGws7Bhj98S4ic8ibfdWZrkF4/640?from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8b5eda68b8ff0b6c4ce9528d8916b409dcad9e3d6c835098a500c64a7747f34b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6a58534775774a76706468584f6f6a66325a533253454a6f6b69634a61765a75686962696269617943736a305772696143706144656265665135784d387766745333724d6f554a3765374b6962364d4f46736f544b77755378657a58757570317a6b366247737a6b5848574d56336454412f3634303f66726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/8b5eda68b8ff0b6c4ce9528d8916b409dcad9e3d6c835098a500c64a7747f34b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6a58534775774a76706468584f6f6a66325a533253454a6f6b69634a61765a75686962696269617943736a305772696143706144656265665135784d387766745333724d6f554a3765374b6962364d4f46736f544b77755378657a58757570317a6b366247737a6b5848574d56336454412f3634303f66726f6d3d6170706d736723696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/jXSGuwJvpdhXOojf2ZS2SEJokicJavZuhibibiayCsj0WriaCpaDebefQ5xM8wftS3rMoUJ7e7Kib6MOFsoTKwuSxezXuup1zk6bGszkXHWMV3dTA/640?from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/439581b90524c945bd045c94a5481acd53679c728f84fdf38a08ea2fc8691497/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6a58534775774a7670646a78466e4d304471584c6c45634a37424d7062707832554f685275654d43796e51797732754d78725a5439766652584858707345335a69616b514a6e4f337a69614f716961495844616a66474d564777733742686a3938533469633869626664575a726b46342f3634303f66726f6d3d6170706d736723696d67496e6465783d31"><img src="https://camo.githubusercontent.com/439581b90524c945bd045c94a5481acd53679c728f84fdf38a08ea2fc8691497/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f6a58534775774a7670646a78466e4d304471584c6c45634a37424d7062707832554f685275654d43796e51797732754d78725a5439766652584858707345335a69616b514a6e4f337a69614f716961495844616a66474d564777733742686a3938533469633869626664575a726b46342f3634303f66726f6d3d6170706d736723696d67496e6465783d31" alt="个人开发者，也能开虚拟支付，在小程序收款了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/jXSGuwJvpdjxFnM0DqXLlEcJ7BMpbpx2UOhRueMCynQyw2uMxrZT9vfRXHXpsE3ZiakQJnO3ziaOqiaIXDajfGMVGws7Bhj98S4ic8ibfdWZrkF4/640?from=appmsg#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8b5eda68b8ff0b6c4ce9528d8916b409dcad9e3d6c835098a500c64a7747f34b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6a58534775774a76706468584f6f6a66325a533253454a6f6b69634a61765a75686962696269617943736a305772696143706144656265665135784d387766745333724d6f554a3765374b6962364d4f46736f544b77755378657a58757570317a6b366247737a6b5848574d56336454412f3634303f66726f6d3d6170706d736723696d67496e6465783d32"><img src="https://camo.githubusercontent.com/8b5eda68b8ff0b6c4ce9528d8916b409dcad9e3d6c835098a500c64a7747f34b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f6a70672f6a58534775774a76706468584f6f6a66325a533253454a6f6b69634a61765a75686962696269617943736a305772696143706144656265665135784d387766745333724d6f554a3765374b6962364d4f46736f544b77755378657a58757570317a6b366247737a6b5848574d56336454412f3634303f66726f6d3d6170706d736723696d67496e6465783d32" alt="个人开发者，也能开虚拟支付，在小程序收款了" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_jpg/jXSGuwJvpdhXOojf2ZS2SEJokicJavZuhibibiayCsj0WriaCpaDebefQ5xM8wftS3rMoUJ7e7Kib6MOFsoTKwuSxezXuup1zk6bGszkXHWMV3dTA/640?from=appmsg#imgIndex=2" style="max-width: 100%;"></a></p>
 <p>左右滑动查看 · 共 2 张</p>
 <hr>
 <h2>下调广告的开通门槛</h2>
 <p>流量主的开通门槛，从 <code class="notranslate">500 UV</code> 降到了 <code class="notranslate">100 UV</code></p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/af2d10e395189c59b62384a556c4c8baf814886c82a92de6a092631c7d91c191/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f6a58534775774a7670646a75506b674a6e347a6a3644473932514c78496a375746716445646f51506779515a6c776f70637167555a6446507a6c774a6869637957464a696173383649576658784e4464764534364c6c696131573759363473676849447139756c4f384c6c334a492f3634303f66726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/af2d10e395189c59b62384a556c4c8baf814886c82a92de6a092631c7d91c191/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f6a58534775774a7670646a75506b674a6e347a6a3644473932514c78496a375746716445646f51506779515a6c776f70637167555a6446507a6c774a6869637957464a696173383649576658784e4464764534364c6c696131573759363473676849447139756c4f384c6c334a492f3634303f66726f6d3d6170706d736723696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/jXSGuwJvpdjuPkgJn4zj6DG92QLxIj7WFqdEdoQPgyQZlwopcqgUZdFPzlwJhicyWFJias86IWfXxNDdvE46Llia1W7Y64sghIDq9ulO8Ll3JI/640?from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/af2d10e395189c59b62384a556c4c8baf814886c82a92de6a092631c7d91c191/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f6a58534775774a7670646a75506b674a6e347a6a3644473932514c78496a375746716445646f51506779515a6c776f70637167555a6446507a6c774a6869637957464a696173383649576658784e4464764534364c6c696131573759363473676849447139756c4f384c6c334a492f3634303f66726f6d3d6170706d736723696d67496e6465783d33"><img src="https://camo.githubusercontent.com/af2d10e395189c59b62384a556c4c8baf814886c82a92de6a092631c7d91c191/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f6a70672f6a58534775774a7670646a75506b674a6e347a6a3644473932514c78496a375746716445646f51506779515a6c776f70637167555a6446507a6c774a6869637957464a696173383649576658784e4464764534364c6c696131573759363473676849447139756c4f384c6c334a492f3634303f66726f6d3d6170706d736723696d67496e6465783d33" alt="个人开发者，也能开虚拟支付，在小程序收款了" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_jpg/jXSGuwJvpdjuPkgJn4zj6DG92QLxIj7WFqdEdoQPgyQZlwopcqgUZdFPzlwJhicyWFJias86IWfXxNDdvE46Llia1W7Y64sghIDq9ulO8Ll3JI/640?from=appmsg#imgIndex=3" style="max-width: 100%;"></a></p>
 <p>开通后，广告位可以零代码接入：系统分析页面，推荐位置和类型，预览后确认上线</p>
 <hr>
 <h2>原创保护</h2>
 <p>现在小程序也开启了主动的原创保护，在你的小程序爆火时，平台主动保护名称和搜索结果，对仿冒小程序进行打击，对于恶意抄袭的则甚至会直接封禁、没收违法所得</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -188,7 +192,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

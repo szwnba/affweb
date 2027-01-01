@@ -4,22 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/tui-jian-yi-ge-wan-neng-ti-shi-ci-mo-ban-%EF%BC%8C-fu-wan-zheng-prompt%20-%20-zhi-hu.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="在上一篇文章中我们介绍到提供清晰明确的指令是大模型生成内容质量高低的关键。">
+<meta name="description" content="在上一篇文章中我们介绍到提供清晰明确的指令是大模型生成内容质量高低的关键。现在已经有很多的提示词高手总结出来了一系列使我们的提示词 清晰且明确 的技巧。">
 <meta property="og:title" content="推荐一个万能提示词模板，附完整prompt - 知乎">
-<meta property="og:description" content="在上一篇文章中我们介绍到提供清晰明确的指令是大模型生成内容质量高低的关键。">
+<meta property="og:description" content="在上一篇文章中我们介绍到提供清晰明确的指令是大模型生成内容质量高低的关键。现在已经有很多的提示词高手总结出来了一系列使我们的提示词 清晰且明确 的技巧。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/tui-jian-yi-ge-wan-neng-ti-shi-ci-mo-ban-%EF%BC%8C-fu-wan-zheng-prompt%20-%20-zhi-hu.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://pic1.zhimg.com/v2-b29bba3bfb38c9d740107644f0c4dff4_b.jpg">
+
+<meta property="article:published_time" content="2024-06-23T02:08:36+08:00">
+<meta property="article:modified_time" content="2024-06-23T02:08:36+08:00">
+
 <title>推荐一个万能提示词模板，附完整prompt - 知乎</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/tui-jian-yi-ge-wan-neng-ti-shi-ci-mo-ban-%EF%BC%8C-fu-wan-zheng-prompt%20-%20-zhi-hu.html"},"headline":"推荐一个万能提示词模板，附完整prompt - 知乎","description":"在上一篇文章中我们介绍到提供清晰明确的指令是大模型生成内容质量高低的关键。现在已经有很多的提示词高手总结出来了一系列使我们的提示词 清晰且明确 的技巧。","image":["https://pic1.zhimg.com/v2-b29bba3bfb38c9d740107644f0c4dff4_b.jpg"],"datePublished":"2024-06-23T02:08:36+08:00","dateModified":"2024-06-23T02:08:36+08:00","keywords":"OpenAI","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"OpenAI","item":"https://126.plus/tag/OpenAI.html"},{"@type":"ListItem","position":3,"name":"推荐一个万能提示词模板，附完整prompt - 知乎","item":"https://126.plus/post/tui-jian-yi-ge-wan-neng-ti-shi-ci-mo-ban-%EF%BC%8C-fu-wan-zheng-prompt%20-%20-zhi-hu.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -37,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -73,35 +89,40 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a> · <time datetime="2024-06-23">2024-06-23</time>
+</nav>
+
 <div class="markdown-body" id="postBody"><p>在上一篇文章中我们介绍到提供清晰明确的指令是大模型生成内容质量高低的关键。现在已经有很多的提示词高手总结出来了一系列使我们的提示词 清晰且明确 的技巧。</p>
 <p>其中最基本的就是【指定任务】，也就是我们的诉求，我们就是让大模型帮我们干这个事的。</p>
 <p>其它的可以把它们归结为【上下文信息】，这个是让我们的任务 清晰且明确 的关键。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/572f55ef8320486ed689d8d1b8490c73ac15e122889530a19f2a92c61b65c810/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d62323962626133626662333863396437343031303736343466306334646666345f622e6a7067"><img src="https://camo.githubusercontent.com/572f55ef8320486ed689d8d1b8490c73ac15e122889530a19f2a92c61b65c810/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d62323962626133626662333863396437343031303736343466306334646666345f622e6a7067" alt="" data-canonical-src="https://pic1.zhimg.com/v2-b29bba3bfb38c9d740107644f0c4dff4_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/572f55ef8320486ed689d8d1b8490c73ac15e122889530a19f2a92c61b65c810/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d62323962626133626662333863396437343031303736343466306334646666345f622e6a7067"><img src="https://camo.githubusercontent.com/572f55ef8320486ed689d8d1b8490c73ac15e122889530a19f2a92c61b65c810/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d62323962626133626662333863396437343031303736343466306334646666345f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic1.zhimg.com/v2-b29bba3bfb38c9d740107644f0c4dff4_b.jpg" style="max-width: 100%;"></a></p>
 <p>接下来我们通过一个简单的场景来实践一下：制定英语学习计划</p>
 <p><strong>一、非结构化编写</strong></p>
 <p>执行效果图如下：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6e752e432a9893765e96336be3dad989ba4c056f0c3f0e9c040640f4d8c98bf7/68747470733a2f2f706963332e7a68696d672e636f6d2f76322d32393738383435383231303636386264393764623664663030336564666564615f622e6a7067"><img src="https://camo.githubusercontent.com/6e752e432a9893765e96336be3dad989ba4c056f0c3f0e9c040640f4d8c98bf7/68747470733a2f2f706963332e7a68696d672e636f6d2f76322d32393738383435383231303636386264393764623664663030336564666564615f622e6a7067" alt="" data-canonical-src="https://pic3.zhimg.com/v2-29788458210668bd97db6df003edfeda_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6e752e432a9893765e96336be3dad989ba4c056f0c3f0e9c040640f4d8c98bf7/68747470733a2f2f706963332e7a68696d672e636f6d2f76322d32393738383435383231303636386264393764623664663030336564666564615f622e6a7067"><img src="https://camo.githubusercontent.com/6e752e432a9893765e96336be3dad989ba4c056f0c3f0e9c040640f4d8c98bf7/68747470733a2f2f706963332e7a68696d672e636f6d2f76322d32393738383435383231303636386264393764623664663030336564666564615f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic3.zhimg.com/v2-29788458210668bd97db6df003edfeda_b.jpg" style="max-width: 100%;"></a></p>
 <pre lang="text" class="notranslate"><code class="notranslate">请你帮我制定一个英语学习计划，我年龄28岁，性别男，职业是一名程序员
 </code></pre>
 <p>执行效果图如下：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/bc08ad2e225fe1198f9fd5d9824d63389645386571f20bf9d6f1d00946648da9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d37346234343731353564326165636330663661323732393636373939386337345f622e6a7067"><img src="https://camo.githubusercontent.com/bc08ad2e225fe1198f9fd5d9824d63389645386571f20bf9d6f1d00946648da9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d37346234343731353564326165636330663661323732393636373939386337345f622e6a7067" alt="" data-canonical-src="https://pic1.zhimg.com/v2-74b447155d2aecc0f6a2729667998c74_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/bc08ad2e225fe1198f9fd5d9824d63389645386571f20bf9d6f1d00946648da9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d37346234343731353564326165636330663661323732393636373939386337345f622e6a7067"><img src="https://camo.githubusercontent.com/bc08ad2e225fe1198f9fd5d9824d63389645386571f20bf9d6f1d00946648da9/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d37346234343731353564326165636330663661323732393636373939386337345f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic1.zhimg.com/v2-74b447155d2aecc0f6a2729667998c74_b.jpg" style="max-width: 100%;"></a></p>
 <p>这个时候我们觉得背景信息太少了，不足以让大模型能针对我的具体情况给我制定英语学习计划，于是我们再多加一些背景信息，提示词如下：</p>
 <pre lang="text" class="notranslate"><code class="notranslate">请你帮我制定一个英语学习计划，我年龄28岁，性别男，职业是一名程序员，我掌握的英语单词词汇量为3000，我的目标是在1个月内掌握词汇量达到5000，我在工作日投入的学习时间为每天1个小时，在周末投入的学习时间为每天4小时
 </code></pre>
 <p>执行效果图如下：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/90151dd14d162c2d25b4bec7a43f713e42a319a2b4710e3ae6d9b30b518052a2/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d61623261356363663635333031643532643135623536333036356262623535305f622e6a7067"><img src="https://camo.githubusercontent.com/90151dd14d162c2d25b4bec7a43f713e42a319a2b4710e3ae6d9b30b518052a2/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d61623261356363663635333031643532643135623536333036356262623535305f622e6a7067" alt="" data-canonical-src="https://pic1.zhimg.com/v2-ab2a5ccf65301d52d15b563065bbb550_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/90151dd14d162c2d25b4bec7a43f713e42a319a2b4710e3ae6d9b30b518052a2/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d61623261356363663635333031643532643135623536333036356262623535305f622e6a7067"><img src="https://camo.githubusercontent.com/90151dd14d162c2d25b4bec7a43f713e42a319a2b4710e3ae6d9b30b518052a2/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d61623261356363663635333031643532643135623536333036356262623535305f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic1.zhimg.com/v2-ab2a5ccf65301d52d15b563065bbb550_b.jpg" style="max-width: 100%;"></a></p>
 <p>3、指定任务+背景信息描述+任务细节描述</p>
 <p>提示词如下：</p>
 <pre lang="text" class="notranslate"><code class="notranslate">请你帮我制定一个英语学习计划，制定的学习计划中涉及到的在线学习平台一定是中国国内的平台，我年龄28岁，性别男，职业是一名程序员，我掌握的英语单词词汇量为3000，我的目标是在1个月内掌握词汇量达到5000，我在工作日投入的学习时间为每天1个小时，在周末投入的学习时间为每天4小时
 </code></pre>
 <p>执行效果图如下：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ea449805a325f9b4c015d2e5ead4f96d0adbce101203dcf0dc1184057c6e95d6/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d32353165313761643862633361636365633037653834343336316635353933355f622e6a7067"><img src="https://camo.githubusercontent.com/ea449805a325f9b4c015d2e5ead4f96d0adbce101203dcf0dc1184057c6e95d6/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d32353165313761643862633361636365633037653834343336316635353933355f622e6a7067" alt="" data-canonical-src="https://pic2.zhimg.com/v2-251e17ad8bc3accec07e844361f55935_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ea449805a325f9b4c015d2e5ead4f96d0adbce101203dcf0dc1184057c6e95d6/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d32353165313761643862633361636365633037653834343336316635353933355f622e6a7067"><img src="https://camo.githubusercontent.com/ea449805a325f9b4c015d2e5ead4f96d0adbce101203dcf0dc1184057c6e95d6/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d32353165313761643862633361636365633037653834343336316635353933355f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic2.zhimg.com/v2-251e17ad8bc3accec07e844361f55935_b.jpg" style="max-width: 100%;"></a></p>
 <p>4、指定任务+背景信息描述+任务细节描述+指定角色</p>
 <p>提示词如下：</p>
 <pre lang="text" class="notranslate"><code class="notranslate">你是一名成人英语教师，你具备以下能力：能够根据成人学习者的背景信息及学习需求制定有效的量化教学计划和教学内容。请你帮我制定一个英语学习计划，制定的学习计划中涉及到的在线学习平台一定是中国国内的平台，我年龄28岁，性别男，职业是一名程序员，我掌握的英语单词词汇量为3000，我的目标是在1个月内掌握词汇量达到5000，我在工作日投入的学习时间为每天1个小时，在周末投入的学习时间为每天4小时。
 </code></pre>
 <p>执行效果图如下：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/210aa58e06936452429dff02620cd307308d74172f0442e089d5e5b926c15648/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d35336637343266396464646235636530646630663765383237396433366633315f622e6a7067"><img src="https://camo.githubusercontent.com/210aa58e06936452429dff02620cd307308d74172f0442e089d5e5b926c15648/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d35336637343266396464646235636530646630663765383237396433366633315f622e6a7067" alt="" data-canonical-src="https://pic2.zhimg.com/v2-53f742f9dddb5ce0df0f7e8279d36f31_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/210aa58e06936452429dff02620cd307308d74172f0442e089d5e5b926c15648/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d35336637343266396464646235636530646630663765383237396433366633315f622e6a7067"><img src="https://camo.githubusercontent.com/210aa58e06936452429dff02620cd307308d74172f0442e089d5e5b926c15648/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d35336637343266396464646235636530646630663765383237396433366633315f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic2.zhimg.com/v2-53f742f9dddb5ce0df0f7e8279d36f31_b.jpg" style="max-width: 100%;"></a></p>
 <p>上边的 4 个步骤，刚开始我们只指定任务，发现 ChatGPT 的输出并不能达到我么想要的效果，本质上是我们提供的指令不够清晰和明确。</p>
 <p>所以为了让 ChatGPT 能够更好的理解我们的诉求，我们一步一步的添加上下文信息完善我们的指令，但是这也使得我们的提示词看起来越来越混乱。</p>
 <p>现在我们只是在提示词中添加了一些非常简单的信息，如果想要更好的完成任务后续还要添加非常多的信息，并且面对一些相对复杂的场景的时候，提示词中会包含非常非常多的信息。</p>
@@ -114,7 +135,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 背景信息：我年龄28岁，性别男，职业是一名程序员，我掌握的英语单词词汇量为3000，我的目标是在1个月内掌握词汇量达到5000，我在工作日投入的学习时间为每天1个小时，在周末投入的学习时间为每天4小时。
 </code></pre>
 <p>执行效果：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/99e34eabcedbc30563f9678d863429933279faa6bdfdac30b00095d459b4d2ab/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d34623263626432363861643463393335636531626537323863396564386164665f622e6a7067"><img src="https://camo.githubusercontent.com/99e34eabcedbc30563f9678d863429933279faa6bdfdac30b00095d459b4d2ab/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d34623263626432363861643463393335636531626537323863396564386164665f622e6a7067" alt="" data-canonical-src="https://pic4.zhimg.com/v2-4b2cbd268ad4c935ce1be728c9ed8adf_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/99e34eabcedbc30563f9678d863429933279faa6bdfdac30b00095d459b4d2ab/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d34623263626432363861643463393335636531626537323863396564386164665f622e6a7067"><img src="https://camo.githubusercontent.com/99e34eabcedbc30563f9678d863429933279faa6bdfdac30b00095d459b4d2ab/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d34623263626432363861643463393335636531626537323863396564386164665f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic4.zhimg.com/v2-4b2cbd268ad4c935ce1be728c9ed8adf_b.jpg" style="max-width: 100%;"></a></p>
 <p>好了，一个结构化提示词就诞生了，这种提示词看起来是不是就更加清晰了，不像之前那么乱了。</p>
 <p>当然了，你可能会在网上看到过以下这种的结构化提示词：</p>
 <pre lang="text" class="notranslate"><code class="notranslate"># Role:
@@ -226,7 +247,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>所以我们在设计提示词的时候，将完成当前需求需要具备的能力放在提示词中就至关重要。</p>
 <p>那么，<strong>我们怎样了解完成一个需求所需要具备的能力呢？ 直接问 AI</strong></p>
 <p>如下图：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/cdaedba60a22d3d0a77481b43edcb7b09c72d089c884b8ed4826979604b6ac4e/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d64383533643366613032393935386338656235313539613838343664383865635f622e6a7067"><img src="https://camo.githubusercontent.com/cdaedba60a22d3d0a77481b43edcb7b09c72d089c884b8ed4826979604b6ac4e/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d64383533643366613032393935386338656235313539613838343664383865635f622e6a7067" alt="" data-canonical-src="https://pic1.zhimg.com/v2-d853d3fa029958c8eb5159a8846d88ec_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/cdaedba60a22d3d0a77481b43edcb7b09c72d089c884b8ed4826979604b6ac4e/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d64383533643366613032393935386338656235313539613838343664383865635f622e6a7067"><img src="https://camo.githubusercontent.com/cdaedba60a22d3d0a77481b43edcb7b09c72d089c884b8ed4826979604b6ac4e/68747470733a2f2f706963312e7a68696d672e636f6d2f76322d64383533643366613032393935386338656235313539613838343664383865635f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic1.zhimg.com/v2-d853d3fa029958c8eb5159a8846d88ec_b.jpg" style="max-width: 100%;"></a></p>
 <p>把 ChatGPT 回答所需要具备的能力直接拿过来用即可。</p>
 <pre lang="text" class="notranslate"><code class="notranslate">1. 观察力：锻炼你的观察力，注意他人的行为、特长、努力或成就，这将为你提供夸赞的具体内容。
 
@@ -275,7 +296,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 作为[Role]，时刻记住要完成[Goals]，严格遵守[Constrains]，以[Workflows]的顺序和用户对话
 </code></pre>
 <p>执行效果图如下：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/711ef01e55a5ce726555905a9b8a0ea8f678a3d96cae0336dca84ddb43380095/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d32656665333136386564613562636564386563303631623931383566373839645f622e6a7067"><img src="https://camo.githubusercontent.com/711ef01e55a5ce726555905a9b8a0ea8f678a3d96cae0336dca84ddb43380095/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d32656665333136386564613562636564386563303631623931383566373839645f622e6a7067" alt="" data-canonical-src="https://pic2.zhimg.com/v2-2efe3168eda5bced8ec061b9185f789d_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/711ef01e55a5ce726555905a9b8a0ea8f678a3d96cae0336dca84ddb43380095/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d32656665333136386564613562636564386563303631623931383566373839645f622e6a7067"><img src="https://camo.githubusercontent.com/711ef01e55a5ce726555905a9b8a0ea8f678a3d96cae0336dca84ddb43380095/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d32656665333136386564613562636564386563303631623931383566373839645f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic2.zhimg.com/v2-2efe3168eda5bced8ec061b9185f789d_b.jpg" style="max-width: 100%;"></a></p>
 <p>五）迭代</p>
 <p>提示词编写完之后，拿到 ChatGPT 或者其它大模型里边去测试，如果发现它生成的内容不符合我们预期，那我们就要对提示词进行修修补补，也就是要持续的迭代，直到达到我们满意的效果为止。</p>
 <p>这里需要注意的一点是，在对提示词修改迭代的时候，不要一下子修改太多地方，尽量每次只修改一处，然后拿修改前和修改后的效果做对比，这样才可以判断修改的是否正确。如果在第一次执行之后发现哪哪都不对，需要修改的地方非常多，那一定是在前边设计提示词的时候出了问题，就要回过头去重新梳理设计。</p>
@@ -308,7 +329,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 作为[Role]，时刻记住要完成[Goals]，严格遵守[Constrains]，以[Workflows]的顺序和用户对话
 </code></pre>
 <p>执行效果如下：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/00a7d6539c73e0aa2e7fe895bbe4f9505655e663072a13103e042fd47157518b/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d39646566626333633264633337386132646431353037393663356631336339355f622e6a7067"><img src="https://camo.githubusercontent.com/00a7d6539c73e0aa2e7fe895bbe4f9505655e663072a13103e042fd47157518b/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d39646566626333633264633337386132646431353037393663356631336339355f622e6a7067" alt="" data-canonical-src="https://pic2.zhimg.com/v2-9defbc3c2dc378a2dd150796c5f13c95_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/00a7d6539c73e0aa2e7fe895bbe4f9505655e663072a13103e042fd47157518b/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d39646566626333633264633337386132646431353037393663356631336339355f622e6a7067"><img src="https://camo.githubusercontent.com/00a7d6539c73e0aa2e7fe895bbe4f9505655e663072a13103e042fd47157518b/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d39646566626333633264633337386132646431353037393663356631336339355f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic2.zhimg.com/v2-9defbc3c2dc378a2dd150796c5f13c95_b.jpg" style="max-width: 100%;"></a></p>
 <p>执行之后我们发现 ChatGPT 生成的内容并不幽默，于是我们在 Constrains 中再添加一个限制，让它每句话都用幽默的方式来说。</p>
 <p>提示词修改如下：</p>
 <pre lang="text" class="notranslate"><code class="notranslate"># Role: 夸赞师
@@ -340,11 +361,24 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 作为[Role]，时刻记住要完成[Goals]，严格遵守[Constrains]，以[Workflows]的顺序和用户对话
 </code></pre>
 <p>执行效果如下图，观察下图的结果，我们发现 ChatGPT 已经比较幽默了，只不过这幽默有点低级。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/95ac7c4e7322f27ae84b80b3a9a4a9473e5f6dbc913fc0455f117e7247d4fa75/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d35656539313662666136633535353861363434356433643235616437623561355f622e6a7067"><img src="https://camo.githubusercontent.com/95ac7c4e7322f27ae84b80b3a9a4a9473e5f6dbc913fc0455f117e7247d4fa75/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d35656539313662666136633535353861363434356433643235616437623561355f622e6a7067" alt="" data-canonical-src="https://pic2.zhimg.com/v2-5ee916bfa6c5558a6445d3d25ad7b5a5_b.jpg" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/95ac7c4e7322f27ae84b80b3a9a4a9473e5f6dbc913fc0455f117e7247d4fa75/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d35656539313662666136633535353861363434356433643235616437623561355f622e6a7067"><img src="https://camo.githubusercontent.com/95ac7c4e7322f27ae84b80b3a9a4a9473e5f6dbc913fc0455f117e7247d4fa75/68747470733a2f2f706963322e7a68696d672e636f6d2f76322d35656539313662666136633535353861363434356433643235616437623561355f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic2.zhimg.com/v2-5ee916bfa6c5558a6445d3d25ad7b5a5_b.jpg" style="max-width: 100%;"></a></p>
 <p><strong>六）总结</strong></p>
 <p>最后我们可以总结出来一套编写结构化提示词的流程，如下图：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/450812742857aa8acf8190deb69213e31277c89a2de129014be72a339f482d6b/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d61373664656461353562616265633261323830343463346664643030313963625f622e6a7067"><img src="https://camo.githubusercontent.com/450812742857aa8acf8190deb69213e31277c89a2de129014be72a339f482d6b/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d61373664656461353562616265633261323830343463346664643030313963625f622e6a7067" alt="" data-canonical-src="https://pic4.zhimg.com/v2-a76deda55babec2a28044c4fdd0019cb_b.jpg" style="max-width: 100%;"></a></p></div>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/450812742857aa8acf8190deb69213e31277c89a2de129014be72a339f482d6b/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d61373664656461353562616265633261323830343463346664643030313963625f622e6a7067"><img src="https://camo.githubusercontent.com/450812742857aa8acf8190deb69213e31277c89a2de129014be72a339f482d6b/68747470733a2f2f706963342e7a68696d672e636f6d2f76322d61373664656461353562616265633261323830343463346664643030313963625f622e6a7067" alt="推荐一个万能提示词模板，附完整prompt - 知乎" data-canonical-src="https://pic4.zhimg.com/v2-a76deda55babec2a28044c4fdd0019cb_b.jpg" style="max-width: 100%;"></a></p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/wen-ding-zhua-qu-gong-zhong-hao-wen-zhang-hou-%EF%BC%8C-wo-ba-quan-wang-%20AI%20-re-dian-ye-jie-jin-le-%20DeepSeek%20Harness.html">稳定抓取公众号文章后，我把全网 AI 热点也接进了 DeepSeek Harness</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/UI-zi-dong-hua-xin-fan-shi-%20-%20AI-yuan-sheng-qu-dong.html">UI自动化新范式 - AI原生驱动</a><span class="relatedDate">2026-09-27</span></li>
+        <li><a href="https://126.plus/post/Jev%20%C3%97%20Codex%EF%BC%9A-wo-gei-%20Codex%20-jie-le-yi-ge-%E2%80%9C-kuai-nao-%E2%80%9D%EF%BC%8CAgent%20-zhong-yu-kai-shi-zhen-zheng-fen-gong-le.html">Jev × Codex：我给 Codex 接了一个“快脑”，Agent 终于开始真正分工了</a><span class="relatedDate">2026-09-26</span></li>
+        <li><a href="https://126.plus/post/Jev%20%2B%20Agent%EF%BC%9A-da-zao-yi-ge-mei-xiao-shi-zi-dong-geng-xin-de-su-cai-ku.html">Jev + Agent：打造一个每小时自动更新的素材库</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/rang-%20AI%20-bang-ni-cao-zuo-shou-ji-%EF%BC%8C-zhe-ge-%20GitHub%20-kai-yuan-xiang-mu-zhi-chi-an-zhuo-he-%20iPhone%E3%80%82.html">让 AI 帮你操作手机，这个 GitHub 开源项目支持安卓和 iPhone。</a><span class="relatedDate">2026-09-25</span></li>
+        <li><a href="https://126.plus/post/Jev%20-mo-xing-zen-me-yong-%EF%BC%9FOpenCode%202%20-mian-fei-shang-shou.html">Jev 模型怎么用？OpenCode 2 免费上手</a><span class="relatedDate">2026-09-24</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -396,7 +430,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>

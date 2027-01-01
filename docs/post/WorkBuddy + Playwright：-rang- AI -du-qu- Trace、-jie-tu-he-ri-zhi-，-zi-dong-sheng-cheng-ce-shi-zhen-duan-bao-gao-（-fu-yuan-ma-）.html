@@ -4,26 +4,29 @@
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <link href="/primer.css" rel="stylesheet" />
     <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
-    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/WorkBuddy%20%2B%20Playwright%EF%BC%9A-rang-%20AI%20-du-qu-%20Trace%E3%80%81-jie-tu-he-ri-zhi-%EF%BC%8C-zi-dong-sheng-cheng-ce-shi-zhen-duan-bao-gao-%EF%BC%88-fu-yuan-ma-%EF%BC%89.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="![](https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSDKPYqZhNGcs1H2zW88rTicnINvo86ticDgQ7AGuINHNeo0nR9xdtF3U55KZbMKNFEYeHpco1qkKvSDUouT9bhU4c8iaLqPM2mMrw/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=0)
-
-大家好，我是欢乐马。">
+<meta name="description" content="本篇聊聊用WorkBuddy诊断测试失败实操，具体说就是：让 WorkBuddy 读取 Playwright 留下的测试证据，辅助生成一份结构化诊断报告。">
 <meta property="og:title" content="WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）">
-<meta property="og:description" content="![](https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSDKPYqZhNGcs1H2zW88rTicnINvo86ticDgQ7AGuINHNeo0nR9xdtF3U55KZbMKNFEYeHpco1qkKvSDUouT9bhU4c8iaLqPM2mMrw/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=0)
-
-大家好，我是欢乐马。">
+<meta property="og:description" content="本篇聊聊用WorkBuddy诊断测试失败实操，具体说就是：让 WorkBuddy 读取 Playwright 留下的测试证据，辅助生成一份结构化诊断报告。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://126.plus/post/WorkBuddy%20%2B%20Playwright%EF%BC%9A-rang-%20AI%20-du-qu-%20Trace%E3%80%81-jie-tu-he-ri-zhi-%EF%BC%8C-zi-dong-sheng-cheng-ce-shi-zhen-duan-bao-gao-%EF%BC%88-fu-yuan-ma-%EF%BC%89.html">
-<meta property="og:image" content="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png">
+<meta property="og:image" content="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSDKPYqZhNGcs1H2zW88rTicnINvo86ticDgQ7AGuINHNeo0nR9xdtF3U55KZbMKNFEYeHpco1qkKvSDUouT9bhU4c8iaLqPM2mMrw/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2026-12-16T08:20:20+08:00">
+<meta property="article:modified_time" content="2026-12-16T08:20:20+08:00">
+
 <title>WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）</title>
 
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/WorkBuddy%20%2B%20Playwright%EF%BC%9A-rang-%20AI%20-du-qu-%20Trace%E3%80%81-jie-tu-he-ri-zhi-%EF%BC%8C-zi-dong-sheng-cheng-ce-shi-zhen-duan-bao-gao-%EF%BC%88-fu-yuan-ma-%EF%BC%89.html"},"headline":"WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）","description":"本篇聊聊用WorkBuddy诊断测试失败实操，具体说就是：让 WorkBuddy 读取 Playwright 留下的测试证据，辅助生成一份结构化诊断报告。","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSDKPYqZhNGcs1H2zW88rTicnINvo86ticDgQ7AGuINHNeo0nR9xdtF3U55KZbMKNFEYeHpco1qkKvSDUouT9bhU4c8iaLqPM2mMrw/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2026-12-16T08:20:20+08:00","dateModified":"2026-12-16T08:20:20+08:00","keywords":"随笔","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"随笔","item":"https://126.plus/tag/sui-bi.html"},{"@type":"ListItem","position":3,"name":"WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）","item":"https://126.plus/post/WorkBuddy%20%2B%20Playwright%EF%BC%9A-rang-%20AI%20-du-qu-%20Trace%E3%80%81-jie-tu-he-ri-zhi-%EF%BC%8C-zi-dong-sheng-cheng-ce-shi-zhen-duan-bao-gao-%EF%BC%88-fu-yuan-ma-%EF%BC%89.html"}]}]</script>
 
-
+    
 </head>
 <style>
 body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
@@ -41,6 +44,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 #cmButton{height:48px;margin-top:48px;}
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
+.postMeta{font-size:14px;color:var(--color-fg-muted,var(--color-fg-muted,#656d76));margin-bottom:8px;}
+.postMeta a{color:inherit;}
+.postMeta a:hover{color:var(--color-accent-fg,var(--color-accent-fg,#0969da));}
+.relatedPosts{margin-top:16px;}
+.relatedTitle{font-size:18px;font-weight:600;margin:0 0 8px;padding:0;border:0;}
+.relatedPosts ul{list-style:none;padding:0;margin:0;}
+.relatedPosts li{padding:6px 0;border-bottom:1px solid var(--color-border-muted,var(--color-border-muted,#d0d7de));}
+.relatedPosts li:last-child{border-bottom:0;}
+.relatedDate{color:var(--color-fg-muted,var(--color-fg-muted,#656d76));font-size:12px;margin-left:6px;white-space:nowrap;}
 @media (max-width: 600px) {
     body {padding: 8px;}
     .postTitle{font-size:24px;}
@@ -77,7 +89,12 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
-<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a1206ff43132f9623ef27e23bb48596a469e1ec4ba9d3caafb7c126b1ca07614/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753444b5059715a684e4763733148327a573838725469636e494e766f383674696344675137414775494e484e656f306e523978647446335535354b5a624d4b4e464559654870636f31716b4b765344556f75543962685534633869614c71504d326d4d72772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/a1206ff43132f9623ef27e23bb48596a469e1ec4ba9d3caafb7c126b1ca07614/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753444b5059715a684e4763733148327a573838725469636e494e766f383674696344675137414775494e484e656f306e523978647446335535354b5a624d4b4e464559654870636f31716b4b765344556f75543962685534633869614c71504d326d4d72772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSDKPYqZhNGcs1H2zW88rTicnINvo86ticDgQ7AGuINHNeo0nR9xdtF3U55KZbMKNFEYeHpco1qkKvSDUouT9bhU4c8iaLqPM2mMrw/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+
+<nav class="postMeta" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a> › <a href="https://126.plus/tag/sui-bi.html" rel="tag">随笔</a> · <time datetime="2026-12-16">2026-12-16</time>
+</nav>
+
+<div class="markdown-body" id="postBody"><p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a1206ff43132f9623ef27e23bb48596a469e1ec4ba9d3caafb7c126b1ca07614/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753444b5059715a684e4763733148327a573838725469636e494e766f383674696344675137414775494e484e656f306e523978647446335535354b5a624d4b4e464559654870636f31716b4b765344556f75543962685534633869614c71504d326d4d72772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/a1206ff43132f9623ef27e23bb48596a469e1ec4ba9d3caafb7c126b1ca07614/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753444b5059715a684e4763733148327a573838725469636e494e766f383674696344675137414775494e484e656f306e523978647446335535354b5a624d4b4e464559654870636f31716b4b765344556f75543962685534633869614c71504d326d4d72772f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSDKPYqZhNGcs1H2zW88rTicnINvo86ticDgQ7AGuINHNeo0nR9xdtF3U55KZbMKNFEYeHpco1qkKvSDUouT9bhU4c8iaLqPM2mMrw/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
 <p>大家好，我是欢乐马。</p>
 <p>本篇聊聊用WorkBuddy诊断测试失败实操，具体说就是：</p>
 <p>让 WorkBuddy 读取 Playwright 留下的测试证据，辅助生成一份结构化诊断报告。</p>
@@ -109,7 +126,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>AI 诊断报告生成。</p>
 </li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/53abec0beb228af203fc2d52895883421881f9a40cf4b50202fda09b3ee5a494/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753443736737435617369633942386b696355484d5366387264415a416a523042736a4e4734636f4c506961346476546d6238327156704c6b3959686b6254664a71375536706963584b41614c3767563169627839686844435954656f61434b61464a74717732732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/53abec0beb228af203fc2d52895883421881f9a40cf4b50202fda09b3ee5a494/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753443736737435617369633942386b696355484d5366387264415a416a523042736a4e4734636f4c506961346476546d6238327156704c6b3959686b6254664a71375536706963584b41614c3767563169627839686844435954656f61434b61464a74717732732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSD76st5asic9B8kicUHMSf8rdAZAjR0BsjNG4coLPia4dvTmb82qVpLk9YhkbTfJq7U6picXKAaL7gV1ibx9hhDCYTeoaCKaFJtqw2s/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/53abec0beb228af203fc2d52895883421881f9a40cf4b50202fda09b3ee5a494/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753443736737435617369633942386b696355484d5366387264415a416a523042736a4e4734636f4c506961346476546d6238327156704c6b3959686b6254664a71375536706963584b41614c3767563169627839686844435954656f61434b61464a74717732732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/53abec0beb228af203fc2d52895883421881f9a40cf4b50202fda09b3ee5a494/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f57583349594231596753443736737435617369633942386b696355484d5366387264415a416a523042736a4e4734636f4c506961346476546d6238327156704c6b3959686b6254664a71375536706963584b41614c3767563169627839686844435954656f61434b61464a74717732732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSD76st5asic9B8kicUHMSf8rdAZAjR0BsjNG4coLPia4dvTmb82qVpLk9YhkbTfJq7U6picXKAaL7gV1ibx9hhDCYTeoaCKaFJtqw2s/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
 <p>图为解压后 <code class="notranslate">diagnosis/</code> 目录的真实文件清单：4 个文件，本期新增的诊断模块都在这里。</p>
 <h2>三、第一步：执行失败用例并保留证据</h2>
 <p>安装依赖：</p>
@@ -118,7 +135,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p><code class="notranslate">python3 -m pytest -m "not bug_demo" -q</code></p>
 <p> .venv/bin/python -m pytest -m "not bug_demo" -q</p>
 <p>输出参考：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/15ebfe0788a699200cb20d8e6db99b47240a1e8433c917236b56907825ca92b6/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5758334959423159675344327154344e7347334c6376745875756776486c4864686f37514d394b4f6c6c676f344e536742647a585139696258724b666962357142576c69634144755369625566766f6d696336497a33546e7065497536534b4c324b41664f4963567767766475696159412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/15ebfe0788a699200cb20d8e6db99b47240a1e8433c917236b56907825ca92b6/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5758334959423159675344327154344e7347334c6376745875756776486c4864686f37514d394b4f6c6c676f344e536742647a585139696258724b666962357142576c69634144755369625566766f6d696336497a33546e7065497536534b4c324b41664f4963567767766475696159412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSD2qT4NsG3LcvtXuugvHlHdho7QM9KOllgo4NSgBdzXQ9ibXrKfib5qBWlicADuSibUfvomic6Iz3TnpeIu6SKL2KAfOIcVwgvduiaYA/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/15ebfe0788a699200cb20d8e6db99b47240a1e8433c917236b56907825ca92b6/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5758334959423159675344327154344e7347334c6376745875756776486c4864686f37514d394b4f6c6c676f344e536742647a585139696258724b666962357142576c69634144755369625566766f6d696336497a33546e7065497536534b4c324b41664f4963567767766475696159412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/15ebfe0788a699200cb20d8e6db99b47240a1e8433c917236b56907825ca92b6/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f5758334959423159675344327154344e7347334c6376745875756776486c4864686f37514d394b4f6c6c676f344e536742647a585139696258724b666962357142576c69634144755369625566766f6d696336497a33546e7065497536534b4c324b41664f4963567767766475696159412f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSD2qT4NsG3LcvtXuugvHlHdho7QM9KOllgo4NSgBdzXQ9ibXrKfib5qBWlicADuSibUfvomic6Iz3TnpeIu6SKL2KAfOIcVwgvduiaYA/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
 <p>项目需要配置失败时保留 Trace、截图和日志，例如：</p>
 <p><code class="notranslate"># pytest.ini   [pytest]   addopts = --tracing retain-on-failure --screenshot only-on-failure</code></p>
 <p>运行完成后，检查 test-results/ 中是否生成对应文件。</p>
@@ -129,7 +146,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p><code class="notranslate">{   "test_name": "test_add_to_cart",   "status": "failed",   "error_type": "TimeoutError",   "error_message": "等待目标元素超时",   "trace_path": "artifacts/traces/test_add_to_cart.zip",   "screenshot_path": "artifacts/screenshots/test_add_to_cart.png",   "log_path": "artifacts/logs/test_add_to_cart.log",   "expected_result": "购物车数量变为 1",   "actual_result": "未观察到购物车数量变化"   }</code></p>
 <p>以上是报告结构示例。实际运行时，状态、错误信息和文件路径必须从真实测试结果采集，不能写死。</p>
 <p>尤其要注意：Trace、截图和日志里可能包含账号、测试数据和页面隐私信息。提交给 AI 前先做脱敏。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/01b3d4ffc1f1cba612c3a447002a17abffec4ab09dead703a439a901b1edc34a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f575833495942315967534272526a5356696166707165485967587831546d59356467626f70385773336c6250686e69624e435568455359315232303452753769636658594b33494d6961745173617734445953376961483339557a4a743133764e5a5969627732654f464f376d576575552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/01b3d4ffc1f1cba612c3a447002a17abffec4ab09dead703a439a901b1edc34a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f575833495942315967534272526a5356696166707165485967587831546d59356467626f70385773336c6250686e69624e435568455359315232303452753769636658594b33494d6961745173617734445953376961483339557a4a743133764e5a5969627732654f464f376d576575552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/WX3IYB1YgSBrRjSViafpqeHYgXx1TmY5dgbop8Ws3lbPhnibNCUhESY1R204Ru7icfXYK3IMiatQsaw4DYS7iaH39UzJt13vNZYibw2eOFO7mWeuU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/01b3d4ffc1f1cba612c3a447002a17abffec4ab09dead703a439a901b1edc34a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f575833495942315967534272526a5356696166707165485967587831546d59356467626f70385773336c6250686e69624e435568455359315232303452753769636658594b33494d6961745173617734445953376961483339557a4a743133764e5a5969627732654f464f376d576575552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/01b3d4ffc1f1cba612c3a447002a17abffec4ab09dead703a439a901b1edc34a/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f575833495942315967534272526a5356696166707165485967587831546d59356467626f70385773336c6250686e69624e435568455359315232303452753769636658594b33494d6961745173617734445953376961483339557a4a743133764e5a5969627732654f464f376d576575552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/WX3IYB1YgSBrRjSViafpqeHYgXx1TmY5dgbop8Ws3lbPhnibNCUhESY1R204Ru7icfXYK3IMiatQsaw4DYS7iaH39UzJt13vNZYibw2eOFO7mWeuU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
 <p>真实失败截图：problem_user 下 3 件商品点完加购仍显示 Add to cart，另外 3 件已变成 Remove。</p>
 <h2>五、第三步：让 WorkBuddy 分析失败</h2>
 <p>在 prompts/diagnose_failure.md 中定义分析要求。</p>
@@ -194,7 +211,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <li>是否需要重新执行：`</li>
 </ul>
 <p>这份报告的价值不在于 AI 写得多漂亮，而在于每个结论都能回到原始证据。</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e21278069a89b9f2bc22dcd8d8d67adf6a7ed39a125f892cadc9efd8c90f3bc8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f575833495942315967534234784f54524c4973366a617067486a625a45515975473557466f384b494f4c4979597952636534424a5a726136456a335244563955547143555a576348786442423048394c49624337306e3457566678676a554c5779323751676961446c4449732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/e21278069a89b9f2bc22dcd8d8d67adf6a7ed39a125f892cadc9efd8c90f3bc8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f575833495942315967534234784f54524c4973366a617067486a625a45515975473557466f384b494f4c4979597952636534424a5a726136456a335244563955547143555a576348786442423048394c49624337306e3457566678676a554c5779323751676961446c4449732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSB4xOTRLIs6japgHjbZEQYuG5WFo8KIOLIyYyRce4BJZra6Ej3RDV9UTqCUZWcHxdBB0H9LIbC70n4WVfxgjULWy27QgiaDlDIs/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/e21278069a89b9f2bc22dcd8d8d67adf6a7ed39a125f892cadc9efd8c90f3bc8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f575833495942315967534234784f54524c4973366a617067486a625a45515975473557466f384b494f4c4979597952636534424a5a726136456a335244563955547143555a576348786442423048394c49624337306e3457566678676a554c5779323751676961446c4449732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/e21278069a89b9f2bc22dcd8d8d67adf6a7ed39a125f892cadc9efd8c90f3bc8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f575833495942315967534234784f54524c4973366a617067486a625a45515975473557466f384b494f4c4979597952636534424a5a726136456a335244563955547143555a576348786442423048394c49624337306e3457566678676a554c5779323751676961446c4449732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/WX3IYB1YgSB4xOTRLIs6japgHjbZEQYuG5WFo8KIOLIyYyRce4BJZra6Ej3RDV9UTqCUZWcHxdBB0H9LIbC70n4WVfxgjULWy27QgiaDlDIs/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
 <p>图为包内 <code class="notranslate">reports/diagnosis_report.md</code> 的真实渲染节选（第 1–3 节）：用例、状态和证据路径都来自 2026-12-14 18:44 那次执行结果。</p>
 <h2>七、最后：人工确认，再次执行</h2>
 <p>AI 给出建议后，测试工程师需要做三件事：</p>
@@ -243,6 +260,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p><em>一文一码，免费学，付费练。</em></p>
 <p> 一文一码，免费学，付费练。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a><span class="relatedDate">2026-12-31</span></li>
+        <li><a href="https://126.plus/post/50%25%20-yong-jin-bu-yi-ding-bi-%2020%25%20-zhuan-de-duo.html">50% 佣金不一定比 20% 赚得多</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="relatedDate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/mei-guo-zui-zhi-ming-de-chuang-ye-fu-hua-qi-zhi-yi-%EF%BC%8C-mian-fei-bang-pu-tong-ren-zhao-quan-qiu-chuang-ye-he-huo-ren.html">美国最知名的创业孵化器之一，免费帮普通人找全球创业合伙人</a><span class="relatedDate">2026-12-30</span></li>
+    </ul>
+</nav>
+
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
 <div class="comments" id="comments"></div>
@@ -294,7 +324,7 @@ function utterancesTheme(theme){
     iframe.contentWindow.postMessage(message,'https://utteranc.es');
 }
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
 
 <script>
