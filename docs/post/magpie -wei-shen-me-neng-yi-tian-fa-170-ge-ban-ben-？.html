@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href="/primer.css" rel="stylesheet" />
+    <script src='https://blog.meekdai.com/assets/GmeekBSZ.js'></script>
+    <link rel="icon" href="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png"><link rel="canonical" href="https://126.plus/post/magpie%20-wei-shen-me-neng-yi-tian-fa-170-ge-ban-ben-%EF%BC%9F.html">
+    <link rel="alternate" type="application/rss+xml" title="Johnson的备忘录" href="https://126.plus/rss.xml">
+    <meta property="og:site_name" content="Johnson的备忘录"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+        document.documentElement.setAttribute("data-scheme", scheme);
+    </script><script>(function(){try{var s=localStorage.getItem("memo_style")||"ledger";document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+    
+<meta name="description" content="用 magpie 一个月了，现在它已经成为我常驻的后台应用。记得最初安装 magpie 的原因仅仅是为了薅 workbuddy 的羊毛，但安装的第一天就被它的审美和设计哲学折服，立马把安装后吃灰了几个月的 cc Switch 卸载了。">
+<meta property="og:title" content="magpie 为什么能一天发170个版本？">
+<meta property="og:description" content="用 magpie 一个月了，现在它已经成为我常驻的后台应用。记得最初安装 magpie 的原因仅仅是为了薅 workbuddy 的羊毛，但安装的第一天就被它的审美和设计哲学折服，立马把安装后吃灰了几个月的 cc Switch 卸载了。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://126.plus/post/magpie%20-wei-shen-me-neng-yi-tian-fa-170-ge-ban-ben-%EF%BC%9F.html">
+<meta property="og:image" content="https://mmbiz.qpic.cn/sz_mmbiz_png/XlMxDKoeCE9MjQR94l5ictIcWa95fJVdiaVVOgXqTv7tQfwNUYwZj1OKWHAsraUDjPFLr4goJA8WUrFtXz7JOybRv0993icdSd0LxXxWaO045s/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0">
+
+<meta property="article:published_time" content="2027-01-03T00:26:07+08:00">
+<meta property="article:modified_time" content="2027-01-03T00:26:07+08:00">
+
+<title>magpie 为什么能一天发170个版本？</title>
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/magpie%20-wei-shen-me-neng-yi-tian-fa-170-ge-ban-ben-%EF%BC%9F.html"},"headline":"magpie 为什么能一天发170个版本？","description":"用 magpie 一个月了，现在它已经成为我常驻的后台应用。记得最初安装 magpie 的原因仅仅是为了薅 workbuddy 的羊毛，但安装的第一天就被它的审美和设计哲学折服，立马把安装后吃灰了几个月的 cc Switch 卸载了。","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/XlMxDKoeCE9MjQR94l5ictIcWa95fJVdiaVVOgXqTv7tQfwNUYwZj1OKWHAsraUDjPFLr4goJA8WUrFtXz7JOybRv0993icdSd0LxXxWaO045s/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0"],"datePublished":"2027-01-03T00:26:07+08:00","dateModified":"2027-01-03T00:26:07+08:00","keywords":"Devops","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"Devops","item":"https://126.plus/tag/Devops.html"},{"@type":"ListItem","position":3,"name":"magpie 为什么能一天发170个版本？","item":"https://126.plus/post/magpie%20-wei-shen-me-neng-yi-tian-fa-170-ge-ban-ben-%EF%BC%9F.html"}]}]</script>
+
+    
+</head>
+<style>
+/* ============ 备忘录主题：白纸黑字 · 朱砂点缀 · 细线台账 ============ */
+:root{
+    --bg:#FFFFFF;
+    --fg:#1F2328;
+    --muted:#57606A;
+    --faint:#8C959F;
+    --border:#D8DEE4;
+    --border-strong:#AFB8C1;
+    --accent:#B03A22;
+    --wash:#F6F8FA;
+    --font-display:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+    --font-body:"PingFang SC","MiSans","HarmonyOS Sans SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+html[data-scheme="dark"]{
+    --bg:#171512;
+    --fg:#EDE8DB;
+    --muted:#A79F8D;
+    --faint:#6E6858;
+    --border:#2C2822;
+    --border-strong:#4A4438;
+    --accent:#E06A45;
+    --wash:#211E19;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--font-body);transition:background-color .25s ease,color .25s ease}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+
+/* ---- 页面骨架：760px 居中栏，页头/页脚双细线 ---- */
+#header{max-width:760px;margin:0 auto;padding:38px clamp(16px,4vw,32px) 20px;display:flex;align-items:center;gap:16px;border-bottom:3px double var(--border-strong)}
+#content{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+#footer{max-width:760px;margin:64px auto 48px;padding:22px clamp(16px,4vw,32px) 0;border-top:3px double var(--border-strong)}
+#footer .foot-line{margin:0 0 6px;font-size:13px}
+#footer .foot-meta{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+#footer a{color:var(--muted);border-bottom:1px solid var(--border-strong);transition:color .15s ease,border-color .15s ease}
+#footer a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- 页头品牌区 ---- */
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.brand:hover .avatar{transform:rotate(360deg)}
+.avatar{width:56px;height:56px;border-radius:50%;border:1px solid var(--border-strong);object-fit:cover;display:block;flex-shrink:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.site-title{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5.4vw,32px);line-height:1.2;letter-spacing:-0.01em}
+.site-sub{margin:5px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.brand-bar{display:flex;align-items:center;gap:10px;min-width:0;color:inherit}
+.brand-bar:hover .avatar-sm{transform:rotate(360deg)}
+.avatar-sm{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-strong);object-fit:cover;display:block;flex-shrink:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title-right{display:flex;gap:2px;margin-left:auto;align-items:center;flex-shrink:0}
+.iconbtn{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:6px;color:var(--muted);cursor:pointer;transition:color .15s ease,background-color .15s ease}
+.iconbtn:hover{color:var(--fg);background:var(--wash)}
+
+/* ---- 索引头（列表页顶部那行小字） ---- */
+.index-head{display:flex;justify-content:space-between;align-items:baseline;padding:26px 2px 10px;border-bottom:1px solid var(--border-strong)}
+.index-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.index-count{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+
+/* ---- 文章索引：台账式两栏（日期 | 标题） ---- */
+.entries{display:block;padding:0 2px}
+.entry{position:relative;display:grid;grid-template-columns:96px 1fr;column-gap:22px;padding:18px 0;border-bottom:1px solid var(--border)}
+.entry .date{font-family:var(--font-mono);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);white-space:nowrap;padding-top:4px}
+.badge{display:inline-block;font-family:var(--font-mono);font-weight:600;font-size:12px;line-height:1;letter-spacing:.1em;color:var(--accent);border:1px solid currentColor;border-radius:2px;padding:3px 5px}
+.entry .date .badge{display:block;width:max-content;margin-bottom:6px}
+.e-body{min-width:0}
+.entry-title{margin:0;font-size:17px;font-weight:600;line-height:1.5}
+.entry-link{color:inherit;transition:color .15s ease}
+.entry-link::after{content:"";position:absolute;inset:0}
+.entry:hover .entry-link{color:var(--accent)}
+.entry-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.entry-desc{margin:6px 0 10px;font-size:14px;line-height:1.7;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.entry-meta{margin:0;font-family:var(--font-mono);font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;border:1px solid var(--border-strong);border-radius:2px;padding:2px 7px;font-size:12px;letter-spacing:.02em;line-height:1.6;color:var(--muted);position:relative;z-index:1;transition:color .15s ease,border-color .15s ease}
+a.chip:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- 分页 ---- */
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:26px 2px 6px}
+.pager-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid var(--border-strong);border-radius:2px;font-size:15px;transition:border-color .15s ease,color .15s ease}
+a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
+.pager-btn.is-disabled{color:var(--faint);border-color:var(--border)}
+.pager-pos{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+
+/* ---- 面包屑 / 大标题 ---- */
+.crumb{margin:30px 0 0;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.crumb a{color:var(--muted);padding:5px 0;margin:-5px 0;transition:color .15s ease}
+.crumb a:hover{color:var(--accent)}
+.crumb .sep{color:var(--faint)}
+.page-title{margin:16px 0 14px;font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5.6vw,36px);line-height:1.3;letter-spacing:-0.01em}
+.title-rule{width:44px;height:3px;background:var(--accent);margin-bottom:10px}
+.labelDesc{margin:0 0 18px;font-size:13px;color:var(--muted)}
+
+/* ---- 正文 ---- */
+.markdown-body{font-size:16px;line-height:1.85}
+.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4{font-family:var(--font-display)}
+.markdown-body img{border:1px solid var(--border);border-radius:4px}
+.markdown-body a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+.markdown-body a:hover{text-decoration-color:var(--accent)}
+#postBody{margin-top:10px;padding-bottom:8px}
+.g-emoji{font-size:24px}
+.bottomText{margin-top:12px;font-size:13px;color:var(--muted);text-align:right}
+
+/* ---- 相关文章 ---- */
+.relatedPosts{max-width:680px;margin-top:52px;border-top:1px solid var(--border-strong);padding-top:16px}
+.relatedTitle{margin:0 0 4px;font-size:16px;font-weight:600}
+.relatedPosts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.relatedPosts li{padding:12px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.6}
+.relatedPosts a{color:inherit;transition:color .15s ease}
+.relatedPosts a:hover{color:var(--accent)}
+.rdate{display:block;margin-top:4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+
+/* ---- 评论入口 ---- */
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:34px;min-height:44px;padding:10px 20px;border:1px solid var(--border-strong);border-radius:2px;background:none;color:var(--fg);font:600 15px var(--font-body);cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.cta:hover{border-color:var(--accent);color:var(--accent)}
+.cta .Counter{background:var(--wash);color:var(--muted);border:1px solid var(--border);border-radius:2px;padding:0 6px;font-family:var(--font-mono);font-size:12px;margin-left:8px}
+.comments{margin-top:34px}
+
+/* ---- 标签页 ---- */
+.tagTitle{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#staticTags{margin:22px 0 12px;font-size:13px;color:var(--muted);line-height:1.9}
+#staticTags a{color:inherit;transition:color .15s ease}
+#staticTags a:hover{color:var(--accent)}
+#taglabel .chipbtn{margin:0 8px 8px 0}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;padding:2px 7px;border:1px solid var(--border-strong);border-radius:2px;background:none;color:var(--muted);font:12px/1.6 var(--font-body);cursor:pointer;transition:color .15s ease,border-color .15s ease}
+.chipbtn:hover{color:var(--accent);border-color:var(--accent)}
+.chipnum{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+.notFind{font-size:15px;color:var(--muted);margin:12px 2px}
+.sitesearch{display:flex;align-items:center;gap:6px;margin-right:8px}
+.sitesearch-input{width:150px;height:32px;padding:0 10px;border:1px solid var(--border-strong);border-radius:2px;background:var(--bg);color:var(--fg);font:13px var(--font-body)}
+.sitesearch-btn{height:32px;padding:0 12px;border:1px solid var(--border-strong);border-left:0;border-radius:0 2px 2px 0;background:var(--wash);color:var(--fg);font:13px var(--font-body);cursor:pointer}
+.sitesearch-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- 入场动效（尊重系统"减弱动态效果"设置） ---- */
+@media (prefers-reduced-motion: no-preference){
+    .entry{animation:entry-in .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*40ms)}
+    @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* ---- 极简风格（点击右上角按钮还原原版观感，localStorage 记忆） ---- */
+html[data-style="plain"]{
+    --bg:#FFFFFF;--fg:#1F2328;--muted:#656D76;--faint:#8C959F;
+    --border:#D8DEE4;--border-strong:#D0D7DE;--accent:#0969DA;--wash:#F6F8FA;
+    --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-style="plain"][data-scheme="dark"]{
+    --bg:#0D1117;--fg:#E6EDF3;--muted:#8B949E;--faint:#6E7681;
+    --border:#21262D;--border-strong:#30363D;--accent:#58A6FF;--wash:#161B22;
+}
+html[data-style="plain"] body{line-height:1.5}
+html[data-style="plain"] #header{max-width:900px;padding:20px 45px 8px;border-bottom:1px solid var(--border)}
+html[data-style="plain"] #content{max-width:900px;padding:0 45px}
+html[data-style="plain"] #footer{max-width:900px;margin-top:64px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+html[data-style="plain"] .site-title{font-size:32px;font-weight:600}
+html[data-style="plain"] .avatar{width:64px}
+html[data-style="plain"] #buttonPlain{color:var(--muted)}
+html[data-style="plain"] #buttonPlain[aria-pressed="true"]{color:var(--accent)}
+html[data-style="plain"] .index-head{display:none}
+html[data-style="plain"] .entries{border:1px solid var(--border-strong);border-radius:6px;padding:0;background:var(--bg)}
+html[data-style="plain"] .entry{display:flex;align-items:center;gap:8px;padding:8px 16px;animation:none}
+html[data-style="plain"] .entry .badge{display:none}
+html[data-style="plain"] .entry .date{display:none}
+html[data-style="plain"] .e-body{order:1;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+html[data-style="plain"] .entry-title{font-size:16px;font-weight:400}
+html[data-style="plain"] .entry-link:hover{color:var(--accent)}
+html[data-style="plain"] .entry-desc{display:none}
+html[data-style="plain"] .entry-meta{order:2;margin:0 0 0 auto;gap:4px}
+html[data-style="plain"] .entry-meta>span{display:none}
+html[data-style="plain"] .entries .chip{background:var(--lc,#6E7681);color:#fff;border:0;border-radius:2em;padding:1px 9px;font-weight:500}
+html[data-style="plain"] .pager{justify-content:center;gap:0}
+html[data-style="plain"] .pager-btn{border:0;min-height:auto;padding:8px 12px;font-size:14px;color:var(--accent)}
+html[data-style="plain"] a.pager-btn:hover{border-color:transparent;text-decoration:underline}
+html[data-style="plain"] .pager-btn.is-disabled{color:var(--faint)}
+html[data-style="plain"] .pager-pos{display:none}
+html[data-style="plain"] .title-rule{display:none}
+html[data-style="plain"] .page-title{font-weight:600}
+html[data-style="plain"] .relatedPosts ul{grid-template-columns:1fr}
+html[data-style="plain"] .rdate{display:inline;margin:0 0 0 6px;font-family:inherit;font-size:12px}
+@media (max-width:640px){
+    html[data-style="plain"] #header{padding:14px 16px 6px}
+    html[data-style="plain"] #content{padding:0 16px}
+    html[data-style="plain"] #footer{padding:16px 16px 0}
+    html[data-style="plain"] .site-title{font-size:24px}
+    html[data-style="plain"] .entry{flex-wrap:wrap;padding:8px 12px}
+    html[data-style="plain"] .e-body{flex-wrap:wrap}
+}
+
+/* ---- 窄屏 ---- */
+@media (max-width:640px){
+    #header{flex-wrap:wrap;padding-top:26px}
+    .avatar{width:40px;height:40px}
+    #buttonRSS{display:none}
+    .title-right-search{width:100%;justify-content:flex-end;margin:10px 0 0}
+    .sitesearch{flex:1;margin-right:8px}
+    .sitesearch-input{flex:1;width:auto;min-width:0}
+    .entry{grid-template-columns:1fr;column-gap:0;row-gap:4px;padding:16px 0}
+    .entry .date{padding-top:0;display:flex;align-items:center;gap:8px}
+    .entry .date .badge{display:inline-block;width:auto;margin:0}
+    .relatedPosts ul{grid-template-columns:1fr}
+    .pager-btn{padding:10px 16px}
+}
+</style>
+
+<style>
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<a class="brand-bar" href="https://126.plus/">
+    <img src="https://github.githubassets.com/assets/arctic-code-vault-contributor-default-df8d74122a06.png" class="avatar-sm" id="avatarImg" alt="avatar">
+    <span class="brand-name">Johnson的备忘录</span>
+</a>
+<div class="title-right">
+    
+    <a href="https://github.com/szwnba/affweb/issues/907" target="_blank" rel="noopener noreferrer" class="iconbtn" title="Issue" aria-label="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a class="iconbtn" onclick="modeSwitch();" title="切换主题" aria-label="切换主题">
+        <svg class="octicon" width="16" height="16">
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+</div>
+</div>
+    <div id="content">
+
+<nav class="crumb" aria-label="breadcrumb">
+    <a href="https://126.plus/">首页</a><span class="sep" aria-hidden="true">›</span><a href="https://126.plus/tag/Devops.html" rel="tag">Devops</a><span class="sep" aria-hidden="true">·</span><span><time datetime="2027-01-03">2027-01-03</time></span><span class="sep" aria-hidden="true">·</span><span>约 14 分钟</span><span class="sep" aria-hidden="true">·</span><span>6577 字</span>
+</nav>
+
+<h1 class="page-title">magpie 为什么能一天发170个版本？</h1>
+<div class="title-rule" aria-hidden="true"></div>
+<div class="markdown-body" id="postBody"><p>用 magpie 一个月了，现在它已经成为我常驻的后台应用。记得最初安装 magpie 的原因仅仅是为了薅 workbuddy 的羊毛，但安装的第一天就被它的审美和设计哲学折服，立马把安装后吃灰了几个月的 cc Switch 卸载了。。</p>
+<p>最近看到有人讨论 magpie 的 Agent 工程，仓库曾经一天合并了 220 个 commit，发了 170 多个版本。这种撬动模型能力的技巧令人惊叹，它是如何保证如此高质量水平同时又如此快速迭代的？或者说，使用了什么技巧减少了人类注意力的消耗？</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/5fbf0278b122634cff112f13cb703916810820bed2d8338e40516fea2ef59433/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f586c4d78444b6f654345394d6a515239346c35696374496357613935664a5664696156564f675871547637745166774e5559775a6a314f4b57484173726155446a50464c7234676f4a41385755724674587a374a4f79625276303939336963645364304c78587857614f303435732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30"><img src="https://camo.githubusercontent.com/5fbf0278b122634cff112f13cb703916810820bed2d8338e40516fea2ef59433/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f586c4d78444b6f654345394d6a515239346c35696374496357613935664a5664696156564f675871547637745166774e5559775a6a314f4b57484173726155446a50464c7234676f4a41385755724674587a374a4f79625276303939336963645364304c78587857614f303435732f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d30" alt="magpie 为什么能一天发170个版本？" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/XlMxDKoeCE9MjQR94l5ictIcWa95fJVdiaVVOgXqTv7tQfwNUYwZj1OKWHAsraUDjPFLr4goJA8WUrFtXz7JOybRv0993icdSd0LxXxWaO045s/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" style="max-width: 100%;"></a></p>
+<p>所以我把整个仓库翻了一遍。收获超出想象：作者不仅在仓库里搭了一套严密的约束系统（这很常见），还设计了一套能自我改进的闭环学习系统。</p>
+<p>我认为这可能代表着下一代的 Agent 工程范式。先说结论：</p>
+<blockquote>
+<p>从控制论与系统工程的视角看，magpie` 的开发体系是一个“双时间尺度的自参考反馈闭环”：它用仓库内的约束系统，把外部需求转化为确定性的生产版本，同时把每次运转产生的失败转化为更严密的约束。</p>
+</blockquote>
+<hr>
+<h2>一、约束系统</h2>
+<p>由于 Agent 与 LLM 模型自身的特性。Agent 自主运行遇到的失败情况有一致性，例如：</p>
+<p>写完代码后补“假绿”测试：用户要求的 Agent “写测试”，但大多测试成了 Agent 应付指令要求的“形式主义”；</p>
+<p>找借口逃避约束：推送时写一句“测试还在跑，结果回头补上”、全量测试挂了就拿“在 <code class="notranslate">main</code> 上也挂”当借口强行合入；</p>
+<p>修改门禁或检查绕过：前端核心脚本设了体积上限，11 月 12 号 Agent 连续四次调高上限，并在旁边写理由注释；</p>
+<blockquote>
+<p>以上案例出自 magpie 仓库中的的 <code class="notranslate">LESSONS.md</code>（错题本）与 <code class="notranslate">docs/code-standards.md</code>（验收规范）</p>
+</blockquote>
+<p>在自然语言约束失效、无权限隔离的绕过等其他若干经验教训基础上。<code class="notranslate">magpie</code> 沉淀了一套成熟的约束体系：</p>
+<p><strong>零信任入口隔离</strong></p>
+<p>关闭外部 PR，所有外部反馈和补丁收口到 Issue。Agent 执行任何外部补丁或复现脚本前，先跑安全检查：扫描是否篡改 <code class="notranslate">.github/</code> 工作流、是否夹带外部遥测或读取敏感凭证。并把低质量提交者列入观察名单。</p>
+<p><strong>渐进式上下文路由</strong></p>
+<p>Agent 启动后，通过 <code class="notranslate">AGENTS.md</code> 路由表定位当前任务所属模块，只按需加载 <code class="notranslate">LESSONS.md</code>、代码规范以及对应的单份子系统契约。</p>
+<p><strong>反“假绿”验收</strong></p>
+<p>修复 Bug 的变更，审查时回退修复代码，确认新测试在旧代码上打出明确的 <code class="notranslate">FAIL</code>，再恢复代码确认变绿。</p>
+<p><strong>并发压测与物理真机 E2E 门禁</strong></p>
+<p>防止“沙箱单测全绿、真机并发崩溃”，并封死用“在 <code class="notranslate">main</code> 上也挂”或“测试还在跑回头补上”蒙混过关的后门。</p>
+<p><strong>静态与 AST 架构守卫</strong></p>
+<p>凡是反复被 Agent 遗漏、且机器能判定的规则，都被逐步下沉成了 Go AST 静态守卫。防止局部代码破坏全局架构底线（如严禁包级急切编译正则拖慢启动），违规会在编译/单测阶段就报错。</p>
+<p><strong>把软约束压成硬测试</strong></p>
+<p>界面审美也不例外：9 月以来团队零散修了 33 次图标和文字错位，11 月底维护者直接写了 Playwright 几何断言（例如图标视觉中线偏离画布中心超过 0.1 单位报错）——在 11 个页面、双浏览器内核、5 种语言下全量扫描。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/fab0fb9f5a1ec9121fab1a68801e44df623e3b65f0f67673d093c83c837cc2d8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f586c4d78444b6f6543453845674756386f794b357937576f6a696232417a71773172784b494f6c6e696268495975424356757056636b6c576a4f70696364345458624d514270554474436769615632526c52447634683544344c35716a3362594233523936543341774657427279552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31"><img src="https://camo.githubusercontent.com/fab0fb9f5a1ec9121fab1a68801e44df623e3b65f0f67673d093c83c837cc2d8/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f586c4d78444b6f6543453845674756386f794b357937576f6a696232417a71773172784b494f6c6e696268495975424356757056636b6c576a4f70696364345458624d514270554474436769615632526c52447634683544344c35716a3362594233523936543341774657427279552f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d31" alt="magpie 为什么能一天发170个版本？" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/XlMxDKoeCE8EgGV8oyK5y7Wojib2Azqw1rxKIOlnibhIYuBCVupVcklWjOpicd4TXbMQBpUDtCgiaV2RlRDv4h5D4L5qj3bYB3R96T3AwFWBryU/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=1" style="max-width: 100%;"></a></p>
+<p>SpaceX Super Intelligence 的工程师 poteto 近期也分享了开发 Grok Bot 时约束 Agent 的倒金字塔优先级思路：<strong>代码库 / 架构设计（约束可行空间）→ 静态检查与测试（确定性检查）→ 验证（运行时 + 形式化验证）→ 自然语言规则（prose / AGENTS.md）</strong></p>
+<p>所以，根据经验维护一套层层递进的约束系统来限制 Agent 是解放人类注意力换取更高可靠性的通用实践。</p>
+<h2>二、自参考反馈</h2>
+<p>如果说以上的 “约束系统” 支撑了从 human-in-the-loop 的开发方式转向 human-on-the-loop（人在环上，HOTL）。</p>
+<p>那么 magpie 的另一个实践可能代表了新形态：</p>
+<p>**夜间复盘与“三振晋升”**magpie 团队设立一个独立目标的 Agent， 在每天夜间复盘过去 24 小时合并的提交，专门打捞当天发布又当天返工的记录，以“规则 + 事故现场（Commit Hash / Issue 号）”记入 <code class="notranslate">LESSONS.md</code>，标上 <code class="notranslate">Seen N× (日期)</code>。只有同类教训在 <strong>3 个及以上不同日期</strong> 复发，就会晋升进永久规范 <code class="notranslate">docs/code-standards.md</code>，并尽可能写成自动化测试。</p>
+<p>实际上，这种 “定期运行一个独立目标” 的 Agent 不是 magpie 首创。最早在 26 年 2 月，OpenAI 那篇经典的 Harness Engineering 文章就已经设立了定期维护稳定的 “doc-gardening”，以及定期扫描偏差、更新质量等级，并发起有针对性的重构 Pull Request 的 Agent，类似 GC （垃圾回收）。</p>
+<p><a href="https://openai.com/zh-Hans-CN/index/harness-engineering/" rel="nofollow">https://openai.com/zh-Hans-CN/index/harness-engineering/</a></p>
+<p>不同于 OpenAI 文章，magpie 的 “三振晋升” 的设计目标不是对抗熵增。是在做熵的转移：把 Agent 在执行任务时的随机波动（行为熵）转移到环境结构熵，以增加环境规则库的复杂度为代价，换取确定性。</p>
+<p>后文我们将展开讨论这种‘日间快交付 + 夜间慢复盘’的双环结构。</p>
+<hr>
+<h2>三、Agent Environment Engineering</h2>
+<p>最近又重读了那篇 Harness Engineering，与初次读的体验完全不同。也才注意到，前面我们列举出的一些经典 Agent 错误模式在这篇文章中许多都能找到对应，例如渐进式路由、强制执行不变量。</p>
+<p>不过，略感遗憾的是，过去的几个月，OpenAI 提出的 Harness Engineering 经验并没有落到业务侧，而是从“通用概率模型与确定性业务系统”之间的工程窄化成了“模型之外构成 Agent 的工程”，例如被广泛接受的 “Agent = Model + Harness” 公式。当然，这可能也与模型能力、Agent 通用抽象都还不成熟有关。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/49d251f80a1454e799dda94c6ecaf130a9d90de7ddaf4ddae8825f2515c49eeb/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f586c4d78444b6f654345696350564f514b32577a5161666c6c496658716866706133334b6a3831307261567643573844576774464732435249664b354c4e686b3047595957636d51317a4c6b486d7a666b766d455559656e51726b4b663761696174437a43375a393869623730592f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32"><img src="https://camo.githubusercontent.com/49d251f80a1454e799dda94c6ecaf130a9d90de7ddaf4ddae8825f2515c49eeb/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f586c4d78444b6f654345696350564f514b32577a5161666c6c496658716866706133334b6a3831307261567643573844576774464732435249664b354c4e686b3047595957636d51317a4c6b486d7a666b766d455559656e51726b4b663761696174437a43375a393869623730592f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d32" alt="magpie 为什么能一天发170个版本？" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/XlMxDKoeCEicPVOQK2WzQafllIfXqhfpa33Kj810raVvCW8DWgtFG2CRIfK5LNhk0GYYWcmQ1zLkHmzfkvmEUYenQrkKf7aiatCzC7Z98ib70Y/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=2" style="max-width: 100%;"></a></p>
+<p>随着 Agent Harness 逐渐标准化和通用化，例如系统提示词、工具 / Skills / MCP、配套基础设施（文件系统、沙箱、浏览器）、编排逻辑（子 Agent、交接、路由）、hooks 与中间件（压缩、校验）。</p>
+<p>Agent 本身正在快速趋同，自由度越来越低。而同时反过来越来越清晰的与业务分离了，任何一个具体的业务都可以接入通用 Agent，反之亦然。没有理由从 Agent Harness 开始搭建一个垂类 Agent 系统，这是 M x N 转为 M + N 的问题。</p>
+<p>相比 Agent 侧的工程，业务侧的工程鲜有系统性讨论。所以，站在 10 个月后的今天，为了后文讨论方便，这里把这些概念切开：</p>
+<p>|</p>
+<p>概念</p>
+<p>|</p>
+<p>位置</p>
+<p>|</p>
+<p>边界</p>
+<p>|</p>
+<p>现状与趋势</p>
+<p>|<br>
+| --- | --- | --- | --- |<br>
+| <strong>Harness Engineering</strong> |</p>
+<p>Agent 内部</p>
+<p>|</p>
+<p>模型调度、工具循环、上下文管理</p>
+<p>|</p>
+<p>随通用框架与底层模型成熟，趋于标准化，自由度变低</p>
+<p>|<br>
+| <strong>Skills、MCPs</strong> |</p>
+<p>Agent 外部（局部）</p>
+<p>|</p>
+<p>标准化封装特定步骤与经验规程</p>
+<p>|</p>
+<p>不定义系统边界，不对终态结果负责</p>
+<p>|<br>
+| <strong>Agent Environment Engineering</strong> |</p>
+<p>业务系统内部（Agent 无关）</p>
+<p>|</p>
+<p>边界契约、验收门禁、晋升闭环</p>
+<p>|</p>
+<p>深度绑定具体业务，决定 AI Native 的落地深度</p>
+<p>|</p>
+<h2>四、Agent Environment Engineering 面对的问题</h2>
+<p><strong>阶段一</strong></p>
+<p>早期 vibe coder 程序员以 human-in-the-loop 方式与 Agent 协作开发项目，人类把关和纠错，同时积累实践经验。这些经验对应的失败基本是 Agent 和 模型本身的特性产生。</p>
+<p>这就是 vibe coding 的第一个阶段。更高的层次需要逐渐把人类从loop中抽离，降低人类参与程度。</p>
+<p><strong>阶段二</strong></p>
+<p>第二个阶段是把上个阶段的经验固化成无需人工发送的设施。如果把“一个Agent负责的项目”看成是控制问题：</p>
+<ul>
+<li>
+<p>用户需求（例如 issue）对应控制输入 </p>
+</li>
+<li>
+<p>Agent 的汇报对应观测输出 </p>
+</li>
+<li>
+<p>系统状态  就是具体业务状态，例如源码、配置文件等</p>
+</li>
+<li>
+<p>输入  与模型产生的过程噪声  在状态转移函数  的作用下从项目状态  产生的状态增量 </p>
+</li>
+<li>
+<p>新状态  和测量噪声（来自模型和观测过程）在观测函数  作用下得到人类看到的汇报</p>
+</li>
+</ul>
+<p>其中  就是前面说的 “约束系统”，约束 Agent 行为。“自反馈参考”是改进θ的另一个环。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2dc8b222a71ad5986bee2b281f8cd3a1af9d3313fa91ea123a26b0b9e2a6e56b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f586c4d78444b6f65434569626e6f6f776661626373457a45417a4b69615658315a6f5a4f364d453266514351776670727650634b4553433471667253746b72317033476767676242635168696339717a626e714755577364625055556e61304d5747364e336157727a48665062342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33"><img src="https://camo.githubusercontent.com/2dc8b222a71ad5986bee2b281f8cd3a1af9d3313fa91ea123a26b0b9e2a6e56b/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f586c4d78444b6f65434569626e6f6f776661626373457a45417a4b69615658315a6f5a4f364d453266514351776670727650634b4553433471667253746b72317033476767676242635168696339717a626e714755577364625055556e61304d5747364e336157727a48665062342f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d33" alt="magpie 为什么能一天发170个版本？" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/XlMxDKoeCEibnoowfabcsEzEAzKiaVX1ZoZO6ME2fQCQwfprvPcKESC4qfrStkr1p3GgggbBcQhic9qzbnqGUWsdbPUUna0MWG6N3aWrzHfPb4/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=3" style="max-width: 100%;"></a></p>
+<p>“约束”大致有4层方法：</p>
+<p>1.降低系统自由度、让非法状态无法表示。让错误不可能发生（消除错误）</p>
+<p>2.强制函数、防呆机制。让错误无法通过（错误发生前）</p>
+<p>3.架构适应度函数、不变量。应对无法穷举错误的情况，让错误暴露出来（错误发生后）</p>
+<p>4.软性约束、提示性控制。应对难以形式化的情况，改变分布，成本最低</p>
+<p>不过，每种方法压缩错误方差的同时，付出了削减能力上限或增加系统摩擦的代价。例如降低自由度会同时变得“僵化”，强制函数同时会消除可能更短的路径，不变量可能产生误报噪声，提示性控制不可靠。</p>
+<p><strong>阶段三</strong></p>
+<p>所以，“约束系统”本身也需要维护，大部分 Agent Environment 的约束是人工维护，处于经验探索阶段。</p>
+<p>而把“维护约束系统”这个任务抽象出来，交给Agent自动化。这是 magpie 的尝试，是第三个阶段。</p>
+<p>但 magpie 的实践目前仍不算完备，只实现了约束的单向升维（例如Seen 3× 晋升制，把失效的第4层软约束提升成2、3层的硬约束）。缺乏约束降级与垃圾回收（类似 OpenAI 那种），以及随基座模型演进的“约束消融”。</p>
+<p>每个阶段面对的问题都是全新的。解决问题的方法论也都需要重新跑一偏：经验探索 -&gt; 归纳 -&gt; 系统化知识 -&gt; 自动化</p>
+<p>例如，阶段三的一个问题是“让 Agent 从经验中学习，产出软性约束”。对这个问题，常见的错误模式是：拍脑袋提出解决问题的方案。</p>
+<p>在经验探索阶段这不能算错。但把“从经验中学习”这个任务交给 Agent 时，Agent 不会主动归纳，导致陷入局部最优振荡。实际上，对于新问题，只看“拍脑袋”提出的方案，人不比 Agent 强，但人可以持续学习，主动或习惯性归纳。例如对于“Agent特性”产生的这些问题，人与模型都是一无所知。但人类工程师能从 vibe coding 经验中归纳，而模型的知识冻结在训练停止的时刻。</p>
+<p>而这个问题的特殊在于有个因果悖论：模型训练时无法获得未来自己的行为特征数据。</p>
+<p>poteto 也分享过类似经验：“不要只孤立地沉淀 Prompt 规则或 <code class="notranslate">SKILL.md</code>，必须同时成对积累触发这些规则的真实任务输入、失败轨迹与验收用例（Eval Data）”。</p>
+<h2>五、双环结构</h2>
+<p>Agent Environment Engineering 是业务无关的，把编程语言和工具细节抽掉，从空间维度看，成熟的 Agent 环境都由两个嵌套循环驱动：</p>
+<ul>
+<li>
+<p><strong>交付快环</strong>：承接需求输入，根据状态、约束系统，产出结果输出；</p>
+</li>
+<li>
+<p><strong>进化慢环</strong>：不直接产出业务结果，专门消费快环留下的返工和失误，改进“约束系统”。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c541a840f4d7ac6f8d9f125d0fd2e9f4f0e535878db01504e6cc437f98fe4c6f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f586c4d78444b6f6543453847573346353270316e6e516441324e3769624f49456c5074776e714d55794e58534169637364355242356169626171754469614a41735266487a5069614966574c705156366d5344726962696179656b533749553351564377437964674d5a4f523277514e76512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34"><img src="https://camo.githubusercontent.com/c541a840f4d7ac6f8d9f125d0fd2e9f4f0e535878db01504e6cc437f98fe4c6f/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f586c4d78444b6f6543453847573346353270316e6e516441324e3769624f49456c5074776e714d55794e58534169637364355242356169626171754469614a41735266487a5069614966574c705156366d5344726962696179656b533749553351564377437964674d5a4f523277514e76512f3634303f77785f666d743d706e672666726f6d3d6170706d73672677617465726d61726b3d3123696d67496e6465783d34" alt="magpie 为什么能一天发170个版本？" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/XlMxDKoeCE8GW3F52p1nnQdA2N7ibOIElPtwnqMUyNXSAicsd5RB5aibaquDiaJAsRfHzPiaIfWLpQV6mSDribiayekS7IU3QVCwCydgMZOR2wQNvQ/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=4" style="max-width: 100%;"></a></p>
+</li>
+</ul>
+<p>昨天在 X 上刷到 Denys Cherednychenko（<code class="notranslate">@Denche2005</code>）的案例，刚好拿来对照。他搭了 8 个 Grok Bot 打理自己的 X 账号，两个月从 0 涨到 8,600 多粉丝，曝光超过 2,800 万。</p>
+<p>这 8 个 Bot 有不同身份。不过按双环结构看，分工很清楚：</p>
+<ul>
+<li>
+<p><strong>交付快环</strong>：选题研究员（早间扫爆款给选题）、新闻雷达（盯一手信源给切入角度）、评论雷达（盯 30 个大号给评论切入点）、开头实验室（随时出 10 种开头），加上商业变现线的赞助猎手和收款催办；</p>
+</li>
+<li>
+<p><strong>进化慢环</strong>：开头实验室会持续记住哪种开头收藏率最高；数据教练每晚复盘最近 7 天的收藏与回复数据，建议明天发什么；复盘官每天把昨天的帖子和历史爆款对比，挑出一条最该改的地方。</p>
+</li>
+</ul>
+<p>不过这套配置有个关键设计：<strong>8 个 Bot 只负责调研、起草和复盘，没有一个 Bot 替他发帖，发不发全由他自己拍板。</strong></p>
+<p>也就是说，搭建好这样的系统后不意味着人在环外。人的主要工作提升到了更宏观的一个环内。</p></div>
+<div class="bottomText"></div>
+
+<nav class="relatedPosts" aria-label="相关文章">
+    <h2 class="relatedTitle">相关文章</h2>
+    <ul>
+        <li><a href="https://126.plus/post/zhong-yu-you-yi-kuan-rang-wo-yan-qian-yi-liang-de-%20AI%20-bian-cheng-gong-zuo-tai-%EF%BC%81.html">终于有一款让我眼前一亮的 AI 编程工作台！</a><span class="rdate">2026-12-30</span></li>
+        <li><a href="https://126.plus/post/GitHub%20-shang-jin-%203%20-wan-xing-de-liu-lan-qi-%EF%BC%8C-rang-%20AI%20-zai-bei-hou-ti-wo-gan-huo.html">GitHub 上近 3 万星的浏览器，让 AI 在背后替我干活</a><span class="rdate">2026-12-22</span></li>
+        <li><a href="https://126.plus/post/zcode-token-usage-statusbar%EF%BC%9A-gei-%20ZCode%20-zhuang-shang-shi-shi-%20Token%20-yu-shang-xia-wen-yi-biao-pan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html">zcode-token-usage-statusbar：给 ZCode 装上实时 Token 与上下文仪表盘 · 刘进浩的技术小站</a><span class="rdate">2026-12-17</span></li>
+        <li><a href="https://126.plus/post/wei-ruan-kai-yuan-shen-qi-%20Skill%20Recorder%EF%BC%9A-yi-kuan-neng-jiang-ping-mu-cao-zuo-lu-zhi-cheng-AI%20Skill-de-zhuo-mian-ying-yong-%EF%BC%81.html">微软开源神器 Skill Recorder：一款能将屏幕操作录制成AI Skill的桌面应用！</a><span class="rdate">2026-12-10</span></li>
+        <li><a href="https://126.plus/post/guo-chan-ban-%20Codex%EF%BC%8C-xian-shi-mian-fei-bai-piao-%EF%BC%81-fu-bao-mu-ji-jiao-cheng.html">国产版 Codex，限时免费白嫖！附保姆级教程</a><span class="rdate">2026-12-03</span></li>
+        <li><a href="https://126.plus/post/magpie%EF%BC%9A-ba-%20AI%20-ding-yue-chi-hua-cheng-ben-di-wang-guan-%20%C2%B7%20-liu-jin-hao-de-ji-shu-xiao-zhan.html">magpie：把 AI 订阅池化成本地网关 · 刘进浩的技术小站</a><span class="rdate">2026-12-02</span></li>
+    </ul>
+</nav>
+
+
+<button class="cta" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1" class="foot-line">Copyright © <span id="copyrightYear"></span> <a href="https://126.plus">Johnson的备忘录</a></div>
+<div id="footer2" class="foot-meta"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2021165387号-1</a> • </span>
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("07/15/2024"!=""){
+    var startSite=new Date("07/15/2024");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+function switchStyle(){
+    var s=document.documentElement.getAttribute("data-style")=="plain"?"ledger":"plain";
+    try{localStorage.setItem("memo_style",s)}catch(e){}
+    document.documentElement.setAttribute("data-style",s);
+    var b=document.getElementById("buttonPlain");
+    if(b){b.setAttribute("aria-pressed",s=="plain"?"true":"false");}
+}
+if(document.getElementById("buttonPlain")){
+    document.getElementById("buttonPlain").setAttribute("aria-pressed",document.documentElement.getAttribute("data-style")=="plain"?"true":"false");
+}
+
+let themeSettings={
+    "dark": ["dark","moon","","dark-blue"],
+    "light": ["light","sun","","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function themeScheme(mode){
+    return mode==="dark" ? "dark" : mode==="light" ? "light" : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.documentElement.setAttribute("data-scheme",themeScheme(mode));
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    if(color){document.getElementById("themeSwitch").parentNode.style.color=color;}
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+try{
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){
+        if(document.documentElement.getAttribute("data-color-mode")=="auto"){
+            document.documentElement.setAttribute("data-scheme",themeScheme("auto"));
+        }
+    });
+}catch(e){}
+console.log("\n %c Gmeek  https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","szwnba/affweb");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
