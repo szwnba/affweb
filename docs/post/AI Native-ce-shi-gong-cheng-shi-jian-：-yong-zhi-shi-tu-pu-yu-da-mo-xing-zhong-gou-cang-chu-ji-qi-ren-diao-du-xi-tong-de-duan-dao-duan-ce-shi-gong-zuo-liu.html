@@ -26,7 +26,7 @@
 <meta property="article:modified_time" content="2026-10-13T12:23:46+08:00">
 
 <title>AI Native测试工程实践：用知识图谱与大模型重构仓储机器人调度系统的端到端测试工作流</title>
-
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/AI%20Native-ce-shi-gong-cheng-shi-jian-%EF%BC%9A-yong-zhi-shi-tu-pu-yu-da-mo-xing-zhong-gou-cang-chu-ji-qi-ren-diao-du-xi-tong-de-duan-dao-duan-ce-shi-gong-zuo-liu.html"},"headline":"AI Native测试工程实践：用知识图谱与大模型重构仓储机器人调度系统的端到端测试工作流","description":"整理编辑｜TesterHome社区2026年8月，在深圳举办的MTSC2026第十五届中国互联网测试开发大会上，北京极智嘉科技系统部测试开发Leader汪磊磊带来了《AI Native 测试工程实践：用知识图谱与大模型重构仓储机器人调度系统(RMS)的端到端测试工作流》的深度分享。","image":["https://mmbiz.qpic.cn/sz_mmbiz_png/xAXvHmia17JrfIVLxcbALFOVaNIPwh8L1iaR4wiaAjWd9fcETRiaxLC5icibO8vaCfvrY1x1sUy5ZVbgoia3KicnwYWtxA/640?wx_fmt=png#imgIndex=0"],"datePublished":"2026-10-13T12:23:46+08:00","dateModified":"2026-10-13T12:23:46+08:00","keywords":"自动化测试","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"自动化测试","item":"https://126.plus/tag/zi-dong-hua-ce-shi.html"},{"@type":"ListItem","position":3,"name":"AI Native测试工程实践：用知识图谱与大模型重构仓储机器人调度系统的端到端测试工作流","item":"https://126.plus/post/AI%20Native-ce-shi-gong-cheng-shi-jian-%EF%BC%9A-yong-zhi-shi-tu-pu-yu-da-mo-xing-zhong-gou-cang-chu-ji-qi-ren-diao-du-xi-tong-de-duan-dao-duan-ce-shi-gong-zuo-liu.html"}]}]</script>
 
     
@@ -192,7 +192,7 @@ html[data-style="plain"] .index-head{display:none}
 html[data-style="plain"] .entries{border:1px solid var(--border-strong);border-radius:6px;padding:0;background:var(--bg)}
 html[data-style="plain"] .entry{display:flex;align-items:center;gap:8px;padding:8px 16px;animation:none}
 html[data-style="plain"] .entry .badge{display:none}
-html[data-style="plain"] .entry .date{order:3;margin:0 0 0 8px;padding:0;font-size:12px}
+html[data-style="plain"] .entry .date{display:none}
 html[data-style="plain"] .e-body{order:1;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 html[data-style="plain"] .entry-title{font-size:16px;font-weight:400}
 html[data-style="plain"] .entry-link:hover{color:var(--accent)}
@@ -488,11 +488,10 @@ html[data-style="plain"] .rdate{display:inline;margin:0 0 0 6px;font-family:inhe
 </ul>
 <pre class="notranslate"><code class="notranslate">
 </code></pre>
-<pre lang="cs" class="notranslate"><code class="notranslate">QA.rms.query.get(SHELF).where(shelf_lock="NORMAL").random()
-resp = QA.rms.task.request(GO_FETCH, shelfCode=...)
-QA.callback.robot(resp.task_id, SHELF_ARRIVED)
-Teardown.p.recover(self._case_passed
-</code></pre>
+<div class="highlight highlight-source-cs"><pre class="notranslate"><span class="pl-s1">QA</span><span class="pl-kos">.</span><span class="pl-s1">rms</span><span class="pl-kos">.</span><span class="pl-s1">query</span><span class="pl-kos">.</span><span class="pl-en">get</span><span class="pl-kos">(</span><span class="pl-s1">SHELF</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-en"><span class="pl-k">where</span></span><span class="pl-kos">(</span><span class="pl-s1">shelf_lock</span><span class="pl-c1">=</span><span class="pl-s">"NORMAL"</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-s1">random</span><span class="pl-kos">(</span><span class="pl-kos">)</span>
+<span class="pl-s1">resp</span> <span class="pl-c1">=</span> <span class="pl-s1">QA</span><span class="pl-kos">.</span><span class="pl-s1">rms</span><span class="pl-kos">.</span><span class="pl-s1">task</span><span class="pl-kos">.</span><span class="pl-s1">request</span><span class="pl-kos">(</span><span class="pl-s1">GO_FETCH</span><span class="pl-kos">,</span> <span class="pl-s1">shelfCode</span><span class="pl-c1">=</span><span class="pl-c1">..</span><span class="pl-kos">.</span><span class="pl-kos">)</span>
+<span class="pl-s1">QA</span><span class="pl-kos">.</span><span class="pl-s1">callback</span><span class="pl-kos">.</span><span class="pl-en">robot</span><span class="pl-kos">(</span><span class="pl-s1">resp</span><span class="pl-kos">.</span><span class="pl-s1">task_id</span><span class="pl-kos">,</span> <span class="pl-s1">SHELF_ARRIVED</span><span class="pl-kos">)</span>
+Teardown<span class="pl-kos">.</span><span class="pl-s1">p</span><span class="pl-kos">.</span><span class="pl-s1">recover</span><span class="pl-kos">(</span><span class="pl-s1">self</span><span class="pl-kos">.</span><span class="pl-s1">_case_passed</span></pre></div>
 <p>DSL写法从根源上降低了脚本出错的概率，同时环境恢复能力内建，大幅提升了用例的稳定性和可维护性。</p>
 <h3>3. Skill体系：AI的分工化协作</h3>
 <p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2087f18428399e96b316b91f34170c22a0a9ada6e92af9df17a3cd1d6f122488/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f4e43416f69624e69615462716e4e316e4d4e316769637065745750674b436a626962696344706261643070657271663433656644334652466b6446625369613656363042616367305a564b31443134746649596855626d30324169616269613258367171627a475672386b66366c5a47474d512f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/2087f18428399e96b316b91f34170c22a0a9ada6e92af9df17a3cd1d6f122488/68747470733a2f2f6d6d62697a2e717069632e636e2f737a5f6d6d62697a5f706e672f4e43416f69624e69615462716e4e316e4d4e316769637065745750674b436a626962696344706261643070657271663433656644334652466b6446625369613656363042616367305a564b31443134746649596855626d30324169616269613258367171627a475672386b66366c5a47474d512f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="AI Native测试工程实践：用知识图谱与大模型重构仓储机器人调度系统的端到端测试工作流" data-canonical-src="https://mmbiz.qpic.cn/sz_mmbiz_png/NCAoibNiaTbqnN1nMN1gicpetWPgKCjbibicDpbad0perqf43efD3FRFkdFbSia6V60Bacg0ZVK1D14tfIYhUbm02Aiabia2X6qqbzGVr8kf6lZGGMQ/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
