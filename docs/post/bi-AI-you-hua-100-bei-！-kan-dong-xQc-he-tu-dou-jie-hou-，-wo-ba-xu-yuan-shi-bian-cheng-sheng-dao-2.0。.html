@@ -13,7 +13,8 @@
         let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
         document.documentElement.setAttribute("data-scheme", scheme);
-    </script>
+    </script><script>(function(){try{var s=localStorage.getItem("memo_style")||"ledger";document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+    
 <meta name="description" content="我本来自认为我已经精通GrokBot的大佬土豆姐的许愿式编程了，起手就是开发速度提升100倍，不破坏任何功能前提下删除一半代码库等等，最简单的方式就是在任何形容词后面加一个\100的这个固定短语，然后就让模型自由发挥想象力吧。">
 <meta property="og:title" content="逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。">
 <meta property="og:description" content="我本来自认为我已经精通GrokBot的大佬土豆姐的许愿式编程了，起手就是开发速度提升100倍，不破坏任何功能前提下删除一半代码库等等，最简单的方式就是在任何形容词后面加一个\100的这个固定短语，然后就让模型自由发挥想象力吧。">
@@ -25,7 +26,7 @@
 <meta property="article:modified_time" content="2026-12-28T12:04:11+08:00">
 
 <title>逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。</title>
-
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://126.plus/post/bi-AI-you-hua-100-bei-%EF%BC%81-kan-dong-xQc-he-tu-dou-jie-hou-%EF%BC%8C-wo-ba-xu-yuan-shi-bian-cheng-sheng-dao-2.0%E3%80%82.html"},"headline":"逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。","description":"我本来自认为我已经精通GrokBot的大佬土豆姐的许愿式编程了，起手就是开发速度提升100倍，不破坏任何功能前提下删除一半代码库等等，最简单的方式就是在任何形容词后面加一个\\100的这个固定短语，然后就让模型自由发挥想象力吧。","image":["https://mmbiz.qpic.cn/sz_mmbiz_gif/VNz1x8bH8FwYMrajdU7Zphib6cJ1icFxvSHc4C9Op89Fe7vkCqVdXyLKhAAy4QkNcibfF5iak0PMPywUSsVGhXkJE0Nicg4UogUaCmYnxsYoVcAA/640?wx_fmt=gif&amp;from=appmsg#imgIndex=0"],"datePublished":"2026-12-28T12:04:11+08:00","dateModified":"2026-12-28T12:04:11+08:00","keywords":"TODO","inLanguage":"zh-CN","author":{"@type":"Person","name":"Johnson的备忘录"},"publisher":{"@type":"Organization","name":"Johnson的备忘录"},"isPartOf":{"@type":"Blog","@id":"https://126.plus/","name":"Johnson的备忘录"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://126.plus/"},{"@type":"ListItem","position":2,"name":"TODO","item":"https://126.plus/tag/TODO.html"},{"@type":"ListItem","position":3,"name":"逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。","item":"https://126.plus/post/bi-AI-you-hua-100-bei-%EF%BC%81-kan-dong-xQc-he-tu-dou-jie-hou-%EF%BC%8C-wo-ba-xu-yuan-shi-bian-cheng-sheng-dao-2.0%E3%80%82.html"}]}]</script>
 
     
@@ -168,6 +169,55 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 
+/* ---- 极简风格（点击右上角按钮还原原版观感，localStorage 记忆） ---- */
+html[data-style="plain"]{
+    --bg:#FFFFFF;--fg:#1F2328;--muted:#656D76;--faint:#8C959F;
+    --border:#D8DEE4;--border-strong:#D0D7DE;--accent:#0969DA;--wash:#F6F8FA;
+    --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-style="plain"][data-scheme="dark"]{
+    --bg:#0D1117;--fg:#E6EDF3;--muted:#8B949E;--faint:#6E7681;
+    --border:#21262D;--border-strong:#30363D;--accent:#58A6FF;--wash:#161B22;
+}
+html[data-style="plain"] body{line-height:1.5}
+html[data-style="plain"] #header{max-width:900px;padding:20px 45px 8px;border-bottom:1px solid var(--border)}
+html[data-style="plain"] #content{max-width:900px;padding:0 45px}
+html[data-style="plain"] #footer{max-width:900px;margin-top:64px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+html[data-style="plain"] .site-title{font-size:32px;font-weight:600}
+html[data-style="plain"] .avatar{width:64px}
+html[data-style="plain"] #buttonPlain{color:var(--muted)}
+html[data-style="plain"] #buttonPlain[aria-pressed="true"]{color:var(--accent)}
+html[data-style="plain"] .index-head{display:none}
+html[data-style="plain"] .entries{border:1px solid var(--border-strong);border-radius:6px;padding:0;background:var(--bg)}
+html[data-style="plain"] .entry{display:flex;align-items:center;gap:8px;padding:8px 16px;animation:none}
+html[data-style="plain"] .entry .badge{display:none}
+html[data-style="plain"] .entry .date{order:3;margin:0 0 0 8px;padding:0;font-size:12px}
+html[data-style="plain"] .e-body{order:1;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+html[data-style="plain"] .entry-title{font-size:16px;font-weight:400}
+html[data-style="plain"] .entry-link:hover{color:var(--accent)}
+html[data-style="plain"] .entry-desc{display:none}
+html[data-style="plain"] .entry-meta{order:2;margin:0 0 0 auto;gap:4px}
+html[data-style="plain"] .entry-meta>span{display:none}
+html[data-style="plain"] .entries .chip{background:var(--lc,#6E7681);color:#fff;border:0;border-radius:2em;padding:1px 9px;font-weight:500}
+html[data-style="plain"] .pager{justify-content:center;gap:0}
+html[data-style="plain"] .pager-btn{border:0;min-height:auto;padding:8px 12px;font-size:14px;color:var(--accent)}
+html[data-style="plain"] a.pager-btn:hover{border-color:transparent;text-decoration:underline}
+html[data-style="plain"] .pager-btn.is-disabled{color:var(--faint)}
+html[data-style="plain"] .pager-pos{display:none}
+html[data-style="plain"] .title-rule{display:none}
+html[data-style="plain"] .page-title{font-weight:600}
+html[data-style="plain"] .relatedPosts ul{grid-template-columns:1fr}
+html[data-style="plain"] .rdate{display:inline;margin:0 0 0 6px;font-family:inherit;font-size:12px}
+@media (max-width:640px){
+    html[data-style="plain"] #header{padding:14px 16px 6px}
+    html[data-style="plain"] #content{padding:0 16px}
+    html[data-style="plain"] #footer{padding:16px 16px 0}
+    html[data-style="plain"] .site-title{font-size:24px}
+    html[data-style="plain"] .entry{flex-wrap:wrap;padding:8px 12px}
+    html[data-style="plain"] .e-body{flex-wrap:wrap}
+}
+
 /* ---- 窄屏 ---- */
 @media (max-width:640px){
     #header{flex-wrap:wrap;padding-top:26px}
@@ -185,7 +235,18 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
 </style>
 
 <style>
-
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--fg);
+    background-color: var(--wash);
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
 </style>
 
 
@@ -275,12 +336,11 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
 <p>能查出来的硬错，写成一份0额度的本地脚本，挂进Hook，也就是Agent动手前后会自动跑的检查点，再犯就自动拦下。查不出来的软习惯，才压成一两句写进规则。</p>
 <p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d2e4c669215288594b3c7c76e839d9a40d6da639b2a09bc3fe0df008db1971be/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f564e7a3178386248384679547659576d6e6d3242355045475969626b6d4d69615a614b4e496a71687945394c4c55384d6e595762644d4654444a5a34616b6461696233366469626274726d4d4e6961375978696269624f4f564364443674336c554756504839644365306963464958496e334d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34"><img src="https://camo.githubusercontent.com/d2e4c669215288594b3c7c76e839d9a40d6da639b2a09bc3fe0df008db1971be/68747470733a2f2f6d6d62697a2e717069632e636e2f6d6d62697a5f706e672f564e7a3178386248384679547659576d6e6d3242355045475969626b6d4d69615a614b4e496a71687945394c4c55384d6e595762644d4654444a5a34616b6461696233366469626274726d4d4e6961375978696269624f4f564364443674336c554756504839644365306963464958496e334d2f3634303f77785f666d743d706e672666726f6d3d6170706d736723696d67496e6465783d34" alt="逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。" data-canonical-src="https://mmbiz.qpic.cn/mmbiz_png/VNz1x8bH8FyTvYWmnm2B5PEGYibkmMiaZaKNIjqhyE9LLU8MnYWbdMFTDJZ4akdaib36dibbtrmMNia7YxibibOOVCdD6t3lUGVPH9dCe0icFIXIn3M/640?wx_fmt=png&amp;from=appmsg#imgIndex=4" style="max-width: 100%;"></a></p>
 <p>话就这么短，可真到火气上来那一刻，谁还想得起来该怎么跟AI交代。所以，我照着这个思路做了一段零填空的提示语。</p>
-<pre lang="diff" class="notranslate"><code class="notranslate">我又在手动纠正你了，别只嘴上说抱歉改好了就翻篇，现在直接把刚才这个踩坑做一次左移拦截（Shift Left）。
+<div class="highlight highlight-source-diff"><pre class="notranslate">我又在手动纠正你了，别只嘴上说抱歉改好了就翻篇，现在直接把刚才这个踩坑做一次左移拦截（Shift Left）。
 
-- 先判断它属于哪一类：如果是能用命令或代码客观查出来的硬错（比如误动目录、漏跑检查、格式出错），直接写成一份零模型消耗的本地校验脚本并挂到执行前后的 Hook 上，不靠记性、以后犯错当场拦住。
+<span class="pl-md"><span class="pl-md">-</span> 先判断它属于哪一类：如果是能用命令或代码客观查出来的硬错（比如误动目录、漏跑检查、格式出错），直接写成一份零模型消耗的本地校验脚本并挂到执行前后的 Hook 上，不靠记性、以后犯错当场拦住。</span>
 
-- 如果属于没法靠脚本死判的工作偏好或表达习惯，就压缩成一两句极简硬约束，更新进我的项目或全局规则文件里，别把规则写肿。不要搞每轮结束自动唤醒模型复盘那种费额度的机制。先把你的归类判断、具体改法和最小验证动作拿给我看，确认真能拦住同类错再继续干活。
-</code></pre>
+<span class="pl-md"><span class="pl-md">-</span> 如果属于没法靠脚本死判的工作偏好或表达习惯，就压缩成一两句极简硬约束，更新进我的项目或全局规则文件里，别把规则写肿。不要搞每轮结束自动唤醒模型复盘那种费额度的机制。先把你的归类判断、具体改法和最小验证动作拿给我看，确认真能拦住同类错再继续干活。</span></pre></div>
 <p>第三道门，倍数阶梯，专门负责把嘴撑大。这个说法来自做Claude Code的Addy Osmani，他写过一篇《Your Ambition is your Agent's Bottleneck》，意思是你的野心有多大，Agent的上限就有多高。</p>
 <p>他把野心分成四级。2倍，还是原来那份活，换个工具干得快点。5倍，几件活同时开工，你干活的流程得跟着改。10倍，连要做什么都得重新想，原来的计划直接作废。100倍，连问题本身都换掉，别开会争了，一口气做一堆实验，让结果说话，整套做事的方式都得换。</p>
 <p>他还配了个特别狠的练习，把工期直接除以30。三个月的计划，压到三天。三个星期的活，明天就要。这个日子不用真的答应谁，它<strong>是拿来逼你回答一个问题的，要想明天就交，哪些事必须变？</strong></p>
@@ -291,8 +351,7 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
 <p>等下一代新模型发布，第一个要实现的就是这些目标。</p>
 <p>组合在一起，就是我要开源的这个Skill，狮子大开口，英文名叫big ask，非常直译。</p>
 <p>敲这一行，按提示选你用的Agent就能装好。</p>
-<pre lang="bash" class="notranslate"><code class="notranslate">npx skills add LearnPrompt/big-ask
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">npx skills add LearnPrompt/big-ask</pre></div>
 <p>装好以后，说人话就能用。</p>
 <p><strong>「用狮子大开口帮我审一遍这个项目」</strong></p>
 <p><strong>「狮子大开口，看看这篇口播稿能不能压到90秒，一个信息点都不漏」</strong></p>
@@ -402,8 +461,18 @@ if("07/15/2024"!=""){
 </script></div>
 </body>
 <script>
-var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
 var utterancesLoad=0;
+function switchStyle(){
+    var s=document.documentElement.getAttribute("data-style")=="plain"?"ledger":"plain";
+    try{localStorage.setItem("memo_style",s)}catch(e){}
+    document.documentElement.setAttribute("data-style",s);
+    var b=document.getElementById("buttonPlain");
+    if(b){b.setAttribute("aria-pressed",s=="plain"?"true":"false");}
+}
+if(document.getElementById("buttonPlain")){
+    document.getElementById("buttonPlain").setAttribute("aria-pressed",document.documentElement.getAttribute("data-style")=="plain"?"true":"false");
+}
 
 let themeSettings={
     "dark": ["dark","moon","","dark-blue"],
@@ -486,7 +555,70 @@ function iFrameLoading(){
     }
 }
 
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
 
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
 
 </script>
 

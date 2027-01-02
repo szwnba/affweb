@@ -13,7 +13,8 @@
         let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
         document.documentElement.setAttribute("data-scheme", scheme);
-    </script>
+    </script><script>(function(){try{var s=localStorage.getItem("memo_style")||"ledger";document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+    
 <meta name="description" content="标签「自动化测试」下的 20 篇文章 - Johnson的备忘录">
 <meta property="og:title" content="自动化测试 - Johnson的备忘录">
 <meta property="og:description" content="标签「自动化测试」下的 20 篇文章 - Johnson的备忘录">
@@ -163,6 +164,55 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 
+/* ---- 极简风格（点击右上角按钮还原原版观感，localStorage 记忆） ---- */
+html[data-style="plain"]{
+    --bg:#FFFFFF;--fg:#1F2328;--muted:#656D76;--faint:#8C959F;
+    --border:#D8DEE4;--border-strong:#D0D7DE;--accent:#0969DA;--wash:#F6F8FA;
+    --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-style="plain"][data-scheme="dark"]{
+    --bg:#0D1117;--fg:#E6EDF3;--muted:#8B949E;--faint:#6E7681;
+    --border:#21262D;--border-strong:#30363D;--accent:#58A6FF;--wash:#161B22;
+}
+html[data-style="plain"] body{line-height:1.5}
+html[data-style="plain"] #header{max-width:900px;padding:20px 45px 8px;border-bottom:1px solid var(--border)}
+html[data-style="plain"] #content{max-width:900px;padding:0 45px}
+html[data-style="plain"] #footer{max-width:900px;margin-top:64px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+html[data-style="plain"] .site-title{font-size:32px;font-weight:600}
+html[data-style="plain"] .avatar{width:64px}
+html[data-style="plain"] #buttonPlain{color:var(--muted)}
+html[data-style="plain"] #buttonPlain[aria-pressed="true"]{color:var(--accent)}
+html[data-style="plain"] .index-head{display:none}
+html[data-style="plain"] .entries{border:1px solid var(--border-strong);border-radius:6px;padding:0;background:var(--bg)}
+html[data-style="plain"] .entry{display:flex;align-items:center;gap:8px;padding:8px 16px;animation:none}
+html[data-style="plain"] .entry .badge{display:none}
+html[data-style="plain"] .entry .date{order:3;margin:0 0 0 8px;padding:0;font-size:12px}
+html[data-style="plain"] .e-body{order:1;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+html[data-style="plain"] .entry-title{font-size:16px;font-weight:400}
+html[data-style="plain"] .entry-link:hover{color:var(--accent)}
+html[data-style="plain"] .entry-desc{display:none}
+html[data-style="plain"] .entry-meta{order:2;margin:0 0 0 auto;gap:4px}
+html[data-style="plain"] .entry-meta>span{display:none}
+html[data-style="plain"] .entries .chip{background:var(--lc,#6E7681);color:#fff;border:0;border-radius:2em;padding:1px 9px;font-weight:500}
+html[data-style="plain"] .pager{justify-content:center;gap:0}
+html[data-style="plain"] .pager-btn{border:0;min-height:auto;padding:8px 12px;font-size:14px;color:var(--accent)}
+html[data-style="plain"] a.pager-btn:hover{border-color:transparent;text-decoration:underline}
+html[data-style="plain"] .pager-btn.is-disabled{color:var(--faint)}
+html[data-style="plain"] .pager-pos{display:none}
+html[data-style="plain"] .title-rule{display:none}
+html[data-style="plain"] .page-title{font-weight:600}
+html[data-style="plain"] .relatedPosts ul{grid-template-columns:1fr}
+html[data-style="plain"] .rdate{display:inline;margin:0 0 0 6px;font-family:inherit;font-size:12px}
+@media (max-width:640px){
+    html[data-style="plain"] #header{padding:14px 16px 6px}
+    html[data-style="plain"] #content{padding:0 16px}
+    html[data-style="plain"] #footer{padding:16px 16px 0}
+    html[data-style="plain"] .site-title{font-size:24px}
+    html[data-style="plain"] .entry{flex-wrap:wrap;padding:8px 12px}
+    html[data-style="plain"] .e-body{flex-wrap:wrap}
+}
+
 /* ---- 窄屏 ---- */
 @media (max-width:640px){
     #header{flex-wrap:wrap;padding-top:26px}
@@ -230,140 +280,140 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     <span class="date">2026-12-31</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Orca%EF%BC%9A-rang-duo-ge-%20AI%20Agent%20-xie-tong-gong-zuo-%EF%BC%8C-ti-sheng-ce-shi-kai-fa-xiao-lv.html">Orca：让多个 AI Agent 协同工作，提升测试开发效率</a></h2><p class="entry-desc">在日常测试工作中，我们已经可以借助 Claude Code、Codex 等 AI 工具进行需求分析、测试用例设计、自动化脚本编写等任务。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>7239 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>7239 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:1">
     <span class="date">2026-12-29</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20-xie-de-zi-dong-hua-ce-shi-%EF%BC%8C-ni-gan-yong-ma-%EF%BC%9F.html">AI 写的自动化测试，你敢用吗？</a></h2><p class="entry-desc">前几天刷到一组行业数据，挺有意思的。有媒体统计了 10 家大厂 AI 测试的落地数据：• 让 AI 生成自动化测试脚本，准确率普遍能做到 82% 到 94%；</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>4324 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>4324 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:2">
     <span class="date">2026-12-16</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/WorkBuddy%20%2B%20Playwright%EF%BC%9A-rang-%20AI%20-du-qu-%20Trace%E3%80%81-jie-tu-he-ri-zhi-%EF%BC%8C-zi-dong-sheng-cheng-ce-shi-zhen-duan-bao-gao-%EF%BC%88-fu-yuan-ma-%EF%BC%89.html">WorkBuddy + Playwright：让 AI 读取 Trace、截图和日志，自动生成测试诊断报告（附源码）</a></h2><p class="entry-desc">本篇聊聊用WorkBuddy诊断测试失败实操，具体说就是：让 WorkBuddy 读取 Playwright 留下的测试证据，辅助生成一份结构化诊断报告。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5016 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5016 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:3">
     <span class="date">2026-12-08</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/juan-feng-le-%EF%BC%81-zhe-ge-AI-ce-shi-kai-yuan-xiang-mu-rang-20-tai-shou-ji-bing-xing-ce-App%EF%BC%81.html">卷疯了！这个AI测试开源项目让20台手机并行测App！</a></h2><p class="entry-desc">今天给大家分享一个手机 App 测试 Agent开源项目：mobile-agent-testers，由个人开发者 Pierre Raffalli 开发的，2026 年 11 月 16 日刚开源，目前在 GitHub 上已经拿到了超3k Star，半个月时间，最新版本 v0.2.0 是 11 月 25 日发的…</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>8724 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>8724 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:4">
     <span class="date">2026-12-06</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-ba-pao-le-1-nian-duo-de-AI-zi-dong-hua-ce-shi-ping-tai-kai-yuan-le.html">我把跑了1年多的AI自动化测试平台开源了</a></h2><p class="entry-desc">OPEN SOURCE · AI TESTING2026.11脚本跑一次就报废？写人话，AI 跑真机成功即生成脚本Astra · 自然语言用例 · Android / iOS</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>4218 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>4218 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:5">
     <span class="date">2026-12-03</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ji-yu-kai-yuan-%20Web%20-zi-dong-hua-kuang-jia-%20tester-arymy-e2e%20-de-%20AI%20-shi-jian-%EF%BC%9A-zi-ran-yu-yan-xie-yong-li-%EF%BC%8C-hui-fang-bu-shao-%20token.html">基于开源 Web 自动化框架 tester-arymy-e2e 的 AI 实践：自然语言写用例，回放不烧 token</a></h2><p class="entry-desc">摘要： 本文记录我在开源 Web 自动化测试框架 tester-arymy-e2e 上的探索实践：搭建示例工程、写用例、接 CI、踩坑。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5628 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5628 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:6">
     <span class="date">2026-11-26</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/huo-la-la-UI-zi-dong-hua-xin-fan-shi-%EF%BC%9A-cong-ren-gong-qu-dong-dao-AI-qu-dong-bi-huan.html">货拉拉UI自动化新范式：从人工驱动到AI驱动闭环</a></h2><p class="entry-desc">整理编辑｜TesterHome社区对所有移动端测试团队而言，UI自动化都是一道绕不开的坎——写脚本慢、维护更累，迭代越快，死循环就越明显。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>13966 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>13966 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:7">
     <span class="date">2026-11-20</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-AI-xie-Playwright-jiao-ben-%EF%BC%8C-neng-zhi-jie-yong-ma-%EF%BC%9F-wo-shi-ce-le-20-ge-chang-jing.html">用AI写Playwright脚本，能直接用吗？我实测了20个场景</a></h2><p class="entry-desc">上个月跟团队里一个测试同学聊天，他说他现在写Playwright脚本，第一步一定是先让AI生成一版，然后“改改就能用”。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>6650 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>6650 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:8">
     <span class="date">2026-11-02</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-%20Agent%20-zuo-ce-shi-%20%E2%91%A6%EF%BC%9A-da-yi-ge-zi-ji-de-ce-shi-%20Agent%20-zhu-shou-%E2%80%94%E2%80%94-gong-ju-zhu-ce-%20%2B%20-ji-yi-%20%2B%20-liu-cheng.html">用 Agent 做测试 ⑦：搭一个自己的测试 Agent 助手——工具注册 + 记忆 + 流程</a></h2><p class="entry-desc">🏷️ #Agent #AI测试 #测试开发 #工具注册 #Agent助手 #工作流前面六篇，我们一直在用「通用 Agent 干零活」：拆需求补用例、按约束造数据、写自动化脚本、判读失败日志、做探索式测试。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>14919 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>14919 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:9">
     <span class="date">2026-10-17</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-Playwright%20MCP%20%2B%20GitHub%20Copilot-shi-xian-zi-dong-hua-jiao-ben-zi-dong-sheng-cheng.html">用Playwright MCP + GitHub Copilot实现自动化脚本自动生成</a></h2><p class="entry-desc">我在3个迭代里，把27条E2E脚本的编写时间从28小时压到了90分钟上个月产品扔过来一个需求：新上线的B端商户后台，要补全核心流程的E2E自动化回归集，一共27条用例，要求两周内交付完。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5032 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5032 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:10">
     <span class="date">2026-10-16</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-xie-dai-ma-yue-lai-yue-kuai-%EF%BC%8C-ce-shi-que-gen-bu-shang-le-%EF%BC%9F-zhe-ge-kai-yuan-kuang-jia-xiang-huan-yi-zhong-huo-fa-%20-%20e2e.html">AI写代码越来越快，测试却跟不上了？这个开源框架想换一种活法 | e2e</a></h2><p class="entry-desc">事情是这样的。最近有个事儿让我挺感慨。一个做电商的朋友跟我吐槽，说他们团队上了AI编程工具之后，代码产出速度翻了三倍，但上线事故也翻了一倍。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5627 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5627 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:11">
     <span class="date">2026-10-16</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Playwright%20MCP%20vs%20CLI%20%2B%20Skills%EF%BC%9AAI%20-liu-lan-qi-zi-dong-hua-ce-shi-jia-gou-yu-zhi-xing-xiao-lv-dui-bi.html">Playwright MCP vs CLI + Skills：AI 浏览器自动化测试架构与执行效率对比</a></h2><p class="entry-desc">Playwright 官方同时提供 MCP 和 CLI + Skills 两种浏览器自动化方案。两者都能让 AI Agent 操作页面、生成测试代码、检查运行结果，但在工具调用、上下文管理和工程集成上存在差异。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>10938 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>10938 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:12">
     <span class="date">2026-10-16</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zha-le-%EF%BC%81Codex%2BPlaywright%20MCP-zuo-UI-zi-dong-hua-%EF%BC%8C-ce-shi-xiao-lv-zhi-jie-la-man-300-bei-%EF%BC%81.html">炸了！Codex+Playwright MCP做UI自动化，测试效率直接拉满300倍！</a></h2><p class="entry-desc">我做测试第八年了。前面好几年，最熟的动作不是写用例，是半夜被人从群里点名。接口同学说链路没问题，产品说刚才演示还好好的，最后镜头对准你，你昨晚不是回归过吗。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5846 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5846 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:13">
     <span class="date">2026-10-13</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20Native-ce-shi-gong-cheng-shi-jian-%EF%BC%9A-yong-zhi-shi-tu-pu-yu-da-mo-xing-zhong-gou-cang-chu-ji-qi-ren-diao-du-xi-tong-de-duan-dao-duan-ce-shi-gong-zuo-liu.html">AI Native测试工程实践：用知识图谱与大模型重构仓储机器人调度系统的端到端测试工作流</a></h2><p class="entry-desc">整理编辑｜TesterHome社区2026年8月，在深圳举办的MTSC2026第十五届中国互联网测试开发大会上，北京极智嘉科技系统部测试开发Leader汪磊磊带来了《AI Native 测试工程实践：用知识图谱与大模型重构仓储机器人调度系统(RMS)的端到端测试工作流》的深度分享。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>11698 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>11698 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:14">
     <span class="date">2026-10-13</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bao-huo-%EF%BC%81-xin-yi-dai-e2e%20AI-ce-shi-kuang-jia-%EF%BC%8C-dan-ri-kuang-lan-1500%20star%EF%BC%81.html">爆火！新一代e2e AI测试框架，单日狂揽1500 star！</a></h2><p class="entry-desc">最近我在 GitHub 上翻到一个项目：e2e，挺实用的，分享给大家。这项目今年 7 月 22 号才建仓，到我写稿这天刚满两个半月，star 已经冲过 9000。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>9319 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>9319 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:15">
     <span class="date">2026-10-13</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Agent%20Skills%20%2B%20Playwright%EF%BC%9A-da-zao-hui-zi-ji-xie-%20UI%20-zi-dong-hua-jiao-ben-de-zhi-neng-ti.html">Agent Skills + Playwright：打造会自己写 UI 自动化脚本的智能体</a></h2><p class="entry-desc">上个月，团队里一个做了4年UI自动化的同事找我吐槽。他维护着800多条Playwright用例，那天早上打开报告一看——237条失败了。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5874 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>5874 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:16">
     <span class="date">2026-09-29</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ji-yu-%20JEV%20-de-%20UI%20-zi-dong-hua-gai-zao-shi-jian-%EF%BC%9A-cong-ye-mian-tan-suo-dao-shi-bai-xiu-fu.html">基于 JEV 的 UI 自动化改造实践：从页面探索到失败修复</a></h2><p class="entry-desc">最近讨论度很高的 AI 模型：JEV。它和常见的大模型不太一样。ChatGPT、Claude 这类模型更擅长对话、生成文本、写代码、解释问题；JEV 的定位更窄一些，主要用来做判断。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>6632 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>6632 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:17">
     <span class="date">2026-09-21</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zui-jin-hen-huo-de-Jev-shi-shen-me-%EF%BC%9F-zai-ce-shi-ling-yu-ke-yi-zen-me-shi-yong-%EF%BC%9F%EF%BC%88-fu-shi-jian-an-li-%EF%BC%89.html">最近很火的Jev是什么？在测试领域可以怎么使用？（附实践案例）</a></h2><p class="entry-desc">最近有个AI热点概念：Jev，一款专门用来做判断的 AI 模型。它和 ChatGPT、Claude 这类通用大模型不同：不聊天、不写代码文案，专门给程序做决策判断，API 调用后直接返回代码可读取的结构化结果</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>10111 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>10111 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:18">
     <span class="date">2026-08-26</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Skill-bu-shi-yi-lao-yong-yi-de-%EF%BC%9A-ru-he-rang-AI-xie-chu-de-ce-shi-yong-li-zhi-liang-yue-lai-yue-gao.html">Skill不是一劳永逸的：如何让AI写出的测试用例质量越来越高</a></h2><p class="entry-desc">后台收到一条留言：&#39;我按你说的写了Skill，AI生成了52条用例，看着挺像那么回事。结果一执行，一半跑不通。&#39;答案是：Skill是起点，不是终点。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>4818 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>4818 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:19">
     <span class="date">2026-08-25</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20-ce-shi-%20%EF%BD%9C%20-ba-%20UI%20-zi-dong-hua-ce-shi-zhi-xing-gu-hua-cheng-wu-bu-liu-cheng-%EF%BC%8C-zhe-tao-AI%20Skill%20-si-lu-ke-yi-zhi-jie-chao-%EF%BC%81.html">AI 测试 ｜ 把 UI 自动化测试执行固化成五步流程，这套AI Skill 思路可以直接抄！</a></h2><p class="entry-desc">真正做过 UI 自动化测试的同学都知道，脚本写完只是自动化测试的第一步，真正的痛苦往往是从「跑测试」开始。我见过不少团队，脚本攒了几百上千条，最后倒在执行这一环。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>9288 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>9288 字</span></p>
     </div>
 </div>
 </nav>
@@ -388,6 +438,16 @@ if("07/15/2024"!=""){
 <script>
 var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'search': 'M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z', 'rss': 'M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z', 'upload': 'M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z M11.78 4.72a.749.749 0 1 1-1.06 1.06L8.75 3.811V9.5a.75.75 0 0 1-1.5 0V3.811L5.28 5.78a.749.749 0 1 1-1.06-1.06l3.25-3.25a.749.749 0 0 1 1.06 0l3.25 3.25Z', 'post': 'M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z', 'about': 'M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
 var utterancesLoad=0;
+function switchStyle(){
+    var s=document.documentElement.getAttribute("data-style")=="plain"?"ledger":"plain";
+    try{localStorage.setItem("memo_style",s)}catch(e){}
+    document.documentElement.setAttribute("data-style",s);
+    var b=document.getElementById("buttonPlain");
+    if(b){b.setAttribute("aria-pressed",s=="plain"?"true":"false");}
+}
+if(document.getElementById("buttonPlain")){
+    document.getElementById("buttonPlain").setAttribute("aria-pressed",document.documentElement.getAttribute("data-style")=="plain"?"true":"false");
+}
 
 let themeSettings={
     "dark": ["dark","moon","","dark-blue"],

@@ -13,7 +13,8 @@
         let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
         document.documentElement.setAttribute("data-scheme", scheme);
-    </script>
+    </script><script>(function(){try{var s=localStorage.getItem("memo_style")||"ledger";document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+    
 
 
 <meta name="description" content="这是我的备忘录空间,收集有关AI、IT、自媒体相关领域的内容 - 第 25 页">
@@ -166,6 +167,55 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 
+/* ---- 极简风格（点击右上角按钮还原原版观感，localStorage 记忆） ---- */
+html[data-style="plain"]{
+    --bg:#FFFFFF;--fg:#1F2328;--muted:#656D76;--faint:#8C959F;
+    --border:#D8DEE4;--border-strong:#D0D7DE;--accent:#0969DA;--wash:#F6F8FA;
+    --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-style="plain"][data-scheme="dark"]{
+    --bg:#0D1117;--fg:#E6EDF3;--muted:#8B949E;--faint:#6E7681;
+    --border:#21262D;--border-strong:#30363D;--accent:#58A6FF;--wash:#161B22;
+}
+html[data-style="plain"] body{line-height:1.5}
+html[data-style="plain"] #header{max-width:900px;padding:20px 45px 8px;border-bottom:1px solid var(--border)}
+html[data-style="plain"] #content{max-width:900px;padding:0 45px}
+html[data-style="plain"] #footer{max-width:900px;margin-top:64px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+html[data-style="plain"] .site-title{font-size:32px;font-weight:600}
+html[data-style="plain"] .avatar{width:64px}
+html[data-style="plain"] #buttonPlain{color:var(--muted)}
+html[data-style="plain"] #buttonPlain[aria-pressed="true"]{color:var(--accent)}
+html[data-style="plain"] .index-head{display:none}
+html[data-style="plain"] .entries{border:1px solid var(--border-strong);border-radius:6px;padding:0;background:var(--bg)}
+html[data-style="plain"] .entry{display:flex;align-items:center;gap:8px;padding:8px 16px;animation:none}
+html[data-style="plain"] .entry .badge{display:none}
+html[data-style="plain"] .entry .date{order:3;margin:0 0 0 8px;padding:0;font-size:12px}
+html[data-style="plain"] .e-body{order:1;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+html[data-style="plain"] .entry-title{font-size:16px;font-weight:400}
+html[data-style="plain"] .entry-link:hover{color:var(--accent)}
+html[data-style="plain"] .entry-desc{display:none}
+html[data-style="plain"] .entry-meta{order:2;margin:0 0 0 auto;gap:4px}
+html[data-style="plain"] .entry-meta>span{display:none}
+html[data-style="plain"] .entries .chip{background:var(--lc,#6E7681);color:#fff;border:0;border-radius:2em;padding:1px 9px;font-weight:500}
+html[data-style="plain"] .pager{justify-content:center;gap:0}
+html[data-style="plain"] .pager-btn{border:0;min-height:auto;padding:8px 12px;font-size:14px;color:var(--accent)}
+html[data-style="plain"] a.pager-btn:hover{border-color:transparent;text-decoration:underline}
+html[data-style="plain"] .pager-btn.is-disabled{color:var(--faint)}
+html[data-style="plain"] .pager-pos{display:none}
+html[data-style="plain"] .title-rule{display:none}
+html[data-style="plain"] .page-title{font-weight:600}
+html[data-style="plain"] .relatedPosts ul{grid-template-columns:1fr}
+html[data-style="plain"] .rdate{display:inline;margin:0 0 0 6px;font-family:inherit;font-size:12px}
+@media (max-width:640px){
+    html[data-style="plain"] #header{padding:14px 16px 6px}
+    html[data-style="plain"] #content{padding:0 16px}
+    html[data-style="plain"] #footer{padding:16px 16px 0}
+    html[data-style="plain"] .site-title{font-size:24px}
+    html[data-style="plain"] .entry{flex-wrap:wrap;padding:8px 12px}
+    html[data-style="plain"] .e-body{flex-wrap:wrap}
+}
+
 /* ---- 窄屏 ---- */
 @media (max-width:640px){
     #header{flex-wrap:wrap;padding-top:26px}
@@ -219,6 +269,9 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
             <path id="themeSwitch" fill-rule="evenodd"></path>
         </svg>
     </a>
+    <a id="buttonPlain" class="iconbtn" onclick="switchStyle()" title="极简风格" aria-label="极简风格" aria-pressed="false">
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.75 1.5h12.5a.25.25 0 0 1 .25.25v12.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V1.75a.25.25 0 0 1 .25-.25Zm0-1A1.25 1.25 0 0 0 .5 1.75v12.5c0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25V1.75C15.5 1.06 14.94.5 14.25.5H1.75ZM4.75 4h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5ZM4.75 7.25h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5ZM4.75 10.5h3.75a.75.75 0 0 1 0 1.5h-3.75a.75.75 0 0 1 0-1.5Z"/></svg>
+    </a>
 </div>
 </div>
     <div id="content">
@@ -231,105 +284,105 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     <span class="date">2024-04-17</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/gong-zhong-hao-kai-pian---an-li-yi-kuan-hao-yong-de-gong-zhong-hao-bian-ji-qi-gong-ju-_-wei-xin-gong-zhong-hao-md-CSDN-bo-ke.html">公众号开篇-安利一款好用的公众号编辑器工具_微信公众号md-CSDN博客</a></h2><p class="entry-desc">经过一番思索和考证，最终还是决定把微信公众号也捡起来。以前没怎么搞过公众号，只是做了个注册并没有做后期维护和运营，所以这次如果要做的话也算是比较干净的从0到1的过程。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4550 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4550 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:1">
     <span class="date">2024-04-17</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/le-jie-kou-zi-%EF%BC%9A-ru-he-yong-%20CozeIDE%20-zhi-zuo-yi-ge-cha-jian.html">了解扣子：如何用 CozeIDE 制作一个插件</a></h2><p class="entry-desc">CozeIDE 是扣子给你提供的插件开发利器，你可以在 CozeIDE 上开发、测试插件，并由扣子帮你托管运行插件代码，你无需关心购买服务器、配置域名等事项。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8566 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8566 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:2">
     <span class="date">2024-04-10</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/xie-wen-si-lu-yi-tiao-%EF%BC%8C-tui-wen-yue-ru-shi-wan-%EF%BC%9F.html">写文死路一条，推文月入十万？</a></h2><p class="entry-desc">谁养活了全网推文号？文 | 星晖编 | 陈梅希推文号正在占领互联网。在微博，它们化身黑话加密的投稿bot；在小红书，它们成了标题耸人听闻的图文笔记；在抖音，它们则是AI画册、厨房切菜集锦和《地铁跑酷》录屏的御用背景音……</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>7573 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>7573 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:3">
     <span class="date">2024-04-09</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ban-xiao-shi-zu-gou-%EF%BC%81-chao-ji-shi-he-bao-ma-de-fu-ye-xiang-mu-%EF%BC%81.html">半小时足够！超级适合宝妈的副业项目！</a></h2><p class="entry-desc">先看一个视频。这个视频是五竹利用午休的时间，花费半个小时制作完成个人感觉，这个视频总体还不错。除了语速有点快，主角的一致性上有点瑕疵，其它方面没毛病。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>3268 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>3268 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:4">
     <span class="date">2024-04-02</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/tong-guo-AI-gao-fu-ye-kai-yuan-xiang-mu-fen-xiang.html">通过AI搞副业开源项目分享</a></h2><p class="entry-desc">最近刷github网站，找一些开源项目学习，无意间刷到一个网站，挺有意思的，今天分享给大家，他的官网首页截图如下。大家都知道AI是目前比较火的一个行业，不管是那个行业，都被AI带动着，多少都收到了帮助。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>1367 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>1367 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:5">
     <span class="date">2024-04-01</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/di-yi-pi-yong-Kimi-zuo-nei-rong-de-wang-hong-yi-jing-sha-feng-le.html">第一批用Kimi做内容的网红已经杀疯了</a></h2><p class="entry-desc">大模型有没有戏？朱啸虎和月之暗面老板杨植麟在前几天有一场不算battle的battle。battle的争论点是：大模型有没有戏。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>7184 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>7184 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:6">
     <span class="date">2024-03-26</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yin-le-prompt.html">音乐prompt</a></h2><p class="entry-desc">音乐prompt</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>108 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>108 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:7">
     <span class="date">2024-03-25</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bu-gan-xiang-xiang-%EF%BC%8Csora%2Bsuno-yao-duo-ke-pa-%E3%80%82.html">不敢想象，sora+suno要多可怕。</a></h2><p class="entry-desc">不敢想象，sora+suno要多可怕。https://app.suno.ai/</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>39 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>39 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:8">
     <span class="date">2024-03-22</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhe-ge-jian-dan-de-sheng-huo-fang-shi-%EF%BC%8C-wei-ni-dai-lai-man-man-de-xing-fu-gan.html">这个简单的生活方式，为你带来满满的幸福感</a></h2><p class="entry-desc">本文编号 240321全文共有 4000 字如果觉得页面很长那是因为留言很多在今天文章的开头，我想请你思考一个问题：影响幸福感的最大因素是什么？</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sheng-huo.html" rel="tag">生活</a><span>7166 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319E7" href="https://126.plus/tag/sheng-huo.html" rel="tag">生活</a><span>7166 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:9">
     <span class="date">2024-03-20</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wei-shen-me-wang-shang-de-ren-na-me-li-hai-%EF%BC%8C-dan-shi-xian-shi-zhong-wo-men-que-hen-nan-zhao-dao-yi-ji-zhi-chang-%EF%BC%8C-bing-kao-yi-ji-zhi-chang-zhuan-qian-%EF%BC%9F.html">为什么网上的人那么厉害，但是现实中我们却很难找到一技之长，并靠一技之长赚钱？</a></h2><p class="entry-desc">欢迎转发到朋友圈2024/3/20我每次打开，不管是知乎也好，小红书也好，抖音也好，我总觉得自己是个废物。哪怕我在知乎已经有5.8万粉了，写了将近1000篇回答，跟网上的牛人比起来，真的，就是废物。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/xiao-neng.html" rel="tag">效能</a><span>3629 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#f9d0c4" href="https://126.plus/tag/xiao-neng.html" rel="tag">效能</a><span>3629 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:10">
     <span class="date">2024-03-15</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhuan-dian-xiao-qian-%EF%BC%8C-chao-jiu-ke-yi-le.html">赚点小钱，抄就可以了</a></h2><p class="entry-desc">问：普通人如何赚到钱？赚大钱，我不懂；赚正常的钱，上班即可；赚点小钱，抄就可以了。赚钱最难的是0到1 。如果是刚进入一个新领域，不要自己摸索，</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>2380 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>2380 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:11">
     <span class="date">2024-03-14</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/qian-duan-zhi-neng-hua-%EF%BC%8C-kou-zi-%EF%BC%88coze.cn%EF%BC%89-neng-zuo-shen-me-%EF%BC%9F.html">前端智能化，扣子（coze.cn）能做什么？</a></h2><p class="entry-desc">进入网站  后，注册或者使用抖音账号登录，即可开启使用。进入主页面后，操作非常简单，类似 ChatGPT 式的交流形式即可快速、低门槛的搭建一个专属的 Chatbot，示例步骤如下：</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>5317 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>5317 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:12">
     <span class="date">2024-03-11</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/xiao-hong-shu-%2BAI%EF%BC%8C-kuai-su-da-zao-meng-wa-zhang-hao.html">小红书+AI，快速打造萌娃账号</a></h2><p class="entry-desc">小红书作为当下主流的社交平台之一，它的用户70%是女性其中已婚用户占比63%，已婚有孩的用户占比55%只有一个小孩的用户占比92%，其中69%的孩子年龄在6岁以下</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>3508 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>3508 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:13">
     <span class="date">2024-03-11</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bao-mu-ji-jiao-cheng-%EF%BC%9ACoze%20-da-gong-ni-tang-ping.html">保姆级教程：Coze 打工你躺平</a></h2><p class="entry-desc">去年弄了份 500 万字报告是 PUA AI 弄的《5000+ 个 AI 项目详解》最近在玩 Coze/扣子发现这事无需代码，人人都行</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>7223 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>7223 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:14">
     <span class="date">2024-03-10</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-Coze-kou-zi-qing-song-da-ge-Bot%EF%BC%8C-cong-ci-gao-bie---biao-ti-dang--.html">用Coze扣子轻松搭个Bot，从此告别&#34;标题党&#34;</a></h2><p class="entry-desc">1\. 引言流量是一切的根本，「流量 = 时间 = 金钱」，以致于周遭的一切都在想方设法争夺我们宝贵的 「时间 (注意力)」 。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>15875 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>15875 字</span></p>
     </div>
 </div>
 </nav>
@@ -355,6 +408,16 @@ if("07/15/2024"!=""){
 <script>
 var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'search': 'M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z', 'rss': 'M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z', 'upload': 'M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z M11.78 4.72a.749.749 0 1 1-1.06 1.06L8.75 3.811V9.5a.75.75 0 0 1-1.5 0V3.811L5.28 5.78a.749.749 0 1 1-1.06-1.06l3.25-3.25a.749.749 0 0 1 1.06 0l3.25 3.25Z', 'post': 'M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z', 'about': 'M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
 var utterancesLoad=0;
+function switchStyle(){
+    var s=document.documentElement.getAttribute("data-style")=="plain"?"ledger":"plain";
+    try{localStorage.setItem("memo_style",s)}catch(e){}
+    document.documentElement.setAttribute("data-style",s);
+    var b=document.getElementById("buttonPlain");
+    if(b){b.setAttribute("aria-pressed",s=="plain"?"true":"false");}
+}
+if(document.getElementById("buttonPlain")){
+    document.getElementById("buttonPlain").setAttribute("aria-pressed",document.documentElement.getAttribute("data-style")=="plain"?"true":"false");
+}
 
 let themeSettings={
     "dark": ["dark","moon","","dark-blue"],

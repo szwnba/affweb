@@ -13,7 +13,8 @@
         let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
         document.documentElement.setAttribute("data-scheme", scheme);
-    </script>
+    </script><script>(function(){try{var s=localStorage.getItem("memo_style")||"ledger";document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+    
 <meta name="description" content="标签「Muse」下的 14 篇文章 - Johnson的备忘录">
 <meta property="og:title" content="Muse - Johnson的备忘录">
 <meta property="og:description" content="标签「Muse」下的 14 篇文章 - Johnson的备忘录">
@@ -163,6 +164,55 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 
+/* ---- 极简风格（点击右上角按钮还原原版观感，localStorage 记忆） ---- */
+html[data-style="plain"]{
+    --bg:#FFFFFF;--fg:#1F2328;--muted:#656D76;--faint:#8C959F;
+    --border:#D8DEE4;--border-strong:#D0D7DE;--accent:#0969DA;--wash:#F6F8FA;
+    --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-style="plain"][data-scheme="dark"]{
+    --bg:#0D1117;--fg:#E6EDF3;--muted:#8B949E;--faint:#6E7681;
+    --border:#21262D;--border-strong:#30363D;--accent:#58A6FF;--wash:#161B22;
+}
+html[data-style="plain"] body{line-height:1.5}
+html[data-style="plain"] #header{max-width:900px;padding:20px 45px 8px;border-bottom:1px solid var(--border)}
+html[data-style="plain"] #content{max-width:900px;padding:0 45px}
+html[data-style="plain"] #footer{max-width:900px;margin-top:64px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+html[data-style="plain"] .site-title{font-size:32px;font-weight:600}
+html[data-style="plain"] .avatar{width:64px}
+html[data-style="plain"] #buttonPlain{color:var(--muted)}
+html[data-style="plain"] #buttonPlain[aria-pressed="true"]{color:var(--accent)}
+html[data-style="plain"] .index-head{display:none}
+html[data-style="plain"] .entries{border:1px solid var(--border-strong);border-radius:6px;padding:0;background:var(--bg)}
+html[data-style="plain"] .entry{display:flex;align-items:center;gap:8px;padding:8px 16px;animation:none}
+html[data-style="plain"] .entry .badge{display:none}
+html[data-style="plain"] .entry .date{order:3;margin:0 0 0 8px;padding:0;font-size:12px}
+html[data-style="plain"] .e-body{order:1;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+html[data-style="plain"] .entry-title{font-size:16px;font-weight:400}
+html[data-style="plain"] .entry-link:hover{color:var(--accent)}
+html[data-style="plain"] .entry-desc{display:none}
+html[data-style="plain"] .entry-meta{order:2;margin:0 0 0 auto;gap:4px}
+html[data-style="plain"] .entry-meta>span{display:none}
+html[data-style="plain"] .entries .chip{background:var(--lc,#6E7681);color:#fff;border:0;border-radius:2em;padding:1px 9px;font-weight:500}
+html[data-style="plain"] .pager{justify-content:center;gap:0}
+html[data-style="plain"] .pager-btn{border:0;min-height:auto;padding:8px 12px;font-size:14px;color:var(--accent)}
+html[data-style="plain"] a.pager-btn:hover{border-color:transparent;text-decoration:underline}
+html[data-style="plain"] .pager-btn.is-disabled{color:var(--faint)}
+html[data-style="plain"] .pager-pos{display:none}
+html[data-style="plain"] .title-rule{display:none}
+html[data-style="plain"] .page-title{font-weight:600}
+html[data-style="plain"] .relatedPosts ul{grid-template-columns:1fr}
+html[data-style="plain"] .rdate{display:inline;margin:0 0 0 6px;font-family:inherit;font-size:12px}
+@media (max-width:640px){
+    html[data-style="plain"] #header{padding:14px 16px 6px}
+    html[data-style="plain"] #content{padding:0 16px}
+    html[data-style="plain"] #footer{padding:16px 16px 0}
+    html[data-style="plain"] .site-title{font-size:24px}
+    html[data-style="plain"] .entry{flex-wrap:wrap;padding:8px 12px}
+    html[data-style="plain"] .e-body{flex-wrap:wrap}
+}
+
 /* ---- 窄屏 ---- */
 @media (max-width:640px){
     #header{flex-wrap:wrap;padding-top:26px}
@@ -230,98 +280,98 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     <span class="date">2026-12-30</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/jiu-an-zhuo-she-bei-bie-reng-le-%EF%BC%81-rang-%20Muse%20-jie-guan-%EF%BC%8C-zhi-jie-bian-cheng-%20AI%20-zhi-neng-zhong-duan.html">旧安卓设备别扔了！让 Muse 接管，直接变成 AI 智能终端</a></h2><p class="entry-desc">前面一直在折腾 Muse，还让它接管过一台 ThinkSmart。我的新玩具 ThinkSmart View，200 块钱捡到宝了！</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>2441 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>2441 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:1">
     <span class="date">2026-12-26</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Muse%20-bu-zhi-shi-liao-tian-%EF%BC%81-shi-ce-mian-fei-zuo-shi-pin-%E3%80%81-zi-dong-yun-ying-zi-mei-ti-zhang-hao-%EF%BC%8C-huan-neng-yi-ye-da-hao-du-li-zhan.html">Muse 不只是聊天！实测免费做视频、自动运营自媒体账号，还能一夜搭好独立站</a></h2><p class="entry-desc">导读把 Muse 当普通聊天工具用，有点浪费。真人带场景视频、30 秒带货一镜到底、自动化运营自媒体、睡一觉搭好电商独立站，再加语音练外语，4 个场景一次测完，额度怎么算、坑在哪都写清楚了。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>8362 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>8362 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:2">
     <span class="date">2026-12-26</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Muse-dao-di-neng-gan-sha-%EF%BC%9F-wei-sha-wo-shuo-ta-shi-jin-nian-zui-bang-de-AI-chan-pin-%EF%BC%9F.html">Muse到底能干啥？为啥我说它是今年最棒的AI产品？</a></h2><p class="entry-desc">上一篇推荐Muse的文章，我自己觉得写得挺好，结果阅读量就几百。复盘了一下，问题出在我身上：写得太长、塞得太满，读者看完都不知道Muse到底好在哪。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>4802 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>4802 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:3">
     <span class="date">2026-12-26</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Muse-he-Dots-hen-hao-yong-%EF%BC%8C-dan-wo-huan-shi-zai-xian-zhi-xiao-zhu-ji-shang-zhuang-le-OpenBot.html">Muse和Dots很好用，但我还是在闲置小主机上装了OpenBot</a></h2><p class="entry-desc">先说好，这篇文章不是广告，不是广告，不是广告（之前的文章总是有人说广告，谁来给我结下广告费 ）最近好用的个人 AI Agent 确实越来越多，像我之前用过的 Muse、ChatGPT Dots 这类云端托管助理，最大的优点就是开箱即用。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>6106 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>6106 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:4">
     <span class="date">2026-12-25</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/gei-%20Muse%20-zhuang-shang-zhe-%206%20-ge-cha-jian-%EF%BC%8C-zhi-jie-qi-fei-%EF%BC%81.html">给 Muse 装上这 6 个插件，直接起飞！</a></h2><p class="entry-desc">平时用 Muse 的朋友大概都有同感：光靠裸机对话已经挺好用，但一旦要跨平台找资料、管一大堆技能或者拍长视频，还是得给它装趁手的插件。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>1580 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>1580 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:5">
     <span class="date">2026-12-25</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Muse-de-jiao-cheng-qian-qian-wan-%EF%BC%8C-shen-du-yong-le-liang-ge-yue-%EF%BC%8C-wo-cai-gan-xie-zhe-pian-jiao-cheng.html">Muse的教程千千万，深度用了两个月，我才敢写这篇教程</a></h2><p class="entry-desc">Muse的教程千千万，为什么我到现在才来写？因为我花了两个月时间去深度体验。刚上线那阵，网上全是照搬官方介绍的快餐帖，看着热闹，真上手照做却处处卡壳。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>5883 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>5883 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:6">
     <span class="date">2026-12-24</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhe-duan-hua-diu-gei-%20Muse%EF%BC%8C-kan-kan-ni-neng-na-dao-shen-me.html">这段话丢给 Muse，看看你能拿到什么</a></h2><p class="entry-desc">方法就一句话：把下面这段话原样丢给 Muse，等它一项一项跑完，你只在需要登录和验证的时候出面。方法就这么简单很多人用 Muse 的方式是问问题，一问一答。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>2481 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>2481 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:7">
     <span class="date">2026-12-22</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/hao-lai-de-%20Muse%20-mian-fei-e-du-bie-fang-zhao-chi-hui-%EF%BC%81-yong-zhe-ge-kai-yuan-xiang-mu-ba-ta-jie-jin-wei-xin-%EF%BC%8C-bian-shen-%2024%20-xiao-shi-si-ren-zhu-li.html">薅来的 Muse 免费额度别放着吃灰！用这个开源项目把它接进微信，变身 24 小时私人助理</a></h2><p class="entry-desc">前阵子 Meta 的个人 AI 助理 Muse 开放体验，不少人第一时间去注册，顺手把每周刷新的基础免费额度（加上注册 48 小时内填邀请码叠加的大额免费 Token）都薅到了手。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>6524 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>6524 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:8">
     <span class="date">2026-11-14</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/%E3%80%90Muse%20-shi-zhan-xi-lie-er-%E3%80%91Muse%20-de-wang-zha-wan-fa-%EF%BC%9A-yuan-cheng-%20SSH%20%2B%20AI%20API%EF%BC%8C-rang-zhu-liu-bian-cheng-%20Harness%20-du-neng-yong-shang-%20Muse%EF%BC%81.html">【Muse 实战系列二】Muse 的王炸玩法：远程 SSH + AI API，让主流编程 Harness 都能用上 Muse！</a></h2><p class="entry-desc">这是《Muse 深度实测与硬核玩法》系列的第二篇。在上一篇里，我们聊透了为什么“Muse是什么，怎么用”。今天，我们直接上真格的——当你用工程巧劲把 Muse 从内部打开，同时打通 SSH 和 API Bridge 之后，这台原本被锁在网页里的虚拟机，究竟能爆发出多恐怖的生产力？</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>16023 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>16023 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:9">
     <span class="date">2026-11-14</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/%E3%80%90Muse%20AI%20-quan-tong-guan-zhi-nan-%E3%80%91-cong-ling-jie-suo-%20300%20-yi-%20Token%20-dao-da-zao-yun-duan-shuang-%20AI%20-gong-zuo-zhan-%EF%BC%885%20-pian-ying-he-shi-zhan-he-ji-%EF%BC%89.html">【Muse AI 全通关指南】从零解锁 300 亿 Token 到打造云端双 AI 工作站（5 篇硬核实战合集）</a></h2><p class="entry-desc">很多朋友刚接触 Meta 的 Muse AI 时，往往只把它当成一个普通的网页版聊天工具。但实际上，每个 Muse 账号背后都配备了一台 24 小时在线的云端 Linux 虚拟机（VM），不仅自带每周自动刷新的 1 亿 Token 免费算力，还能通过邀请机制叠加最高 300 亿 Token 的永久额度。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>3769 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>3769 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:10">
     <span class="date">2026-09-30</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/shen-du-ce-shi-wan-Muse%EF%BC%8C-wo-geng-xiang-yong-you-yi-ge-zi-ji-de-%20AI%20-guan-jia-le.html">深度测试完Muse，我更想拥有一个自己的 AI 管家了</a></h2><p class="entry-desc">Meta 最近出了个 AI 智能体管家，叫 Muse。每个用户都有一台专属的云电脑，Muse 在上面替你写代码、跑脚本、做视频、管文件。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>5954 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>5954 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:11">
     <span class="date">2026-09-29</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhu-ce-le-Meta%20Muse-bu-zhi-dao-zen-me-wan-%EF%BC%9F-zhe-1081-ge-zhen-shi-yong-li-zhi-jie-chao-zuo-ye-%EF%BC%81.html">注册了Meta Muse不知道怎么玩？这1081个真实用例直接抄作业！</a></h2><p class="entry-desc">💡 极客导读 · 进阶实操上一期我们手把手教大家搞定了 Meta Muse 的海外环境、突破了年龄认证，并领到了 300 亿基础额度 + 10 亿专属邀请码。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>4251 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>4251 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:12">
     <span class="date">2026-09-29</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-wan-le-ji-tian-%20Muse%EF%BC%9A-zhe-ke-neng-shi-di-yi-ge---chang-de-dui---de-AI%20Agent.html">我玩了几天 Muse：这可能是第一个&#34;长得对&#34;的AI Agent</a></h2><p class="entry-desc">▲ 图：Muse Charm这一切都来源于 Muse，它是 Meta（Facebook 的母公司）出品的个人 AI Agent。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>14497 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>14497 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:13">
     <span class="date">2026-09-29</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Muse%20-zhang-hao-chao-jian-dan-zhu-ce-jiao-cheng-%EF%BC%883-5-fen-zhong-gao-ding-%EF%BC%89.html">Muse 账号超简单注册教程（3-5分钟搞定）</a></h2><p class="entry-desc">一键登录账号发送提示词“访问  ，使用 xx 邮箱注册”成功率几乎 100%Ps： 验证年龄的方式有以下两种</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>578 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#A371F7" href="https://126.plus/tag/Muse.html" rel="tag">Muse</a><span>578 字</span></p>
     </div>
 </div>
 </nav>
@@ -346,6 +396,16 @@ if("07/15/2024"!=""){
 <script>
 var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'search': 'M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z', 'rss': 'M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z', 'upload': 'M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z M11.78 4.72a.749.749 0 1 1-1.06 1.06L8.75 3.811V9.5a.75.75 0 0 1-1.5 0V3.811L5.28 5.78a.749.749 0 1 1-1.06-1.06l3.25-3.25a.749.749 0 0 1 1.06 0l3.25 3.25Z', 'post': 'M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z', 'about': 'M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
 var utterancesLoad=0;
+function switchStyle(){
+    var s=document.documentElement.getAttribute("data-style")=="plain"?"ledger":"plain";
+    try{localStorage.setItem("memo_style",s)}catch(e){}
+    document.documentElement.setAttribute("data-style",s);
+    var b=document.getElementById("buttonPlain");
+    if(b){b.setAttribute("aria-pressed",s=="plain"?"true":"false");}
+}
+if(document.getElementById("buttonPlain")){
+    document.getElementById("buttonPlain").setAttribute("aria-pressed",document.documentElement.getAttribute("data-style")=="plain"?"true":"false");
+}
 
 let themeSettings={
     "dark": ["dark","moon","","dark-blue"],

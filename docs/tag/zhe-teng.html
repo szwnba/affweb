@@ -13,7 +13,8 @@
         let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
         document.documentElement.setAttribute("data-scheme", scheme);
-    </script>
+    </script><script>(function(){try{var s=localStorage.getItem("memo_style")||"ledger";document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+    
 <meta name="description" content="标签「折腾」下的 8 篇文章 - Johnson的备忘录">
 <meta property="og:title" content="折腾 - Johnson的备忘录">
 <meta property="og:description" content="标签「折腾」下的 8 篇文章 - Johnson的备忘录">
@@ -163,6 +164,55 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 
+/* ---- 极简风格（点击右上角按钮还原原版观感，localStorage 记忆） ---- */
+html[data-style="plain"]{
+    --bg:#FFFFFF;--fg:#1F2328;--muted:#656D76;--faint:#8C959F;
+    --border:#D8DEE4;--border-strong:#D0D7DE;--accent:#0969DA;--wash:#F6F8FA;
+    --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-style="plain"][data-scheme="dark"]{
+    --bg:#0D1117;--fg:#E6EDF3;--muted:#8B949E;--faint:#6E7681;
+    --border:#21262D;--border-strong:#30363D;--accent:#58A6FF;--wash:#161B22;
+}
+html[data-style="plain"] body{line-height:1.5}
+html[data-style="plain"] #header{max-width:900px;padding:20px 45px 8px;border-bottom:1px solid var(--border)}
+html[data-style="plain"] #content{max-width:900px;padding:0 45px}
+html[data-style="plain"] #footer{max-width:900px;margin-top:64px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+html[data-style="plain"] .site-title{font-size:32px;font-weight:600}
+html[data-style="plain"] .avatar{width:64px}
+html[data-style="plain"] #buttonPlain{color:var(--muted)}
+html[data-style="plain"] #buttonPlain[aria-pressed="true"]{color:var(--accent)}
+html[data-style="plain"] .index-head{display:none}
+html[data-style="plain"] .entries{border:1px solid var(--border-strong);border-radius:6px;padding:0;background:var(--bg)}
+html[data-style="plain"] .entry{display:flex;align-items:center;gap:8px;padding:8px 16px;animation:none}
+html[data-style="plain"] .entry .badge{display:none}
+html[data-style="plain"] .entry .date{order:3;margin:0 0 0 8px;padding:0;font-size:12px}
+html[data-style="plain"] .e-body{order:1;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+html[data-style="plain"] .entry-title{font-size:16px;font-weight:400}
+html[data-style="plain"] .entry-link:hover{color:var(--accent)}
+html[data-style="plain"] .entry-desc{display:none}
+html[data-style="plain"] .entry-meta{order:2;margin:0 0 0 auto;gap:4px}
+html[data-style="plain"] .entry-meta>span{display:none}
+html[data-style="plain"] .entries .chip{background:var(--lc,#6E7681);color:#fff;border:0;border-radius:2em;padding:1px 9px;font-weight:500}
+html[data-style="plain"] .pager{justify-content:center;gap:0}
+html[data-style="plain"] .pager-btn{border:0;min-height:auto;padding:8px 12px;font-size:14px;color:var(--accent)}
+html[data-style="plain"] a.pager-btn:hover{border-color:transparent;text-decoration:underline}
+html[data-style="plain"] .pager-btn.is-disabled{color:var(--faint)}
+html[data-style="plain"] .pager-pos{display:none}
+html[data-style="plain"] .title-rule{display:none}
+html[data-style="plain"] .page-title{font-weight:600}
+html[data-style="plain"] .relatedPosts ul{grid-template-columns:1fr}
+html[data-style="plain"] .rdate{display:inline;margin:0 0 0 6px;font-family:inherit;font-size:12px}
+@media (max-width:640px){
+    html[data-style="plain"] #header{padding:14px 16px 6px}
+    html[data-style="plain"] #content{padding:0 16px}
+    html[data-style="plain"] #footer{padding:16px 16px 0}
+    html[data-style="plain"] .site-title{font-size:24px}
+    html[data-style="plain"] .entry{flex-wrap:wrap;padding:8px 12px}
+    html[data-style="plain"] .e-body{flex-wrap:wrap}
+}
+
 /* ---- 窄屏 ---- */
 @media (max-width:640px){
     #header{flex-wrap:wrap;padding-top:26px}
@@ -230,56 +280,56 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     <span class="date">2026-12-31</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/40-kuai-jian-de-xiao-ai-yin-xiang-Play%EF%BC%8C-shua-ji-jie-shang-da-mo-xing-%EF%BC%8C-xian-zai-quan-jia-du-qiang-zhao-gen-ta-liao-tian.html">40块捡的小爱音箱Play，刷机接上大模型，现在全家都抢着跟它聊天</a></h2><p class="entry-desc">40块，闲鱼包邮，一台小米小爱音箱Play，型号LX05。能刷机，能开SSH，能root，还能接上大模型变成AI对话音箱。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>3242 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#F0883E" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>3242 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:1">
     <span class="date">2026-12-30</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/hua-%2070%20-kuai-yong-%20ESP32%20-zao-le-kuai-hui-%E2%80%9C-chang-yan-%E2%80%9D-de-tai-yang-neng-ban-%EF%BC%81-zi-dong-zhui-zhao-tai-yang-zhuan.html">花 70 块用 ESP32 造了块会“长眼”的太阳能板！自动追着太阳转</a></h2><p class="entry-desc">双轴云台演示：底座水平丝滑转向，顶板抬头精准对准光源手腕不用碰设备，底座自己左右偏转、顶板跟着抬头对准方向——这种能把太阳能板自动拧向太阳、也能让手机隔空指哪打哪的双轴转台，其实只需要 1 块经典 ESP32 + 2 只 9g 小舵机，全部现货物料加起来也就 ¥65–95！</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>8629 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#F0883E" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>8629 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:2">
     <span class="date">2026-12-29</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/shi-shi-hou-%EF%BC%8C-yong-Vibe%20Coding-gai-zao-wu-li-shi-jie-le-%EF%BC%81.html">是时候，用Vibe Coding改造物理世界了！</a></h2><p class="entry-desc">最近我有个新思路，在玩一些你乍看起来可能有些奇怪的东西，我称之为：Vibe物理世界。前几天我让agent把梵高、莫奈、雷诺阿的四幅名画，画成了电路板，然后发到了X上：</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>8505 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#F0883E" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>8505 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:3">
     <span class="date">2026-12-24</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/lu-you-qi-shua-wan-%20OpenWrt%EF%BC%8C-huan-neng-zen-me-wan-%EF%BC%9F.html">路由器刷完 OpenWrt，还能怎么玩？</a></h2><p class="entry-desc">不知道还有多少人记得，以前有一段时间，很多人特别热衷于折腾路由器。买回来一台路由器，原厂系统用着明明没什么问题，但总有人不满足，非要想办法刷个第三方固件。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>3976 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#F0883E" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>3976 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:4">
     <span class="date">2026-12-12</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20-shua-ji-%20OpenWrt%EF%BC%8C-shua-ji-jie-men-jian-jiang-di.html">AI 刷机 OpenWrt，刷机界门槛降低</a></h2><p class="entry-desc">不知道关注我的伙伴里面，有没有喜欢折腾路由器的。以前刷机还是有一定门槛的，哪怕网上有大佬分享了非常详细的教程，自己操作起来也经常出问题。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>3864 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#F0883E" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>3864 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:5">
     <span class="date">2026-10-18</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-%20GPT-6%20-mo-gai-%20Kindle%EF%BC%8C-wo-you-zhao-dao-le-yue-yu-de-le-qu.html">用 GPT-6 魔改 Kindle，我又找到了越狱的乐趣</a></h2><p class="entry-desc">谁能想到，在书架上吃灰多年的 Kindle ，被解放了！最近，开发者 Niraj Rajgor 把一台第十代 Kindle Basic 交给了 GPT-6 去研究如何越狱、写代码、查 BUG ，最终通过 Wi-Fi 成功解锁设备，还顺手把 Kindle 改造成了一台可以循环播放照片的电子相框。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>5071 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#F0883E" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>5071 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:6">
     <span class="date">2026-10-05</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/259-yuan-%EF%BC%8C-kai-fang-gu-jian-mo-shui-ping-%20AI%20-bian-li-tie-%EF%BC%8C-nei-zhi-Qwen-da-mo-xing-%EF%BC%8C-yu-yin-chuang-jian-dai-ban-shi-xiang-%EF%BC%8C-shi-pei-Codex%E3%80%81WorkBuddy%EF%BC%8C-xian-shi-tian-qi-%E3%80%81-shi-jian-he-ri-qi-%EF%BC%8C-chao-chang-dai-ji-3-ge-yue.html">259元，开放固件墨水屏 AI 便利贴，内置Qwen大模型，语音创建待办事项，适配Codex、WorkBuddy，显示天气、时间和日期，超长待机3个月</a></h2><p class="entry-desc">ESP32主控，内置Qwen大模型、语音交互极趣 Note 4 墨水屏 AI 便利贴基于乐鑫ESP32主控采用4.2英寸黑白色墨水屏，分辨率为400×300像素，机身 97mm 见方，厚 8.75mm，集成了可充电电池、麦克风、扬声器、RTC、NFC、三个用户按键和 USB Type-C 接口。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>5982 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#F0883E" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>5982 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:7">
     <span class="date">2026-10-05</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-ba-chi-hui-de-%20Kindle%20-gai-zao-cheng-le-%20Workbuddy-de-mo-shui-ping-kan-ban.html">我把吃灰的 Kindle 改造成了 Workbuddy的墨水屏看板</a></h2><p class="entry-desc">一个 KOReader 插件 + 一个纯标准库 Python 桥，让 Kindle 常驻显示 WorkBuddy 的积分与任务进度。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>1701 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#F0883E" href="https://126.plus/tag/zhe-teng.html" rel="tag">折腾</a><span>1701 字</span></p>
     </div>
 </div>
 </nav>
@@ -304,6 +354,16 @@ if("07/15/2024"!=""){
 <script>
 var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'search': 'M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z', 'rss': 'M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z', 'upload': 'M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z M11.78 4.72a.749.749 0 1 1-1.06 1.06L8.75 3.811V9.5a.75.75 0 0 1-1.5 0V3.811L5.28 5.78a.749.749 0 1 1-1.06-1.06l3.25-3.25a.749.749 0 0 1 1.06 0l3.25 3.25Z', 'post': 'M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z', 'about': 'M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
 var utterancesLoad=0;
+function switchStyle(){
+    var s=document.documentElement.getAttribute("data-style")=="plain"?"ledger":"plain";
+    try{localStorage.setItem("memo_style",s)}catch(e){}
+    document.documentElement.setAttribute("data-style",s);
+    var b=document.getElementById("buttonPlain");
+    if(b){b.setAttribute("aria-pressed",s=="plain"?"true":"false");}
+}
+if(document.getElementById("buttonPlain")){
+    document.getElementById("buttonPlain").setAttribute("aria-pressed",document.documentElement.getAttribute("data-style")=="plain"?"true":"false");
+}
 
 let themeSettings={
     "dark": ["dark","moon","","dark-blue"],

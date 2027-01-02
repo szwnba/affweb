@@ -13,7 +13,8 @@
         let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
         document.documentElement.setAttribute("data-scheme", scheme);
-    </script>
+    </script><script>(function(){try{var s=localStorage.getItem("memo_style")||"ledger";document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+    
 <meta name="description" content="标签「TODO」下的 28 篇文章 - Johnson的备忘录">
 <meta property="og:title" content="TODO - Johnson的备忘录">
 <meta property="og:description" content="标签「TODO」下的 28 篇文章 - Johnson的备忘录">
@@ -163,6 +164,55 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 
+/* ---- 极简风格（点击右上角按钮还原原版观感，localStorage 记忆） ---- */
+html[data-style="plain"]{
+    --bg:#FFFFFF;--fg:#1F2328;--muted:#656D76;--faint:#8C959F;
+    --border:#D8DEE4;--border-strong:#D0D7DE;--accent:#0969DA;--wash:#F6F8FA;
+    --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-style="plain"][data-scheme="dark"]{
+    --bg:#0D1117;--fg:#E6EDF3;--muted:#8B949E;--faint:#6E7681;
+    --border:#21262D;--border-strong:#30363D;--accent:#58A6FF;--wash:#161B22;
+}
+html[data-style="plain"] body{line-height:1.5}
+html[data-style="plain"] #header{max-width:900px;padding:20px 45px 8px;border-bottom:1px solid var(--border)}
+html[data-style="plain"] #content{max-width:900px;padding:0 45px}
+html[data-style="plain"] #footer{max-width:900px;margin-top:64px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+html[data-style="plain"] .site-title{font-size:32px;font-weight:600}
+html[data-style="plain"] .avatar{width:64px}
+html[data-style="plain"] #buttonPlain{color:var(--muted)}
+html[data-style="plain"] #buttonPlain[aria-pressed="true"]{color:var(--accent)}
+html[data-style="plain"] .index-head{display:none}
+html[data-style="plain"] .entries{border:1px solid var(--border-strong);border-radius:6px;padding:0;background:var(--bg)}
+html[data-style="plain"] .entry{display:flex;align-items:center;gap:8px;padding:8px 16px;animation:none}
+html[data-style="plain"] .entry .badge{display:none}
+html[data-style="plain"] .entry .date{order:3;margin:0 0 0 8px;padding:0;font-size:12px}
+html[data-style="plain"] .e-body{order:1;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+html[data-style="plain"] .entry-title{font-size:16px;font-weight:400}
+html[data-style="plain"] .entry-link:hover{color:var(--accent)}
+html[data-style="plain"] .entry-desc{display:none}
+html[data-style="plain"] .entry-meta{order:2;margin:0 0 0 auto;gap:4px}
+html[data-style="plain"] .entry-meta>span{display:none}
+html[data-style="plain"] .entries .chip{background:var(--lc,#6E7681);color:#fff;border:0;border-radius:2em;padding:1px 9px;font-weight:500}
+html[data-style="plain"] .pager{justify-content:center;gap:0}
+html[data-style="plain"] .pager-btn{border:0;min-height:auto;padding:8px 12px;font-size:14px;color:var(--accent)}
+html[data-style="plain"] a.pager-btn:hover{border-color:transparent;text-decoration:underline}
+html[data-style="plain"] .pager-btn.is-disabled{color:var(--faint)}
+html[data-style="plain"] .pager-pos{display:none}
+html[data-style="plain"] .title-rule{display:none}
+html[data-style="plain"] .page-title{font-weight:600}
+html[data-style="plain"] .relatedPosts ul{grid-template-columns:1fr}
+html[data-style="plain"] .rdate{display:inline;margin:0 0 0 6px;font-family:inherit;font-size:12px}
+@media (max-width:640px){
+    html[data-style="plain"] #header{padding:14px 16px 6px}
+    html[data-style="plain"] #content{padding:0 16px}
+    html[data-style="plain"] #footer{padding:16px 16px 0}
+    html[data-style="plain"] .site-title{font-size:24px}
+    html[data-style="plain"] .entry{flex-wrap:wrap;padding:8px 12px}
+    html[data-style="plain"] .e-body{flex-wrap:wrap}
+}
+
 /* ---- 窄屏 ---- */
 @media (max-width:640px){
     #header{flex-wrap:wrap;padding-top:26px}
@@ -230,196 +280,196 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     <span class="date">2026-12-28</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bi-AI-you-hua-100-bei-%EF%BC%81-kan-dong-xQc-he-tu-dou-jie-hou-%EF%BC%8C-wo-ba-xu-yuan-shi-bian-cheng-sheng-dao-2.0%E3%80%82.html">逼AI优化100倍！看懂xQc和土豆姐后，我把许愿式编程升到2.0。</a></h2><p class="entry-desc">我本来自认为我已经精通GrokBot的大佬土豆姐的许愿式编程了，起手就是开发速度提升100倍，不破坏任何功能前提下删除一半代码库等等，最简单的方式就是在任何形容词后面加一个\100的这个固定短语，然后就让模型自由发挥想象力吧。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>7017 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>7017 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:1">
     <span class="date">2026-12-08</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/liu-lan-po-qian-wan-%EF%BC%81-quan-wang-shua-ping-de-%E3%80%8C-tu-dou-jie-%E3%80%8D-ti-shi-ci-%EF%BC%8C-he-xin-ju-ran-zhe-me-jian-dan-%EF%BC%9F.html">浏览破千万！全网刷屏的「土豆姐」提示词，核心居然这么简单？</a></h2><p class="entry-desc">最近几个月，如果你经常刷 X，大概率会看到一个吃烤红薯卡通头像的女生，中文圈都亲切地叫她「土豆姐」。土豆姐以前是 Meta 的 React Compiler 核心作者，现在在 SpaceX 旗下 AI 团队负责 Grok Bot。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>13660 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>13660 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:2">
     <span class="date">2026-11-28</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zheng-li-le-zui-xin-Grok%20Bot-de-quan-wang-bao-huo-yong-fa-%EF%BC%81.html">整理了最新Grok Bot的全网爆火用法！</a></h2><p class="entry-desc">大多数人第一次打开 AI 助手，依然习惯把它当成一个“问一句、答一句”的聊天窗口。一旦遇到需要跨软件操作、长期跟进进度或者按固定节奏重复处理的日常工作，最后往往还是得自己亲手去点鼠标、填表格、发消息。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>7954 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>7954 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:3">
     <span class="date">2024-07-12</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zha-lie-%EF%BC%81-wen-zhang-fang-xie-%EF%BC%8C-yong-kimi-da-zao-zuo-bi-shen-qi-%EF%BC%81.html">炸裂！文章仿写，用kimi打造作弊神器！</a></h2><p class="entry-desc">今天是文章仿写的提示词！关于文章仿写，大家可能都比较在意有2点：我们先看结果，先用我的提示词试试结果是否如我所料！本次的主人公还是kimi</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><a class="chip" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>5664 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>5664 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:4">
     <span class="date">2024-07-08</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-AI-fang-xie-wen-zhang-%EF%BC%8C10w%2B-bo-zhu-yuan-lai-shi-zhe-yang-zuo-de-%EF%BC%88-han-dui-hua-liu-cheng-%EF%BC%89.html">用AI仿写文章，10w+博主原来是这样做的（含对话流程）</a></h2><p class="entry-desc">对于洗搞、仿写指令，许多人都有着不同的看法。在过去的经验里，很多人都觉得给AI的指令应该“高大上”、应该用结构化指令组成。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3621 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3621 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:5">
     <span class="date">2024-06-11</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/shou-ba-shou-jiao-ni-ru-he-yong-kou-zi-%EF%BC%88COZE%EF%BC%89-da-zao-yi-ge-qi-ye-ji-de-zhi-shi-ku-ji-qi-ren.html">手把手教你如何用扣子（COZE）打造一个企业级的知识库机器人</a></h2><p class="entry-desc">本文分为三个部分第一部分介绍AI大模型（LLM）和AI Agent的区别。AI Agent的能力为什么变强了？第二部分通过一个实际案例，手把手的教你如何使用扣子（COZE）</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>13111 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>13111 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:6">
     <span class="date">2024-06-06</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yi-ge-ren-ru-he-kai-tong-gong-zhong-hao-%EF%BC%8C-xiao-bai-qi-hao-hou-bu-de-bu-zhi-de-shi-yong-xiao-gong-ju-%E3%80%82.html">一个人如何开通公众号，小白起号后不得不知的实用小工具。</a></h2><p class="entry-desc">屏幕前的你，如果喜欢用文字表达自己，那赶紧注册一个属于自己的公众号吧。一个人怎么开通公众号？方法在下文的链接里，点击下面文字，手把手教你怎么注册公众号。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>2729 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>2729 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:7">
     <span class="date">2024-06-06</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-chuang-yi-xiang-mu-%EF%BC%9A-yong-Coze-tu-xiang-liu-da-zao-gao-jia-er-tong-yi-shu-xiang-ce-%20-yi-ben-qing-song-shou-mai-300-yuan-%EF%BC%88-fu-jiao-cheng-ji-Midjourney%20Prompt%EF%BC%89.html">AI创意项目：用Coze图像流打造高价儿童艺术相册 一本轻松售卖300元（附教程及Midjourney Prompt）</a></h2><p class="entry-desc">最近，我在推特上看到一个非常有创意的AI项目，通过人工智能技术，将孩子的照片和历史上十多位伟大画家的风格相结合，生成一本个性化的儿童书籍。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4422 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4422 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:8">
     <span class="date">2024-06-06</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/mian-fei-wu-xian-zhi-%EF%BC%81-yong-zhe-ge-%20AI%20-gong-ju-yi-jian-sheng-cheng-yuan-chuang-duan-shi-pin-%EF%BC%81-fu-xiang-xi-jiao-cheng.html">免费无限制！用这个 AI 工具一键生成原创短视频！附详细教程</a></h2><p class="entry-desc">GitHub 上有一个非常火的短视频生成项目，叫做 MoneyPrinterTurbo，它可以利用 AI 来一键生成高清原创短视频。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>5528 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>5528 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:9">
     <span class="date">2024-06-05</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-shi-ru-he-yong-kou-zi-AI-gong-zuo-liu-da-zao-ge-ren-zi-mei-ti-qing-bao-sou-ji-xi-tong-de.html">我是如何用扣子AI工作流打造个人自媒体情报搜集系统的</a></h2><p class="entry-desc">但是，目前市面上还没有一款产品能够满足我的需求，于是，我尝试自己动手来解决这个问题。我的策略就是通过抓取对标公众号的数据，来获取我关注的内容并存入数据库，然后在通过扣子的AI工作流来处理这些数据，进行一定的总结和分析，从而得到我关注的内容。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>12359 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>12359 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:10">
     <span class="date">2024-05-30</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/dou-yin-gao-de-%EF%BC%81-zhen-niu-bi-%EF%BC%81.html">抖音搞的！真牛逼！</a></h2><p class="entry-desc">6月5号晚上八点，我会在视频号上分享一场内部直播，主要分享几个搞钱项目，比如抖/快无人直播带货、小红书引流变现、IP合伙人项目等等，务必不要错过，抓紧预约！</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8058 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8058 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:11">
     <span class="date">2024-05-30</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-zhi-neng-ti-%EF%BD%9C-shi-yong-kou-zi-Coze-chuang-jian-AI-hui-hua-gong-zuo-liu.html">AI智能体｜使用扣子Coze创建AI绘画工作流</a></h2><p class="entry-desc">免费的AI学习交流群，加我微信发送暗号“W001”，邀请进群往期精彩内容：【绝对干货】AI提示工程(Prompt Engineering)最佳实践</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4448 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4448 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:12">
     <span class="date">2024-05-30</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-Fiddler-qing-song-fu-zhi-fu-fei-wen-zhang.html">用Fiddler轻松复制付费文章</a></h2><p class="entry-desc">读书▶提升认知工具▶提高效率付费文章是无法复制、打印的，且只能使用微信内置浏览器才能阅读全文，因此无法使用浏览器插件。教你个一劳永逸、免费、无需注册的好办法。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4998 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4998 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:13">
     <span class="date">2024-05-29</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/a-li-kai-yuan-de-zi-dong-hua-shi-pin-jian-ji-gong-ju-%EF%BC%8C-mian-fei-shi-yong.html">阿里开源的自动化视频剪辑工具，免费使用</a></h2><p class="entry-desc">这几年短视频非常火爆，尤其是抖音等短视频平台的崛起，很多人都可以把自己的日常生活或者工作发到网上，吸引很多人的关注，也有一些人因此赚到了人生第一桶金。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3058 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3058 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:14">
     <span class="date">2024-05-28</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-xie-zuo---wo-quan-da-jia-du-qu-yan-jiu-yi-xia-Coze-gong-zuo-liu-..html">AI写作|我劝大家都去研究一下Coze工作流.</a></h2><p class="entry-desc">这是我的第186篇原创内容很干，记得星标点击查看更多优质内容最近发现Coze这个词出现在我的信息源里面的次数很多，然后我又顺着秘塔AI搜索＆其他知识库的经验沉淀，小小的参考了看了下。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8132 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8132 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:15">
     <span class="date">2024-05-24</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/a-li-tui-chu-de-%EF%BC%8C-zi-dong-hua-AI-shi-pin-jian-ji-gong-ju-%EF%BC%9AFunClip.html">阿里推出的，自动化AI视频剪辑工具：FunClip</a></h2><p class="entry-desc">今天给大家介绍一个非常有用的AI工具，它能够实现对视频的快速剪辑，帮你节省大量的体力劳动！它就是：FunClipFunClip是什么？</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>5351 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>5351 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:16">
     <span class="date">2024-05-24</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-shi-yong-coze-zuo-le-yi-ge-yun-ding-zhi-yi-zhu-shou-%EF%BC%8C-bang-zhu-wo-shang-fen.html">我使用coze做了一个云顶之弈助手，帮助我上分</a></h2><p class="entry-desc">阵容推荐网站地址：https://lol.qq.com/tft/#/index数据查询网站地址：https://tactics.tools/zh</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>13611 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>13611 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:17">
     <span class="date">2024-05-20</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Coze%20-bao-mu-ji-jiao-cheng-%EF%BC%9A-yong-tu-xiang-liu-%EF%BC%8C-gei-lao-ban-lai-yi-tao-biao-qing-bao.html">Coze 保姆级教程：用图像流，给老板来一套表情包</a></h2><p class="entry-desc">《如何用 Coze 搞定文字工作》这次我们来聊聊如何用 Coze 搞定图片工作答案是用「图像流」因为这是今天刚出的官网还没发通知呢😊</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>6733 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>6733 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:18">
     <span class="date">2024-05-10</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/gong-zhong-hao-bao-wen-zi-dong-hua-liu-cheng-ti-xiao.html">公众号爆文自动化流程提效</a></h2><p class="entry-desc">公众号爆文自动化流程提效</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>432 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>432 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:19">
     <span class="date">2024-05-08</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ri-geng-gong-zhong-hao-bao-wen-300%2B-pian-%EF%BC%8C-yuan-lai-shi-yong-le-zhe-ge-shen-qi-%EF%BC%8C-zhe-yang-zhuan-qian-huan-you-nan-du-ma-%EF%BC%9F.html">日更公众号爆文300+篇，原来是用了这个神器，这样赚钱还有难度吗？</a></h2><p class="entry-desc">大家还记得前段时间在爆文圈很火的“燕子职场30”的账号吗？这个账号已经注销，带大家简单回顾下非常夸张的数据，实际收益未经考证，但根据我的爆文经验，相差应该不大。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4554 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4554 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:20">
     <span class="date">2024-04-17</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/gong-zhong-hao-kai-pian---an-li-yi-kuan-hao-yong-de-gong-zhong-hao-bian-ji-qi-gong-ju-_-wei-xin-gong-zhong-hao-md-CSDN-bo-ke.html">公众号开篇-安利一款好用的公众号编辑器工具_微信公众号md-CSDN博客</a></h2><p class="entry-desc">经过一番思索和考证，最终还是决定把微信公众号也捡起来。以前没怎么搞过公众号，只是做了个注册并没有做后期维护和运营，所以这次如果要做的话也算是比较干净的从0到1的过程。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4550 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>4550 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:21">
     <span class="date">2024-04-17</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/le-jie-kou-zi-%EF%BC%9A-ru-he-yong-%20CozeIDE%20-zhi-zuo-yi-ge-cha-jian.html">了解扣子：如何用 CozeIDE 制作一个插件</a></h2><p class="entry-desc">CozeIDE 是扣子给你提供的插件开发利器，你可以在 CozeIDE 上开发、测试插件，并由扣子帮你托管运行插件代码，你无需关心购买服务器、配置域名等事项。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8566 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>8566 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:22">
     <span class="date">2024-02-20</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zhuan-mei-yuan-%EF%BC%8C-fu-zhi-gong-zhong-hao-wen-zhang-dao-wang-zhan-%EF%BC%8C-yue-liu-liang-qing-song-po-qian-wan.html">赚美元，复制公众号文章到网站，月流量轻松破千万</a></h2><p class="entry-desc">我痴迷于赚美元，大家都知道。但大家可能不知道为什么。我经常说的三个理由是，出海没那么卷、美元汇率高、我自己具备技术和英语能力。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>1553 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>1553 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:23">
     <span class="date">2024-02-20</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-xie-zuo-%EF%BC%9A-ru-he-gen-ju-fan-wen-%EF%BC%8C-yi-jian-sheng-cheng-yuan-chuang-wen-zhang-%EF%BC%9F.html">AI写作：如何根据范文，一键生成原创文章？</a></h2><p class="entry-desc">一起写作、搞钱、进化...让成长不再孤独！经常有同学问我“洗稿”的提示词。首先，我不会去写这样的提示词，我也是一个创作者，我的文章也经常被抄袭，被洗稿，己所不欲，勿施于人。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>1866 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>1866 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:24">
     <span class="date">2024-01-20</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/rang-ChatGPT-xie-chu-zui-jia-de-Prompt-wan-neng-fang-fa-%EF%BC%81.html">让ChatGPT写出最佳的Prompt万能方法！</a></h2><p class="entry-desc">我们用实践来讲述这个让ChatGPT写出最佳的Prompt万能方法！你现在是一位优秀的Prompt创作专家，你的目标是帮助我创建最佳适用于ChatGPT的最佳Prompt。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>2259 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>2259 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:25">
     <span class="date">2024-01-20</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-xie-zuo-Prompt-gun-15-ge-chao-shi-yong-de-Prompt-ti-shi-ci.html">AI写作Prompt丨15个超实用的Prompt提示词</a></h2><p class="entry-desc">请对给定的文章进行润色，以提高文章的吸引力和阅读体验。请根据以下要求撰写文章润色指南：润色重点：增强叙述的吸引力，改善语言风格，使文章更加引人入胜。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>2645 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>2645 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:26">
     <span class="date">2023-12-29</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ChatGPT%2B-gong-zhong-hao-%EF%BC%8C-pian-pian-10-wan-%2B.html">ChatGPT+公众号，篇篇10万+</a></h2><p class="entry-desc">ChatGPT+公众号，篇篇10万+ 公众号作为老牌自媒体平台，虽然发展到现在阅读量急剧下滑，但是瘦死的骆驼比马大，背靠13亿月活用户的微信，公众号流量就算再怎么下滑，也是自媒体平台中无法忽视的一个存在。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3144 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3144 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:27">
     <span class="date">2023-06-10</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/15-ge-Midjourney%20-si-cang-%20prompt%20-fen-xiang-%EF%BC%8C-rang-ni-miao-bian-AI-zuo-tu-da-shen.html">15个Midjourney 私藏 prompt 分享，让你秒变AI做图大神</a></h2><p class="entry-desc">Midjourney的出现让那些没有绘画基础，但想要创作出独特且令人兴奋的高质量图像的人们，发现了一条新的道路，只需几个提示词（prompts），就能轻松生成他们想象中的画面。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>10076 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>10076 字</span></p>
     </div>
 </div>
 </nav>
@@ -444,6 +494,16 @@ if("07/15/2024"!=""){
 <script>
 var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'search': 'M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z', 'rss': 'M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z', 'upload': 'M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z M11.78 4.72a.749.749 0 1 1-1.06 1.06L8.75 3.811V9.5a.75.75 0 0 1-1.5 0V3.811L5.28 5.78a.749.749 0 1 1-1.06-1.06l3.25-3.25a.749.749 0 0 1 1.06 0l3.25 3.25Z', 'post': 'M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z', 'about': 'M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
 var utterancesLoad=0;
+function switchStyle(){
+    var s=document.documentElement.getAttribute("data-style")=="plain"?"ledger":"plain";
+    try{localStorage.setItem("memo_style",s)}catch(e){}
+    document.documentElement.setAttribute("data-style",s);
+    var b=document.getElementById("buttonPlain");
+    if(b){b.setAttribute("aria-pressed",s=="plain"?"true":"false");}
+}
+if(document.getElementById("buttonPlain")){
+    document.getElementById("buttonPlain").setAttribute("aria-pressed",document.documentElement.getAttribute("data-style")=="plain"?"true":"false");
+}
 
 let themeSettings={
     "dark": ["dark","moon","","dark-blue"],

@@ -13,7 +13,8 @@
         let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
         document.documentElement.setAttribute("data-scheme", scheme);
-    </script>
+    </script><script>(function(){try{var s=localStorage.getItem("memo_style")||"ledger";document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+    
 
 
 <meta name="description" content="这是我的备忘录空间,收集有关AI、IT、自媒体相关领域的内容 - 第 19 页">
@@ -166,6 +167,55 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 
+/* ---- 极简风格（点击右上角按钮还原原版观感，localStorage 记忆） ---- */
+html[data-style="plain"]{
+    --bg:#FFFFFF;--fg:#1F2328;--muted:#656D76;--faint:#8C959F;
+    --border:#D8DEE4;--border-strong:#D0D7DE;--accent:#0969DA;--wash:#F6F8FA;
+    --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-style="plain"][data-scheme="dark"]{
+    --bg:#0D1117;--fg:#E6EDF3;--muted:#8B949E;--faint:#6E7681;
+    --border:#21262D;--border-strong:#30363D;--accent:#58A6FF;--wash:#161B22;
+}
+html[data-style="plain"] body{line-height:1.5}
+html[data-style="plain"] #header{max-width:900px;padding:20px 45px 8px;border-bottom:1px solid var(--border)}
+html[data-style="plain"] #content{max-width:900px;padding:0 45px}
+html[data-style="plain"] #footer{max-width:900px;margin-top:64px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+html[data-style="plain"] .site-title{font-size:32px;font-weight:600}
+html[data-style="plain"] .avatar{width:64px}
+html[data-style="plain"] #buttonPlain{color:var(--muted)}
+html[data-style="plain"] #buttonPlain[aria-pressed="true"]{color:var(--accent)}
+html[data-style="plain"] .index-head{display:none}
+html[data-style="plain"] .entries{border:1px solid var(--border-strong);border-radius:6px;padding:0;background:var(--bg)}
+html[data-style="plain"] .entry{display:flex;align-items:center;gap:8px;padding:8px 16px;animation:none}
+html[data-style="plain"] .entry .badge{display:none}
+html[data-style="plain"] .entry .date{order:3;margin:0 0 0 8px;padding:0;font-size:12px}
+html[data-style="plain"] .e-body{order:1;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+html[data-style="plain"] .entry-title{font-size:16px;font-weight:400}
+html[data-style="plain"] .entry-link:hover{color:var(--accent)}
+html[data-style="plain"] .entry-desc{display:none}
+html[data-style="plain"] .entry-meta{order:2;margin:0 0 0 auto;gap:4px}
+html[data-style="plain"] .entry-meta>span{display:none}
+html[data-style="plain"] .entries .chip{background:var(--lc,#6E7681);color:#fff;border:0;border-radius:2em;padding:1px 9px;font-weight:500}
+html[data-style="plain"] .pager{justify-content:center;gap:0}
+html[data-style="plain"] .pager-btn{border:0;min-height:auto;padding:8px 12px;font-size:14px;color:var(--accent)}
+html[data-style="plain"] a.pager-btn:hover{border-color:transparent;text-decoration:underline}
+html[data-style="plain"] .pager-btn.is-disabled{color:var(--faint)}
+html[data-style="plain"] .pager-pos{display:none}
+html[data-style="plain"] .title-rule{display:none}
+html[data-style="plain"] .page-title{font-weight:600}
+html[data-style="plain"] .relatedPosts ul{grid-template-columns:1fr}
+html[data-style="plain"] .rdate{display:inline;margin:0 0 0 6px;font-family:inherit;font-size:12px}
+@media (max-width:640px){
+    html[data-style="plain"] #header{padding:14px 16px 6px}
+    html[data-style="plain"] #content{padding:0 16px}
+    html[data-style="plain"] #footer{padding:16px 16px 0}
+    html[data-style="plain"] .site-title{font-size:24px}
+    html[data-style="plain"] .entry{flex-wrap:wrap;padding:8px 12px}
+    html[data-style="plain"] .e-body{flex-wrap:wrap}
+}
+
 /* ---- 窄屏 ---- */
 @media (max-width:640px){
     #header{flex-wrap:wrap;padding-top:26px}
@@ -219,6 +269,9 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
             <path id="themeSwitch" fill-rule="evenodd"></path>
         </svg>
     </a>
+    <a id="buttonPlain" class="iconbtn" onclick="switchStyle()" title="极简风格" aria-label="极简风格" aria-pressed="false">
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.75 1.5h12.5a.25.25 0 0 1 .25.25v12.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V1.75a.25.25 0 0 1 .25-.25Zm0-1A1.25 1.25 0 0 0 .5 1.75v12.5c0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25V1.75C15.5 1.06 14.94.5 14.25.5H1.75ZM4.75 4h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5ZM4.75 7.25h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5ZM4.75 10.5h3.75a.75.75 0 0 1 0 1.5h-3.75a.75.75 0 0 1 0-1.5Z"/></svg>
+    </a>
 </div>
 </div>
     <div id="content">
@@ -231,105 +284,105 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     <span class="date">2024-07-12</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zha-lie-%EF%BC%81-wen-zhang-fang-xie-%EF%BC%8C-yong-kimi-da-zao-zuo-bi-shen-qi-%EF%BC%81.html">炸裂！文章仿写，用kimi打造作弊神器！</a></h2><p class="entry-desc">今天是文章仿写的提示词！关于文章仿写，大家可能都比较在意有2点：我们先看结果，先用我的提示词试试结果是否如我所料！本次的主人公还是kimi</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><a class="chip" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>5664 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>5664 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:1">
     <span class="date">2024-07-12</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/gong-zhong-hao-po-wan-fen-le-%EF%BC%81-mei-yue-zi-dong-da-qian-%EF%BC%8C-fen-xiang-yi-ge-ji-hao-de-bei-dong-shou-ru-guan-dao-%EF%BC%81.html">公众号破万粉了！每月自动打钱，分享一个极好的被动收入管道！</a></h2><p class="entry-desc">就在昨天，我的公众号终于破万粉了！这个公众号很早就注册了，乱七八糟发过很多。直到22年报了课程，才开始写东西，但因为刚开始不知道写什么，阅读量又很低，没什么毅力更新文章。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>2363 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>2363 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:2">
     <span class="date">2024-07-11</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/shou-fa-%EF%BC%81coze-gong-zuo-liu-jie-ru-claude%E3%80%81ollama-deng-zhong-duo-da-mo-xing-%EF%BC%8C-wan-mei-jie-jue-tai-gui-de-wen-ti-%E3%80%82.html">首发！coze工作流接入claude、ollama等众多大模型，完美解决太贵的问题。</a></h2><p class="entry-desc">有人的地方就会有江湖，有需求的地方就会有商机。你以为Coze是个大善人，免费让你用大模型，提供平台给你免费用，人家终究是要盈利的，最近Coze收费事件就在网上讨论的沸沸扬扬。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>7669 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>7669 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:3">
     <span class="date">2024-07-10</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/pu-tong-ren-gao-qian-ru-he-yong-6-ge-yue-shi-jian-ni-xi-de-5-tiao-shi-cao.html">普通人搞钱如何用6个月时间逆袭的5条实操</a></h2><p class="entry-desc">链接 https://mp.weixin.qq.com/s?biz=Mzg4NzU4OTY0Nw==&amp;mid=2247486387&amp;idx=1&amp;sn=df8e2aa4041527be840048f2b20154b9&amp;chksm=ce73d58abecb305ae6c26201801e309e7df56e2c…</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>2119 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>2119 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:4">
     <span class="date">2024-07-10</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-bei-cheng-pian-ying-kong-le-%EF%BC%81kimi-yao-bei-qu-dai-le.html">我被橙篇硬控了！kimi要被取代了</a></h2><p class="entry-desc">说起写中文长文这事儿，我猜呀，大家第一时间想到的准是 kimi 。之前，Kimi 可是我写长文的首选工具。后来朋友给我推荐「橙篇」，我用了用，哇塞，太好用啦！</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>2890 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>2890 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:5">
     <span class="date">2024-07-09</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yi-kuan-gao-yan-zhi-de-tu-pian-bian-ji-shen-qi-%EF%BC%8C-dan-sheng-le-%EF%BC%81.html">一款高颜值的图片编辑神器，诞生了！</a></h2><p class="entry-desc">公众号关注 “GitHubDaily”设为 “星标”，每天带你逛 GitHub！在我们的日常生活和工作中，快速且高效的图片编辑变得越来越重要，无论是社交的分享，还是工作中的图片处理。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>3367 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>3367 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:6">
     <span class="date">2024-07-08</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/20-ge-ke-rang-AI-mo-fang-de-zuo-jia-wen-feng-%EF%BC%8C-qing-song-jia-yu-bu-tong-feng-ge-de-you-zhi-wen-zhang-%EF%BC%88-ce-shi-xiao-guo-zha-lie-%EF%BC%89.html">20个可让AI模仿的作家文风，轻松驾驭不同风格的优质文章（测试效果炸裂）</a></h2><p class="entry-desc">哈哈，借助AI整理了20个可以让AI模仿的作家文风，让AI轻松驾驭不同风格的文案（文末我们用金庸先生的文风进行测试，效果炸裂）：</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>4849 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>4849 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:7">
     <span class="date">2024-07-08</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/rang-AI-xie-chu-%E3%80%8C-mei-you-AI-wei-%E3%80%8D-de-wen-zhang-%EF%BC%9A%E3%80%8C-yi-shi-liu-%E3%80%8D-chuang-zuo-fa.html">让AI写出「没有AI味」的文章：「意识流」创作法</a></h2><p class="entry-desc">意识流是什么？问了一下AI：意识流（Stream of Consciousness）是一种文学创作技巧，它试图模拟人物内心思维过程的流动，包括感觉、印象、思绪、回忆和半意识的想法等，以非线性、往往缺乏传统叙事结构的方式展现出来。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>2959 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>2959 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:8">
     <span class="date">2024-07-08</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/rang-AI-xie-chu-%E3%80%8C-mei-you-AI-wei-%E3%80%8D-de-wen-zhang-%EF%BC%8C-yi-ge-%E3%80%8C-jian-shao-AI-wei-%E3%80%8D-de-tong-yong-ti-shi-ci.html">让AI写出「没有AI味」的文章，一个「减少AI味」的通用提示词</a></h2><p class="entry-desc">提示词如下：请采用温暖而富含人文关怀的笔触，结合流畅自然的语言风格，创作接下来的内容。注重使用多样化的句式结构，巧妙融入日常俚语与成语俗语，使文章既正式又不失亲切感。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>2828 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>2828 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:9">
     <span class="date">2024-07-08</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-AI-fang-xie-wen-zhang-%EF%BC%8C10w%2B-bo-zhu-yuan-lai-shi-zhe-yang-zuo-de-%EF%BC%88-han-dui-hua-liu-cheng-%EF%BC%89.html">用AI仿写文章，10w+博主原来是这样做的（含对话流程）</a></h2><p class="entry-desc">对于洗搞、仿写指令，许多人都有着不同的看法。在过去的经验里，很多人都觉得给AI的指令应该“高大上”、应该用结构化指令组成。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3621 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#E6B022" href="https://126.plus/tag/TODO.html" rel="tag">TODO</a><span>3621 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:10">
     <span class="date">2024-07-07</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-xie-zuo-%EF%BC%9A-bao-kuan-xuan-ti-gong-shi-%2BPrompt-zhi-ling-%EF%BC%8C-shou-ba-shou-jiao-ni-xie-zhuan-qian-de-gong-zhong-hao-liu-liang-zhu-wen-zhang-%20-%20-zhi-hu.html">AI写作：爆款选题公式+Prompt指令，手把手教你写赚钱的公众号流量主文章 - 知乎</a></h2><p class="entry-desc">刚开始做新媒体时，让我最头痛的是每周的周一。因为周一那天是头脑风暴会议，这一天只有一个任务，就是想选题、讨论选题和定选题和最后的优化选题。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>3809 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>3809 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:11">
     <span class="date">2024-07-07</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI-xie-zuo-%EF%BC%9A-chai-jie-tu-shu-jiu-neng-zuo-dao-yue-ru-yi-wan-%EF%BC%8C-gong-zhong-hao-liu-liang-zhu-shou-yi-bian-xue-xi-bian-zhuan-qian-%20-%20-zhi-hu.html">AI写作：拆解图书就能做到月入一万，公众号流量主收益边学习边赚钱 - 知乎</a></h2><p class="entry-desc">想一边学习AI、一边读书、一边赚点小钱，今天这篇文章最适合你。这种形式不仅可以做成付费阅读，也可以做成免费文章，带来流量主收入、打赏收益、带货佣金等。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>3310 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>3310 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:12">
     <span class="date">2024-07-07</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/ru-he-cong-%20Stable%20Diffusion%203%20-zhong-huo-de-zui-jia-jie-guo-%20%E2%80%93%20-fu-zhi-%20---%20How%20to%20get%20the%20best%20results%20from%20Stable%20Diffusion%203%20%E2%80%93%C2%A0Replicate.html">如何从 Stable Diffusion 3 中获得最佳结果 – 复制 --- How to get the best results from Stable Diffusion 3 – Replicate</a></h2><p class="entry-desc">Stability AI recently released the weights for Stable Diffusion 3 Medium, a 2 billion parameter text-to-image model that excels at photorealism, typograph…</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>18710 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>18710 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:13">
     <span class="date">2024-07-03</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/bai-du-wan-sheng-%20-%20GPT-4o%20vs%20-dou-bao-%20vs%20-tong-yi-qian-wen.html">百度完胜 - GPT-4o vs 豆包 vs 通义千问</a></h2><p class="entry-desc">今天碰到这么一个问题，在编译代码的时候给我报了个警告，以前我是不怎么处理警告的，最近鸡汤喝多了，变严谨了，于是乎想解决一下这个警告，警告如下：</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>2352 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>2352 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:14">
     <span class="date">2024-07-02</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yun-duan-bu-shu-Stable%20Diffusion%EF%BC%8C-jia-zhi-8-wan-yuan-xian-qia-mian-fei-yong-%EF%BC%81.html">云端部署Stable Diffusion，价值8万元显卡免费用！</a></h2><p class="entry-desc">对于普通玩家来说AI绘画的算力一直是心中的痛，不管是升级显卡还是购买云服务，都需要拿出真金白银。如果有一种方法，可以白嫖价值8万元的高端显卡进行绘图，你会不会心动？</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>3047 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>3047 字</span></p>
     </div>
 </div>
 </nav>
@@ -355,6 +408,16 @@ if("07/15/2024"!=""){
 <script>
 var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'search': 'M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z', 'rss': 'M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z', 'upload': 'M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z M11.78 4.72a.749.749 0 1 1-1.06 1.06L8.75 3.811V9.5a.75.75 0 0 1-1.5 0V3.811L5.28 5.78a.749.749 0 1 1-1.06-1.06l3.25-3.25a.749.749 0 0 1 1.06 0l3.25 3.25Z', 'post': 'M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z', 'about': 'M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
 var utterancesLoad=0;
+function switchStyle(){
+    var s=document.documentElement.getAttribute("data-style")=="plain"?"ledger":"plain";
+    try{localStorage.setItem("memo_style",s)}catch(e){}
+    document.documentElement.setAttribute("data-style",s);
+    var b=document.getElementById("buttonPlain");
+    if(b){b.setAttribute("aria-pressed",s=="plain"?"true":"false");}
+}
+if(document.getElementById("buttonPlain")){
+    document.getElementById("buttonPlain").setAttribute("aria-pressed",document.documentElement.getAttribute("data-style")=="plain"?"true":"false");
+}
 
 let themeSettings={
     "dark": ["dark","moon","","dark-blue"],

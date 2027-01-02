@@ -13,7 +13,8 @@
         let scheme = theme==="dark" ? "dark" : theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light";
         document.documentElement.setAttribute("data-color-mode", theme);
         document.documentElement.setAttribute("data-scheme", scheme);
-    </script>
+    </script><script>(function(){try{var s=localStorage.getItem("memo_style")||"ledger";document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+    
 
 
 <meta name="description" content="这是我的备忘录空间,收集有关AI、IT、自媒体相关领域的内容 - 第 11 页">
@@ -166,6 +167,55 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     @keyframes entry-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 
+/* ---- 极简风格（点击右上角按钮还原原版观感，localStorage 记忆） ---- */
+html[data-style="plain"]{
+    --bg:#FFFFFF;--fg:#1F2328;--muted:#656D76;--faint:#8C959F;
+    --border:#D8DEE4;--border-strong:#D0D7DE;--accent:#0969DA;--wash:#F6F8FA;
+    --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-style="plain"][data-scheme="dark"]{
+    --bg:#0D1117;--fg:#E6EDF3;--muted:#8B949E;--faint:#6E7681;
+    --border:#21262D;--border-strong:#30363D;--accent:#58A6FF;--wash:#161B22;
+}
+html[data-style="plain"] body{line-height:1.5}
+html[data-style="plain"] #header{max-width:900px;padding:20px 45px 8px;border-bottom:1px solid var(--border)}
+html[data-style="plain"] #content{max-width:900px;padding:0 45px}
+html[data-style="plain"] #footer{max-width:900px;margin-top:64px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+html[data-style="plain"] .site-title{font-size:32px;font-weight:600}
+html[data-style="plain"] .avatar{width:64px}
+html[data-style="plain"] #buttonPlain{color:var(--muted)}
+html[data-style="plain"] #buttonPlain[aria-pressed="true"]{color:var(--accent)}
+html[data-style="plain"] .index-head{display:none}
+html[data-style="plain"] .entries{border:1px solid var(--border-strong);border-radius:6px;padding:0;background:var(--bg)}
+html[data-style="plain"] .entry{display:flex;align-items:center;gap:8px;padding:8px 16px;animation:none}
+html[data-style="plain"] .entry .badge{display:none}
+html[data-style="plain"] .entry .date{order:3;margin:0 0 0 8px;padding:0;font-size:12px}
+html[data-style="plain"] .e-body{order:1;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+html[data-style="plain"] .entry-title{font-size:16px;font-weight:400}
+html[data-style="plain"] .entry-link:hover{color:var(--accent)}
+html[data-style="plain"] .entry-desc{display:none}
+html[data-style="plain"] .entry-meta{order:2;margin:0 0 0 auto;gap:4px}
+html[data-style="plain"] .entry-meta>span{display:none}
+html[data-style="plain"] .entries .chip{background:var(--lc,#6E7681);color:#fff;border:0;border-radius:2em;padding:1px 9px;font-weight:500}
+html[data-style="plain"] .pager{justify-content:center;gap:0}
+html[data-style="plain"] .pager-btn{border:0;min-height:auto;padding:8px 12px;font-size:14px;color:var(--accent)}
+html[data-style="plain"] a.pager-btn:hover{border-color:transparent;text-decoration:underline}
+html[data-style="plain"] .pager-btn.is-disabled{color:var(--faint)}
+html[data-style="plain"] .pager-pos{display:none}
+html[data-style="plain"] .title-rule{display:none}
+html[data-style="plain"] .page-title{font-weight:600}
+html[data-style="plain"] .relatedPosts ul{grid-template-columns:1fr}
+html[data-style="plain"] .rdate{display:inline;margin:0 0 0 6px;font-family:inherit;font-size:12px}
+@media (max-width:640px){
+    html[data-style="plain"] #header{padding:14px 16px 6px}
+    html[data-style="plain"] #content{padding:0 16px}
+    html[data-style="plain"] #footer{padding:16px 16px 0}
+    html[data-style="plain"] .site-title{font-size:24px}
+    html[data-style="plain"] .entry{flex-wrap:wrap;padding:8px 12px}
+    html[data-style="plain"] .e-body{flex-wrap:wrap}
+}
+
 /* ---- 窄屏 ---- */
 @media (max-width:640px){
     #header{flex-wrap:wrap;padding-top:26px}
@@ -219,6 +269,9 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
             <path id="themeSwitch" fill-rule="evenodd"></path>
         </svg>
     </a>
+    <a id="buttonPlain" class="iconbtn" onclick="switchStyle()" title="极简风格" aria-label="极简风格" aria-pressed="false">
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1.75 1.5h12.5a.25.25 0 0 1 .25.25v12.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V1.75a.25.25 0 0 1 .25-.25Zm0-1A1.25 1.25 0 0 0 .5 1.75v12.5c0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25V1.75C15.5 1.06 14.94.5 14.25.5H1.75ZM4.75 4h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5ZM4.75 7.25h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5ZM4.75 10.5h3.75a.75.75 0 0 1 0 1.5h-3.75a.75.75 0 0 1 0-1.5Z"/></svg>
+    </a>
 </div>
 </div>
     <div id="content">
@@ -231,105 +284,105 @@ a.pager-btn:hover{border-color:var(--accent);color:var(--accent)}
     <span class="date">2026-09-01</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20%2B%20Playwright%20-you-shen-me-ti-xiao-de-kai-yuan-gong-ju-%EF%BC%9F.html">AI + Playwright 有什么提效的开源工具？</a></h2><p class="entry-desc">AI + 自动化测试的项目越来越多。自然语言写 Case、AI 生成 Playwright、AI 操作浏览器……第一次看的时候都挺惊艳。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>7033 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>7033 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:1">
     <span class="date">2026-08-31</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/%E3%80%90-kai-yuan-%E3%80%91-gao-bie-xie-dai-ma-%EF%BC%81-yong-%20Vibe-Trading%20-da-zao-ni-de-ge-ren-%20AI%20-jiao-yi-zhi-neng-ti.html">【开源】告别写代码！用 Vibe-Trading 打造你的个人 AI 交易智能体</a></h2><p class="entry-desc">你是否曾有过这样的经历？凌晨三点，你盯着 TradingView 上的 K 线，脑海中闪过一个绝妙的策略想法：“如果 RSI 跌破 30 且 MACD 出现金叉，同时成交量放大两倍，我应该立刻买入。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/liang-hua.html" rel="tag">量化</a><span>3235 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#1D76DB" href="https://126.plus/tag/liang-hua.html" rel="tag">量化</a><span>3235 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:2">
     <span class="date">2026-08-31</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/zheng-li-le-yi-fen-%20DeepSeek%20Harness%20-bi-bei-cha-jian-qing-dan-%EF%BC%81.html">整理了一份 DeepSeek Harness 必备插件清单！</a></h2><p class="entry-desc">8 月 14 号 DeepSeek Harness 刚发布那几天，我写过一篇保姆级安装教程。那时候它刚出来不久。能聊天，能干活，但界面基本等于毛坯房。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>4587 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>4587 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:3">
     <span class="date">2026-08-31</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-cong-xin-li-yi-sheng-na-li-ting-dao-de-hen-zhen-han-de-dong-jian.html">我从心理医生那里听到的很震撼的洞见</a></h2><p class="entry-desc">本文来自微信公众号：缸中之脑cybernetics，作者：Preston，题图来自：unsplash因为写这个公号的缘故，我认识了很多心理学专业的老师、学生，还有很多做心理咨询的读者朋友。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/sheng-huo.html" rel="tag">生活</a><span>5311 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319E7" href="https://126.plus/tag/sheng-huo.html" rel="tag">生活</a><span>5311 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:4">
     <span class="date">2026-08-31</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/na-xie-bei-guan-li-ceng-qing-jin-gong-si-%EF%BC%8C-que-bu-bei-yi-xian-yuan-gong-jie-shou-de-FDE-men-%E3%80%82.html">那些被管理层请进公司，却不被一线员工接受的FDE们。</a></h2><p class="entry-desc">前段时间，我在我们社群里看到一句话。站在台上讲企业AI改造时，是受人尊敬的老师、专家和权威。但真正进入客户现场以后，FDE就会变成乙方和供应商，甚至是被使唤、没权限、还要担责的奴隶。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>7277 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>7277 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:5">
     <span class="date">2026-08-29</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/gei-WorkBuddy-an-zhuang-shang-BrowserSkill-zhi-jie-qi-fei-%EF%BC%8C-ti-wo-ba-tong-xing-bao-wen-zuo-xuan-ti-%EF%BC%81.html">给WorkBuddy安装上BrowserSkill直接起飞，替我扒同行爆文做选题！</a></h2><p class="entry-desc">你好呀，我是五竹。我写公众号有一套自己的流程，其中最花时间的一步是选题。具体说就是：写之前，我得去看看同行最近都在写什么、什么角度写烂了、有没有我能切进去的空间。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>3053 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>3053 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:6">
     <span class="date">2026-08-27</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20-shi-dai-%20Markdown%20-you-huo-le-%EF%BC%8C7%20-kuan-%20GitHub%20-gao-zan-kai-yuan-bian-ji-qi-%E3%80%82.html">AI 时代 Markdown 又火了，7 款 GitHub 高赞开源编辑器。</a></h2><p class="entry-desc">用 AI 越多，和 Markdown 打交道的次数也越多。很多 Agent 也会通过 AGENTS.md、CLAUDE.md 这类文件读取项目规则。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>7146 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/xiang-mu.html" rel="tag">项目</a><span>7146 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:7">
     <span class="date">2026-08-27</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/WorkBuddy-ren-ji-shuang-xie-tai-kong-bu-le-%EF%BC%81.html">WorkBuddy人机双写太恐怖了！</a></h2><p class="entry-desc">你好呀，我是五竹。人机双写上线快一个月了。我刷了几十篇相关文章，发现一个有意思的现象：大家都在夸&#39;终于不用复制粘贴了&#39;。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>3000 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>3000 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:8">
     <span class="date">2026-08-27</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/yong-%20Workbuddy%20-cong-%200%EF%BD%9E1%20-kai-fa-zi-ji-de-wei-xin-xiao-cheng-xu-%EF%BC%88-zhen-xiao-bai-jiao-cheng-%EF%BC%89.html">用 Workbuddy 从 0～1 开发自己的微信小程序（真小白教程）</a></h2><p class="entry-desc">这是我的第 364 篇原创，一直致力于从实战维度去分享工具、Agent、技巧、资讯之前基于 Workbuddy 的个人工作台场景分享了，如何个人用 Workbuddy 去开发程序，让自己去用，做出来的程序基本上是在电脑上使用，突然发现，是可以部署到微信的小程序中使用。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/MVP.html" rel="tag">MVP</a><span>7590 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#D93F0B" href="https://126.plus/tag/MVP.html" rel="tag">MVP</a><span>7590 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:9">
     <span class="date">2026-08-27</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/FDE-shi-AI%20Native-shi-dai-de-chao-ji-ji-hui-%EF%BC%8C-xian-zai-ru-chang-huan-zai-hong-li-qi.html">FDE是AI Native时代的超级机会，现在入场还在红利期</a></h2><p class="entry-desc">上周，生财发了一条FDE招聘。帖子发出后，几天内我们收到了几百份简历。亦仁最近也反复在星球里讲FDE。一个重要原因是，Agent正在从工具演示走向真实生产。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>5911 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>5911 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:10">
     <span class="date">2026-08-26</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/Skill-bu-shi-yi-lao-yong-yi-de-%EF%BC%9A-ru-he-rang-AI-xie-chu-de-ce-shi-yong-li-zhi-liang-yue-lai-yue-gao.html">Skill不是一劳永逸的：如何让AI写出的测试用例质量越来越高</a></h2><p class="entry-desc">后台收到一条留言：&#39;我按你说的写了Skill，AI生成了52条用例，看着挺像那么回事。结果一执行，一半跑不通。&#39;答案是：Skill是起点，不是终点。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>4818 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>4818 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:11">
     <span class="date">2026-08-25</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/AI%20-ce-shi-%20%EF%BD%9C%20-ba-%20UI%20-zi-dong-hua-ce-shi-zhi-xing-gu-hua-cheng-wu-bu-liu-cheng-%EF%BC%8C-zhe-tao-AI%20Skill%20-si-lu-ke-yi-zhi-jie-chao-%EF%BC%81.html">AI 测试 ｜ 把 UI 自动化测试执行固化成五步流程，这套AI Skill 思路可以直接抄！</a></h2><p class="entry-desc">真正做过 UI 自动化测试的同学都知道，脚本写完只是自动化测试的第一步，真正的痛苦往往是从「跑测试」开始。我见过不少团队，脚本攒了几百上千条，最后倒在执行这一环。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>9288 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><a class="chip" style="--lc:#26A69A" href="https://126.plus/tag/zi-dong-hua-ce-shi.html" rel="tag">自动化测试</a><span>9288 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:12">
     <span class="date">2026-08-25</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wo-yong-WorkBuddy-da-le-yi-tiao-gong-zhong-hao-liu-shui-xian-%EF%BC%8C-cong-xuan-ti-dao-fa-bu-quan-cheng-bu-peng-bian-ji-qi-%EF%BC%81.html">我用WorkBuddy搭了一条公众号流水线，从选题到发布全程不碰编辑器！</a></h2><p class="entry-desc">你好呀，我是五竹。上周有个朋友问我，你同时做3个公众号，是怎么做到的，是有小伙伴帮忙吗？是我搭了一条流水线。从选题、写稿、配图到排版，四个环节，每个环节都有对应的AI工具在跑。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>3699 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#006b75" href="https://126.plus/tag/zi-mei-ti.html" rel="tag">自媒体</a><span>3699 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:13">
     <span class="date">2026-08-21</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/wa-dao-%2015%20-ge-bao-cang-cha-jian-%EF%BC%8C-wang-you-ba-%20DeepSeek%20Harness%20-wan-chu-le-hua-%E3%80%82.html">挖到 15 个宝藏插件，网友把 DeepSeek Harness 玩出了花。</a></h2><p class="entry-desc">两个 DSH 客户端不少人对 DSH 感兴趣，却不熟悉 Node.js、命令行和本地服务这些。其实 GitHub 上已经有挺多的 DSH 客户端了。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>9989 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>9989 字</span></p>
     </div>
 </div>
 <div class="entry" style="--i:14">
     <span class="date">2026-08-21</span>
     <div class="e-body">
         <h2 class="entry-title"><a class="entry-link" href="https://126.plus/post/du-Agent-shi-dai-le-%EF%BC%8C-wo-huan-shi-xiang-fen-xiang-gei-ni-zhe-12-ge-wo-zui-chang-yong-de-Prompt%E3%80%82.html">都Agent时代了，我还是想分享给你这12个我最常用的Prompt。</a></h2><p class="entry-desc">前两天发了个深度思考的Prompt，没想到大家反馈还挺好，然后也有人说，能不能把过去我写过以及一些最有用的Prompt整理个合集，再给大家分享一下。</p>
-        <p class="entry-meta"><a class="chip" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>10924 字</span></p>
+        <p class="entry-meta"><a class="chip" style="--lc:#5319e7" href="https://126.plus/tag/OpenAI.html" rel="tag">OpenAI</a><span>10924 字</span></p>
     </div>
 </div>
 </nav>
@@ -355,6 +408,16 @@ if("07/15/2024"!=""){
 <script>
 var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'search': 'M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z', 'rss': 'M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z', 'upload': 'M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z M11.78 4.72a.749.749 0 1 1-1.06 1.06L8.75 3.811V9.5a.75.75 0 0 1-1.5 0V3.811L5.28 5.78a.749.749 0 1 1-1.06-1.06l3.25-3.25a.749.749 0 0 1 1.06 0l3.25 3.25Z', 'post': 'M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z', 'about': 'M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
 var utterancesLoad=0;
+function switchStyle(){
+    var s=document.documentElement.getAttribute("data-style")=="plain"?"ledger":"plain";
+    try{localStorage.setItem("memo_style",s)}catch(e){}
+    document.documentElement.setAttribute("data-style",s);
+    var b=document.getElementById("buttonPlain");
+    if(b){b.setAttribute("aria-pressed",s=="plain"?"true":"false");}
+}
+if(document.getElementById("buttonPlain")){
+    document.getElementById("buttonPlain").setAttribute("aria-pressed",document.documentElement.getAttribute("data-style")=="plain"?"true":"false");
+}
 
 let themeSettings={
     "dark": ["dark","moon","","dark-blue"],
